@@ -1,0 +1,328 @@
+import { Link } from 'react-router-dom';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
+import CTASection from '@/components/CTASection';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Sparkles, Video, Image, FileText, Megaphone, Palette } from 'lucide-react';
+
+export default function AIContentStudio() {
+  const capabilities = [
+    {
+      icon: Video,
+      title: 'AI Video Generation',
+      description: 'Create professional videos with AI avatars, voiceovers, and automated editing in minutes.',
+    },
+    {
+      icon: Image,
+      title: 'Image Creation',
+      description: 'Generate custom images, graphics, and visual assets using advanced AI models.',
+    },
+    {
+      icon: FileText,
+      title: 'Content Writing',
+      description: 'Produce high-quality blog posts, articles, and copy optimized for your audience.',
+    },
+    {
+      icon: Megaphone,
+      title: 'Social Media Content',
+      description: 'Automate social media posts, captions, and campaigns across all platforms.',
+    },
+    {
+      icon: Palette,
+      title: 'Brand Campaigns',
+      description: 'Design complete marketing campaigns with consistent branding and messaging.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Creative Automation',
+      description: 'Scale content production while maintaining quality and brand consistency.',
+    },
+  ];
+
+  const contentTypes = [
+    { type: 'Social Media Posts', volume: '1000+/month' },
+    { type: 'Marketing Videos', volume: '50+/month' },
+    { type: 'Blog Articles', volume: '200+/month' },
+    { type: 'Product Images', volume: '500+/month' },
+  ];
+
+  const useCases = [
+    {
+      title: 'Social Media Management',
+      description: 'Generate engaging posts, stories, and reels for Instagram, LinkedIn, Twitter, and TikTok.',
+      deliverables: ['Daily post schedules', 'Trending hashtags', 'Engagement analytics', 'A/B testing'],
+    },
+    {
+      title: 'Product Marketing',
+      description: 'Create product demos, explainer videos, and promotional content at scale.',
+      deliverables: ['Product videos', 'Feature highlights', 'Customer testimonials', 'Launch campaigns'],
+    },
+    {
+      title: 'Content Marketing',
+      description: 'Produce SEO-optimized blog content, whitepapers, and thought leadership articles.',
+      deliverables: ['Blog posts', 'Whitepapers', 'Case studies', 'Email campaigns'],
+    },
+  ];
+
+  const faqs = [
+    {
+      question: 'How does AI-generated content maintain brand voice?',
+      answer: 'We train custom AI models on your existing content and brand guidelines to ensure consistency. The system learns your tone, style, and messaging preferences, and all content goes through review workflows before publication.',
+    },
+    {
+      question: 'Can you create videos with real people or just AI avatars?',
+      answer: 'We offer both options. AI avatars are great for scalable, cost-effective content. We also provide video production services with real actors, or hybrid approaches combining real footage with AI enhancements.',
+    },
+    {
+      question: 'What languages do you support?',
+      answer: 'Our AI content studio supports 50+ languages for text content and 30+ languages for video voiceovers. We can create multilingual campaigns and automatically translate content while maintaining cultural relevance.',
+    },
+    {
+      question: 'How quickly can content be produced?',
+      answer: 'AI-generated content can be produced in minutes to hours depending on complexity. A social media post takes 2-5 minutes, a blog article 15-30 minutes, and a video 1-2 hours. Human review adds 1-2 business days.',
+    },
+  ];
+
+  return (
+    <div className="min-h-screen bg-white">
+      <Navigation />
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-purple-50 via-pink-50 to-white">
+        <div className="container mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-6">
+              <div className="inline-block">
+                <span className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+                  AI Content & Media Studio
+                </span>
+              </div>
+              <h1 className="text-5xl font-bold leading-tight">
+                Create Content at Scale with{' '}
+                <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                  AI-Powered Studio
+                </span>
+              </h1>
+              <p className="text-xl text-gray-600">
+                Generate high-quality videos, images, and written content 10x faster with AI automation 
+                while maintaining your brand voice and creative vision.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link to="/contact">
+                  <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
+                    Start Creating
+                  </Button>
+                </Link>
+                <Link to="/demo">
+                  <Button size="lg" variant="outline" className="border-2 border-purple-600 text-purple-600 hover:bg-purple-50">
+                    See Examples
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            <div className="relative">
+              <img
+                src="/assets/content-studio_variant_1.jpg"
+                alt="AI Content Studio"
+                className="rounded-2xl shadow-2xl"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Content Volume */}
+      <section className="py-20 px-6 bg-gray-50">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4">Scale Your Content Production</h2>
+            <p className="text-lg text-gray-600">Average monthly output per client</p>
+          </div>
+          <div className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            {contentTypes.map((item, index) => (
+              <Card key={index} className="text-center">
+                <CardContent className="pt-8">
+                  <div className="text-3xl font-bold text-purple-600 mb-2">{item.volume}</div>
+                  <div className="text-sm text-gray-600">{item.type}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Capabilities */}
+      <section className="py-20 px-6">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Studio Capabilities</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Comprehensive content creation powered by cutting-edge AI technology
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {capabilities.map((capability, index) => (
+              <Card key={index} className="hover:shadow-lg transition-shadow">
+                <CardHeader>
+                  <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg flex items-center justify-center mb-4">
+                    <capability.icon className="w-6 h-6 text-purple-600" />
+                  </div>
+                  <CardTitle className="text-xl">{capability.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-gray-600">{capability.description}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Content Workflow */}
+      <section className="py-20 px-6 bg-gradient-to-br from-purple-50 to-pink-50">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Content Creation Workflow</h2>
+            <p className="text-xl text-gray-600">From concept to publication in 4 simple steps</p>
+          </div>
+          <div className="max-w-5xl mx-auto">
+            <div className="grid md:grid-cols-4 gap-6">
+              {[
+                { step: 'Brief', desc: 'Define goals & requirements' },
+                { step: 'Generate', desc: 'AI creates content drafts' },
+                { step: 'Review', desc: 'Human review & refinement' },
+                { step: 'Publish', desc: 'Deploy across channels' },
+              ].map((item, index) => (
+                <Card key={index} className="text-center relative">
+                  <CardContent className="pt-6">
+                    <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold mx-auto mb-3">
+                      {index + 1}
+                    </div>
+                    <div className="font-semibold mb-2">{item.step}</div>
+                    <div className="text-sm text-gray-600">{item.desc}</div>
+                  </CardContent>
+                  {index < 3 && (
+                    <div className="hidden md:block absolute top-1/2 -right-3 transform translate-x-1/2 -translate-y-1/2">
+                      <div className="text-purple-600 text-2xl">→</div>
+                    </div>
+                  )}
+                </Card>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Use Cases */}
+      <section className="py-20 px-6">
+        <div className="container mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Content Use Cases</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Tailored solutions for every content marketing need
+            </p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {useCases.map((useCase, index) => (
+              <Card key={index} className="hover:shadow-xl transition-shadow">
+                <CardHeader>
+                  <CardTitle className="text-xl">{useCase.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <p className="text-gray-600">{useCase.description}</p>
+                  <div className="pt-4 border-t">
+                    <div className="text-sm font-semibold mb-3">Deliverables:</div>
+                    <ul className="space-y-2">
+                      {useCase.deliverables.map((item, idx) => (
+                        <li key={idx} className="flex items-center text-sm text-gray-600">
+                          <span className="text-purple-600 mr-2">✓</span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Study */}
+      <section className="py-20 px-6 bg-gray-50">
+        <div className="container mx-auto max-w-4xl">
+          <Card className="overflow-hidden">
+            <div className="grid md:grid-cols-2">
+              <div className="p-8 bg-white">
+                <div className="text-sm font-semibold text-purple-600 mb-2">CASE STUDY</div>
+                <h3 className="text-2xl font-bold mb-4">TechBrand Social Campaign</h3>
+                <p className="text-gray-600 mb-6">
+                  Launched a 90-day social media campaign for a B2B tech company, generating 
+                  1,200+ pieces of content across LinkedIn, Twitter, and Instagram.
+                </p>
+                <div className="space-y-4">
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Challenge</div>
+                    <p className="text-sm">Limited in-house resources for consistent content production</p>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-500 mb-1">Solution</div>
+                    <p className="text-sm">AI-powered content studio with automated scheduling and optimization</p>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-8 text-white flex flex-col justify-center">
+                <h4 className="text-lg font-semibold mb-6">Results</h4>
+                <div className="space-y-4">
+                  <div>
+                    <div className="text-3xl font-bold">300%</div>
+                    <div className="text-sm text-purple-100">Increase in Engagement</div>
+                  </div>
+                  <div>
+                    <div className="text-3xl font-bold">85%</div>
+                    <div className="text-sm text-purple-100">Cost Reduction</div>
+                  </div>
+                  <div>
+                    <div className="text-3xl font-bold">10x</div>
+                    <div className="text-sm text-purple-100">Content Output</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="py-20 px-6">
+        <div className="container mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
+          <Accordion type="single" collapsible className="space-y-4">
+            {faqs.map((faq, index) => (
+              <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-6">
+                <AccordionTrigger className="text-left font-semibold">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-gray-600">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <CTASection
+        title="Ready to Scale Your Content Production?"
+        description="Let's create a custom content strategy that leverages AI to amplify your brand message."
+        primaryButtonText="Get Started"
+        primaryButtonLink="/contact"
+      />
+
+      <Footer />
+    </div>
+  );
+}
