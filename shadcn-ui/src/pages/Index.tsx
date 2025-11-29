@@ -40,16 +40,14 @@ export default function Index() {
   ];
 
   const tools = [
-    { name: 'OpenAI', logo: '/images/OpenAI.jpg' },
-    { name: 'Claude', logo: '/images/Claude.jpg' },
-    { name: 'Perplexity', logo: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/perplexity-ai-icon.png' },
-    { name: 'Make', logo: 'https://www.make.com/en/hc/article_attachments/14930658562845' },
-    { name: 'n8n', logo: 'https://n8n.io/favicon.ico' },
-    { name: 'Zapier', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/zapier/zapier-original.svg' },
-    { name: 'Airtable', logo: 'https://www.airtable.com/images/favicon/baymax/favicon-32x32.png' },
-    { name: 'Retell AI', logo: 'https://www.retellai.com/favicon.ico' },
-    { name: 'Replicate', logo: 'https://replicate.com/favicon.ico' },
-    { name: 'ChatGPT', logo: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg' },
+    { name: 'OpenAI', logo: 'https://openai.com/favicon.ico', url: 'https://openai.com/' },
+    { name: 'Claude AI', logo: 'https://claude.ai/favicon.ico', url: 'https://claude.ai/' },
+    { name: 'Google AI Studio', logo: 'https://www.gstatic.com/lamda/images/favicon_v1_150160cddff7f294ce30.svg', url: 'https://aistudio.google.com/' },
+    { name: 'Make', logo: 'https://www.make.com/en/favicon.ico', url: 'https://www.make.com/' },
+    { name: 'Zapier AI', logo: 'https://cdn.zappy.app/83e340b6afbf6c51171f7f7d24a1a460.png', url: 'https://zapier.com/ai' },
+    { name: 'Retell AI', logo: '/images/RetellAI.jpg', url: 'https://www.retellai.com/' },
+    { name: 'Replicate', logo: 'https://replicate.com/favicon.ico', url: 'https://replicate.com/' },
+    { name: 'Replit', logo: 'https://replit.com/public/images/favicon.ico', url: 'https://replit.com/' },
   ];
 
   return (
@@ -252,22 +250,33 @@ export default function Index() {
           <p className="text-gray-400 mb-12">
             We use the best AI platforms out there to build your solutions
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {tools.map((tool, index) => (
-              <div 
-                key={index} 
-                className="flex flex-col items-center justify-center gap-3 p-6 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all"
+              <a
+                key={index}
+                href={tool.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center gap-3 p-6 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all cursor-pointer"
               >
                 <img 
                   src={tool.logo} 
-                  alt={tool.name}
+                  alt={`${tool.name} logo`}
                   className="w-12 h-12 object-contain"
                   onError={(e) => {
-                    e.currentTarget.style.display = 'none';
+                    const target = e.currentTarget;
+                    target.style.display = 'none';
+                    const parent = target.parentElement;
+                    if (parent) {
+                      const fallback = document.createElement('div');
+                      fallback.className = 'w-12 h-12 bg-[#c9a961]/20 rounded-lg flex items-center justify-center';
+                      fallback.innerHTML = `<span class="text-[#c9a961] font-bold text-xl">${tool.name.charAt(0)}</span>`;
+                      parent.insertBefore(fallback, target);
+                    }
                   }}
                 />
                 <span className="text-sm text-gray-300 font-medium">{tool.name}</span>
-              </div>
+              </a>
             ))}
           </div>
         </div>
