@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight } from 'lucide-react';
@@ -64,19 +65,24 @@ export default function Services() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black">
+      <SEO
+        title="AI Automation Services - USD VISION AI"
+        description="Transform your operations with intelligent AI solutions. From chatbots to workflow automation, we build systems that save time, reduce costs, and unlock growth."
+        keywords="AI automation services, AI chatbots, workflow automation, email automation, AI training, custom AI solutions, business process automation"
+      />
       <Navigation />
 
       {/* Hero */}
       <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto max-w-4xl text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
             Transform Your Operations With{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            <span className="gradient-text">
               AI-Driven Solutions
             </span>
           </h1>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-gray-400">
             We build intelligent systems that save time, reduce costs, and unlock growth—so you can focus on what matters most.
           </p>
         </div>
@@ -87,17 +93,17 @@ export default function Services() {
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="border-2 hover:border-blue-200 hover:shadow-lg transition-all duration-300">
+              <Card key={index} className="luxury-card">
                 <CardContent className="p-8">
-                  <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                    <service.icon className="w-7 h-7 text-blue-600" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
+                    <service.icon className="w-7 h-7 text-black" />
                   </div>
-                  <h3 className="text-2xl font-semibold mb-3">{service.title}</h3>
-                  <p className="text-gray-600 mb-6 leading-relaxed">{service.description}</p>
+                  <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
+                  <p className="text-gray-400 mb-6 leading-relaxed">{service.description}</p>
                   <ul className="space-y-2">
                     {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-sm text-gray-600">
-                        <span className="w-1.5 h-1.5 bg-blue-600 rounded-full mr-2"></span>
+                      <li key={idx} className="flex items-center text-sm text-gray-400">
+                        <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full mr-2"></span>
                         {feature}
                       </li>
                     ))}
@@ -110,21 +116,21 @@ export default function Services() {
       </section>
 
       {/* Value Proposition */}
-      <section className="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
+      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
         <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-bold mb-6">Why Choose USD VISION AI?</h2>
+          <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">Why Choose USD VISION AI?</h2>
           <div className="grid md:grid-cols-3 gap-8 mt-12">
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">60%</div>
-              <p className="text-gray-600">Average cost reduction</p>
+              <div className="text-4xl font-bold text-[#c9a961] mb-2">60%</div>
+              <p className="text-gray-400">Average cost reduction</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">20+</div>
-              <p className="text-gray-600">Hours saved per week</p>
+              <div className="text-4xl font-bold text-[#c9a961] mb-2">20+</div>
+              <p className="text-gray-400">Hours saved per week</p>
             </div>
             <div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">24/7</div>
-              <p className="text-gray-600">Automated operations</p>
+              <div className="text-4xl font-bold text-[#c9a961] mb-2">24/7</div>
+              <p className="text-gray-400">Automated operations</p>
             </div>
           </div>
         </div>
@@ -133,16 +139,16 @@ export default function Services() {
       {/* CTA */}
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-4xl">
-          <Card className="bg-gradient-to-r from-blue-600 to-purple-600 border-0">
-            <CardContent className="p-12 text-center text-white">
-              <h2 className="text-4xl font-bold mb-6">
+          <Card className="luxury-card border-[#c9a961]/30">
+            <CardContent className="p-12 text-center">
+              <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                 Let's Make You More Profitable
               </h2>
-              <p className="text-xl mb-8 text-blue-50">
+              <p className="text-xl mb-8 text-gray-400">
                 We're in the business of transforming yours. Schedule a consultation to explore what's possible.
               </p>
               <Link to="/contact">
-                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
+                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
                   Start Your Transformation
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>

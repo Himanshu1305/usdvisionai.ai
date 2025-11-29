@@ -1,15 +1,12 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { Card, CardContent } from '@/components/ui/card';
+import SEO from '@/components/SEO';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
-import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 
 export default function FAQ() {
   const faqs = [
@@ -17,16 +14,16 @@ export default function FAQ() {
       category: 'Getting Started',
       questions: [
         {
-          q: 'Do I need technical knowledge to work with you?',
+          q: 'Do I need technical knowledge to work with USD VISION AI?',
           a: 'Not at all. We handle all the technical stuff. You just need to know your business and what problems you want to solve. We translate your needs into working AI systems and explain everything in plain English.',
         },
         {
           q: 'How long does it take to see results?',
-          a: 'Most clients start seeing time savings within the first week of deployment. For standard projects, you can expect fully operational systems in 2-4 weeks. Complex enterprise solutions typically take 4-8 weeks.',
+          a: 'Most clients start seeing time savings within the first week of deployment. For standard projects, you can expect fully operational systems in 2-4 weeks.',
         },
         {
-          q: 'What if I already have some automation in place?',
-          a: "Perfect! We can work with your existing systems. We'll assess what you have, identify gaps, and build solutions that integrate seamlessly with your current setup.",
+          q: 'Can you work with my existing tools and systems?',
+          a: 'Absolutely. We specialize in integrating AI with your current tech stack—whether it\'s CRM, email, project management, or custom software. We make everything work together seamlessly.',
         },
       ],
     },
@@ -35,15 +32,15 @@ export default function FAQ() {
       questions: [
         {
           q: 'How much does AI automation cost?',
-          a: 'Every business is different, so we create custom quotes based on your specific needs. Projects typically range from a few thousand to tens of thousands of dollars. The good news? Most clients see ROI within 3-6 months through time savings and efficiency gains.',
+          a: 'Every project is unique, so pricing depends on scope and complexity. After our free consultation, we provide transparent, fixed-price quotes with no hidden fees. Most projects range from $5,000 to $25,000.',
         },
         {
           q: 'Do you offer payment plans?',
-          a: 'Yes. We understand that cash flow matters. We offer flexible payment structures including milestone-based payments and monthly installments for larger projects.',
+          a: 'Yes, we offer flexible payment structures for larger projects. We can break payments into milestones or set up monthly installments—whatever works best for your cash flow.',
         },
         {
-          q: 'Are there any ongoing costs?',
-          a: "Some AI tools have subscription fees (like OpenAI, Make, or n8n), but we're transparent about all costs upfront. We also offer optional maintenance packages if you want ongoing support and optimization.",
+          q: 'Are there ongoing fees after implementation?',
+          a: 'Some AI tools have subscription costs (like OpenAI API usage), which we estimate upfront. We also offer optional maintenance and support packages, but there\'s no obligation.',
         },
       ],
     },
@@ -52,19 +49,19 @@ export default function FAQ() {
       questions: [
         {
           q: 'What industries do you work with?',
-          a: 'We work with businesses across various sectors—from professional services and e-commerce to healthcare and real estate. If you have repetitive processes, we can automate them.',
+          a: 'We work with businesses across all industries—from professional services and e-commerce to healthcare and manufacturing. If you have repetitive processes, we can automate them.',
         },
         {
-          q: 'Can you integrate with our existing software?',
-          a: 'Most likely, yes. We work with popular platforms like Salesforce, HubSpot, Shopify, QuickBooks, and hundreds of others. If your software has an API or supports integrations, we can connect it.',
+          q: 'Can you integrate with [specific tool]?',
+          a: 'Most likely, yes. We work with hundreds of platforms including Salesforce, HubSpot, Shopify, QuickBooks, Slack, and more. If it has an API, we can connect it.',
         },
         {
-          q: "What's the difference between AI automation and regular automation?",
-          a: 'Regular automation follows fixed rules: "If this happens, do that." AI automation can understand context, make decisions, and handle variations. For example, an AI chatbot can understand different ways customers ask the same question, while a regular bot needs exact keyword matches.',
+          q: 'What\'s the difference between AI automation and regular automation?',
+          a: 'Regular automation follows fixed rules (if this, then that). AI automation can understand context, learn from data, and make intelligent decisions—like understanding customer intent or drafting personalized responses.',
         },
         {
-          q: 'Do you provide AI training for our team?',
-          a: 'Absolutely. We believe in empowering your team. Every project includes hands-on training so your staff can confidently use tools like ChatGPT, Perplexity, and automation platforms in their daily work.',
+          q: 'Do you provide training for our team?',
+          a: 'Yes, comprehensive training is included in every project. We ensure your team knows how to use, manage, and get the most value from the AI systems we build.',
         },
       ],
     },
@@ -72,20 +69,20 @@ export default function FAQ() {
       category: 'Implementation & Support',
       questions: [
         {
-          q: 'Will automation disrupt our current operations?',
-          a: 'No. We implement systems carefully to avoid disruption. We test everything thoroughly before going live and can deploy during off-hours if needed.',
+          q: 'Will implementation disrupt our operations?',
+          a: 'No. We design implementations to be seamless and non-disruptive. We test everything thoroughly in a staging environment before going live, and we schedule deployments during low-activity periods.',
         },
         {
-          q: 'What happens if something breaks?',
-          a: "We build robust systems with error handling and monitoring. If something does go wrong, we're notified immediately. All projects include post-launch support, and we're available to fix issues quickly.",
+          q: 'What if something breaks or doesn\'t work as expected?',
+          a: 'We include post-launch support with every project. If issues arise, we fix them quickly at no additional cost during the support period. We also build robust error handling into every system.',
         },
         {
-          q: 'Can we make changes after the system is deployed?',
-          a: 'Of course. Business needs evolve, and your systems should too. We can modify, expand, or optimize your automations as your requirements change.',
+          q: 'Can we make changes after the system is live?',
+          a: 'Absolutely. We design systems to be flexible and scalable. You can request modifications, and we\'ll implement them efficiently. Minor tweaks are often included in your support package.',
         },
         {
           q: 'Do you offer ongoing support?',
-          a: 'Yes. We offer maintenance packages that include monitoring, updates, optimizations, and priority support. You can also reach out on a project basis when you need changes.',
+          a: 'Yes. We offer monthly support and optimization packages if you want ongoing assistance. Many clients start with project-based work and add support later as their needs evolve.',
         },
       ],
     },
@@ -93,12 +90,12 @@ export default function FAQ() {
       category: 'Security & Compliance',
       questions: [
         {
-          q: 'Is our data safe?',
-          a: 'Data security is a top priority. We follow industry best practices, use encrypted connections, and never store sensitive data unnecessarily. We can also sign NDAs and work within your security requirements.',
+          q: 'Is my data safe?',
+          a: 'Yes. We follow industry-best security practices, use encrypted connections, and ensure all data handling complies with relevant regulations (GDPR, CCPA, HIPAA where applicable).',
         },
         {
-          q: 'Are your solutions GDPR compliant?',
-          a: 'Yes. We design systems with privacy regulations in mind, including GDPR, CCPA, and other data protection laws. We can help you maintain compliance as part of the implementation.',
+          q: 'Do you sign NDAs?',
+          a: 'Absolutely. We\'re happy to sign NDAs and confidentiality agreements before discussing your business processes or sensitive information.',
         },
       ],
     },
@@ -107,56 +104,59 @@ export default function FAQ() {
       questions: [
         {
           q: 'How do you measure success?',
-          a: 'We focus on metrics that matter to your business: time saved, costs reduced, revenue increased, and errors eliminated. Before starting, we define clear success criteria together.',
+          a: 'We measure success by the time you save, costs you reduce, and revenue you gain. Before starting, we establish clear KPIs and track them throughout the project.',
         },
         {
           q: 'What kind of ROI can we expect?',
-          a: "Most clients see 3-10x ROI within the first year. For example, if you invest $10,000 and save 20 hours per week (valued at $50/hour), that's $52,000 in annual savings—a 5x return.",
+          a: 'Most clients see 3-10x ROI within the first year. For example, if you invest $10,000 and save 20 hours per week (valued at $50/hour), that\'s $52,000 in annual savings—a 5x return.',
         },
         {
-          q: "What if the automation doesn't deliver results?",
-          a: "We stand behind our work. If the system doesn't perform as promised within 30 days, we'll make it right or refund your investment. Your success is our success.",
+          q: 'Do you guarantee results?',
+          a: 'We guarantee that the systems we build will work as specified. We also offer a 30-day satisfaction guarantee—if you\'re not happy with the results, we\'ll make it right or refund your investment.',
         },
       ],
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black">
+      <SEO
+        title="FAQ - USD VISION AI"
+        description="Get answers to common questions about AI automation, pricing, implementation, and ROI. Learn how USD VISION AI can transform your business with intelligent automation."
+        keywords="AI automation FAQ, AI implementation questions, AI pricing, business automation answers"
+      />
       <Navigation />
 
       {/* Hero */}
       <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto max-w-4xl text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
             Frequently Asked{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Questions
-            </span>
+            <span className="gradient-text">Questions</span>
           </h1>
-          <p className="text-xl text-gray-600">
-            Everything you need to know about AI automation and working with USD VISION AI
+          <p className="text-xl text-gray-400">
+            Everything you need to know about AI automation and working with us
           </p>
         </div>
       </section>
 
       {/* FAQ Sections */}
-      <section className="pb-20 px-6">
+      <section className="pb-24 px-6">
         <div className="container mx-auto max-w-4xl space-y-12">
-          {faqs.map((section, sectionIndex) => (
-            <div key={sectionIndex}>
-              <h2 className="text-3xl font-bold mb-6">{section.category}</h2>
+          {faqs.map((section, index) => (
+            <div key={index}>
+              <h2 className="text-3xl font-bold mb-6 text-[#c9a961] font-serif">{section.category}</h2>
               <Accordion type="single" collapsible className="space-y-4">
-                {section.questions.map((faq, faqIndex) => (
+                {section.questions.map((faq, idx) => (
                   <AccordionItem
-                    key={faqIndex}
-                    value={`${sectionIndex}-${faqIndex}`}
-                    className="border-2 border-gray-200 rounded-lg px-6"
+                    key={idx}
+                    value={`${index}-${idx}`}
+                    className="luxury-card px-6 rounded-xl"
                   >
-                    <AccordionTrigger className="text-left text-lg font-semibold hover:text-blue-600">
+                    <AccordionTrigger className="text-left text-lg font-semibold text-gray-300 hover:text-[#c9a961] py-6">
                       {faq.q}
                     </AccordionTrigger>
-                    <AccordionContent className="text-gray-600 text-base leading-relaxed pt-2 pb-4">
+                    <AccordionContent className="text-gray-400 text-base leading-relaxed pb-6">
                       {faq.a}
                     </AccordionContent>
                   </AccordionItem>
@@ -167,23 +167,18 @@ export default function FAQ() {
         </div>
       </section>
 
-      {/* Still Have Questions */}
-      <section className="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
-        <div className="container mx-auto max-w-3xl">
-          <Card className="border-2">
-            <CardContent className="p-12 text-center">
-              <h2 className="text-3xl font-bold mb-4">Still Have Questions?</h2>
-              <p className="text-xl text-gray-600 mb-8">
-                We're here to help. Book a free consultation and let's talk about your specific situation.
-              </p>
-              <Link to="/contact">
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6">
-                  Schedule Free Consultation
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
+      {/* CTA */}
+      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+        <div className="container mx-auto max-w-3xl text-center">
+          <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">Still Have Questions?</h2>
+          <p className="text-xl text-gray-400 mb-8">
+            Let's talk. We're here to help you understand how AI can transform your business.
+          </p>
+          <a href="/contact">
+            <button className="btn-premium px-8 py-4 rounded-full font-semibold text-lg">
+              Schedule a Free Consultation
+            </button>
+          </a>
         </div>
       </section>
 

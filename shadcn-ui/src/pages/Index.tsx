@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown } from 'lucide-react';
@@ -45,6 +46,11 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-black">
+      <SEO
+        title="USD VISION AI - Transform Your Business With AI Automation"
+        description="We help small and medium-sized businesses save time and scale faster with AI-driven automation. Custom AI solutions that cut costs by 60%, save 20+ hours per week, and make you more profitable."
+        keywords="AI automation, business automation, AI consulting, workflow automation, AI chatbots, AI training, small business automation, AI transformation, custom AI solutions"
+      />
       <Navigation />
 
       {/* Hero Section */}
