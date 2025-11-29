@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Sparkles } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Navigation() {
@@ -19,15 +19,18 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gold-500/20">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">UV</span>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center shadow-lg shadow-gold-500/20">
+              <Sparkles className="w-7 h-7 text-black" />
             </div>
-            <span className="text-xl font-bold">USD VISION AI</span>
+            <div className="flex flex-col">
+              <span className="text-xl font-bold gradient-text font-serif">USD VISION AI</span>
+              <span className="text-xs text-gold-400/70 tracking-wider">PREMIUM AI SOLUTIONS</span>
+            </div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -36,17 +39,17 @@ export default function Navigation() {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`text-sm font-medium transition-colors ${
+                className={`text-sm font-medium transition-all duration-300 ${
                   isActive(link.path)
-                    ? 'text-blue-600'
-                    : 'text-gray-600 hover:text-blue-600'
+                    ? 'text-gold-400'
+                    : 'text-gray-300 hover:text-gold-400'
                 }`}
               >
                 {link.label}
               </Link>
             ))}
             <Link to="/contact">
-              <Button className="bg-blue-600 hover:bg-blue-700">
+              <Button className="btn-premium rounded-full px-6">
                 Get Started
               </Button>
             </Link>
@@ -54,7 +57,7 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2"
+            className="md:hidden p-2 text-gold-400"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -68,7 +71,7 @@ export default function Navigation() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gray-200">
+          <div className="md:hidden py-4 border-t border-gold-500/20">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <Link
@@ -76,8 +79,8 @@ export default function Navigation() {
                   to={link.path}
                   className={`text-sm font-medium transition-colors ${
                     isActive(link.path)
-                      ? 'text-blue-600'
-                      : 'text-gray-600 hover:text-blue-600'
+                      ? 'text-gold-400'
+                      : 'text-gray-300 hover:text-gold-400'
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
@@ -85,7 +88,7 @@ export default function Navigation() {
                 </Link>
               ))}
               <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
-                <Button className="bg-blue-600 hover:bg-blue-700 w-full">
+                <Button className="btn-premium w-full rounded-full">
                   Get Started
                 </Button>
               </Link>

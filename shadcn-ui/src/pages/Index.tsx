@@ -3,7 +3,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain } from 'lucide-react';
+import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown } from 'lucide-react';
 
 export default function Index() {
   const services = [
@@ -25,7 +25,7 @@ export default function Index() {
     {
       icon: Sparkles,
       title: 'Custom AI Solutions',
-      description: "Built specifically for how you work—not some cookie-cutter template that makes you change everything to fit it.",
+      description: 'Built specifically for how you work—not some cookie-cutter template that makes you change everything to fit it.',
     },
   ];
 
@@ -44,41 +44,43 @@ export default function Index() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black">
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-24 px-6">
-        <div className="container mx-auto max-w-6xl">
+      <section className="pt-32 pb-24 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-gold-500/5 to-transparent"></div>
+        <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8">
             <div className="inline-block">
-              <span className="px-4 py-2 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">
+              <span className="px-6 py-2 bg-gold-500/10 border border-gold-500/20 text-gold-400 rounded-full text-sm font-medium backdrop-blur-sm">
+                <Crown className="w-4 h-4 inline mr-2" />
                 Your Time Is The One Thing You Cannot Buy
               </span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight">
+            <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight font-serif">
               Transform Your Business
               <br />
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="gradient-text">
                 With AI Automation
               </span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
               We are in the business of making you more profitable. 
               Let AI take care of the boring stuff while you focus on growing your business and doing what you love.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Link to="/contact">
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-lg px-8 py-6">
+                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
                   Transform Your Business
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
               <Link to="/services">
-                <Button size="lg" variant="outline" className="text-lg px-8 py-6 border-2">
+                <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-full border-2 border-gold-500/30 text-gold-400 hover:bg-gold-500/10">
                   Explore Solutions
                 </Button>
               </Link>
@@ -88,13 +90,13 @@ export default function Index() {
       </section>
 
       {/* Value Proposition */}
-      <section className="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
+      <section className="py-20 px-6 bg-gradient-to-br from-gold-500/5 via-purple-500/5 to-transparent">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
               We Help Businesses Save Time and Scale Faster
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
               At USD VISION AI, we work with small and medium-sized businesses to make things run smoother using smart AI automation. 
               Simple goal: take the everyday grind off your hands so you can focus on what really grows your business.
             </p>
@@ -106,21 +108,21 @@ export default function Index() {
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">How We Transform Your Business</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-gold-400">How We Transform Your Business</h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
               Real solutions that deliver results you can actually measure
             </p>
           </div>
           
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="border-2 hover:border-blue-200 hover:shadow-lg transition-all duration-300">
+              <Card key={index} className="luxury-card">
                 <CardContent className="p-8">
-                  <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
-                    <service.icon className="w-7 h-7 text-blue-600" />
+                  <div className="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-gold-500/20">
+                    <service.icon className="w-7 h-7 text-black" />
                   </div>
-                  <h3 className="text-2xl font-semibold mb-3">{service.title}</h3>
-                  <p className="text-gray-600 text-lg leading-relaxed">{service.description}</p>
+                  <h3 className="text-2xl font-semibold mb-3 text-gold-400 font-serif">{service.title}</h3>
+                  <p className="text-gray-400 text-lg leading-relaxed">{service.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -129,11 +131,11 @@ export default function Index() {
       </section>
 
       {/* How It Works */}
-      <section className="py-24 px-6 bg-gray-50">
+      <section className="py-24 px-6 bg-gradient-to-b from-gold-500/5 to-transparent">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">Our Proven Process</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-gold-400">Our Proven Process</h2>
+            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
               From first chat to launch—we are with you the whole way
             </p>
           </div>
@@ -148,7 +150,7 @@ export default function Index() {
               {
                 step: '02',
                 title: 'Design',
-                description: "We build AI solutions that fit your business—not some off-the-shelf thing you have to work around.",
+                description: 'We build AI solutions that fit your business—not some off-the-shelf thing you have to work around.',
               },
               {
                 step: '03',
@@ -163,14 +165,14 @@ export default function Index() {
             ].map((item, index) => (
               <div key={index} className="relative">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                    <span className="text-2xl font-bold text-white">{item.step}</span>
+                  <div className="w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-gold-500/30">
+                    <span className="text-2xl font-bold text-black">{item.step}</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
-                  <p className="text-gray-600">{item.description}</p>
+                  <h3 className="text-xl font-semibold mb-3 text-gold-400 font-serif">{item.title}</h3>
+                  <p className="text-gray-400">{item.description}</p>
                 </div>
                 {index < 3 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-blue-200 to-transparent" />
+                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-gold-500/50 to-transparent" />
                 )}
               </div>
             ))}
@@ -182,19 +184,19 @@ export default function Index() {
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4">The Value We Deliver</h2>
-            <p className="text-xl text-gray-600">
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-gold-400">The Value We Deliver</h2>
+            <p className="text-xl text-gray-400">
               Real changes that show up on your bottom line
             </p>
           </div>
           
           <div className="grid md:grid-cols-2 gap-6">
             {benefits.map((benefit, index) => (
-              <div key={index} className="flex items-start gap-4 bg-white p-6 rounded-xl shadow-sm border-2 border-gray-100 hover:border-blue-200 transition-all">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <CheckCircle2 className="w-4 h-4 text-green-600" />
+              <div key={index} className="flex items-start gap-4 luxury-card p-6 rounded-xl">
+                <div className="w-6 h-6 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-4 h-4 text-gold-400" />
                 </div>
-                <p className="text-lg text-gray-700">{benefit}</p>
+                <p className="text-lg text-gray-300">{benefit}</p>
               </div>
             ))}
           </div>
@@ -202,17 +204,17 @@ export default function Index() {
       </section>
 
       {/* Tools We Use */}
-      <section className="py-20 px-6 bg-gray-50">
+      <section className="py-20 px-6 bg-gradient-to-b from-gold-500/5 to-transparent">
         <div className="container mx-auto max-w-5xl text-center">
-          <h2 className="text-3xl font-bold mb-4">Powered By Industry-Leading Tools</h2>
-          <p className="text-gray-600 mb-12">
+          <h2 className="text-3xl font-bold mb-4 font-serif text-gold-400">Powered By Industry-Leading Tools</h2>
+          <p className="text-gray-400 mb-12">
             We use the best AI platforms out there to build your solutions
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {tools.map((tool, index) => (
               <span 
                 key={index} 
-                className="px-6 py-3 bg-white rounded-full text-gray-700 font-medium border-2 border-gray-200 hover:border-blue-300 transition-all"
+                className="px-6 py-3 bg-gold-500/5 border border-gold-500/20 rounded-full text-gray-300 font-medium hover:border-gold-500/40 hover:bg-gold-500/10 transition-all"
               >
                 {tool}
               </span>
@@ -224,13 +226,13 @@ export default function Index() {
       {/* Social Proof */}
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-4xl">
-          <Card className="border-2">
+          <Card className="luxury-card">
             <CardContent className="p-12 text-center">
-              <Clock className="w-16 h-16 text-blue-600 mx-auto mb-6" />
-              <h2 className="text-3xl font-bold mb-4">
+              <Clock className="w-16 h-16 text-gold-400 mx-auto mb-6" />
+              <h2 className="text-3xl font-bold mb-4 font-serif text-gold-400">
                 Your Time Is Your Most Valuable Asset
               </h2>
-              <p className="text-xl text-gray-600 mb-8">
+              <p className="text-xl text-gray-400 mb-8">
                 Stop wasting hours on stuff AI can knock out in seconds. 
                 Let us get your business running smoother, faster, and smarter.
               </p>
@@ -243,16 +245,16 @@ export default function Index() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 px-6 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="container mx-auto max-w-4xl text-center text-white">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+      <section className="py-24 px-6 bg-gradient-to-r from-gold-500/10 via-purple-500/10 to-gold-500/10 border-y border-gold-500/20">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
             Ready to Transform Your Business?
           </h2>
-          <p className="text-xl mb-8 text-blue-50">
+          <p className="text-xl mb-8 text-gray-400">
             We are in the business of making you more profitable. Let us talk.
           </p>
           <Link to="/contact">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
+            <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
               Start Your Transformation
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
