@@ -6,6 +6,7 @@ import Index from './pages/Index';
 import Services from './pages/Services';
 import Process from './pages/Process';
 import About from './pages/About';
+import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
 import NotFound from './pages/NotFound';
 
@@ -21,6 +22,7 @@ const App = () => (
           <Route path="/services" element={<Services />} />
           <Route path="/process" element={<Process />} />
           <Route path="/about" element={<About />} />
+          <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -1,2 +1,11 @@
+# USD VISION AI - Robots.txt
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+# Sitemap location
+Sitemap: https://www.usdvisionai.com/sitemap.xml
+
+# Crawl-delay for polite crawling
+Crawl-delay: 1

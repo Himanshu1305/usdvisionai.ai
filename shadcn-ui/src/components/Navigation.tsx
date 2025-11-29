@@ -14,6 +14,7 @@ export default function Navigation() {
     { path: '/services', label: 'Services' },
     { path: '/process', label: 'Process' },
     { path: '/about', label: 'About' },
+    { path: '/faq', label: 'FAQ' },
     { path: '/contact', label: 'Contact' },
   ];
 

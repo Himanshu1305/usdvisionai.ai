@@ -10,32 +10,32 @@ export default function Index() {
     {
       icon: Zap,
       title: 'AI Automation',
-      description: 'Transform repetitive workflows into intelligent systems that run on autopilot—freeing your team to focus on what truly matters.',
+      description: 'Turn those repetitive workflows into smart systems that just run themselves. Your team gets to focus on the work that actually moves the needle.',
     },
     {
       icon: TrendingUp,
       title: 'Business Transformation',
-      description: 'Leverage AI to unlock new revenue streams, reduce costs by up to 60%, and scale without the overhead.',
+      description: "Use AI to open up new ways to make money, slash your costs (we're talking 40-60% here), and grow without hiring an army.",
     },
     {
       icon: Brain,
       title: 'AI Training & Enablement',
-      description: 'Empower your team with hands-on AI training so they can confidently use tools like ChatGPT, Perplexity, and automation platforms.',
+      description: 'Get your team up to speed with AI tools like ChatGPT and Perplexity. Real training that sticks, not just another boring webinar.',
     },
     {
       icon: Sparkles,
       title: 'Custom AI Solutions',
-      description: 'Purpose-built AI systems designed around your unique processes—not generic templates that force you to adapt.',
+      description: "Built specifically for how you work—not some cookie-cutter template that makes you change everything to fit it.",
     },
   ];
 
   const benefits = [
-    'Reclaim 20+ hours per week for strategic work',
-    'Cut operational costs by 40-60%',
-    'Scale revenue without scaling headcount',
-    'Eliminate human error in routine tasks',
-    'Respond to customers 24/7 automatically',
-    'Make data-driven decisions in real-time',
+    'Get back 20+ hours every week to work on what matters',
+    'Slash your operating costs by 40-60%',
+    'Grow your revenue without growing your payroll',
+    'Stop worrying about human mistakes in routine work',
+    'Answer customer questions around the clock',
+    'Make smarter decisions backed by real data',
   ];
 
   const tools = [
@@ -53,7 +53,7 @@ export default function Index() {
           <div className="text-center space-y-8">
             <div className="inline-block">
               <span className="px-4 py-2 bg-blue-50 text-blue-600 rounded-full text-sm font-medium">
-                Your Time Is The One Thing You Can't Buy
+                Your Time Is The One Thing You Cannot Buy
               </span>
             </div>
             
@@ -66,8 +66,8 @@ export default function Index() {
             </h1>
             
             <p className="text-xl md:text-2xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We're in the business of making you more profitable in your business. 
-              Let AI handle the mundane so you can focus on growth, innovation, and what you do best.
+              We are in the business of making you more profitable. 
+              Let AI take care of the boring stuff while you focus on growing your business and doing what you love.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
@@ -95,9 +95,8 @@ export default function Index() {
               We Help Businesses Save Time and Scale Faster
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              At USD VISION AI, we help small and medium-sized businesses work more efficiently 
-              by using smart AI automation. Our goal is simple—take everyday tasks off your plate 
-              so you can focus on growing your business.
+              At USD VISION AI, we work with small and medium-sized businesses to make things run smoother using smart AI automation. 
+              Simple goal: take the everyday grind off your hands so you can focus on what really grows your business.
             </p>
           </div>
         </div>
@@ -109,7 +108,7 @@ export default function Index() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">How We Transform Your Business</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              AI-driven solutions that deliver measurable results
+              Real solutions that deliver results you can actually measure
             </p>
           </div>
           
@@ -135,7 +134,7 @@ export default function Index() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">Our Proven Process</h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              From discovery to deployment—we guide you every step of the way
+              From first chat to launch—we are with you the whole way
             </p>
           </div>
           
@@ -144,22 +143,22 @@ export default function Index() {
               {
                 step: '01',
                 title: 'Discover',
-                description: 'We analyze your workflows to identify high-impact automation opportunities that deliver immediate ROI.',
+                description: "We dig into your workflows to find the automation wins that'll make the biggest difference right away.",
               },
               {
                 step: '02',
                 title: 'Design',
-                description: 'We architect custom AI solutions tailored to your processes—not generic templates.',
+                description: "We build AI solutions that fit your business—not some off-the-shelf thing you have to work around.",
               },
               {
                 step: '03',
                 title: 'Deploy',
-                description: 'We implement and integrate AI systems seamlessly into your existing tech stack.',
+                description: 'We get everything up and running with your current tools. No drama, no downtime.',
               },
               {
                 step: '04',
                 title: 'Empower',
-                description: 'We train your team so they can confidently leverage AI tools in their daily work.',
+                description: 'We show your team how to use these AI tools with confidence. Real training, not just a manual.',
               },
             ].map((item, index) => (
               <div key={index} className="relative">
@@ -185,7 +184,7 @@ export default function Index() {
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-4">The Value We Deliver</h2>
             <p className="text-xl text-gray-600">
-              Real transformation that impacts your bottom line
+              Real changes that show up on your bottom line
             </p>
           </div>
           
@@ -207,7 +206,7 @@ export default function Index() {
         <div className="container mx-auto max-w-5xl text-center">
           <h2 className="text-3xl font-bold mb-4">Powered By Industry-Leading Tools</h2>
           <p className="text-gray-600 mb-12">
-            We leverage the best AI platforms to build your custom solutions
+            We use the best AI platforms out there to build your solutions
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             {tools.map((tool, index) => (
@@ -232,11 +231,11 @@ export default function Index() {
                 Your Time Is Your Most Valuable Asset
               </h2>
               <p className="text-xl text-gray-600 mb-8">
-                Stop spending hours on tasks that AI can handle in seconds. 
-                Let's make your business run smoother, faster, and smarter.
+                Stop wasting hours on stuff AI can knock out in seconds. 
+                Let us get your business running smoother, faster, and smarter.
               </p>
               <div className="text-sm text-gray-500">
-                No tech background needed—we guide you through everything and make it simple.
+                No tech background needed—we walk you through everything and keep it simple.
               </div>
             </CardContent>
           </Card>
@@ -250,7 +249,7 @@ export default function Index() {
             Ready to Transform Your Business?
           </h2>
           <p className="text-xl mb-8 text-blue-50">
-            We're in the business of making you more profitable. Let's start the conversation.
+            We are in the business of making you more profitable. Let us talk.
           </p>
           <Link to="/contact">
             <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
