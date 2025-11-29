@@ -42,12 +42,16 @@ export default function Index() {
   const tools = [
     { name: 'OpenAI', logo: 'https://openai.com/favicon.ico', url: 'https://openai.com/' },
     { name: 'Claude AI', logo: 'https://claude.ai/favicon.ico', url: 'https://claude.ai/' },
-    { name: 'Google AI Studio', logo: 'https://www.gstatic.com/lamda/images/favicon_v1_150160cddff7f294ce30.svg', url: 'https://aistudio.google.com/' },
+    { name: 'Perplexity', logo: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/perplexity-ai-icon.png', url: 'https://www.perplexity.ai/' },
     { name: 'Make', logo: 'https://www.make.com/en/favicon.ico', url: 'https://www.make.com/' },
+    { name: 'n8n', logo: 'https://n8n.io/favicon.ico', url: 'https://n8n.io/' },
     { name: 'Zapier AI', logo: 'https://cdn.zappy.app/83e340b6afbf6c51171f7f7d24a1a460.png', url: 'https://zapier.com/ai' },
-    { name: 'Retell AI', logo: '/images/RetellAI.jpg', url: 'https://www.retellai.com/' },
+    { name: 'Airtable', logo: 'https://www.airtable.com/images/favicon/baymax/favicon-32x32.png', url: 'https://www.airtable.com/' },
+    { name: 'Retell AI', logo: '/images/photo1764409675.jpg', url: 'https://www.retellai.com/' },
     { name: 'Replicate', logo: 'https://replicate.com/favicon.ico', url: 'https://replicate.com/' },
     { name: 'Replit', logo: 'https://replit.com/public/images/favicon.ico', url: 'https://replit.com/' },
+    { name: 'ChatGPT', logo: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg', url: 'https://chat.openai.com/' },
+    { name: 'Google AI Studio', logo: 'https://www.gstatic.com/lamda/images/favicon_v1_150160cddff7f294ce30.svg', url: 'https://aistudio.google.com/' },
   ];
 
   return (
@@ -245,12 +249,12 @@ export default function Index() {
 
       {/* Tools We Use */}
       <section className="py-20 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
-        <div className="container mx-auto max-w-5xl text-center">
+        <div className="container mx-auto max-w-6xl text-center">
           <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Powered By Industry-Leading Tools</h2>
           <p className="text-gray-400 mb-12">
             We use the best AI platforms out there to build your solutions
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
             {tools.map((tool, index) => (
               <a
                 key={index}
