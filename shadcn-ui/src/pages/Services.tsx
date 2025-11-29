@@ -4,10 +4,16 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight } from 'lucide-react';
+import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Users, Lightbulb } from 'lucide-react';
 
 export default function Services() {
   const services = [
+    {
+      icon: Lightbulb,
+      title: 'AI Consulting & Strategy',
+      description: 'Not sure where to start with AI? We sit down with you, look at your business, and figure out exactly where AI can make the biggest impact. No fluff, no overselling—just honest advice on what will actually move the needle for you.',
+      features: ['Free initial assessment', 'Custom AI roadmap for your business', 'Technology stack recommendations', 'ROI projections and timeline', 'Ongoing strategic guidance'],
+    },
     {
       icon: Bot,
       title: 'Intelligent AI Chatbots',
@@ -68,8 +74,8 @@ export default function Services() {
     <div className="min-h-screen bg-black">
       <SEO
         title="AI Automation Services - USD VISION AI"
-        description="Transform your operations with intelligent AI solutions. From chatbots to workflow automation, we build systems that save time, reduce costs, and unlock growth."
-        keywords="AI automation services, AI chatbots, workflow automation, email automation, AI training, custom AI solutions, business process automation"
+        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots and workflow automation, we build systems that save time, reduce costs, and unlock growth."
+        keywords="AI consulting, AI automation services, AI chatbots, workflow automation, email automation, AI training, custom AI solutions, business process automation"
       />
       <Navigation />
 
