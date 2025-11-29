@@ -15,15 +15,15 @@ export default function FAQ() {
       questions: [
         {
           q: 'Do I need technical knowledge to work with USD VISION AI?',
-          a: 'Not at all. We handle all the technical stuff. You just need to know your business and what problems you want to solve. We translate your needs into working AI systems and explain everything in plain English.',
+          a: 'Not even a little bit. We handle all the technical stuff—you just need to know your business and what\'s driving you crazy. We\'ll translate "I hate manually entering invoice data" into a working AI system, and we\'ll explain everything in plain English. No jargon, no confusion.',
         },
         {
           q: 'How long does it take to see results?',
-          a: 'Most clients start seeing time savings within the first week of deployment. For standard projects, you can expect fully operational systems in 2-4 weeks.',
+          a: 'Most clients start saving time within the first week after we deploy. Like, actual "I didn\'t have to do that task today" time savings. For a full project from start to finish, you\'re usually looking at 2-4 weeks. We move fast because we know you\'re busy.',
         },
         {
           q: 'Can you work with my existing tools and systems?',
-          a: 'Absolutely. We specialize in integrating AI with your current tech stack—whether it\'s CRM, email, project management, or custom software. We make everything work together seamlessly.',
+          a: 'Almost definitely yes. We integrate with hundreds of platforms—Salesforce, HubSpot, Shopify, QuickBooks, Slack, you name it. If it has an API (which most modern software does), we can connect it. And if it doesn\'t? We\'ll find a workaround.',
         },
       ],
     },
@@ -32,15 +32,15 @@ export default function FAQ() {
       questions: [
         {
           q: 'How much does AI automation cost?',
-          a: 'Every project is unique, so pricing depends on scope and complexity. After our free consultation, we provide transparent, fixed-price quotes with no hidden fees. Most projects range from $5,000 to $25,000.',
+          a: 'It depends on what you need, honestly. A simple chatbot might be $5,000. A complex multi-system automation could be $25,000. After our free consultation, we give you a fixed-price quote with everything spelled out—no surprise fees later. Most clients see ROI within 3-6 months.',
         },
         {
           q: 'Do you offer payment plans?',
-          a: 'Yes, we offer flexible payment structures for larger projects. We can break payments into milestones or set up monthly installments—whatever works best for your cash flow.',
+          a: 'Yep. For bigger projects, we can break payments into milestones (like "after design approval" and "after deployment") or set up monthly installments. Whatever keeps your cash flow healthy. We\'re flexible because we get it—not everyone has $20K sitting around.',
         },
         {
           q: 'Are there ongoing fees after implementation?',
-          a: 'Some AI tools have subscription costs (like OpenAI API usage), which we estimate upfront. We also offer optional maintenance and support packages, but there\'s no obligation.',
+          a: 'Some AI tools have their own subscription costs (like OpenAI\'s API), and we\'ll estimate those upfront so there are no surprises. We also offer optional maintenance packages if you want ongoing support, but there\'s zero obligation. Once it\'s built, it\'s yours.',
         },
       ],
     },
@@ -49,19 +49,19 @@ export default function FAQ() {
       questions: [
         {
           q: 'What industries do you work with?',
-          a: 'We work with businesses across all industries—from professional services and e-commerce to healthcare and manufacturing. If you have repetitive processes, we can automate them.',
+          a: 'All of them, really. We\'ve worked with law firms, e-commerce stores, healthcare clinics, manufacturers, real estate agencies—you name it. If your business has repetitive tasks (and what business doesn\'t?), we can automate them. The principles are the same across industries.',
         },
         {
           q: 'Can you integrate with [specific tool]?',
-          a: 'Most likely, yes. We work with hundreds of platforms including Salesforce, HubSpot, Shopify, QuickBooks, Slack, and more. If it has an API, we can connect it.',
+          a: 'Probably! We work with hundreds of platforms. If it\'s a popular tool, we\'ve almost certainly integrated with it before. If it\'s something obscure, we\'ll figure it out—that\'s what we do. Worst case, we\'ll tell you upfront if something truly isn\'t possible.',
         },
         {
           q: 'What\'s the difference between AI automation and regular automation?',
-          a: 'Regular automation follows fixed rules (if this, then that). AI automation can understand context, learn from data, and make intelligent decisions—like understanding customer intent or drafting personalized responses.',
+          a: 'Regular automation is like a recipe: "If this happens, do that." It\'s rigid. AI automation can actually think. It understands context, learns from data, and makes decisions. Like, regular automation can forward an email. AI automation can read the email, understand if the customer is upset, and route it to the right person with a priority flag.',
         },
         {
           q: 'Do you provide training for our team?',
-          a: 'Yes, comprehensive training is included in every project. We ensure your team knows how to use, manage, and get the most value from the AI systems we build.',
+          a: 'Absolutely. Every project includes training—we don\'t just build something and disappear. We sit down with your team (virtually or in person), walk them through how everything works, answer their questions, and make sure they feel confident. We also create documentation they can reference later.',
         },
       ],
     },
@@ -70,19 +70,19 @@ export default function FAQ() {
       questions: [
         {
           q: 'Will implementation disrupt our operations?',
-          a: 'No. We design implementations to be seamless and non-disruptive. We test everything thoroughly in a staging environment before going live, and we schedule deployments during low-activity periods.',
+          a: 'Nope. We test everything in a safe environment first, then schedule the go-live during your slowest time (like a weekend or after hours). Your team wakes up Monday morning and everything just... works. No downtime, no chaos.',
         },
         {
           q: 'What if something breaks or doesn\'t work as expected?',
-          a: 'We include post-launch support with every project. If issues arise, we fix them quickly at no additional cost during the support period. We also build robust error handling into every system.',
+          a: 'We fix it, fast. Every project includes post-launch support, so if something goes sideways, you\'re not stuck. We also build error handling into every system—so if something does break, you get an alert immediately and the system tries to fix itself. But if it can\'t, we jump in.',
         },
         {
           q: 'Can we make changes after the system is live?',
-          a: 'Absolutely. We design systems to be flexible and scalable. You can request modifications, and we\'ll implement them efficiently. Minor tweaks are often included in your support package.',
+          a: 'Of course. Businesses change, and your AI should change with you. Want to add a new feature? Tweak how something works? We can do that. Minor adjustments are often included in your support package. Bigger changes, we\'ll quote separately, but we keep it reasonable.',
         },
         {
           q: 'Do you offer ongoing support?',
-          a: 'Yes. We offer monthly support and optimization packages if you want ongoing assistance. Many clients start with project-based work and add support later as their needs evolve.',
+          a: 'We do. Some clients want monthly support packages for ongoing tweaks and optimization. Others prefer project-based work and only reach out when they need something new. Both are totally fine—we\'re not going to pressure you into a retainer if you don\'t need one.',
         },
       ],
     },
@@ -91,11 +91,11 @@ export default function FAQ() {
       questions: [
         {
           q: 'Is my data safe?',
-          a: 'Yes. We follow industry-best security practices, use encrypted connections, and ensure all data handling complies with relevant regulations (GDPR, CCPA, HIPAA where applicable).',
+          a: 'Yes. We use encrypted connections, follow industry-best security practices, and make sure everything complies with regulations like GDPR, CCPA, and HIPAA (if applicable). Your data stays your data—we don\'t sell it, share it, or do anything sketchy with it.',
         },
         {
           q: 'Do you sign NDAs?',
-          a: 'Absolutely. We\'re happy to sign NDAs and confidentiality agreements before discussing your business processes or sensitive information.',
+          a: 'Absolutely. We sign NDAs all the time. If you\'re going to share sensitive business info with us (which you probably will), we\'re happy to put it in writing that we\'ll keep it confidential.',
         },
       ],
     },
@@ -104,15 +104,15 @@ export default function FAQ() {
       questions: [
         {
           q: 'How do you measure success?',
-          a: 'We measure success by the time you save, costs you reduce, and revenue you gain. Before starting, we establish clear KPIs and track them throughout the project.',
+          a: 'By the time you save and the money you make (or save). Before we start, we agree on clear goals—like "reduce invoice processing time by 80%" or "handle 500 customer inquiries per month without hiring." Then we track those metrics and show you the results.',
         },
         {
           q: 'What kind of ROI can we expect?',
-          a: 'Most clients see 3-10x ROI within the first year. For example, if you invest $10,000 and save 20 hours per week (valued at $50/hour), that\'s $52,000 in annual savings—a 5x return.',
+          a: 'Most clients see 3-10x ROI in the first year. Here\'s a real example: You invest $10,000. The AI saves your team 20 hours per week. If you value that time at $50/hour, that\'s $52,000 in annual savings—a 5x return. And that\'s just year one. Year two, three, four? Pure profit.',
         },
         {
           q: 'Do you guarantee results?',
-          a: 'We guarantee that the systems we build will work as specified. We also offer a 30-day satisfaction guarantee—if you\'re not happy with the results, we\'ll make it right or refund your investment.',
+          a: 'We guarantee the system will work as specified. If we say it\'ll do X, it\'ll do X. We also offer a 30-day satisfaction guarantee—if you\'re not happy with the results, we\'ll make it right or refund your investment. We\'re that confident in what we build.',
         },
       ],
     },
