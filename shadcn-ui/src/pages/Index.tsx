@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown } from 'lucide-react';
+import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown, AlertCircle } from 'lucide-react';
 
 export default function Index() {
   const services = [
@@ -40,8 +40,16 @@ export default function Index() {
   ];
 
   const tools = [
-    'OpenAI', 'Claude', 'Perplexity', 'Make', 'n8n', 'Zapier', 
-    'Airtable', 'Retell AI', 'Replicate', 'ChatGPT'
+    { name: 'OpenAI', logo: '/images/OpenAI.jpg' },
+    { name: 'Claude', logo: '/images/Claude.jpg' },
+    { name: 'Perplexity', logo: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/perplexity-ai-icon.png' },
+    { name: 'Make', logo: 'https://www.make.com/en/hc/article_attachments/14930658562845' },
+    { name: 'n8n', logo: 'https://n8n.io/favicon.ico' },
+    { name: 'Zapier', logo: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/zapier/zapier-original.svg' },
+    { name: 'Airtable', logo: 'https://www.airtable.com/images/favicon/baymax/favicon-32x32.png' },
+    { name: 'Retell AI', logo: 'https://www.retellai.com/favicon.ico' },
+    { name: 'Replicate', logo: 'https://replicate.com/favicon.ico' },
+    { name: 'ChatGPT', logo: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg' },
   ];
 
   return (
@@ -81,7 +89,7 @@ export default function Index() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
               <Link to="/contact">
                 <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-                  Transform Your Business
+                  Book Free Consultation
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
@@ -90,6 +98,14 @@ export default function Index() {
                   Explore Solutions
                 </Button>
               </Link>
+            </div>
+
+            {/* Urgency Element */}
+            <div className="inline-flex items-center gap-2 bg-[#c9a961]/10 border border-[#c9a961]/30 px-6 py-3 rounded-full animate-pulse">
+              <AlertCircle className="w-4 h-4 text-[#c9a961]" />
+              <span className="text-sm text-[#c9a961] font-semibold">
+                Only 3 consultation slots left this month • Free consultation worth $500
+              </span>
             </div>
           </div>
         </div>
@@ -132,6 +148,16 @@ export default function Index() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          {/* CTA in Services Section */}
+          <div className="text-center mt-12">
+            <Link to="/contact">
+              <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
+                Start Your Transformation
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -206,6 +232,16 @@ export default function Index() {
               </div>
             ))}
           </div>
+
+          {/* CTA in Benefits Section */}
+          <div className="text-center mt-12">
+            <Link to="/contact">
+              <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
+                Claim Your Free Consultation
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -216,14 +252,22 @@ export default function Index() {
           <p className="text-gray-400 mb-12">
             We use the best AI platforms out there to build your solutions
           </p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {tools.map((tool, index) => (
-              <span 
+              <div 
                 key={index} 
-                className="px-6 py-3 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-full text-gray-300 font-medium hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all"
+                className="flex flex-col items-center justify-center gap-3 p-6 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all"
               >
-                {tool}
-              </span>
+                <img 
+                  src={tool.logo} 
+                  alt={tool.name}
+                  className="w-12 h-12 object-contain"
+                  onError={(e) => {
+                    e.currentTarget.style.display = 'none';
+                  }}
+                />
+                <span className="text-sm text-gray-300 font-medium">{tool.name}</span>
+              </div>
             ))}
           </div>
         </div>
@@ -265,6 +309,14 @@ export default function Index() {
               <ArrowRight className="ml-2 w-5 h-5" />
             </Button>
           </Link>
+          
+          {/* Urgency Element */}
+          <div className="inline-flex items-center gap-2 bg-black/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6">
+            <AlertCircle className="w-4 h-4 text-[#c9a961]" />
+            <span className="text-sm text-gray-400">
+              Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
+            </span>
+          </div>
         </div>
       </section>
 
