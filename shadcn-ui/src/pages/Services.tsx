@@ -3,57 +3,63 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Bot, Workflow, Database, Sparkles, Mail, Calendar, FileText, MessageSquare, ArrowRight } from 'lucide-react';
+import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight } from 'lucide-react';
 
 export default function Services() {
   const services = [
     {
       icon: Bot,
-      title: 'AI Chatbots & Assistants',
-      description: 'Intelligent chatbots that handle customer inquiries, bookings, and support 24/7.',
-      features: ['24/7 customer support', 'Multi-language support', 'CRM integration', 'Natural conversations'],
+      title: 'Intelligent AI Chatbots',
+      description: 'Transform customer interactions with AI assistants that understand context, answer questions, and handle inquiries 24/7—so your team can focus on complex issues.',
+      features: ['24/7 customer engagement', 'Multi-language support', 'CRM integration', 'Natural conversations', 'Lead qualification'],
     },
     {
       icon: Workflow,
       title: 'Workflow Automation',
-      description: 'Automate repetitive tasks and business processes with AI-powered workflows.',
-      features: ['Process automation', 'Task scheduling', 'Data synchronization', 'Error handling'],
+      description: 'Eliminate bottlenecks and manual handoffs. We build intelligent workflows that move data, trigger actions, and keep your operations running smoothly.',
+      features: ['End-to-end automation', 'Cross-platform integration', 'Error handling & alerts', 'Custom triggers', 'Process optimization'],
     },
     {
       icon: Mail,
-      title: 'Email Automation',
-      description: 'AI agents that manage your inbox, draft responses, and handle email workflows.',
-      features: ['Email classification', 'Auto-responses', 'Follow-up automation', 'Priority detection'],
+      title: 'Email Intelligence',
+      description: 'Let AI manage your inbox—categorize messages, draft responses in your voice, and ensure nothing important slips through the cracks.',
+      features: ['Smart categorization', 'Auto-draft responses', 'Priority detection', 'Follow-up automation', 'Sentiment analysis'],
     },
     {
-      icon: Database,
-      title: 'Data Processing',
-      description: 'Extract, transform, and analyze data automatically with AI-powered tools.',
-      features: ['Document extraction', 'Data validation', 'Report generation', 'Analytics'],
+      icon: Brain,
+      title: 'AI Training & Enablement',
+      description: 'Empower your team to leverage AI confidently. We provide hands-on training with tools like ChatGPT, Perplexity, Make, n8n, and more—no tech background required.',
+      features: ['Hands-on workshops', 'Tool-specific training', 'Best practices', 'Ongoing support', 'Custom playbooks'],
     },
     {
       icon: Calendar,
-      title: 'Scheduling & Booking',
-      description: 'Automated scheduling systems that handle appointments and bookings.',
-      features: ['Calendar management', 'Booking automation', 'Reminder systems', 'Availability sync'],
+      title: 'Smart Scheduling',
+      description: 'Automate appointment booking, calendar management, and reminders. Free your team from the back-and-forth of scheduling.',
+      features: ['Automated booking', 'Calendar sync', 'Smart reminders', 'Availability management', 'Multi-timezone support'],
     },
     {
       icon: MessageSquare,
-      title: 'Social Media Management',
-      description: 'AI-powered social media posting, engagement, and content generation.',
-      features: ['Content scheduling', 'Auto-posting', 'Engagement tracking', 'Response automation'],
+      title: 'Social Media Automation',
+      description: 'Maintain consistent social presence without the daily grind. AI-powered content scheduling, engagement tracking, and response automation.',
+      features: ['Content scheduling', 'Auto-posting', 'Engagement analytics', 'Response automation', 'Multi-platform support'],
     },
     {
       icon: FileText,
-      title: 'Document Automation',
-      description: 'Automate document creation, processing, and management with AI.',
-      features: ['Template generation', 'Data extraction', 'Document classification', 'Version control'],
+      title: 'Document Intelligence',
+      description: 'Extract data from invoices, contracts, and forms automatically. Transform unstructured documents into actionable data.',
+      features: ['Data extraction', 'Document classification', 'Template generation', 'Version control', 'Compliance tracking'],
+    },
+    {
+      icon: Database,
+      title: 'Data Transformation',
+      description: 'Turn raw data into insights. We build pipelines that clean, transform, and analyze your data—delivering actionable intelligence.',
+      features: ['Data cleaning', 'ETL pipelines', 'Real-time analytics', 'Custom dashboards', 'Predictive insights'],
     },
     {
       icon: Sparkles,
       title: 'Custom AI Solutions',
-      description: 'Tailored AI solutions designed specifically for your unique business needs.',
-      features: ['Custom development', 'API integration', 'Training & support', 'Ongoing optimization'],
+      description: 'Every business is unique. We design and build bespoke AI systems tailored to your specific processes, challenges, and goals.',
+      features: ['Custom development', 'API integration', 'Scalable architecture', 'Ongoing optimization', 'Dedicated support'],
     },
   ];
 
@@ -65,10 +71,13 @@ export default function Services() {
       <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto max-w-4xl text-center">
           <h1 className="text-5xl md:text-6xl font-bold mb-6">
-            Our <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Services</span>
+            Transform Your Operations With{' '}
+            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              AI-Driven Solutions
+            </span>
           </h1>
           <p className="text-xl text-gray-600">
-            Comprehensive AI automation solutions to streamline your business operations
+            We build intelligent systems that save time, reduce costs, and unlock growth—so you can focus on what matters most.
           </p>
         </div>
       </section>
@@ -84,7 +93,7 @@ export default function Services() {
                     <service.icon className="w-7 h-7 text-blue-600" />
                   </div>
                   <h3 className="text-2xl font-semibold mb-3">{service.title}</h3>
-                  <p className="text-gray-600 mb-6">{service.description}</p>
+                  <p className="text-gray-600 mb-6 leading-relaxed">{service.description}</p>
                   <ul className="space-y-2">
                     {service.features.map((feature, idx) => (
                       <li key={idx} className="flex items-center text-sm text-gray-600">
@@ -100,19 +109,46 @@ export default function Services() {
         </div>
       </section>
 
+      {/* Value Proposition */}
+      <section className="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl font-bold mb-6">Why Choose USD VISION AI?</h2>
+          <div className="grid md:grid-cols-3 gap-8 mt-12">
+            <div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">60%</div>
+              <p className="text-gray-600">Average cost reduction</p>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">20+</div>
+              <p className="text-gray-600">Hours saved per week</p>
+            </div>
+            <div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">24/7</div>
+              <p className="text-gray-600">Automated operations</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA */}
-      <section className="py-20 px-6 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="container mx-auto max-w-4xl text-center text-white">
-          <h2 className="text-4xl font-bold mb-6">Ready to Get Started?</h2>
-          <p className="text-xl mb-8 text-blue-50">
-            Let's discuss which automation solutions are right for your business
-          </p>
-          <Link to="/contact">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
-              Schedule a Consultation
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </Link>
+      <section className="py-24 px-6">
+        <div className="container mx-auto max-w-4xl">
+          <Card className="bg-gradient-to-r from-blue-600 to-purple-600 border-0">
+            <CardContent className="p-12 text-center text-white">
+              <h2 className="text-4xl font-bold mb-6">
+                Let's Make You More Profitable
+              </h2>
+              <p className="text-xl mb-8 text-blue-50">
+                We're in the business of transforming yours. Schedule a consultation to explore what's possible.
+              </p>
+              <Link to="/contact">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6">
+                  Start Your Transformation
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
         </div>
       </section>
 
