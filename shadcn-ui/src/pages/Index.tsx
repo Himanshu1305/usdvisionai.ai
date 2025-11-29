@@ -40,18 +40,30 @@ export default function Index() {
   ];
 
   const tools = [
-    { name: 'OpenAI', logo: 'https://openai.com/favicon.ico', url: 'https://openai.com/' },
-    { name: 'Claude AI', logo: 'https://claude.ai/favicon.ico', url: 'https://claude.ai/' },
-    { name: 'Perplexity', logo: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/perplexity-ai-icon.png', url: 'https://www.perplexity.ai/' },
+    { name: 'ChatGPT', logo: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg', url: 'https://chat.openai.com/' },
+    { name: 'Claude', logo: 'https://claude.ai/favicon.ico', url: 'https://claude.ai/' },
+    { name: 'Gemini', logo: 'https://www.gstatic.com/lamda/images/gemini_sparkle_v002_d4735304ff6292a690345.svg', url: 'https://gemini.google.com/' },
     { name: 'Make', logo: 'https://www.make.com/en/favicon.ico', url: 'https://www.make.com/' },
     { name: 'n8n', logo: 'https://n8n.io/favicon.ico', url: 'https://n8n.io/' },
-    { name: 'Zapier AI', logo: 'https://cdn.zappy.app/83e340b6afbf6c51171f7f7d24a1a460.png', url: 'https://zapier.com/ai' },
+    { name: 'Manychat', logo: 'https://manychat.com/favicon.ico', url: 'https://manychat.com/' },
     { name: 'Airtable', logo: 'https://www.airtable.com/images/favicon/baymax/favicon-32x32.png', url: 'https://www.airtable.com/' },
-    { name: 'Retell AI', logo: '/images/photo1764409675.jpg', url: 'https://www.retellai.com/' },
-    { name: 'Replicate', logo: 'https://replicate.com/favicon.ico', url: 'https://replicate.com/' },
-    { name: 'Replit', logo: 'https://replit.com/public/images/favicon.ico', url: 'https://replit.com/' },
-    { name: 'ChatGPT', logo: 'https://cdn.oaistatic.com/assets/favicon-o20kmmos.svg', url: 'https://chat.openai.com/' },
-    { name: 'Google AI Studio', logo: 'https://www.gstatic.com/lamda/images/favicon_v1_150160cddff7f294ce30.svg', url: 'https://aistudio.google.com/' },
+    { name: 'Crew AI', logo: 'https://www.crewai.com/favicon.ico', url: 'https://www.crewai.com/' },
+    { name: 'HighLevel', logo: 'https://www.gohighlevel.com/favicon.ico', url: 'https://www.gohighlevel.com/' },
+    { name: 'Chatbase', logo: 'https://www.chatbase.co/favicon.ico', url: 'https://www.chatbase.co/' },
+    { name: 'Manus', logo: 'https://www.manus.app/favicon.ico', url: 'https://www.manus.app/' },
+    { name: 'Perplexity', logo: 'https://www.perplexity.ai/favicon.svg', url: 'https://www.perplexity.ai/' },
+    { name: 'HeyGen', logo: 'https://www.heygen.com/favicon.ico', url: 'https://www.heygen.com/' },
+    { name: 'ElevenLabs', logo: 'https://elevenlabs.io/favicon.ico', url: 'https://elevenlabs.io/' },
+    { name: 'Postman', logo: '/images/Postman.jpg', url: 'https://www.postman.com/' },
+    { name: 'Composio AI', logo: 'https://composio.dev/favicon.ico', url: 'https://composio.dev/' },
+    { name: 'VAPI', logo: 'https://vapi.ai/favicon.ico', url: 'https://vapi.ai/' },
+    { name: 'Playground', logo: 'https://playground.com/favicon.ico', url: 'https://playground.com/' },
+    { name: 'Google Cloud', logo: 'https://cloud.google.com/favicon.ico', url: 'https://cloud.google.com/' },
+    { name: 'WhatsApp Business API', logo: 'https://www.whatsapp.com/favicon.ico', url: 'https://business.whatsapp.com/' },
+    { name: 'Voiceflow', logo: 'https://www.voiceflow.com/favicon.ico', url: 'https://www.voiceflow.com/' },
+    { name: 'Relevance AI', logo: 'https://relevanceai.com/favicon.ico', url: 'https://relevanceai.com/' },
+    { name: 'Zapier', logo: 'https://cdn.zappy.app/83e340b6afbf6c51171f7f7d24a1a460.png', url: 'https://zapier.com/' },
+    { name: 'LangChain', logo: 'https://www.langchain.com/favicon.ico', url: 'https://www.langchain.com/' },
   ];
 
   return (
@@ -254,32 +266,32 @@ export default function Index() {
           <p className="text-gray-400 mb-12">
             We use the best AI platforms out there to build your solutions
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             {tools.map((tool, index) => (
               <a
                 key={index}
                 href={tool.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center gap-3 p-6 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all cursor-pointer"
+                className="flex flex-col items-center justify-center gap-3 p-4 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all cursor-pointer"
               >
                 <img 
                   src={tool.logo} 
                   alt={`${tool.name} logo`}
-                  className="w-12 h-12 object-contain"
+                  className="w-10 h-10 object-contain"
                   onError={(e) => {
                     const target = e.currentTarget;
                     target.style.display = 'none';
                     const parent = target.parentElement;
                     if (parent) {
                       const fallback = document.createElement('div');
-                      fallback.className = 'w-12 h-12 bg-[#c9a961]/20 rounded-lg flex items-center justify-center';
-                      fallback.innerHTML = `<span class="text-[#c9a961] font-bold text-xl">${tool.name.charAt(0)}</span>`;
+                      fallback.className = 'w-10 h-10 bg-[#c9a961]/20 rounded-lg flex items-center justify-center';
+                      fallback.innerHTML = `<span class="text-[#c9a961] font-bold text-lg">${tool.name.charAt(0)}</span>`;
                       parent.insertBefore(fallback, target);
                     }
                   }}
                 />
-                <span className="text-sm text-gray-300 font-medium">{tool.name}</span>
+                <span className="text-xs text-gray-300 font-medium text-center">{tool.name}</span>
               </a>
             ))}
           </div>
