@@ -49,11 +49,11 @@ export default function Index() {
 
       {/* Hero Section */}
       <section className="pt-32 pb-24 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-gold-500/5 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-[#c9a961]/5 to-transparent"></div>
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8">
             <div className="inline-block">
-              <span className="px-6 py-2 bg-gold-500/10 border border-gold-500/20 text-gold-400 rounded-full text-sm font-medium backdrop-blur-sm">
+              <span className="px-6 py-2 bg-[#c9a961]/10 border border-[#c9a961]/20 text-[#c9a961] rounded-full text-sm font-medium backdrop-blur-sm">
                 <Crown className="w-4 h-4 inline mr-2" />
                 Your Time Is The One Thing You Cannot Buy
               </span>
@@ -80,7 +80,7 @@ export default function Index() {
                 </Button>
               </Link>
               <Link to="/services">
-                <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-full border-2 border-gold-500/30 text-gold-400 hover:bg-gold-500/10">
+                <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-full border-2 border-[#c9a961]/30 text-[#c9a961] hover:bg-[#c9a961]/10">
                   Explore Solutions
                 </Button>
               </Link>
@@ -90,7 +90,7 @@ export default function Index() {
       </section>
 
       {/* Value Proposition */}
-      <section className="py-20 px-6 bg-gradient-to-br from-gold-500/5 via-purple-500/5 to-transparent">
+      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
@@ -108,7 +108,7 @@ export default function Index() {
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-gold-400">How We Transform Your Business</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">How We Transform Your Business</h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
               Real solutions that deliver results you can actually measure
             </p>
@@ -118,10 +118,10 @@ export default function Index() {
             {services.map((service, index) => (
               <Card key={index} className="luxury-card">
                 <CardContent className="p-8">
-                  <div className="w-14 h-14 bg-gradient-to-br from-gold-400 to-gold-600 rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-gold-500/20">
+                  <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
                     <service.icon className="w-7 h-7 text-black" />
                   </div>
-                  <h3 className="text-2xl font-semibold mb-3 text-gold-400 font-serif">{service.title}</h3>
+                  <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
                   <p className="text-gray-400 text-lg leading-relaxed">{service.description}</p>
                 </CardContent>
               </Card>
@@ -131,10 +131,10 @@ export default function Index() {
       </section>
 
       {/* How It Works */}
-      <section className="py-24 px-6 bg-gradient-to-b from-gold-500/5 to-transparent">
+      <section className="py-24 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-gold-400">Our Proven Process</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">Our Proven Process</h2>
             <p className="text-xl text-gray-400 max-w-2xl mx-auto">
               From first chat to launch—we are with you the whole way
             </p>
@@ -165,14 +165,14 @@ export default function Index() {
             ].map((item, index) => (
               <div key={index} className="relative">
                 <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-gold-400 to-gold-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-gold-500/30">
+                  <div className="w-16 h-16 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#c9a961]/30">
                     <span className="text-2xl font-bold text-black">{item.step}</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-gold-400 font-serif">{item.title}</h3>
+                  <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif">{item.title}</h3>
                   <p className="text-gray-400">{item.description}</p>
                 </div>
                 {index < 3 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-gold-500/50 to-transparent" />
+                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-[#c9a961]/50 to-transparent" />
                 )}
               </div>
             ))}
@@ -184,7 +184,7 @@ export default function Index() {
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-gold-400">The Value We Deliver</h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">The Value We Deliver</h2>
             <p className="text-xl text-gray-400">
               Real changes that show up on your bottom line
             </p>
@@ -193,8 +193,8 @@ export default function Index() {
           <div className="grid md:grid-cols-2 gap-6">
             {benefits.map((benefit, index) => (
               <div key={index} className="flex items-start gap-4 luxury-card p-6 rounded-xl">
-                <div className="w-6 h-6 bg-gold-500/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <CheckCircle2 className="w-4 h-4 text-gold-400" />
+                <div className="w-6 h-6 bg-[#c9a961]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                  <CheckCircle2 className="w-4 h-4 text-[#c9a961]" />
                 </div>
                 <p className="text-lg text-gray-300">{benefit}</p>
               </div>
@@ -204,9 +204,9 @@ export default function Index() {
       </section>
 
       {/* Tools We Use */}
-      <section className="py-20 px-6 bg-gradient-to-b from-gold-500/5 to-transparent">
+      <section className="py-20 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
         <div className="container mx-auto max-w-5xl text-center">
-          <h2 className="text-3xl font-bold mb-4 font-serif text-gold-400">Powered By Industry-Leading Tools</h2>
+          <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Powered By Industry-Leading Tools</h2>
           <p className="text-gray-400 mb-12">
             We use the best AI platforms out there to build your solutions
           </p>
@@ -214,7 +214,7 @@ export default function Index() {
             {tools.map((tool, index) => (
               <span 
                 key={index} 
-                className="px-6 py-3 bg-gold-500/5 border border-gold-500/20 rounded-full text-gray-300 font-medium hover:border-gold-500/40 hover:bg-gold-500/10 transition-all"
+                className="px-6 py-3 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-full text-gray-300 font-medium hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all"
               >
                 {tool}
               </span>
@@ -228,8 +228,8 @@ export default function Index() {
         <div className="container mx-auto max-w-4xl">
           <Card className="luxury-card">
             <CardContent className="p-12 text-center">
-              <Clock className="w-16 h-16 text-gold-400 mx-auto mb-6" />
-              <h2 className="text-3xl font-bold mb-4 font-serif text-gold-400">
+              <Clock className="w-16 h-16 text-[#c9a961] mx-auto mb-6" />
+              <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">
                 Your Time Is Your Most Valuable Asset
               </h2>
               <p className="text-xl text-gray-400 mb-8">
@@ -245,7 +245,7 @@ export default function Index() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 px-6 bg-gradient-to-r from-gold-500/10 via-purple-500/10 to-gold-500/10 border-y border-gold-500/20">
+      <section className="py-24 px-6 bg-gradient-to-r from-[#c9a961]/10 via-purple-500/10 to-[#c9a961]/10 border-y border-[#c9a961]/20">
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
             Ready to Transform Your Business?

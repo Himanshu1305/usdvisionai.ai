@@ -19,17 +19,17 @@ export default function Navigation() {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-gold-500/20">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-[#c9a961]/20">
       <div className="container mx-auto px-6">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-600 rounded-lg flex items-center justify-center shadow-lg shadow-gold-500/20">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-lg flex items-center justify-center shadow-lg shadow-[#c9a961]/20">
               <Sparkles className="w-7 h-7 text-black" />
             </div>
             <div className="flex flex-col">
               <span className="text-xl font-bold gradient-text font-serif">USD VISION AI</span>
-              <span className="text-xs text-gold-400/70 tracking-wider">PREMIUM AI SOLUTIONS</span>
+              <span className="text-xs text-[#c9a961]/70 tracking-wider">PREMIUM AI SOLUTIONS</span>
             </div>
           </Link>
 
@@ -41,8 +41,8 @@ export default function Navigation() {
                 to={link.path}
                 className={`text-sm font-medium transition-all duration-300 ${
                   isActive(link.path)
-                    ? 'text-gold-400'
-                    : 'text-gray-300 hover:text-gold-400'
+                    ? 'text-[#c9a961]'
+                    : 'text-gray-300 hover:text-[#c9a961]'
                 }`}
               >
                 {link.label}
@@ -57,7 +57,7 @@ export default function Navigation() {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden p-2 text-gold-400"
+            className="md:hidden p-2 text-[#c9a961]"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -71,7 +71,7 @@ export default function Navigation() {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-gold-500/20">
+          <div className="md:hidden py-4 border-t border-[#c9a961]/20">
             <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <Link
@@ -79,8 +79,8 @@ export default function Navigation() {
                   to={link.path}
                   className={`text-sm font-medium transition-colors ${
                     isActive(link.path)
-                      ? 'text-gold-400'
-                      : 'text-gray-300 hover:text-gold-400'
+                      ? 'text-[#c9a961]'
+                      : 'text-gray-300 hover:text-[#c9a961]'
                   }`}
                   onClick={() => setIsMenuOpen(false)}
                 >

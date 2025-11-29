@@ -7,24 +7,24 @@
 @layer base {
   :root {
     --background: 0 0% 5%;
-    --foreground: 45 100% 70%;
+    --foreground: 38 70% 65%;
 
     --card: 0 0% 8%;
-    --card-foreground: 45 100% 70%;
+    --card-foreground: 38 70% 65%;
 
     --popover: 0 0% 8%;
-    --popover-foreground: 45 100% 70%;
+    --popover-foreground: 38 70% 65%;
 
-    --primary: 45 100% 60%;
+    --primary: 38 70% 55%;
     --primary-foreground: 0 0% 5%;
 
     --secondary: 270 60% 60%;
     --secondary-foreground: 0 0% 100%;
 
     --muted: 0 0% 15%;
-    --muted-foreground: 45 20% 70%;
+    --muted-foreground: 38 30% 65%;
 
-    --accent: 45 100% 60%;
+    --accent: 38 70% 55%;
     --accent-foreground: 0 0% 5%;
 
     --destructive: 0 84.2% 60.2%;
@@ -32,7 +32,7 @@
 
     --border: 0 0% 20%;
     --input: 0 0% 20%;
-    --ring: 45 100% 60%;
+    --ring: 38 70% 55%;
 
     --radius: 0.5rem;
   }
@@ -61,23 +61,23 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #d4af37 0%, #aa8b2e 100%);
+  background: linear-gradient(180deg, #c9a961 0%, #9d7e3a 100%);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #f0c84f 0%, #d4af37 100%);
+  background: linear-gradient(180deg, #d4b574 0%, #b89350 100%);
 }
 
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #d4af37 #0a0a0a;
+  scrollbar-color: #c9a961 #0a0a0a;
 }
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #d4af37 0%, #f0c84f 50%, #aa8b2e 100%);
+  background: linear-gradient(135deg, #c9a961 0%, #d4b574 50%, #9d7e3a 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -97,30 +97,30 @@
   animation: shimmer 3s infinite;
   background: linear-gradient(
     to right,
-    #d4af37 0%,
-    #f0c84f 50%,
-    #d4af37 100%
+    #c9a961 0%,
+    #d4b574 50%,
+    #c9a961 100%
   );
   background-size: 1000px 100%;
 }
 
 /* Luxury card effect */
 .luxury-card {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.05) 0%, rgba(170, 139, 46, 0.05) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: linear-gradient(135deg, rgba(201, 169, 97, 0.05) 0%, rgba(157, 126, 58, 0.05) 100%);
+  border: 1px solid rgba(201, 169, 97, 0.2);
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
 }
 
 .luxury-card:hover {
-  border-color: rgba(212, 175, 55, 0.5);
-  box-shadow: 0 8px 32px rgba(212, 175, 55, 0.15);
+  border-color: rgba(201, 169, 97, 0.5);
+  box-shadow: 0 8px 32px rgba(201, 169, 97, 0.15);
   transform: translateY(-2px);
 }
 
 /* Premium button */
 .btn-premium {
-  background: linear-gradient(135deg, #d4af37 0%, #f0c84f 100%);
+  background: linear-gradient(135deg, #c9a961 0%, #d4b574 100%);
   color: #0a0a0a;
   font-weight: 600;
   transition: all 0.3s ease;
@@ -144,6 +144,6 @@
 }
 
 .btn-premium:hover {
-  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4);
+  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.4);
   transform: translateY(-2px);
 }
