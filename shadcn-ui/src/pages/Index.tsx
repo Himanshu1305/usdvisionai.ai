@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
+import AnimatedCounter from '@/components/AnimatedCounter';
+import FadeInSection from '@/components/FadeInSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown, AlertCircle } from 'lucide-react';
@@ -54,7 +56,7 @@ export default function Index() {
     { name: 'Perplexity', logo: 'https://www.perplexity.ai/favicon.svg', url: 'https://www.perplexity.ai/' },
     { name: 'HeyGen', logo: 'https://www.heygen.com/favicon.ico', url: 'https://www.heygen.com/' },
     { name: 'ElevenLabs', logo: 'https://elevenlabs.io/favicon.ico', url: 'https://elevenlabs.io/' },
-    { name: 'Postman', logo: '/images/Postman.jpg', url: 'https://www.postman.com/' },
+    { name: 'Postman', logo: '/images/photo1764656592.jpg', url: 'https://www.postman.com/' },
     { name: 'Composio AI', logo: 'https://composio.dev/favicon.ico', url: 'https://composio.dev/' },
     { name: 'VAPI', logo: 'https://vapi.ai/favicon.ico', url: 'https://vapi.ai/' },
     { name: 'Playground', logo: 'https://playground.com/favicon.ico', url: 'https://playground.com/' },
@@ -71,7 +73,7 @@ export default function Index() {
       <SEO
         title="USD VISION AI - Transform Your Business With AI Automation"
         description="We help small and medium-sized businesses save time and scale faster with AI-driven automation. Custom AI solutions that cut costs by 60%, save 20+ hours per week, and make you more profitable."
-        keywords="AI automation, business automation, AI consulting, workflow automation, AI chatbots, AI training, small business automation, AI transformation, custom AI solutions"
+        keywords="AI automation, business automation, AI consulting, workflow automation, AI chatbots, voice AI, AI training, small business automation, AI transformation, custom AI solutions, AI website builder"
       />
       <Navigation />
 
@@ -80,270 +82,324 @@ export default function Index() {
         <div className="absolute inset-0 bg-gradient-to-b from-[#c9a961]/5 to-transparent"></div>
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8">
-            <div className="inline-block">
-              <span className="px-6 py-2 bg-[#c9a961]/10 border border-[#c9a961]/20 text-[#c9a961] rounded-full text-sm font-medium backdrop-blur-sm">
-                <Crown className="w-4 h-4 inline mr-2" />
-                Your Time Is The One Thing You Cannot Buy
-              </span>
-            </div>
+            <FadeInSection>
+              <div className="inline-block">
+                <span className="px-6 py-2 bg-[#c9a961]/10 border border-[#c9a961]/20 text-[#c9a961] rounded-full text-sm font-medium backdrop-blur-sm">
+                  <Crown className="w-4 h-4 inline mr-2" />
+                  Your Time Is The One Thing You Cannot Buy
+                </span>
+              </div>
+            </FadeInSection>
             
-            <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight font-serif">
-              Transform Your Business
-              <br />
-              <span className="gradient-text">
-                With AI Automation
-              </span>
-            </h1>
+            <FadeInSection delay={200}>
+              <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight font-serif">
+                Transform Your Business
+                <br />
+                <span className="gradient-text">
+                  With AI Automation
+                </span>
+              </h1>
+            </FadeInSection>
             
-            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-              We are in the business of making you more profitable. 
-              Let AI take care of the boring stuff while you focus on growing your business and doing what you love.
-            </p>
+            <FadeInSection delay={400}>
+              <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+                We are in the business of making you more profitable. 
+                Let AI take care of the boring stuff while you focus on growing your business and doing what you love.
+              </p>
+            </FadeInSection>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-              <Link to="/contact">
-                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-                  Book Free Consultation
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
-              </Link>
-              <Link to="/services">
-                <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-full border-2 border-[#c9a961]/30 text-[#c9a961] hover:bg-[#c9a961]/10">
-                  Explore Solutions
-                </Button>
-              </Link>
-            </div>
+            <FadeInSection delay={600}>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <Link to="/contact">
+                  <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                    Book Free Consultation
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </Link>
+                <Link to="/services">
+                  <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-full border-2 border-[#c9a961]/30 text-[#c9a961] hover:bg-[#c9a961]/10">
+                    Explore Solutions
+                  </Button>
+                </Link>
+              </div>
+            </FadeInSection>
 
-            {/* Urgency Element */}
-            <div className="inline-flex items-center gap-2 bg-[#c9a961]/10 border border-[#c9a961]/30 px-6 py-3 rounded-full animate-pulse">
-              <AlertCircle className="w-4 h-4 text-[#c9a961]" />
-              <span className="text-sm text-[#c9a961] font-semibold">
-                Only 3 consultation slots left this month • Free consultation worth $500
-              </span>
-            </div>
+            <FadeInSection delay={800}>
+              <div className="inline-flex items-center gap-2 bg-[#c9a961]/10 border border-[#c9a961]/30 px-6 py-3 rounded-full animate-pulse">
+                <AlertCircle className="w-4 h-4 text-[#c9a961]" />
+                <span className="text-sm text-[#c9a961] font-semibold">
+                  Only 3 consultation slots left this month • Free consultation worth $500
+                </span>
+              </div>
+            </FadeInSection>
           </div>
         </div>
       </section>
 
       {/* Value Proposition */}
-      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
-        <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
-              We Help Businesses Save Time and Scale Faster
-            </h2>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-              At USD VISION AI, we work with small and medium-sized businesses to make things run smoother using smart AI automation. 
-              Simple goal: take the everyday grind off your hands so you can focus on what really grows your business.
-            </p>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+          <div className="container mx-auto max-w-5xl">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
+                We Help Businesses Save Time and Scale Faster
+              </h2>
+              <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+                At USD VISION AI, we work with small and medium-sized businesses to make things run smoother using smart AI automation. 
+                Simple goal: take the everyday grind off your hands so you can focus on what really grows your business.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       {/* Services Grid */}
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">How We Transform Your Business</h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              Real solutions that deliver results you can actually measure
-            </p>
-          </div>
+          <FadeInSection>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">How We Transform Your Business</h2>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+                Real solutions that deliver results you can actually measure
+              </p>
+            </div>
+          </FadeInSection>
           
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="luxury-card">
-                <CardContent className="p-8">
-                  <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
-                    <service.icon className="w-7 h-7 text-black" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
-                  <p className="text-gray-400 text-lg leading-relaxed">{service.description}</p>
-                </CardContent>
-              </Card>
+              <FadeInSection key={index} delay={index * 100}>
+                <Card className="luxury-card hover:scale-105 transition-transform duration-300">
+                  <CardContent className="p-8">
+                    <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
+                      <service.icon className="w-7 h-7 text-black" />
+                    </div>
+                    <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
+                    <p className="text-gray-400 text-lg leading-relaxed">{service.description}</p>
+                  </CardContent>
+                </Card>
+              </FadeInSection>
             ))}
           </div>
 
-          {/* CTA in Services Section */}
-          <div className="text-center mt-12">
-            <Link to="/contact">
-              <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-                Start Your Transformation
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-          </div>
+          <FadeInSection delay={400}>
+            <div className="text-center mt-12">
+              <Link to="/contact">
+                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                  Start Your Transformation
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
       {/* How It Works */}
-      <section className="py-24 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">Our Proven Process</h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-              From first chat to launch—we are with you the whole way
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              {
-                step: '01',
-                title: 'Discover',
-                description: "We dig into your workflows to find the automation wins that'll make the biggest difference right away.",
-              },
-              {
-                step: '02',
-                title: 'Design',
-                description: 'We build AI solutions that fit your business—not some off-the-shelf thing you have to work around.',
-              },
-              {
-                step: '03',
-                title: 'Deploy',
-                description: 'We get everything up and running with your current tools. No drama, no downtime.',
-              },
-              {
-                step: '04',
-                title: 'Empower',
-                description: 'We show your team how to use these AI tools with confidence. Real training, not just a manual.',
-              },
-            ].map((item, index) => (
-              <div key={index} className="relative">
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#c9a961]/30">
-                    <span className="text-2xl font-bold text-black">{item.step}</span>
+      <FadeInSection>
+        <section className="py-24 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
+          <div className="container mx-auto max-w-6xl">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">Our Proven Process</h2>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+                From first chat to launch—we are with you the whole way
+              </p>
+            </div>
+            
+            <div className="grid md:grid-cols-4 gap-8">
+              {[
+                {
+                  step: '01',
+                  title: 'Discover',
+                  description: "We dig into your workflows to find the automation wins that'll make the biggest difference right away.",
+                },
+                {
+                  step: '02',
+                  title: 'Design',
+                  description: 'We build AI solutions that fit your business—not some off-the-shelf thing you have to work around.',
+                },
+                {
+                  step: '03',
+                  title: 'Deploy',
+                  description: 'We get everything up and running with your current tools. No drama, no downtime.',
+                },
+                {
+                  step: '04',
+                  title: 'Empower',
+                  description: 'We show your team how to use these AI tools with confidence. Real training, not just a manual.',
+                },
+              ].map((item, index) => (
+                <FadeInSection key={index} delay={index * 150}>
+                  <div className="relative">
+                    <div className="text-center">
+                      <div className="w-16 h-16 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#c9a961]/30 hover:scale-110 transition-transform duration-300">
+                        <span className="text-2xl font-bold text-black">{item.step}</span>
+                      </div>
+                      <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif">{item.title}</h3>
+                      <p className="text-gray-400">{item.description}</p>
+                    </div>
+                    {index < 3 && (
+                      <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-[#c9a961]/50 to-transparent" />
+                    )}
                   </div>
-                  <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif">{item.title}</h3>
-                  <p className="text-gray-400">{item.description}</p>
-                </div>
-                {index < 3 && (
-                  <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-[#c9a961]/50 to-transparent" />
-                )}
-              </div>
-            ))}
+                </FadeInSection>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       {/* Benefits */}
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">The Value We Deliver</h2>
-            <p className="text-xl text-gray-400">
-              Real changes that show up on your bottom line
-            </p>
-          </div>
+          <FadeInSection>
+            <div className="text-center mb-16">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">The Value We Deliver</h2>
+              <p className="text-xl text-gray-400">
+                Real changes that show up on your bottom line
+              </p>
+            </div>
+          </FadeInSection>
           
           <div className="grid md:grid-cols-2 gap-6">
             {benefits.map((benefit, index) => (
-              <div key={index} className="flex items-start gap-4 luxury-card p-6 rounded-xl">
-                <div className="w-6 h-6 bg-[#c9a961]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
-                  <CheckCircle2 className="w-4 h-4 text-[#c9a961]" />
+              <FadeInSection key={index} delay={index * 100}>
+                <div className="flex items-start gap-4 luxury-card p-6 rounded-xl hover:scale-105 transition-transform duration-300">
+                  <div className="w-6 h-6 bg-[#c9a961]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <CheckCircle2 className="w-4 h-4 text-[#c9a961]" />
+                  </div>
+                  <p className="text-lg text-gray-300">{benefit}</p>
                 </div>
-                <p className="text-lg text-gray-300">{benefit}</p>
-              </div>
+              </FadeInSection>
             ))}
           </div>
 
-          {/* CTA in Benefits Section */}
-          <div className="text-center mt-12">
-            <Link to="/contact">
-              <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-                Claim Your Free Consultation
-                <ArrowRight className="ml-2 w-5 h-5" />
-              </Button>
-            </Link>
-          </div>
+          <FadeInSection delay={600}>
+            <div className="text-center mt-12">
+              <Link to="/contact">
+                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                  Claim Your Free Consultation
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+            </div>
+          </FadeInSection>
         </div>
       </section>
+
+      {/* Animated Statistics */}
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+          <div className="container mx-auto max-w-4xl text-center">
+            <h2 className="text-4xl font-bold mb-12 font-serif text-[#c9a961]">Results That Matter</h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              <div>
+                <AnimatedCounter end={60} suffix="%" />
+                <p className="text-gray-400 mt-2">Average cost reduction</p>
+              </div>
+              <div>
+                <AnimatedCounter end={20} suffix="+" />
+                <p className="text-gray-400 mt-2">Hours saved per week</p>
+              </div>
+              <div>
+                <AnimatedCounter end={24} suffix="/7" />
+                <p className="text-gray-400 mt-2">Automated operations</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
 
       {/* Tools We Use */}
-      <section className="py-20 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
-        <div className="container mx-auto max-w-6xl text-center">
-          <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Powered By Industry-Leading Tools</h2>
-          <p className="text-gray-400 mb-12">
-            We use the best AI platforms out there to build your solutions
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {tools.map((tool, index) => (
-              <a
-                key={index}
-                href={tool.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center gap-3 p-4 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 transition-all cursor-pointer"
-              >
-                <img 
-                  src={tool.logo} 
-                  alt={`${tool.name} logo`}
-                  className="w-10 h-10 object-contain"
-                  onError={(e) => {
-                    const target = e.currentTarget;
-                    target.style.display = 'none';
-                    const parent = target.parentElement;
-                    if (parent) {
-                      const fallback = document.createElement('div');
-                      fallback.className = 'w-10 h-10 bg-[#c9a961]/20 rounded-lg flex items-center justify-center';
-                      fallback.innerHTML = `<span class="text-[#c9a961] font-bold text-lg">${tool.name.charAt(0)}</span>`;
-                      parent.insertBefore(fallback, target);
-                    }
-                  }}
-                />
-                <span className="text-xs text-gray-300 font-medium text-center">{tool.name}</span>
-              </a>
-            ))}
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
+          <div className="container mx-auto max-w-6xl text-center">
+            <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Powered By Industry-Leading Tools</h2>
+            <p className="text-gray-400 mb-12">
+              We use the best AI platforms out there to build your solutions
+            </p>
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {tools.map((tool, index) => (
+                <FadeInSection key={index} delay={index * 50}>
+                  <a
+                    href={tool.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-col items-center justify-center gap-3 p-4 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 hover:scale-110 transition-all duration-300 cursor-pointer"
+                  >
+                    <img 
+                      src={tool.logo} 
+                      alt={`${tool.name} logo`}
+                      className="w-10 h-10 object-contain"
+                      onError={(e) => {
+                        const target = e.currentTarget;
+                        target.style.display = 'none';
+                        const parent = target.parentElement;
+                        if (parent) {
+                          const fallback = document.createElement('div');
+                          fallback.className = 'w-10 h-10 bg-[#c9a961]/20 rounded-lg flex items-center justify-center';
+                          fallback.innerHTML = `<span class="text-[#c9a961] font-bold text-lg">${tool.name.charAt(0)}</span>`;
+                          parent.insertBefore(fallback, target);
+                        }
+                      }}
+                    />
+                    <span className="text-xs text-gray-300 font-medium text-center">{tool.name}</span>
+                  </a>
+                </FadeInSection>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       {/* Social Proof */}
-      <section className="py-24 px-6">
-        <div className="container mx-auto max-w-4xl">
-          <Card className="luxury-card">
-            <CardContent className="p-12 text-center">
-              <Clock className="w-16 h-16 text-[#c9a961] mx-auto mb-6" />
-              <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">
-                Your Time Is Your Most Valuable Asset
-              </h2>
-              <p className="text-xl text-gray-400 mb-8">
-                Stop wasting hours on stuff AI can knock out in seconds. 
-                Let us get your business running smoother, faster, and smarter.
-              </p>
-              <div className="text-sm text-gray-500">
-                No tech background needed—we walk you through everything and keep it simple.
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+      <FadeInSection>
+        <section className="py-24 px-6">
+          <div className="container mx-auto max-w-4xl">
+            <Card className="luxury-card hover:scale-105 transition-transform duration-300">
+              <CardContent className="p-12 text-center">
+                <Clock className="w-16 h-16 text-[#c9a961] mx-auto mb-6" />
+                <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">
+                  Your Time Is Your Most Valuable Asset
+                </h2>
+                <p className="text-xl text-gray-400 mb-8">
+                  Stop wasting hours on stuff AI can knock out in seconds. 
+                  Let us get your business running smoother, faster, and smarter.
+                </p>
+                <div className="text-sm text-gray-500">
+                  No tech background needed—we walk you through everything and keep it simple.
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+      </FadeInSection>
 
       {/* CTA Section */}
-      <section className="py-24 px-6 bg-gradient-to-r from-[#c9a961]/10 via-purple-500/10 to-[#c9a961]/10 border-y border-[#c9a961]/20">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
-            Ready to Transform Your Business?
-          </h2>
-          <p className="text-xl mb-8 text-gray-400">
-            We are in the business of making you more profitable. Let us talk.
-          </p>
-          <Link to="/contact">
-            <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-              Start Your Transformation
-              <ArrowRight className="ml-2 w-5 h-5" />
-            </Button>
-          </Link>
-          
-          {/* Urgency Element */}
-          <div className="inline-flex items-center gap-2 bg-black/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6">
-            <AlertCircle className="w-4 h-4 text-[#c9a961]" />
-            <span className="text-sm text-gray-400">
-              Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
-            </span>
+      <FadeInSection>
+        <section className="py-24 px-6 bg-gradient-to-r from-[#c9a961]/10 via-purple-500/10 to-[#c9a961]/10 border-y border-[#c9a961]/20">
+          <div className="container mx-auto max-w-4xl text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
+              Ready to Transform Your Business?
+            </h2>
+            <p className="text-xl mb-8 text-gray-400">
+              We are in the business of making you more profitable. Let us talk.
+            </p>
+            <Link to="/contact">
+              <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                Start Your Transformation
+                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </Button>
+            </Link>
+            
+            <div className="inline-flex items-center gap-2 bg-black/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6 animate-pulse">
+              <AlertCircle className="w-4 h-4 text-[#c9a961]" />
+              <span className="text-sm text-gray-400">
+                Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
+              </span>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       <Footer />
     </div>

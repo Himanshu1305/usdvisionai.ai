@@ -4,21 +4,32 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Users, Lightbulb } from 'lucide-react';
+import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Phone, Globe, Code } from 'lucide-react';
 
 export default function Services() {
   const services = [
     {
-      icon: Lightbulb,
+      icon: Brain,
       title: 'AI Consulting & Strategy',
       description: 'Not sure where to start with AI? We sit down with you, look at your business, and figure out exactly where AI can make the biggest impact. No fluff, no overselling—just honest advice on what will actually move the needle for you.',
       features: ['Free initial assessment', 'Custom AI roadmap for your business', 'Technology stack recommendations', 'ROI projections and timeline', 'Ongoing strategic guidance'],
     },
     {
       icon: Bot,
-      title: 'Intelligent AI Chatbots',
-      description: 'Your customers have questions at 2 AM. Your team is asleep. But your AI chatbot? It\'s wide awake, answering questions, booking appointments, and qualifying leads while you rest. We build chatbots that actually understand what people are asking—not those frustrating "I didn\'t understand that" bots.',
-      features: ['Works 24/7 (never calls in sick)', 'Speaks multiple languages fluently', 'Connects to your CRM automatically', 'Sounds human, not robotic', 'Pre-qualifies leads before they hit your inbox'],
+      title: 'Intelligent AI Chatbots & Voice AI',
+      description: 'Your customers have questions at 2 AM. Your team is asleep. But your AI assistant? It\'s wide awake—answering questions via chat or phone, booking appointments, and qualifying leads while you rest. We build conversational AI that actually understands what people are asking, whether they type it or say it.',
+      features: [
+        'Works 24/7 via chat and phone (never calls in sick)',
+        'AI-powered phone answering and call routing',
+        'Voice assistants with natural conversation flow',
+        'Automated appointment booking via voice',
+        'Call transcription and sentiment analysis',
+        'Speaks multiple languages fluently',
+        'Connects to your CRM automatically',
+        'Sounds human, not robotic',
+        'Pre-qualifies leads before they hit your inbox',
+        'Integration with VAPI, Retell AI, and ElevenLabs',
+      ],
     },
     {
       icon: Workflow,
@@ -33,7 +44,23 @@ export default function Services() {
       features: ['Automatically sorts incoming emails', 'Writes replies in your voice', 'Flags urgent messages instantly', 'Follows up when you forget', 'Detects if someone\'s upset or happy'],
     },
     {
-      icon: Brain,
+      icon: Globe,
+      title: 'AI-Powered Website & Landing Page Creation',
+      description: 'Need a website or landing page fast? We use AI tools to design, build, and optimize stunning websites in days—not months. From simple landing pages to complex e-commerce sites, we handle everything: design, content, SEO, and conversion optimization.',
+      features: [
+        'Custom website design using AI tools',
+        'Landing page creation and A/B testing',
+        'SEO automation and content generation',
+        'Mobile-responsive design',
+        'E-commerce setup and optimization',
+        'Fast turnaround (days, not months)',
+        'Integration with your marketing tools',
+        'Conversion rate optimization',
+        'Ongoing maintenance and updates',
+      ],
+    },
+    {
+      icon: Code,
       title: 'AI Training & Enablement',
       description: 'Your team keeps hearing about ChatGPT and AI tools but doesn\'t know where to start. We show them exactly how to use these tools in their actual daily work—not some generic tutorial. By the end, they\'ll wonder how they ever worked without AI.',
       features: ['Hands-on practice, not boring slides', 'Learn the exact tools you\'ll use', 'Real examples from your industry', 'We stick around to answer questions', 'Custom guides for your team'],
@@ -74,8 +101,8 @@ export default function Services() {
     <div className="min-h-screen bg-black">
       <SEO
         title="AI Automation Services - USD VISION AI"
-        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots and workflow automation, we build systems that save time, reduce costs, and unlock growth."
-        keywords="AI consulting, AI automation services, AI chatbots, workflow automation, email automation, AI training, custom AI solutions, business process automation"
+        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, workflow automation, and AI-powered website creation—we build systems that save time, reduce costs, and unlock growth."
+        keywords="AI consulting, AI automation services, AI chatbots, voice AI, call automation, workflow automation, email automation, AI training, custom AI solutions, business process automation, AI website builder, landing page creation"
       />
       <Navigation />
 
