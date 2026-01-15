@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
+import FadeInSection from '@/components/FadeInSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Phone, Globe, Code, Target, PenTool, Headphones } from 'lucide-react';
@@ -148,6 +150,32 @@ export default function Services() {
     },
   ];
 
+  // Service structured data for SEO
+  const serviceStructuredData = services.map(service => ({
+    '@type': 'Service',
+    name: service.title,
+    description: service.description,
+    provider: {
+      '@type': 'Organization',
+      name: 'USD VISION AI',
+    },
+    areaServed: {
+      '@type': 'Country',
+      name: 'United States',
+    },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: service.title,
+      itemListElement: service.features.map((feature, index) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: feature,
+        },
+      })),
+    },
+  }));
+
   return (
     <div className="min-h-screen bg-black">
       <SEO
@@ -155,20 +183,25 @@ export default function Services() {
         description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, lead generation, customer support, content marketing, and workflow automation—we build systems that save time, reduce costs, and unlock growth."
         keywords="AI consulting, AI automation services, AI chatbots, voice AI, call automation, lead generation automation, customer support automation, content marketing automation, workflow automation, email automation, AI training, custom AI solutions, business process automation, AI website builder"
       />
+      {serviceStructuredData.map((data, index) => (
+        <StructuredData key={index} type="Service" data={data} />
+      ))}
       <Navigation />
 
       {/* Hero */}
       <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto max-w-4xl text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
-            Transform Your Operations With{' '}
-            <span className="gradient-text">
-              AI-Driven Solutions
-            </span>
-          </h1>
-          <p className="text-xl text-gray-400">
-            We build intelligent systems that save time, reduce costs, and unlock growth—so you can focus on what matters most.
-          </p>
+          <FadeInSection>
+            <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
+              Transform Your Operations With{' '}
+              <span className="gradient-text">
+                AI-Driven Solutions
+              </span>
+            </h1>
+            <p className="text-xl text-gray-400">
+              We build intelligent systems that save time, reduce costs, and unlock growth—so you can focus on what matters most.
+            </p>
+          </FadeInSection>
         </div>
       </section>
 
@@ -177,48 +210,52 @@ export default function Services() {
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
-              <Card key={index} className="luxury-card">
-                <CardContent className="p-8">
-                  <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
-                    <service.icon className="w-7 h-7 text-black" />
-                  </div>
-                  <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
-                  <p className="text-gray-400 mb-6 leading-relaxed">{service.description}</p>
-                  <ul className="space-y-2">
-                    {service.features.map((feature, idx) => (
-                      <li key={idx} className="flex items-center text-sm text-gray-400">
-                        <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full mr-2"></span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+              <FadeInSection key={index} delay={index * 50}>
+                <Card className="luxury-card hover:scale-105 transition-transform duration-300">
+                  <CardContent className="p-8">
+                    <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
+                      <service.icon className="w-7 h-7 text-black" />
+                    </div>
+                    <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
+                    <p className="text-gray-400 mb-6 leading-relaxed">{service.description}</p>
+                    <ul className="space-y-2">
+                      {service.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center text-sm text-gray-400">
+                          <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full mr-2"></span>
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </Card>
+              </FadeInSection>
             ))}
           </div>
         </div>
       </section>
 
       {/* Value Proposition */}
-      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
-        <div className="container mx-auto max-w-4xl text-center">
-          <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">Why Choose USD VISION AI?</h2>
-          <div className="grid md:grid-cols-3 gap-8 mt-12">
-            <div>
-              <div className="text-4xl font-bold text-[#c9a961] mb-2">60%</div>
-              <p className="text-gray-400">Average cost reduction</p>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-[#c9a961] mb-2">20+</div>
-              <p className="text-gray-400">Hours saved per week</p>
-            </div>
-            <div>
-              <div className="text-4xl font-bold text-[#c9a961] mb-2">24/7</div>
-              <p className="text-gray-400">Automated operations</p>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+          <div className="container mx-auto max-w-4xl text-center">
+            <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">Why Choose USD VISION AI?</h2>
+            <div className="grid md:grid-cols-3 gap-8 mt-12">
+              <div>
+                <div className="text-4xl font-bold text-[#c9a961] mb-2">60%</div>
+                <p className="text-gray-400">Average cost reduction</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-[#c9a961] mb-2">20+</div>
+                <p className="text-gray-400">Hours saved per week</p>
+              </div>
+              <div>
+                <div className="text-4xl font-bold text-[#c9a961] mb-2">24/7</div>
+                <p className="text-gray-400">Automated operations</p>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       {/* CTA */}
       <section className="py-24 px-6">

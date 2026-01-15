@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import FadeInSection from '@/components/FadeInSection';
 import Testimonials from '@/components/Testimonials';
@@ -58,7 +59,7 @@ export default function Index() {
     { name: 'Perplexity', logo: 'https://www.perplexity.ai/favicon.svg', url: 'https://www.perplexity.ai/' },
     { name: 'HeyGen', logo: 'https://www.heygen.com/favicon.ico', url: 'https://www.heygen.com/' },
     { name: 'ElevenLabs', logo: 'https://elevenlabs.io/favicon.ico', url: 'https://elevenlabs.io/' },
-    { name: 'Postman', logo: '/images/photo1768499536.jpg', url: 'https://www.postman.com/' },
+    { name: 'Postman', logo: '/images/photo1768499918.jpg', url: 'https://www.postman.com/' },
     { name: 'Composio AI', logo: 'https://composio.dev/favicon.ico', url: 'https://composio.dev/' },
     { name: 'VAPI', logo: 'https://vapi.ai/favicon.ico', url: 'https://vapi.ai/' },
     { name: 'Playground', logo: 'https://playground.com/favicon.ico', url: 'https://playground.com/' },
@@ -70,13 +71,39 @@ export default function Index() {
     { name: 'LangChain', logo: 'https://www.langchain.com/favicon.ico', url: 'https://www.langchain.com/' },
   ];
 
+  // Organization structured data for SEO
+  const organizationData = {
+    name: 'USD VISION AI',
+    description: 'AI automation agency helping small and medium-sized businesses save time and scale faster with intelligent automation solutions.',
+    url: 'https://usdvisionai.com',
+    logo: '/images/photo1768499917.jpg',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: '+1-XXX-XXX-XXXX',
+      contactType: 'customer service',
+      areaServed: 'US',
+      availableLanguage: 'English',
+    },
+    sameAs: [
+      'https://www.linkedin.com/company/usdvisionai',
+      'https://twitter.com/usdvisionai',
+      'https://www.facebook.com/usdvisionai',
+    ],
+    aggregateRating: {
+      '@type': 'AggregateRating',
+      ratingValue: '4.9',
+      reviewCount: '47',
+    },
+  };
+
   return (
     <div className="min-h-screen bg-black">
       <SEO
-        title="USD VISION AI - Transform Your Business With AI Automation"
-        description="We help small and medium-sized businesses save time and scale faster with AI-driven automation. Custom AI solutions that cut costs by 60%, save 20+ hours per week, and make you more profitable."
-        keywords="AI automation, business automation, AI consulting, workflow automation, AI chatbots, voice AI, AI training, small business automation, AI transformation, custom AI solutions, AI website builder"
+        title="USD VISION AI - AI Automation Agency | Save 20+ Hours Per Week"
+        description="Transform your business with AI automation. We help SMBs cut costs by 60%, save 20+ hours weekly, and scale faster. Expert AI consulting, chatbots, workflow automation, and custom solutions. Free consultation available."
+        keywords="AI automation agency, business automation, AI consulting, workflow automation, AI chatbots, voice AI, lead generation automation, customer support automation, content marketing AI, small business automation, AI transformation"
       />
+      <StructuredData type="Organization" data={organizationData} />
       <Navigation />
 
       {/* Hero Section */}
