@@ -4,6 +4,8 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import FadeInSection from '@/components/FadeInSection';
+import Testimonials from '@/components/Testimonials';
+import ROICalculator from '@/components/ROICalculator';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown, AlertCircle } from 'lucide-react';
@@ -56,7 +58,7 @@ export default function Index() {
     { name: 'Perplexity', logo: 'https://www.perplexity.ai/favicon.svg', url: 'https://www.perplexity.ai/' },
     { name: 'HeyGen', logo: 'https://www.heygen.com/favicon.ico', url: 'https://www.heygen.com/' },
     { name: 'ElevenLabs', logo: 'https://elevenlabs.io/favicon.ico', url: 'https://elevenlabs.io/' },
-    { name: 'Postman', logo: '/images/photo1764656592.jpg', url: 'https://www.postman.com/' },
+    { name: 'Postman', logo: '/images/photo1768499536.jpg', url: 'https://www.postman.com/' },
     { name: 'Composio AI', logo: 'https://composio.dev/favicon.ico', url: 'https://composio.dev/' },
     { name: 'VAPI', logo: 'https://vapi.ai/favicon.ico', url: 'https://vapi.ai/' },
     { name: 'Playground', logo: 'https://playground.com/favicon.ico', url: 'https://playground.com/' },
@@ -308,6 +310,12 @@ export default function Index() {
           </div>
         </section>
       </FadeInSection>
+
+      {/* ROI Calculator */}
+      <ROICalculator />
+
+      {/* Testimonials */}
+      <Testimonials />
 
       {/* Tools We Use */}
       <FadeInSection>

@@ -2,15 +2,13 @@ import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import ScrollToTop from './components/ScrollToTop';
-import StickyCtaButton from './components/StickyCtaButton';
-import ExitIntentPopup from './components/ExitIntentPopup';
 import Index from './pages/Index';
 import Services from './pages/Services';
-import Process from './pages/Process';
 import About from './pages/About';
-import FAQ from './pages/FAQ';
 import Contact from './pages/Contact';
+import Process from './pages/Process';
+import FAQ from './pages/FAQ';
+import CaseStudies from './pages/CaseStudies';
 import NotFound from './pages/NotFound';
 
 const queryClient = new QueryClient();
@@ -20,16 +18,14 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <BrowserRouter>
-        <ScrollToTop />
-        <StickyCtaButton />
-        <ExitIntentPopup />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/services" element={<Services />} />
-          <Route path="/process" element={<Process />} />
           <Route path="/about" element={<About />} />
-          <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/process" element={<Process />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
