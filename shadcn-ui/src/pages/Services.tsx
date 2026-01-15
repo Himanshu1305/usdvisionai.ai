@@ -4,7 +4,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Phone, Globe, Code } from 'lucide-react';
+import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Phone, Globe, Code, Target, PenTool, Headphones } from 'lucide-react';
 
 export default function Services() {
   const services = [
@@ -29,6 +29,57 @@ export default function Services() {
         'Sounds human, not robotic',
         'Pre-qualifies leads before they hit your inbox',
         'Integration with VAPI, Retell AI, and ElevenLabs',
+      ],
+    },
+    {
+      icon: Target,
+      title: 'Lead Generation & Sales Automation',
+      description: 'Stop chasing cold leads and let AI find the hot ones for you. We build systems that automatically research prospects, score leads based on their behavior, send personalized outreach, and keep your pipeline full—while you focus on closing deals, not hunting for them.',
+      features: [
+        'Automated prospect research and enrichment',
+        'AI-powered lead scoring and qualification',
+        'Personalized email sequences that sound human',
+        'LinkedIn outreach automation',
+        'CRM integration and pipeline management',
+        'Follow-up sequences that never forget',
+        'A/B testing for optimal conversion',
+        'Real-time lead notifications',
+        'Sales analytics and forecasting',
+        'Integration with Make, Zapier, and your CRM',
+      ],
+    },
+    {
+      icon: Headphones,
+      title: 'Customer Support Automation',
+      description: 'Your support team is drowning in tickets. Same questions over and over. We build AI systems that handle 80% of common inquiries instantly—via chat, email, or phone—so your human team can focus on the complex stuff that actually needs a person.',
+      features: [
+        'Multi-channel support (chat, email, phone, social)',
+        'Instant answers to common questions 24/7',
+        'Smart ticket routing to the right person',
+        'Automatic ticket categorization and prioritization',
+        'Sentiment analysis to catch frustrated customers',
+        'Knowledge base that learns from every interaction',
+        'Escalation to humans when needed',
+        'Support analytics and performance tracking',
+        'Integration with Zendesk, Intercom, Freshdesk',
+        'Reduces support costs by 60-80%',
+      ],
+    },
+    {
+      icon: PenTool,
+      title: 'Content Marketing Automation',
+      description: 'Content marketing takes forever. Writing blogs, creating social posts, optimizing for SEO—it\'s a full-time job. We use AI to generate high-quality content, schedule posts across platforms, and track what\'s working. You get consistent content without the constant grind.',
+      features: [
+        'AI-generated blog posts and articles',
+        'Social media content creation and scheduling',
+        'SEO optimization and keyword research',
+        'Email newsletter creation and automation',
+        'Video script writing and storyboarding',
+        'Ad copy generation and A/B testing',
+        'Content calendar management',
+        'Performance analytics and insights',
+        'Brand voice consistency across all content',
+        'Integration with ChatGPT, Claude, and content platforms',
       ],
     },
     {
@@ -101,8 +152,8 @@ export default function Services() {
     <div className="min-h-screen bg-black">
       <SEO
         title="AI Automation Services - USD VISION AI"
-        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, workflow automation, and AI-powered website creation—we build systems that save time, reduce costs, and unlock growth."
-        keywords="AI consulting, AI automation services, AI chatbots, voice AI, call automation, workflow automation, email automation, AI training, custom AI solutions, business process automation, AI website builder, landing page creation"
+        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, lead generation, customer support, content marketing, and workflow automation—we build systems that save time, reduce costs, and unlock growth."
+        keywords="AI consulting, AI automation services, AI chatbots, voice AI, call automation, lead generation automation, customer support automation, content marketing automation, workflow automation, email automation, AI training, custom AI solutions, business process automation, AI website builder"
       />
       <Navigation />
 
