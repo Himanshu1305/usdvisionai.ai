@@ -33,7 +33,7 @@ export default function ExitIntentPopup() {
           onClick={() => setIsOpen(false)}
           className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10"
         >
-          <X className="h-4 w-4 text-gray-400" />
+          <X className="h-4 w-4 text-gray-100" />
           <span className="sr-only">Close</span>
         </button>
 
@@ -48,7 +48,7 @@ export default function ExitIntentPopup() {
             <DialogTitle className="text-3xl font-bold font-serif gradient-text">
               Wait! Before You Go...
             </DialogTitle>
-            <DialogDescription className="text-lg text-gray-300">
+            <DialogDescription className="text-lg text-white">
               Get a <span className="text-[#c9a961] font-semibold">FREE AI Consultation</span> (worth $500)
             </DialogDescription>
           </DialogHeader>
@@ -59,22 +59,22 @@ export default function ExitIntentPopup() {
                 <Clock className="w-5 h-5 text-[#c9a961]" />
                 <span className="text-[#c9a961] font-semibold">Limited Spots Available</span>
               </div>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-100 text-sm">
                 Only <span className="text-[#c9a961] font-bold">3 consultation slots</span> left this month. 
                 Book now to discover how AI can save you 20+ hours per week.
               </p>
             </div>
 
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-sm text-gray-400">
+              <div className="flex items-center gap-2 text-sm text-gray-100">
                 <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full"></span>
                 Identify automation opportunities in your business
               </div>
-              <div className="flex items-center gap-2 text-sm text-gray-400">
+              <div className="flex items-center gap-2 text-sm text-gray-100">
                 <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full"></span>
                 Get a custom AI roadmap (no obligation)
               </div>
-              <div className="flex items-center gap-2 text-sm text-gray-400">
+              <div className="flex items-center gap-2 text-sm text-gray-100">
                 <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full"></span>
                 See potential ROI within 30 minutes
               </div>

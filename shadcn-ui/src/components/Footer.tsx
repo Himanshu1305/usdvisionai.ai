@@ -17,7 +17,7 @@ export default function Footer() {
                 <span className="text-xs text-[#c9a961]/70 tracking-wider">PREMIUM AI SOLUTIONS</span>
               </div>
             </div>
-            <p className="text-sm text-gray-400 leading-relaxed">
+            <p className="text-sm text-gray-100 leading-relaxed">
               Transforming businesses through sophisticated AI automation and intelligent solutions.
             </p>
           </div>
@@ -27,22 +27,22 @@ export default function Footer() {
             <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/services" className="text-sm text-gray-400 hover:text-[#c9a961] transition-colors">
+                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
                   Services
                 </Link>
               </li>
               <li>
-                <Link to="/process" className="text-sm text-gray-400 hover:text-[#c9a961] transition-colors">
+                <Link to="/process" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
                   Process
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-sm text-gray-400 hover:text-[#c9a961] transition-colors">
+                <Link to="/about" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="text-sm text-gray-400 hover:text-[#c9a961] transition-colors">
+                <Link to="/faq" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
                   FAQ
                 </Link>
               </li>
@@ -53,10 +53,10 @@ export default function Footer() {
           <div>
             <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Services</h3>
             <ul className="space-y-2">
-              <li className="text-sm text-gray-400">AI Automation</li>
-              <li className="text-sm text-gray-400">Business Transformation</li>
-              <li className="text-sm text-gray-400">AI Training</li>
-              <li className="text-sm text-gray-400">Custom Solutions</li>
+              <li className="text-sm text-gray-100">AI Automation</li>
+              <li className="text-sm text-gray-100">Business Transformation</li>
+              <li className="text-sm text-gray-100">AI Training</li>
+              <li className="text-sm text-gray-100">Custom Solutions</li>
             </ul>
           </div>
 
@@ -64,15 +64,15 @@ export default function Footer() {
           <div>
             <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Contact</h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-sm text-gray-400">
+              <li className="flex items-start gap-2 text-sm text-gray-100">
                 <Mail className="w-4 h-4 text-[#c9a961] mt-0.5" />
                 <span>contact@usdvisionai.com</span>
               </li>
-              <li className="flex items-start gap-2 text-sm text-gray-400">
+              <li className="flex items-start gap-2 text-sm text-gray-100">
                 <Phone className="w-4 h-4 text-[#c9a961] mt-0.5" />
                 <span>+1 (555) 123-4567</span>
               </li>
-              <li className="flex items-start gap-2 text-sm text-gray-400">
+              <li className="flex items-start gap-2 text-sm text-gray-100">
                 <MapPin className="w-4 h-4 text-[#c9a961] mt-0.5" />
                 <span>Worldwide Service</span>
               </li>

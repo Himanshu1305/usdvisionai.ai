@@ -151,7 +151,7 @@ export default function FAQ() {
                 Frequently Asked Questions
               </span>
             </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto">
               Everything you need to know about AI automation, implementation, costs, and how we can help transform your business.
             </p>
           </FadeInSection>
@@ -180,7 +180,7 @@ export default function FAQ() {
                             {item.question}
                           </span>
                         </AccordionTrigger>
-                        <AccordionContent className="text-gray-400 leading-relaxed pb-4 pt-2">
+                        <AccordionContent className="text-gray-100 leading-relaxed pb-4 pt-2">
                           {item.answer}
                         </AccordionContent>
                       </AccordionItem>
@@ -202,7 +202,7 @@ export default function FAQ() {
                 <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                   Still Have Questions?
                 </h2>
-                <p className="text-xl mb-8 text-gray-400">
+                <p className="text-xl mb-8 text-gray-100">
                   We're here to help. Schedule a free consultation and we'll answer all your questions about how AI automation can transform your business.
                 </p>
                 <Link to="/contact">

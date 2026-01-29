@@ -42,7 +42,7 @@ export default function ROICalculator() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">
               Calculate Your Potential Savings
             </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-2xl mx-auto">
               See how much time and money AI automation could save your business
             </p>
           </div>
@@ -59,7 +59,7 @@ export default function ROICalculator() {
 
                 <div className="space-y-6">
                   <div>
-                    <Label className="text-gray-300 mb-2 block">
+                    <Label className="text-white mb-2 block">
                       Number of Employees: <span className="text-[#c9a961] font-bold">{employees}</span>
                     </Label>
                     <Slider
@@ -73,7 +73,7 @@ export default function ROICalculator() {
                   </div>
 
                   <div>
-                    <Label htmlFor="hourlyRate" className="text-gray-300 mb-2 block">
+                    <Label htmlFor="hourlyRate" className="text-white mb-2 block">
                       Average Hourly Rate ($)
                     </Label>
                     <Input
@@ -86,7 +86,7 @@ export default function ROICalculator() {
                   </div>
 
                   <div>
-                    <Label className="text-gray-300 mb-2 block">
+                    <Label className="text-white mb-2 block">
                       Hours/Week on Repetitive Tasks: <span className="text-[#c9a961] font-bold">{hoursOnRepetitive}</span>
                     </Label>
                     <Slider
@@ -100,7 +100,7 @@ export default function ROICalculator() {
                   </div>
 
                   <div>
-                    <Label className="text-gray-300 mb-2 block">
+                    <Label className="text-white mb-2 block">
                       Support Tickets/Week: <span className="text-[#c9a961] font-bold">{supportTickets}</span>
                     </Label>
                     <Slider
@@ -115,7 +115,7 @@ export default function ROICalculator() {
                 </div>
 
                 <div className="mt-8 p-4 bg-[#c9a961]/10 border border-[#c9a961]/30 rounded-lg">
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-gray-100">
                     <strong className="text-[#c9a961]">Note:</strong> Calculations assume 60% reduction in repetitive task time and 70% automation of support tickets—conservative industry averages.
                   </p>
                 </div>
@@ -135,12 +135,12 @@ export default function ROICalculator() {
                   <div className="p-6 bg-gradient-to-br from-[#c9a961]/20 to-purple-500/20 rounded-xl border border-[#c9a961]/30">
                     <div className="flex items-center gap-3 mb-2">
                       <DollarSign className="w-6 h-6 text-[#c9a961]" />
-                      <span className="text-sm text-gray-400">Annual Savings</span>
+                      <span className="text-sm text-gray-100">Annual Savings</span>
                     </div>
                     <div className="text-4xl font-bold text-[#c9a961]">
                       ${totalAnnualSavings.toLocaleString()}
                     </div>
-                    <div className="text-sm text-gray-400 mt-1">
+                    <div className="text-sm text-gray-100 mt-1">
                       ${monthlyROI.toLocaleString()}/month
                     </div>
                   </div>
@@ -149,51 +149,51 @@ export default function ROICalculator() {
                     <div className="p-4 bg-black/50 border border-[#c9a961]/20 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
                         <Clock className="w-5 h-5 text-[#c9a961]" />
-                        <span className="text-xs text-gray-400">Time Saved</span>
+                        <span className="text-xs text-gray-100">Time Saved</span>
                       </div>
                       <div className="text-2xl font-bold text-white">
                         {timeSavedPerYear.toLocaleString()}
                       </div>
-                      <div className="text-xs text-gray-400">hours/year</div>
+                      <div className="text-xs text-gray-100">hours/year</div>
                     </div>
 
                     <div className="p-4 bg-black/50 border border-[#c9a961]/20 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
                         <TrendingUp className="w-5 h-5 text-[#c9a961]" />
-                        <span className="text-xs text-gray-400">Labor Cost Savings</span>
+                        <span className="text-xs text-gray-100">Labor Cost Savings</span>
                       </div>
                       <div className="text-2xl font-bold text-white">
                         ${automationSavings.toLocaleString()}
                       </div>
-                      <div className="text-xs text-gray-400">annually</div>
+                      <div className="text-xs text-gray-100">annually</div>
                     </div>
 
                     <div className="p-4 bg-black/50 border border-[#c9a961]/20 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
                         <Users className="w-5 h-5 text-[#c9a961]" />
-                        <span className="text-xs text-gray-400">Support Savings</span>
+                        <span className="text-xs text-gray-100">Support Savings</span>
                       </div>
                       <div className="text-2xl font-bold text-white">
                         ${supportSavings.toLocaleString()}
                       </div>
-                      <div className="text-xs text-gray-400">annually</div>
+                      <div className="text-xs text-gray-100">annually</div>
                     </div>
 
                     <div className="p-4 bg-black/50 border border-[#c9a961]/20 rounded-lg">
                       <div className="flex items-center gap-2 mb-2">
                         <Zap className="w-5 h-5 text-[#c9a961]" />
-                        <span className="text-xs text-gray-400">Weekly Time Back</span>
+                        <span className="text-xs text-gray-100">Weekly Time Back</span>
                       </div>
                       <div className="text-2xl font-bold text-white">
                         {timeSavedPerWeek.toFixed(0)}
                       </div>
-                      <div className="text-xs text-gray-400">hours/week</div>
+                      <div className="text-xs text-gray-100">hours/week</div>
                     </div>
                   </div>
 
                   <div className="pt-6 border-t border-[#c9a961]/20">
                     <h4 className="text-lg font-semibold text-[#c9a961] mb-3">What You Could Do With This:</h4>
-                    <ul className="space-y-2 text-sm text-gray-300">
+                    <ul className="space-y-2 text-sm text-white">
                       <li className="flex items-center gap-2">
                         <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full"></span>
                         Reinvest ${(totalAnnualSavings * 0.5).toLocaleString()} in growth initiatives

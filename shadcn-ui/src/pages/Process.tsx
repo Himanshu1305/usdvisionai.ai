@@ -107,7 +107,7 @@ export default function Process() {
               AI Transformation
             </span>
           </h1>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+          <p className="text-xl text-gray-100 max-w-3xl mx-auto">
             A proven, transparent process that takes you from consultation to deployment—with your success as the only metric that matters.
           </p>
         </div>
@@ -140,7 +140,7 @@ export default function Process() {
                         </span>
                       </div>
                       
-                      <p className="text-lg text-gray-400 mb-6 leading-relaxed">
+                      <p className="text-lg text-gray-100 mb-6 leading-relaxed">
                         {step.description}
                       </p>
 
@@ -150,7 +150,7 @@ export default function Process() {
                           {step.details.map((detail, idx) => (
                             <li key={idx} className="flex items-start gap-3">
                               <CheckCircle2 className="w-5 h-5 text-[#c9a961] flex-shrink-0 mt-0.5" />
-                              <span className="text-gray-400">{detail}</span>
+                              <span className="text-gray-100">{detail}</span>
                             </li>
                           ))}
                         </ul>
@@ -168,7 +168,7 @@ export default function Process() {
       <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">Typical Project Timeline</h2>
-          <p className="text-xl text-gray-400 mb-12">
+          <p className="text-xl text-gray-100 mb-12">
             From first conversation to fully deployed AI systems
           </p>
           
@@ -176,21 +176,21 @@ export default function Process() {
             <Card className="luxury-card">
               <CardContent className="p-8">
                 <div className="text-5xl font-bold text-[#c9a961] mb-2">2-4</div>
-                <div className="text-gray-400">Weeks Average</div>
+                <div className="text-gray-100">Weeks Average</div>
                 <div className="text-sm text-gray-500 mt-2">For standard projects</div>
               </CardContent>
             </Card>
             <Card className="luxury-card">
               <CardContent className="p-8">
                 <div className="text-5xl font-bold text-[#c9a961] mb-2">4-8</div>
-                <div className="text-gray-400">Weeks Complex</div>
+                <div className="text-gray-100">Weeks Complex</div>
                 <div className="text-sm text-gray-500 mt-2">For enterprise solutions</div>
               </CardContent>
             </Card>
             <Card className="luxury-card">
               <CardContent className="p-8">
                 <div className="text-5xl font-bold text-[#c9a961] mb-2">24/7</div>
-                <div className="text-gray-400">Support</div>
+                <div className="text-gray-100">Support</div>
                 <div className="text-sm text-gray-500 mt-2">Post-launch assistance</div>
               </CardContent>
             </Card>
@@ -206,7 +206,7 @@ export default function Process() {
             {benefits.map((benefit, index) => (
               <div key={index} className="flex items-start gap-4 luxury-card p-6 rounded-xl">
                 <CheckCircle2 className="w-6 h-6 text-[#c9a961] flex-shrink-0 mt-1" />
-                <p className="text-lg text-gray-300">{benefit}</p>
+                <p className="text-lg text-white">{benefit}</p>
               </div>
             ))}
           </div>
@@ -221,7 +221,7 @@ export default function Process() {
               <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                 Ready to Start Your Transformation?
               </h2>
-              <p className="text-xl mb-8 text-gray-400">
+              <p className="text-xl mb-8 text-gray-100">
                 Book a free consultation and let's map out your path to AI-powered growth.
               </p>
               <Link to="/contact">

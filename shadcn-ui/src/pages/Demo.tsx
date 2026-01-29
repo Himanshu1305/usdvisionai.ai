@@ -154,7 +154,7 @@ export default function Demo() {
                           <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                             item.status === 'Completed' ? 'bg-green-100 text-green-600' :
                             item.status === 'In Progress' ? 'bg-blue-100 text-blue-600' :
-                            'bg-gray-100 text-gray-400'
+                            'bg-gray-100 text-gray-100'
                           }`}>
                             {idx + 1}
                           </div>

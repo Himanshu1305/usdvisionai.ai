@@ -198,7 +198,7 @@ export default function Services() {
                 AI-Driven Solutions
               </span>
             </h1>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-gray-100">
               We build intelligent systems that save time, reduce costs, and unlock growth—so you can focus on what matters most.
             </p>
           </FadeInSection>
@@ -217,10 +217,10 @@ export default function Services() {
                       <service.icon className="w-7 h-7 text-black" />
                     </div>
                     <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
-                    <p className="text-gray-400 mb-6 leading-relaxed">{service.description}</p>
+                    <p className="text-gray-100 mb-6 leading-relaxed">{service.description}</p>
                     <ul className="space-y-2">
                       {service.features.map((feature, idx) => (
-                        <li key={idx} className="flex items-center text-sm text-gray-400">
+                        <li key={idx} className="flex items-center text-sm text-gray-100">
                           <span className="w-1.5 h-1.5 bg-[#c9a961] rounded-full mr-2"></span>
                           {feature}
                         </li>
@@ -242,15 +242,15 @@ export default function Services() {
             <div className="grid md:grid-cols-3 gap-8 mt-12">
               <div>
                 <div className="text-4xl font-bold text-[#c9a961] mb-2">60%</div>
-                <p className="text-gray-400">Average cost reduction</p>
+                <p className="text-gray-100">Average cost reduction</p>
               </div>
               <div>
                 <div className="text-4xl font-bold text-[#c9a961] mb-2">20+</div>
-                <p className="text-gray-400">Hours saved per week</p>
+                <p className="text-gray-100">Hours saved per week</p>
               </div>
               <div>
                 <div className="text-4xl font-bold text-[#c9a961] mb-2">24/7</div>
-                <p className="text-gray-400">Automated operations</p>
+                <p className="text-gray-100">Automated operations</p>
               </div>
             </div>
           </div>
@@ -265,7 +265,7 @@ export default function Services() {
               <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                 Let's Make You More Profitable
               </h2>
-              <p className="text-xl mb-8 text-gray-400">
+              <p className="text-xl mb-8 text-gray-100">
                 We're in the business of transforming yours. Schedule a consultation to explore what's possible.
               </p>
               <Link to="/contact">

@@ -37,7 +37,7 @@ export default function Contact() {
           <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
             Let's <span className="gradient-text">Talk</span>
           </h1>
-          <p className="text-xl text-gray-400">
+          <p className="text-xl text-gray-100">
             Tell us about your business and we'll show you how AI can help
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="John Smith"
-                      className="bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="bg-transparent/50 border-[#c9a961]/20 text-white focus:border-[#c9a961]"
                     />
                   </div>
                   
@@ -70,7 +70,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="john@company.com"
-                      className="bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="bg-transparent/50 border-[#c9a961]/20 text-white focus:border-[#c9a961]"
                     />
                   </div>
                   
@@ -80,7 +80,7 @@ export default function Contact() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Your Company"
-                      className="bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="bg-transparent/50 border-[#c9a961]/20 text-white focus:border-[#c9a961]"
                     />
                   </div>
                   
@@ -88,7 +88,7 @@ export default function Contact() {
                     <label className="block text-sm font-medium mb-2 text-[#c9a961]">Message *</label>
                     <Textarea
                       required
-                      className="min-h-32 bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="min-h-32 bg-transparent/50 border-[#c9a961]/20 text-white focus:border-[#c9a961]"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your business and what you'd like to automate..."
@@ -112,7 +112,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg mb-2 text-[#c9a961] font-serif">Email Us</h3>
-                      <p className="text-gray-400">info@usdvisionai.com</p>
+                      <p className="text-gray-100">info@usdvisionai.com</p>
                       <p className="text-sm text-gray-500 mt-2">We respond within 24 hours</p>
                     </div>
                   </div>
@@ -127,7 +127,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg mb-2 text-[#c9a961] font-serif">Quick Response</h3>
-                      <p className="text-gray-400">
+                      <p className="text-gray-100">
                         Most inquiries are answered the same day. We'll schedule a call if needed.
                       </p>
                     </div>
@@ -137,7 +137,7 @@ export default function Contact() {
 
               <div className="bg-gradient-to-br from-[#c9a961]/10 to-purple-500/10 border border-[#c9a961]/20 rounded-2xl p-8">
                 <h3 className="font-semibold text-lg mb-3 text-[#c9a961] font-serif">What Happens Next?</h3>
-                <ol className="space-y-3 text-gray-400">
+                <ol className="space-y-3 text-gray-100">
                   <li className="flex items-start gap-2">
                     <span className="font-semibold text-[#c9a961]">1.</span>
                     <span>We'll review your message and respond within 24 hours</span>

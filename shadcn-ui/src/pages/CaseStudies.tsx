@@ -129,7 +129,7 @@ export default function CaseStudies() {
                 Businesses Like Yours
               </span>
             </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto">
               See how companies across industries are transforming their operations with AI automation—with measurable results you can replicate.
             </p>
           </FadeInSection>
@@ -163,18 +163,18 @@ export default function CaseStudies() {
 
                       <div className="space-y-4 mb-6">
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-400 mb-1">Timeline</h4>
+                          <h4 className="text-sm font-semibold text-gray-100 mb-1">Timeline</h4>
                           <p className="text-white font-semibold">{study.timeline}</p>
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-400 mb-1">ROI</h4>
+                          <h4 className="text-sm font-semibold text-gray-100 mb-1">ROI</h4>
                           <p className="text-2xl font-bold text-[#c9a961]">{study.roi}</p>
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-400 mb-2">Technologies Used</h4>
+                          <h4 className="text-sm font-semibold text-gray-100 mb-2">Technologies Used</h4>
                           <div className="flex flex-wrap gap-2">
                             {study.technologies.map((tech, idx) => (
-                              <Badge key={idx} variant="outline" className="text-xs border-[#c9a961]/30 text-gray-300">
+                              <Badge key={idx} variant="outline" className="text-xs border-[#c9a961]/30 text-white">
                                 {tech}
                               </Badge>
                             ))}
@@ -191,7 +191,7 @@ export default function CaseStudies() {
                             <Target className="w-4 h-4" />
                             The Challenge
                           </h4>
-                          <p className="text-gray-300 leading-relaxed">{study.challenge}</p>
+                          <p className="text-white leading-relaxed">{study.challenge}</p>
                         </div>
 
                         <div>
@@ -199,7 +199,7 @@ export default function CaseStudies() {
                             <Zap className="w-4 h-4" />
                             Our Solution
                           </h4>
-                          <p className="text-gray-300 leading-relaxed">{study.solution}</p>
+                          <p className="text-white leading-relaxed">{study.solution}</p>
                         </div>
 
                         <div>
@@ -212,7 +212,7 @@ export default function CaseStudies() {
                               <div key={idx} className="bg-transparent/50 border border-[#c9a961]/20 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                   <result.icon className="w-4 h-4 text-[#c9a961]" />
-                                  <span className="text-xs text-gray-400">{result.label}</span>
+                                  <span className="text-xs text-gray-100">{result.label}</span>
                                 </div>
                                 <div className="text-2xl font-bold text-[#c9a961]">{result.metric}</div>
                               </div>
@@ -222,7 +222,7 @@ export default function CaseStudies() {
 
                         <div className="pt-6 border-t border-[#c9a961]/20">
                           <div className="bg-[#c9a961]/10 border-l-4 border-[#c9a961] p-4 rounded-r-lg">
-                            <p className="text-gray-300 italic mb-2">{study.testimonial}</p>
+                            <p className="text-white italic mb-2">{study.testimonial}</p>
                             <p className="text-sm text-[#c9a961] font-semibold">— {study.author}</p>
                           </div>
                         </div>
@@ -254,7 +254,7 @@ export default function CaseStudies() {
               ].map((pattern, index) => (
                 <div key={index} className="flex items-start gap-3 luxury-card p-4 rounded-lg">
                   <CheckCircle2 className="w-5 h-5 text-[#c9a961] flex-shrink-0 mt-0.5" />
-                  <p className="text-gray-300">{pattern}</p>
+                  <p className="text-white">{pattern}</p>
                 </div>
               ))}
             </div>
@@ -270,7 +270,7 @@ export default function CaseStudies() {
               <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                 Ready to Write Your Success Story?
               </h2>
-              <p className="text-xl mb-8 text-gray-400">
+              <p className="text-xl mb-8 text-gray-100">
                 These results are real and replicable. Let's discuss how we can achieve similar outcomes for your business.
               </p>
               <Link to="/contact">

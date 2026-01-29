@@ -131,7 +131,7 @@ export default function Index() {
             </FadeInSection>
             
             <FadeInSection delay={400}>
-              <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
+              <p className="text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
                 We are in the business of making you more profitable. 
                 Let AI take care of the boring stuff while you focus on growing your business and doing what you love.
               </p>
@@ -173,7 +173,7 @@ export default function Index() {
               <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
                 We Help Businesses Save Time and Scale Faster
               </h2>
-              <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+              <p className="text-xl text-gray-100 max-w-3xl mx-auto">
                 At USD VISION AI, we work with small and medium-sized businesses to make things run smoother using smart AI automation. 
                 Simple goal: take the everyday grind off your hands so you can focus on what really grows your business.
               </p>
@@ -188,7 +188,7 @@ export default function Index() {
           <FadeInSection>
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">How We Transform Your Business</h2>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-100 max-w-2xl mx-auto">
                 Real solutions that deliver results you can actually measure
               </p>
             </div>
@@ -203,7 +203,7 @@ export default function Index() {
                       <service.icon className="w-7 h-7 text-black" />
                     </div>
                     <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
-                    <p className="text-gray-400 text-lg leading-relaxed">{service.description}</p>
+                    <p className="text-gray-100 text-lg leading-relaxed">{service.description}</p>
                   </CardContent>
                 </Card>
               </FadeInSection>
@@ -229,7 +229,7 @@ export default function Index() {
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">Our Proven Process</h2>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-100 max-w-2xl mx-auto">
                 From first chat to launch—we are with you the whole way
               </p>
             </div>
@@ -264,7 +264,7 @@ export default function Index() {
                         <span className="text-2xl font-bold text-black">{item.step}</span>
                       </div>
                       <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif">{item.title}</h3>
-                      <p className="text-gray-400">{item.description}</p>
+                      <p className="text-gray-100">{item.description}</p>
                     </div>
                     {index < 3 && (
                       <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-0.5 bg-gradient-to-r from-[#c9a961]/50 to-transparent" />
@@ -283,7 +283,7 @@ export default function Index() {
           <FadeInSection>
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">The Value We Deliver</h2>
-              <p className="text-xl text-gray-400">
+              <p className="text-xl text-gray-100">
                 Real changes that show up on your bottom line
               </p>
             </div>
@@ -296,7 +296,7 @@ export default function Index() {
                   <div className="w-6 h-6 bg-[#c9a961]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <CheckCircle2 className="w-4 h-4 text-[#c9a961]" />
                   </div>
-                  <p className="text-lg text-gray-300">{benefit}</p>
+                  <p className="text-lg text-white">{benefit}</p>
                 </div>
               </FadeInSection>
             ))}
@@ -323,15 +323,15 @@ export default function Index() {
             <div className="grid md:grid-cols-3 gap-8">
               <div>
                 <AnimatedCounter end={60} suffix="%" />
-                <p className="text-gray-400 mt-2">Average cost reduction</p>
+                <p className="text-gray-100 mt-2">Average cost reduction</p>
               </div>
               <div>
                 <AnimatedCounter end={20} suffix="+" />
-                <p className="text-gray-400 mt-2">Hours saved per week</p>
+                <p className="text-gray-100 mt-2">Hours saved per week</p>
               </div>
               <div>
                 <AnimatedCounter end={24} suffix="/7" />
-                <p className="text-gray-400 mt-2">Automated operations</p>
+                <p className="text-gray-100 mt-2">Automated operations</p>
               </div>
             </div>
           </div>
@@ -349,7 +349,7 @@ export default function Index() {
         <section className="py-20 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
           <div className="container mx-auto max-w-6xl text-center">
             <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Powered By Industry-Leading Tools</h2>
-            <p className="text-gray-400 mb-12">
+            <p className="text-gray-100 mb-12">
               We use the best AI platforms out there to build your solutions
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -377,7 +377,7 @@ export default function Index() {
                         }
                       }}
                     />
-                    <span className="text-xs text-gray-300 font-medium text-center">{tool.name}</span>
+                    <span className="text-xs text-white font-medium text-center">{tool.name}</span>
                   </a>
                 </FadeInSection>
               ))}
@@ -396,7 +396,7 @@ export default function Index() {
                 <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">
                   Your Time Is Your Most Valuable Asset
                 </h2>
-                <p className="text-xl text-gray-400 mb-8">
+                <p className="text-xl text-gray-100 mb-8">
                   Stop wasting hours on stuff AI can knock out in seconds. 
                   Let us get your business running smoother, faster, and smarter.
                 </p>
@@ -416,7 +416,7 @@ export default function Index() {
             <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
               Ready to Transform Your Business?
             </h2>
-            <p className="text-xl mb-8 text-gray-400">
+            <p className="text-xl mb-8 text-gray-100">
               We are in the business of making you more profitable. Let us talk.
             </p>
             <Link to="/contact">
@@ -428,7 +428,7 @@ export default function Index() {
             
             <div className="inline-flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6 animate-pulse">
               <AlertCircle className="w-4 h-4 text-[#c9a961]" />
-              <span className="text-sm text-gray-400">
+              <span className="text-sm text-gray-100">
                 Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
               </span>
             </div>

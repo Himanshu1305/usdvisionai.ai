@@ -34,7 +34,7 @@ export default function Breadcrumbs() {
       <nav className="container mx-auto px-6 py-4" aria-label="Breadcrumb">
         <ol className="flex items-center gap-2 text-sm">
           <li>
-            <Link to="/" className="text-gray-400 hover:text-[#c9a961] transition-colors flex items-center gap-1">
+            <Link to="/" className="text-gray-100 hover:text-[#c9a961] transition-colors flex items-center gap-1">
               <Home className="w-4 h-4" />
               Home
             </Link>
@@ -50,7 +50,7 @@ export default function Breadcrumbs() {
                 {isLast ? (
                   <span className="text-[#c9a961] font-medium">{displayName}</span>
                 ) : (
-                  <Link to={routeTo} className="text-gray-400 hover:text-[#c9a961] transition-colors">
+                  <Link to={routeTo} className="text-gray-100 hover:text-[#c9a961] transition-colors">
                     {displayName}
                   </Link>
                 )}

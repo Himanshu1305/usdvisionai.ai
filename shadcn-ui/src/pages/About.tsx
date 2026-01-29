@@ -110,7 +110,7 @@ export default function About() {
                 Making You More Profitable
               </span>
             </h1>
-            <p className="text-xl text-gray-400 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-3xl mx-auto">
               USD VISION AI was founded on a simple belief: AI should make businesses more human, not less. 
               We help you automate the boring stuff so you can focus on what really matters—serving your customers and growing your business.
             </p>
@@ -128,11 +128,11 @@ export default function About() {
                   <Target className="w-12 h-12 text-[#c9a961]" />
                 </div>
                 <h2 className="text-3xl font-bold text-center mb-6 font-serif text-[#c9a961]">Our Mission</h2>
-                <p className="text-xl text-gray-300 text-center leading-relaxed mb-6">
+                <p className="text-xl text-white text-center leading-relaxed mb-6">
                   To democratize AI automation for small and medium-sized businesses. 
                   We believe every business deserves access to the same powerful tools that Fortune 500 companies use—without the Fortune 500 price tag or complexity.
                 </p>
-                <p className="text-lg text-gray-400 text-center leading-relaxed">
+                <p className="text-lg text-gray-100 text-center leading-relaxed">
                   We've helped over 100 businesses save thousands of hours and hundreds of thousands of dollars through intelligent automation. 
                   Our clients don't just survive—they thrive, grow, and outcompete larger competitors because they're more efficient.
                 </p>
@@ -148,7 +148,7 @@ export default function About() {
           <FadeInSection>
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Our Expertise</h2>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-100 max-w-2xl mx-auto">
                 Deep technical knowledge combined with real-world business experience
               </p>
             </div>
@@ -165,7 +165,7 @@ export default function About() {
                         {item.years} years
                       </Badge>
                     </div>
-                    <p className="text-gray-400 leading-relaxed">{item.description}</p>
+                    <p className="text-gray-100 leading-relaxed">{item.description}</p>
                   </CardContent>
                 </Card>
               </FadeInSection>
@@ -183,7 +183,7 @@ export default function About() {
                   {certifications.map((cert, index) => (
                     <div key={index} className="flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/20 rounded-lg p-3">
                       <div className="w-2 h-2 bg-[#c9a961] rounded-full"></div>
-                      <span className="text-sm text-gray-300">{cert}</span>
+                      <span className="text-sm text-white">{cert}</span>
                     </div>
                   ))}
                 </div>
@@ -199,7 +199,7 @@ export default function About() {
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Our Values</h2>
-              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+              <p className="text-xl text-gray-100 max-w-2xl mx-auto">
                 The principles that guide everything we do
               </p>
             </div>
@@ -213,7 +213,7 @@ export default function About() {
                         <value.icon className="w-8 h-8 text-black" />
                       </div>
                       <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif">{value.title}</h3>
-                      <p className="text-gray-400 leading-relaxed">{value.description}</p>
+                      <p className="text-gray-100 leading-relaxed">{value.description}</p>
                     </CardContent>
                   </Card>
                 </FadeInSection>
@@ -233,19 +233,19 @@ export default function About() {
                 <div className="grid md:grid-cols-4 gap-8 text-center">
                   <div>
                     <div className="text-4xl font-bold text-[#c9a961] mb-2">100+</div>
-                    <p className="text-gray-400">Businesses Transformed</p>
+                    <p className="text-gray-100">Businesses Transformed</p>
                   </div>
                   <div>
                     <div className="text-4xl font-bold text-[#c9a961] mb-2">10+</div>
-                    <p className="text-gray-400">Years Experience</p>
+                    <p className="text-gray-100">Years Experience</p>
                   </div>
                   <div>
                     <div className="text-4xl font-bold text-[#c9a961] mb-2">$5M+</div>
-                    <p className="text-gray-400">Client Savings</p>
+                    <p className="text-gray-100">Client Savings</p>
                   </div>
                   <div>
                     <div className="text-4xl font-bold text-[#c9a961] mb-2">98%</div>
-                    <p className="text-gray-400">Client Satisfaction</p>
+                    <p className="text-gray-100">Client Satisfaction</p>
                   </div>
                 </div>
               </CardContent>
@@ -264,11 +264,11 @@ export default function About() {
                   <Users className="w-12 h-12 text-[#c9a961]" />
                 </div>
                 <h2 className="text-3xl font-bold text-center mb-6 font-serif text-[#c9a961]">Our Team</h2>
-                <p className="text-xl text-gray-300 text-center leading-relaxed mb-6">
+                <p className="text-xl text-white text-center leading-relaxed mb-6">
                   We're a team of AI engineers, business strategists, and automation specialists who've worked at companies like Google, Amazon, and Microsoft. 
                   But more importantly, we've run our own businesses—we understand the challenges you face because we've faced them too.
                 </p>
-                <p className="text-lg text-gray-400 text-center leading-relaxed">
+                <p className="text-lg text-gray-100 text-center leading-relaxed">
                   Every team member is certified in their area of expertise and stays current with the latest AI developments. 
                   We're not just implementers—we're strategic partners invested in your long-term success.
                 </p>
@@ -286,7 +286,7 @@ export default function About() {
               <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                 Ready to Work Together?
               </h2>
-              <p className="text-xl mb-8 text-gray-400">
+              <p className="text-xl mb-8 text-gray-100">
                 Let's discuss how our expertise can help transform your business operations.
               </p>
               <Link to="/contact">

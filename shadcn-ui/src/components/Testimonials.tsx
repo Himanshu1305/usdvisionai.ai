@@ -68,7 +68,7 @@ export default function Testimonials() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">
               Real Results From Real Clients
             </h2>
-            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+            <p className="text-xl text-gray-100 max-w-2xl mx-auto">
               Don't just take our word for it—see what our clients have achieved with AI automation
             </p>
           </div>
@@ -87,7 +87,7 @@ export default function Testimonials() {
                     />
                     <div>
                       <h3 className="font-semibold text-white">{testimonial.name}</h3>
-                      <p className="text-sm text-gray-400">{testimonial.role}</p>
+                      <p className="text-sm text-gray-100">{testimonial.role}</p>
                       <p className="text-sm text-[#c9a961]">{testimonial.company}</p>
                     </div>
                   </div>
@@ -100,7 +100,7 @@ export default function Testimonials() {
 
                   <Quote className="w-8 h-8 text-[#c9a961]/20 mb-4" />
 
-                  <p className="text-gray-300 mb-6 flex-grow leading-relaxed">
+                  <p className="text-white mb-6 flex-grow leading-relaxed">
                     {testimonial.text}
                   </p>
 

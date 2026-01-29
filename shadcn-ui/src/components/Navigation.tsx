@@ -37,7 +37,7 @@ export default function Navigation() {
                 className={`text-sm font-medium transition-all duration-300 relative ${
                   isActive(item.path)
                     ? 'text-[#c9a961]'
-                    : 'text-gray-300 hover:text-[#c9a961]'
+                    : 'text-white hover:text-[#c9a961]'
                 }`}
               >
                 {item.name}
@@ -70,7 +70,7 @@ export default function Navigation() {
                 className={`block text-sm font-medium transition-colors py-2 px-4 rounded-lg ${
                   isActive(item.path)
                     ? 'text-[#c9a961] bg-[#c9a961]/10'
-                    : 'text-gray-300 hover:text-[#c9a961] hover:bg-white/5'
+                    : 'text-white hover:text-[#c9a961] hover:bg-white/5'
                 }`}
                 onClick={() => setIsOpen(false)}
               >
