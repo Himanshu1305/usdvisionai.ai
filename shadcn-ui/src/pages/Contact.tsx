@@ -23,7 +23,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="Contact Us - USD VISION AI"
         description="Get in touch with USD VISION AI. Schedule a free consultation to discuss how AI automation can transform your business. We respond within 24 hours."
@@ -58,7 +58,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="John Smith"
-                      className="bg-black/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
                     />
                   </div>
                   
@@ -70,7 +70,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="john@company.com"
-                      className="bg-black/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
                     />
                   </div>
                   
@@ -80,7 +80,7 @@ export default function Contact() {
                       value={formData.company}
                       onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       placeholder="Your Company"
-                      className="bg-black/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
                     />
                   </div>
                   
@@ -88,7 +88,7 @@ export default function Contact() {
                     <label className="block text-sm font-medium mb-2 text-[#c9a961]">Message *</label>
                     <Textarea
                       required
-                      className="min-h-32 bg-black/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
+                      className="min-h-32 bg-transparent/50 border-[#c9a961]/20 text-gray-300 focus:border-[#c9a961]"
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us about your business and what you'd like to automate..."

@@ -23,7 +23,7 @@ export default function Navigation() {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-lg flex items-center justify-center shadow-lg shadow-[#c9a961]/30 group-hover:scale-110 group-hover:shadow-[#c9a961]/50 transition-all duration-300">
-              <Sparkles className="w-6 h-6 text-[#0A1628]" />
+              <Sparkles className="w-6 h-6 text-[#0f1d33]" />
             </div>
             <span className="text-xl font-bold text-white font-serif">USD VISION AI</span>
           </Link>

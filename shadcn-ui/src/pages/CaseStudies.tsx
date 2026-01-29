@@ -108,7 +108,7 @@ export default function CaseStudies() {
   ];
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="Case Studies - Real Client Results | USD VISION AI"
         description="See how businesses across industries are saving time and money with AI automation. Real case studies with measurable results: 60-80% cost reduction, 3-5x lead increases, and 20+ hours saved weekly."
@@ -209,7 +209,7 @@ export default function CaseStudies() {
                           </h4>
                           <div className="grid grid-cols-2 gap-4">
                             {study.results.map((result, idx) => (
-                              <div key={idx} className="bg-black/50 border border-[#c9a961]/20 rounded-lg p-4">
+                              <div key={idx} className="bg-transparent/50 border border-[#c9a961]/20 rounded-lg p-4">
                                 <div className="flex items-center gap-2 mb-2">
                                   <result.icon className="w-4 h-4 text-[#c9a961]" />
                                   <span className="text-xs text-gray-400">{result.label}</span>

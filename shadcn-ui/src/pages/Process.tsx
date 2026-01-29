@@ -90,7 +90,7 @@ export default function Process() {
   ];
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="Our Process - USD VISION AI"
         description="A proven, transparent process from consultation to deployment. Learn how we transform businesses with AI automation in 2-4 weeks with zero disruption."

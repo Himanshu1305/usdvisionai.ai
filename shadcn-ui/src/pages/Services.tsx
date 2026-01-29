@@ -177,7 +177,7 @@ export default function Services() {
   }));
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="AI Automation Services - USD VISION AI"
         description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, lead generation, customer support, content marketing, and workflow automation—we build systems that save time, reduce costs, and unlock growth."

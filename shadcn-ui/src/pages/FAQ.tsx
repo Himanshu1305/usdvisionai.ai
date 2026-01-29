@@ -129,7 +129,7 @@ export default function FAQ() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="Frequently Asked Questions - AI Automation | USD VISION AI"
         description="Get answers to common questions about AI automation, implementation, costs, ROI, security, and support. Learn how AI can transform your business operations and save 20+ hours per week."
@@ -173,7 +173,7 @@ export default function FAQ() {
                       <AccordionItem
                         key={index}
                         value={`item-${categoryIndex}-${index}`}
-                        className="border border-[#c9a961]/20 rounded-lg px-6 bg-black/30"
+                        className="border border-[#c9a961]/20 rounded-lg px-6 bg-transparent/30"
                       >
                         <AccordionTrigger className="text-left hover:text-[#c9a961] transition-colors py-4">
                           <span className="text-lg font-semibold text-white pr-4">

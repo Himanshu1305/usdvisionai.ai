@@ -88,7 +88,7 @@ export default function About() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="About USD VISION AI - Expert AI Automation Agency | 10+ Years Experience"
         description="Meet the team behind USD VISION AI. 10+ years of AI expertise, certified professionals, and proven results across 100+ businesses. Learn about our mission, values, and commitment to your success."
@@ -181,7 +181,7 @@ export default function About() {
                 </div>
                 <div className="grid md:grid-cols-3 gap-4">
                   {certifications.map((cert, index) => (
-                    <div key={index} className="flex items-center gap-2 bg-black/50 border border-[#c9a961]/20 rounded-lg p-3">
+                    <div key={index} className="flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/20 rounded-lg p-3">
                       <div className="w-2 h-2 bg-[#c9a961] rounded-full"></div>
                       <span className="text-sm text-gray-300">{cert}</span>
                     </div>

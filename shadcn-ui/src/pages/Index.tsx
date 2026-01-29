@@ -97,7 +97,7 @@ export default function Index() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-transparent">
       <SEO
         title="USD VISION AI - AI Automation Agency | Save 20+ Hours Per Week"
         description="Transform your business with AI automation. We help SMBs cut costs by 60%, save 20+ hours weekly, and scale faster. Expert AI consulting, chatbots, workflow automation, and custom solutions. Free consultation available."
@@ -426,7 +426,7 @@ export default function Index() {
               </Button>
             </Link>
             
-            <div className="inline-flex items-center gap-2 bg-black/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6 animate-pulse">
+            <div className="inline-flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6 animate-pulse">
               <AlertCircle className="w-4 h-4 text-[#c9a961]" />
               <span className="text-sm text-gray-400">
                 Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
