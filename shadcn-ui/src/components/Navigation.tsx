@@ -18,12 +18,12 @@ export default function Navigation() {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-lg border-b border-[#c9a961]/20">
+    <nav className="fixed top-0 w-full z-50 bg-[#0A1628]/95 backdrop-blur-lg border-b border-[#c9a961]/20">
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2 group">
             <div className="w-10 h-10 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-lg flex items-center justify-center shadow-lg shadow-[#c9a961]/20 group-hover:scale-110 transition-transform">
-              <Sparkles className="w-6 h-6 text-black" />
+              <Sparkles className="w-6 h-6 text-[#0A1628]" />
             </div>
             <span className="text-xl font-bold text-white font-serif">USD VISION AI</span>
           </Link>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,34 +6,30 @@
 
 @layer base {
   :root {
-    --background: 0 0% 5%;
-    --foreground: 38 70% 65%;
-
-    --card: 0 0% 8%;
-    --card-foreground: 38 70% 65%;
-
-    --popover: 0 0% 8%;
-    --popover-foreground: 38 70% 65%;
-
-    --primary: 38 70% 55%;
-    --primary-foreground: 0 0% 5%;
-
-    --secondary: 270 60% 60%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 0 0% 15%;
-    --muted-foreground: 38 30% 65%;
-
-    --accent: 38 70% 55%;
-    --accent-foreground: 0 0% 5%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 38 70% 55%;
-
+    --background: 210 100% 6%;
+    --foreground: 210 40% 98%;
+    --card: 215 28% 12%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 28% 12%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 42 78% 58%;
+    --primary-foreground: 210 100% 6%;
+    --secondary: 215 20% 20%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 20% 20%;
+    --muted-foreground: 215 16% 65%;
+    --accent: 215 20% 20%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 20% 20%;
+    --input: 215 20% 20%;
+    --ring: 42 78% 58%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
     --radius: 0.5rem;
   }
 }
@@ -43,11 +39,25 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#0A1628] text-foreground;
     font-family: 'Inter', sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  .btn-premium {
+    @apply bg-gradient-to-r from-[#c9a961] to-[#9d7e3a] text-[#0A1628] font-semibold hover:shadow-lg hover:shadow-[#c9a961]/30 transition-all duration-300;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-[#c9a961] via-[#e8d4a0] to-[#c9a961] bg-clip-text text-transparent;
+  }
+
+  .luxury-card {
+    @apply bg-gradient-to-br from-[#1a2332]/80 to-[#0f1923]/80 backdrop-blur-sm border border-[#c9a961]/20 shadow-xl;
   }
 }
 
@@ -57,93 +67,20 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #0f1923;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #c9a961 0%, #9d7e3a 100%);
+  background: linear-gradient(to bottom, #c9a961, #9d7e3a);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #d4b574 0%, #b89350 100%);
+  background: linear-gradient(to bottom, #e8d4a0, #c9a961);
 }
 
 /* Firefox scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #c9a961 #0a0a0a;
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #c9a961 0%, #d4b574 50%, #9d7e3a 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Gold shimmer effect */
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
-  }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.shimmer {
-  animation: shimmer 3s infinite;
-  background: linear-gradient(
-    to right,
-    #c9a961 0%,
-    #d4b574 50%,
-    #c9a961 100%
-  );
-  background-size: 1000px 100%;
-}
-
-/* Luxury card effect */
-.luxury-card {
-  background: linear-gradient(135deg, rgba(201, 169, 97, 0.05) 0%, rgba(157, 126, 58, 0.05) 100%);
-  border: 1px solid rgba(201, 169, 97, 0.2);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
-}
-
-.luxury-card:hover {
-  border-color: rgba(201, 169, 97, 0.5);
-  box-shadow: 0 8px 32px rgba(201, 169, 97, 0.15);
-  transform: translateY(-2px);
-}
-
-/* Premium button */
-.btn-premium {
-  background: linear-gradient(135deg, #c9a961 0%, #d4b574 100%);
-  color: #0a0a0a;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-premium::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-  transition: left 0.5s;
-}
-
-.btn-premium:hover::before {
-  left: 100%;
-}
-
-.btn-premium:hover {
-  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.4);
-  transform: translateY(-2px);
+  scrollbar-color: #c9a961 #0f1923;
 }
