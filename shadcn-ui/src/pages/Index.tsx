@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import StructuredData from '@/components/StructuredData';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import FadeInSection from '@/components/FadeInSection';
-import Testimonials from '@/components/Testimonials';
+// import Testimonials from '@/components/Testimonials';
 import ROICalculator from '@/components/ROICalculator';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -341,8 +341,8 @@ export default function Index() {
       {/* ROI Calculator */}
       <ROICalculator />
 
-      {/* Testimonials */}
-      <Testimonials />
+      {/* Testimonials - HIDDEN FOR NOW */}
+      {/* <Testimonials /> */}
 
       {/* Tools We Use */}
       <FadeInSection>
