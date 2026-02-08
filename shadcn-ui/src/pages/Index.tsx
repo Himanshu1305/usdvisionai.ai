@@ -146,8 +146,9 @@ export default function Index() {
                   </Button>
                 </Link>
                 <Link to="/services">
-                  <Button size="lg" variant="outline" className="text-lg px-8 py-6 rounded-full border-2 border-[#c9a961]/30 text-[#c9a961] hover:bg-[#c9a961]/10">
+                  <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
                     Explore Solutions
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </Link>
               </div>
