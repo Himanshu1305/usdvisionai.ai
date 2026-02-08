@@ -27,13 +27,8 @@ export default function Footer() {
             <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/process" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  Process
+                <Link to="/" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  Home
                 </Link>
               </li>
               <li>
@@ -42,8 +37,18 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  FAQ
+                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link to="/case-studies" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  Case Studies
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  Contact
                 </Link>
               </li>
             </ul>
@@ -53,10 +58,26 @@ export default function Footer() {
           <div>
             <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Services</h3>
             <ul className="space-y-2">
-              <li className="text-sm text-gray-100">AI Automation</li>
-              <li className="text-sm text-gray-100">Business Transformation</li>
-              <li className="text-sm text-gray-100">AI Training</li>
-              <li className="text-sm text-gray-100">Custom Solutions</li>
+              <li>
+                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  AI Automation
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  Business Transformation
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  AI Training & Enablement
+                </Link>
+              </li>
+              <li>
+                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                  Custom AI Solutions
+                </Link>
+              </li>
             </ul>
           </div>
 
