@@ -10,8 +10,20 @@ import ROICalculator from '@/components/ROICalculator';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown, AlertCircle } from 'lucide-react';
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
 
 export default function Index() {
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"]
+  });
+  
+  const shouldReduceMotion = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+
   const services = [
     {
       icon: Zap,
@@ -106,18 +118,25 @@ export default function Index() {
       <StructuredData type="Organization" data={organizationData} />
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-24 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#c9a961]/5 to-transparent"></div>
+      {/* Hero Section with Parallax */}
+      <section ref={heroRef} className="pt-32 pb-24 px-6 relative overflow-hidden">
+        <motion.div 
+          className="absolute inset-0 bg-gradient-to-b from-[#c9a961]/5 to-transparent"
+          style={shouldReduceMotion ? {} : { y, opacity }}
+        />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8">
             <FadeInSection>
-              <div className="inline-block">
+              <motion.div 
+                className="inline-block"
+                whileHover={{ scale: 1.05 }}
+                transition={{ duration: 0.2 }}
+              >
                 <span className="px-6 py-2 bg-[#c9a961]/10 border border-[#c9a961]/20 text-[#c9a961] rounded-full text-sm font-medium backdrop-blur-sm">
                   <Crown className="w-4 h-4 inline mr-2" />
                   Your Time Is The One Thing You Cannot Buy
                 </span>
-              </div>
+              </motion.div>
             </FadeInSection>
             
             <FadeInSection delay={200}>
@@ -140,27 +159,48 @@ export default function Index() {
             <FadeInSection delay={600}>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 <Link to="/contact">
-                  <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                    Book Free Consultation
-                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                      Book Free Consultation
+                      <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </motion.div>
                 </Link>
                 <Link to="/services">
-                  <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                    Explore Solutions
-                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </Button>
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                      Explore Solutions
+                      <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </motion.div>
                 </Link>
               </div>
             </FadeInSection>
 
             <FadeInSection delay={800}>
-              <div className="inline-flex items-center gap-2 bg-[#c9a961]/10 border border-[#c9a961]/30 px-6 py-3 rounded-full animate-pulse">
+              <motion.div 
+                className="inline-flex items-center gap-2 bg-[#c9a961]/10 border border-[#c9a961]/30 px-6 py-3 rounded-full"
+                animate={{ 
+                  scale: [1, 1.05, 1],
+                  opacity: [0.8, 1, 0.8]
+                }}
+                transition={{ 
+                  duration: 2,
+                  repeat: Infinity,
+                  ease: "easeInOut"
+                }}
+              >
                 <AlertCircle className="w-4 h-4 text-[#c9a961]" />
                 <span className="text-sm text-[#c9a961] font-semibold">
                   Only 3 consultation slots left this month • Free consultation worth $500
                 </span>
-              </div>
+              </motion.div>
             </FadeInSection>
           </div>
         </div>
@@ -183,7 +223,7 @@ export default function Index() {
         </section>
       </FadeInSection>
 
-      {/* Services Grid */}
+      {/* Services Grid with Enhanced Animations */}
       <section className="py-24 px-6">
         <div className="container mx-auto max-w-6xl">
           <FadeInSection>
@@ -198,15 +238,24 @@ export default function Index() {
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
               <FadeInSection key={index} delay={index * 100}>
-                <Card className="luxury-card hover:scale-105 transition-transform duration-300">
-                  <CardContent className="p-8">
-                    <div className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20">
-                      <service.icon className="w-7 h-7 text-black" />
-                    </div>
-                    <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
-                    <p className="text-gray-100 text-lg leading-relaxed">{service.description}</p>
-                  </CardContent>
-                </Card>
+                <motion.div
+                  whileHover={{ scale: 1.02, y: -5 }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
+                >
+                  <Card className="luxury-card h-full">
+                    <CardContent className="p-8">
+                      <motion.div 
+                        className="w-14 h-14 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center mb-6 shadow-lg shadow-[#c9a961]/20"
+                        whileHover={{ rotate: 360 }}
+                        transition={{ duration: 0.6, ease: "easeInOut" }}
+                      >
+                        <service.icon className="w-7 h-7 text-black" />
+                      </motion.div>
+                      <h3 className="text-2xl font-semibold mb-3 text-[#c9a961] font-serif">{service.title}</h3>
+                      <p className="text-gray-100 text-lg leading-relaxed">{service.description}</p>
+                    </CardContent>
+                  </Card>
+                </motion.div>
               </FadeInSection>
             ))}
           </div>
@@ -214,10 +263,15 @@ export default function Index() {
           <FadeInSection delay={400}>
             <div className="text-center mt-12">
               <Link to="/contact">
-                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                  Start Your Transformation
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                    Start Your Transformation
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </motion.div>
               </Link>
             </div>
           </FadeInSection>
@@ -261,9 +315,13 @@ export default function Index() {
                 <FadeInSection key={index} delay={index * 150}>
                   <div className="relative">
                     <div className="text-center">
-                      <div className="w-16 h-16 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#c9a961]/30 hover:scale-110 transition-transform duration-300">
+                      <motion.div 
+                        className="w-16 h-16 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-[#c9a961]/30"
+                        whileHover={{ scale: 1.1, rotate: 5 }}
+                        transition={{ duration: 0.3 }}
+                      >
                         <span className="text-2xl font-bold text-black">{item.step}</span>
-                      </div>
+                      </motion.div>
                       <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif">{item.title}</h3>
                       <p className="text-gray-100">{item.description}</p>
                     </div>
@@ -293,12 +351,16 @@ export default function Index() {
           <div className="grid md:grid-cols-2 gap-6">
             {benefits.map((benefit, index) => (
               <FadeInSection key={index} delay={index * 100}>
-                <div className="flex items-start gap-4 luxury-card p-6 rounded-xl hover:scale-105 transition-transform duration-300">
+                <motion.div 
+                  className="flex items-start gap-4 luxury-card p-6 rounded-xl"
+                  whileHover={{ scale: 1.02, x: 5 }}
+                  transition={{ duration: 0.2 }}
+                >
                   <div className="w-6 h-6 bg-[#c9a961]/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
                     <CheckCircle2 className="w-4 h-4 text-[#c9a961]" />
                   </div>
                   <p className="text-lg text-white">{benefit}</p>
-                </div>
+                </motion.div>
               </FadeInSection>
             ))}
           </div>
@@ -306,10 +368,15 @@ export default function Index() {
           <FadeInSection delay={600}>
             <div className="text-center mt-12">
               <Link to="/contact">
-                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                  Claim Your Free Consultation
-                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                    Claim Your Free Consultation
+                    <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  </Button>
+                </motion.div>
               </Link>
             </div>
           </FadeInSection>
@@ -356,11 +423,17 @@ export default function Index() {
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
               {tools.map((tool, index) => (
                 <FadeInSection key={index} delay={index * 50}>
-                  <a
+                  <motion.a
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex flex-col items-center justify-center gap-3 p-4 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl hover:border-[#c9a961]/40 hover:bg-[#c9a961]/10 hover:scale-110 transition-all duration-300 cursor-pointer"
+                    className="flex flex-col items-center justify-center gap-3 p-4 bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl cursor-pointer"
+                    whileHover={{ 
+                      scale: 1.1, 
+                      borderColor: 'rgba(201, 169, 97, 0.4)',
+                      backgroundColor: 'rgba(201, 169, 97, 0.1)'
+                    }}
+                    transition={{ duration: 0.2 }}
                   >
                     <img 
                       src={tool.logo} 
@@ -379,7 +452,7 @@ export default function Index() {
                       }}
                     />
                     <span className="text-xs text-white font-medium text-center">{tool.name}</span>
-                  </a>
+                  </motion.a>
                 </FadeInSection>
               ))}
             </div>
@@ -391,21 +464,26 @@ export default function Index() {
       <FadeInSection>
         <section className="py-24 px-6">
           <div className="container mx-auto max-w-4xl">
-            <Card className="luxury-card hover:scale-105 transition-transform duration-300">
-              <CardContent className="p-12 text-center">
-                <Clock className="w-16 h-16 text-[#c9a961] mx-auto mb-6" />
-                <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">
-                  Your Time Is Your Most Valuable Asset
-                </h2>
-                <p className="text-xl text-gray-100 mb-8">
-                  Stop wasting hours on stuff AI can knock out in seconds. 
-                  Let us get your business running smoother, faster, and smarter.
-                </p>
-                <div className="text-sm text-gray-500">
-                  No tech background needed—we walk you through everything and keep it simple.
-                </div>
-              </CardContent>
-            </Card>
+            <motion.div
+              whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
+            >
+              <Card className="luxury-card">
+                <CardContent className="p-12 text-center">
+                  <Clock className="w-16 h-16 text-[#c9a961] mx-auto mb-6" />
+                  <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">
+                    Your Time Is Your Most Valuable Asset
+                  </h2>
+                  <p className="text-xl text-gray-100 mb-8">
+                    Stop wasting hours on stuff AI can knock out in seconds. 
+                    Let us get your business running smoother, faster, and smarter.
+                  </p>
+                  <div className="text-sm text-gray-500">
+                    No tech background needed—we walk you through everything and keep it simple.
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
           </div>
         </section>
       </FadeInSection>
@@ -421,18 +499,34 @@ export default function Index() {
               We are in the business of making you more profitable. Let us talk.
             </p>
             <Link to="/contact">
-              <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                Start Your Transformation
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                  Start Your Transformation
+                  <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </motion.div>
             </Link>
             
-            <div className="inline-flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6 animate-pulse">
+            <motion.div 
+              className="inline-flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/30 px-6 py-3 rounded-full mt-6"
+              animate={{ 
+                scale: [1, 1.05, 1],
+                opacity: [0.8, 1, 0.8]
+              }}
+              transition={{ 
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+            >
               <AlertCircle className="w-4 h-4 text-[#c9a961]" />
               <span className="text-sm text-gray-100">
                 Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
               </span>
-            </div>
+            </motion.div>
           </div>
         </section>
       </FadeInSection>

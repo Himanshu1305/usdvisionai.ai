@@ -1,64 +1,51 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 
 interface AnimatedCounterProps {
   end: number;
-  duration?: number;
   suffix?: string;
-  prefix?: string;
+  duration?: number;
 }
 
-export default function AnimatedCounter({ end, duration = 2000, suffix = '', prefix = '' }: AnimatedCounterProps) {
-  const [count, setCount] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const counterRef = useRef<HTMLDivElement>(null);
+export default function AnimatedCounter({ end, suffix = '', duration = 2 }: AnimatedCounterProps) {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const shouldReduceMotion = useReducedMotion();
+  
+  const motionValue = useSpring(0, { 
+    duration: duration * 1000,
+    bounce: 0
+  });
+  
+  const rounded = useTransform(motionValue, (latest) => Math.round(latest));
+  const [displayValue, setDisplayValue] = useState(0);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !isVisible) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    if (counterRef.current) {
-      observer.observe(counterRef.current);
+    if (isInView && !shouldReduceMotion) {
+      motionValue.set(end);
+    } else if (isInView && shouldReduceMotion) {
+      setDisplayValue(end);
     }
-
-    return () => {
-      if (counterRef.current) {
-        observer.unobserve(counterRef.current);
-      }
-    };
-  }, [isVisible]);
+  }, [isInView, end, motionValue, shouldReduceMotion]);
 
   useEffect(() => {
-    if (!isVisible) return;
-
-    let startTime: number | null = null;
-    const startValue = 0;
-
-    const animate = (currentTime: number) => {
-      if (!startTime) startTime = currentTime;
-      const progress = Math.min((currentTime - startTime) / duration, 1);
-
-      const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-      const currentCount = Math.floor(easeOutQuart * (end - startValue) + startValue);
-
-      setCount(currentCount);
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    };
-
-    requestAnimationFrame(animate);
-  }, [isVisible, end, duration]);
+    if (!shouldReduceMotion) {
+      return rounded.on('change', (latest) => {
+        setDisplayValue(latest);
+      });
+    }
+  }, [rounded, shouldReduceMotion]);
 
   return (
-    <div ref={counterRef} className="text-4xl font-bold text-[#c9a961]">
-      {prefix}{count}{suffix}
-    </div>
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, scale: 0.5 }}
+      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+    >
+      <div className="text-5xl font-bold text-[#c9a961]">
+        {displayValue}{suffix}
+      </div>
+    </motion.div>
   );
 }

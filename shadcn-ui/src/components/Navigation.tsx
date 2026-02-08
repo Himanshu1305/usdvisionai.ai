@@ -1,88 +1,183 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Menu, X, Sparkles } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
-  const navItems = [
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  const navLinks = [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Case Studies', path: '/case-studies' },
-    { name: 'Process', path: '/process' },
-    { name: 'About', path: '/about' },
-    { name: 'FAQ', path: '/faq' },
+    { name: 'Contact', path: '/contact' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const navVariants = {
+    hidden: { y: -100, opacity: 0 },
+    visible: { 
+      y: 0, 
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        ease: [0.25, 0.1, 0.25, 1.0]
+      }
+    }
+  };
+
+  const mobileMenuVariants = {
+    closed: {
+      opacity: 0,
+      height: 0,
+      transition: {
+        duration: 0.3,
+        ease: "easeInOut"
+      }
+    },
+    open: {
+      opacity: 1,
+      height: "auto",
+      transition: {
+        duration: 0.3,
+        ease: "easeInOut"
+      }
+    }
+  };
+
+  const linkVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: (i: number) => ({
+      opacity: 1,
+      x: 0,
+      transition: {
+        delay: i * 0.1,
+        duration: 0.4,
+        ease: "easeOut"
+      }
+    })
+  };
+
+  const NavContent = () => (
+    <>
+      <Link to="/" className="flex items-center gap-2 group">
+        <motion.img
+          src="/images/photo1768499917.jpg"
+          alt="USD VISION AI"
+          className="h-10 w-10 rounded-lg"
+          whileHover={{ scale: 1.05, rotate: 5 }}
+          transition={{ duration: 0.2 }}
+        />
+        <span className="text-xl font-bold gradient-text group-hover:scale-105 transition-transform">
+          USD VISION AI
+        </span>
+      </Link>
+
+      <div className="hidden md:flex items-center gap-8">
+        {navLinks.map((link, index) => (
+          <motion.div
+            key={link.path}
+            initial="hidden"
+            animate="visible"
+            custom={index}
+            variants={shouldReduceMotion ? {} : linkVariants}
+          >
+            <Link
+              to={link.path}
+              className={`text-sm font-medium transition-colors hover:text-[#c9a961] ${
+                location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
+              }`}
+            >
+              {link.name}
+            </Link>
+          </motion.div>
+        ))}
+        <Link to="/contact">
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Button className="btn-premium">Get Started</Button>
+          </motion.div>
+        </Link>
+      </div>
+
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="md:hidden text-white hover:text-[#c9a961] transition-colors"
+      >
+        {isOpen ? <X size={24} /> : <Menu size={24} />}
+      </button>
+    </>
+  );
 
   return (
-    <nav className="fixed top-0 w-full z-50 glass-nav">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-lg flex items-center justify-center shadow-lg shadow-[#c9a961]/30 group-hover:scale-110 group-hover:shadow-[#c9a961]/50 transition-all duration-300">
-              <Sparkles className="w-6 h-6 text-[#0f1d33]" />
-            </div>
-            <span className="text-xl font-bold text-white font-serif">USD VISION AI</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`text-sm font-medium transition-all duration-300 relative ${
-                  isActive(item.path)
-                    ? 'text-[#c9a961]'
-                    : 'text-white hover:text-[#c9a961]'
-                }`}
-              >
-                {item.name}
-                {isActive(item.path) && (
-                  <span className="absolute -bottom-1 left-0 w-full h-0.5 bg-gradient-to-r from-[#c9a961] to-[#9d7e3a] rounded-full"></span>
-                )}
-              </Link>
-            ))}
-            <Link to="/contact">
-              <Button className="btn-premium glow-on-hover">Get Started</Button>
-            </Link>
+    <>
+      <motion.nav
+        initial={shouldReduceMotion ? false : "hidden"}
+        animate="visible"
+        variants={shouldReduceMotion ? {} : navVariants}
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled ? 'glass-nav shadow-lg' : 'bg-transparent'
+        }`}
+      >
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <NavContent />
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-white p-2 rounded-lg glass-button"
-            onClick={() => setIsOpen(!isOpen)}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
         </div>
+      </motion.nav>
 
-        {/* Mobile Navigation */}
+      <AnimatePresence>
         {isOpen && (
-          <div className="md:hidden mt-4 pb-4 space-y-4 frosted-glass rounded-2xl p-6 animate-in slide-in-from-top duration-300">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`block text-sm font-medium transition-colors py-2 px-4 rounded-lg ${
-                  isActive(item.path)
-                    ? 'text-[#c9a961] bg-[#c9a961]/10'
-                    : 'text-white hover:text-[#c9a961] hover:bg-white/5'
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.name}
+          <motion.div
+            initial="closed"
+            animate="open"
+            exit="closed"
+            variants={mobileMenuVariants}
+            className="fixed top-[72px] left-0 right-0 z-40 md:hidden glass-nav border-t border-[#c9a961]/20 overflow-hidden"
+          >
+            <div className="container mx-auto px-6 py-6 space-y-4">
+              {navLinks.map((link, index) => (
+                <motion.div
+                  key={link.path}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.1 }}
+                >
+                  <Link
+                    to={link.path}
+                    className={`block text-lg font-medium transition-colors hover:text-[#c9a961] ${
+                      location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
+                    }`}
+                  >
+                    {link.name}
+                  </Link>
+                </motion.div>
+              ))}
+              <Link to="/contact" className="block pt-4">
+                <Button className="btn-premium w-full">Get Started</Button>
               </Link>
-            ))}
-            <Link to="/contact" onClick={() => setIsOpen(false)}>
-              <Button className="btn-premium w-full glow-on-hover">Get Started</Button>
-            </Link>
-          </div>
+            </div>
+          </motion.div>
         )}
-      </div>
-    </nav>
+      </AnimatePresence>
+    </>
   );
 }
