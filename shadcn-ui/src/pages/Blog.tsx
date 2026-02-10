@@ -9,12 +9,15 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Search, Clock, ArrowRight, TrendingUp } from 'lucide-react';
+import { Search, Clock, ArrowRight, TrendingUp, Mail, CheckCircle } from 'lucide-react';
 import { blogArticles, blogCategories } from '@/data/blogArticles';
+import { toast } from 'sonner';
 
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [email, setEmail] = useState('');
+  const [isSubscribed, setIsSubscribed] = useState(false);
 
   const filteredArticles = blogArticles.filter((article) => {
     const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory;
@@ -47,6 +50,25 @@ export default function Blog() {
       datePublished: article.publishedAt,
       image: article.featuredImage,
     })),
+  };
+
+  const handleNewsletterSignup = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!email || !email.includes('@')) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
+    // Simulate newsletter signup (in production, this would call an API)
+    setIsSubscribed(true);
+    toast.success('Successfully subscribed! Check your email for confirmation.');
+    setEmail('');
+
+    // Reset after 5 seconds
+    setTimeout(() => {
+      setIsSubscribed(false);
+    }, 5000);
   };
 
   return (
@@ -215,20 +237,39 @@ export default function Blog() {
           <div className="container mx-auto max-w-4xl">
             <Card className="luxury-card border-[#c9a961]/30">
               <CardContent className="p-12 text-center">
+                <div className="flex justify-center mb-6">
+                  <div className="w-16 h-16 rounded-full bg-[#c9a961]/20 flex items-center justify-center">
+                    <Mail className="w-8 h-8 text-[#c9a961]" />
+                  </div>
+                </div>
                 <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
                   Stay Ahead of the Curve
                 </h2>
                 <p className="text-xl mb-8 text-gray-100">
                   Get weekly insights on AI automation, case studies, and practical tips delivered to your inbox.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                  <Input
-                    type="email"
-                    placeholder="Enter your email"
-                    className="bg-black/50 border-[#c9a961]/30 text-white placeholder:text-gray-400"
-                  />
-                  <Button className="btn-premium whitespace-nowrap">Subscribe Now</Button>
-                </div>
+                
+                {!isSubscribed ? (
+                  <form onSubmit={handleNewsletterSignup} className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <Input
+                      type="email"
+                      placeholder="Enter your email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      className="bg-black/50 border-[#c9a961]/30 text-white placeholder:text-gray-400"
+                    />
+                    <Button type="submit" className="btn-premium whitespace-nowrap">
+                      Subscribe Now
+                    </Button>
+                  </form>
+                ) : (
+                  <div className="flex items-center justify-center gap-3 text-[#c9a961] text-lg">
+                    <CheckCircle className="w-6 h-6" />
+                    <span className="font-semibold">Successfully subscribed!</span>
+                  </div>
+                )}
+                
                 <p className="text-sm text-gray-400 mt-4">
                   No spam. Unsubscribe anytime. We respect your privacy.
                 </p>
