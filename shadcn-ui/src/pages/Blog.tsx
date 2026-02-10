@@ -1,200 +1,242 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
+import FadeInSection from '@/components/FadeInSection';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Calendar, Clock, ArrowRight } from 'lucide-react';
+import { Search, Clock, ArrowRight, TrendingUp } from 'lucide-react';
+import { blogArticles, blogCategories } from '@/data/blogArticles';
 
 export default function Blog() {
-  const articles = [
-    {
-      title: 'Getting Started with AI: A Practical Guide for Businesses',
-      excerpt: 'Learn how to identify AI opportunities, build a strategy, and implement your first AI project successfully.',
-      category: 'AI Strategy',
-      date: '2024-01-15',
-      readTime: '8 min read',
-      author: 'Sarah Johnson',
-    },
-    {
-      title: 'The ROI of AI Automation: Real Numbers from Real Companies',
-      excerpt: 'Detailed analysis of cost savings, efficiency gains, and revenue impact from AI automation implementations.',
-      category: 'Case Studies',
-      date: '2024-01-10',
-      readTime: '12 min read',
-      author: 'Michael Chen',
-    },
-    {
-      title: 'Predictive Maintenance: How AI Prevents Equipment Failures',
-      excerpt: 'Explore how machine learning models predict equipment failures weeks in advance, saving millions in downtime.',
-      category: 'Manufacturing',
-      date: '2024-01-05',
-      readTime: '10 min read',
-      author: 'Robert Williams',
-    },
-    {
-      title: 'Building Ethical AI: Governance and Best Practices',
-      excerpt: 'Essential guidelines for implementing AI responsibly with proper governance, security, and ethical considerations.',
-      category: 'AI Governance',
-      date: '2023-12-28',
-      readTime: '15 min read',
-      author: 'Emily Davis',
-    },
-    {
-      title: 'LLM Integration: From Concept to Production',
-      excerpt: 'Step-by-step guide to integrating large language models into your applications with real-world examples.',
-      category: 'Technical',
-      date: '2023-12-20',
-      readTime: '18 min read',
-      author: 'David Brown',
-    },
-    {
-      title: 'AI in Healthcare: Transforming Patient Care',
-      excerpt: 'How AI is revolutionizing diagnostics, treatment planning, and operational efficiency in healthcare.',
-      category: 'Healthcare',
-      date: '2023-12-15',
-      readTime: '11 min read',
-      author: 'Dr. Lisa Martinez',
-    },
-  ];
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
-  const glossary = [
-    { term: 'Machine Learning', definition: 'A subset of AI that enables systems to learn and improve from experience without being explicitly programmed.' },
-    { term: 'Large Language Model (LLM)', definition: 'AI models trained on vast amounts of text data to understand and generate human-like text.' },
-    { term: 'Predictive Analytics', definition: 'Using historical data and ML algorithms to forecast future outcomes and trends.' },
-    { term: 'Computer Vision', definition: 'AI technology that enables computers to derive meaningful information from visual inputs.' },
-    { term: 'Natural Language Processing (NLP)', definition: 'AI capability to understand, interpret, and generate human language.' },
-    { term: 'Neural Network', definition: 'Computing systems inspired by biological neural networks that learn to perform tasks by considering examples.' },
-  ];
+  const filteredArticles = blogArticles.filter((article) => {
+    const matchesCategory = selectedCategory === 'All' || article.category === selectedCategory;
+    const matchesSearch =
+      searchQuery === '' ||
+      article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      article.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      article.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    return matchesCategory && matchesSearch;
+  });
+
+  const featuredArticle = blogArticles[0];
+
+  const blogStructuredData = {
+    '@type': 'Blog',
+    name: 'USD VISION AI Blog',
+    description: 'Insights, case studies, and practical guides on AI automation, business transformation, and intelligent systems.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'USD VISION AI',
+    },
+    blogPost: blogArticles.map((article) => ({
+      '@type': 'BlogPosting',
+      headline: article.title,
+      description: article.excerpt,
+      author: {
+        '@type': 'Person',
+        name: article.author.name,
+      },
+      datePublished: article.publishedAt,
+      image: article.featuredImage,
+    })),
+  };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Automation Blog - Insights & Case Studies | USD VISION AI"
+        description="Expert insights on AI automation, real case studies, and practical guides to transform your business with intelligent systems. Learn from industry leaders."
+        keywords="AI automation blog, AI case studies, business automation insights, AI implementation guides, customer service automation, AI strategy"
+      />
+      <StructuredData type="Blog" data={blogStructuredData} />
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-blue-50 via-purple-50 to-white">
-        <div className="container mx-auto text-center">
-          <h1 className="text-5xl font-bold mb-6">
-            AI Insights &{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Resources
-            </span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Stay updated with the latest AI trends, best practices, and industry insights
-          </p>
+      <section className="pt-32 pb-12 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <FadeInSection>
+            <div className="text-center mb-12">
+              <Badge className="mb-4 bg-[#c9a961]/20 text-[#c9a961] border-[#c9a961]/30">
+                <TrendingUp className="w-3 h-3 mr-1" />
+                Latest Insights
+              </Badge>
+              <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
+                AI Automation <span className="gradient-text">Insights</span>
+              </h1>
+              <p className="text-xl text-gray-100 max-w-3xl mx-auto">
+                Real stories, practical guides, and expert insights on transforming businesses with AI automation.
+              </p>
+            </div>
+          </FadeInSection>
+
+          {/* Search and Filter */}
+          <FadeInSection delay={100}>
+            <div className="flex flex-col md:flex-row gap-4 mb-12">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+                <Input
+                  type="text"
+                  placeholder="Search articles..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10 bg-black/50 border-[#c9a961]/30 text-white placeholder:text-gray-400"
+                />
+              </div>
+              <div className="flex gap-2 flex-wrap">
+                {blogCategories.map((category) => (
+                  <Button
+                    key={category}
+                    variant={selectedCategory === category ? 'default' : 'outline'}
+                    size="sm"
+                    onClick={() => setSelectedCategory(category)}
+                    className={
+                      selectedCategory === category
+                        ? 'btn-premium'
+                        : 'border-[#c9a961]/30 text-gray-100 hover:bg-[#c9a961]/10'
+                    }
+                  >
+                    {category}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
       {/* Featured Article */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-5xl">
-          <div className="mb-4">
-            <Badge className="bg-blue-600">Featured Article</Badge>
-          </div>
-          <Card className="overflow-hidden hover:shadow-xl transition-shadow">
-            <div className="grid md:grid-cols-2">
-              <div className="bg-gradient-to-br from-blue-100 to-purple-100 p-12 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-4">🤖</div>
-                  <div className="text-2xl font-bold text-gray-800">AI Strategy Guide</div>
+      <section className="pb-12 px-6">
+        <div className="container mx-auto max-w-6xl">
+          <FadeInSection>
+            <Link to={`/blog/${featuredArticle.slug}`}>
+              <Card className="luxury-card hover:scale-[1.02] transition-transform duration-300 overflow-hidden">
+                <div className="grid md:grid-cols-2 gap-0">
+                  <div
+                    className="h-64 md:h-full bg-cover bg-center"
+                    style={{ backgroundImage: `url(${featuredArticle.featuredImage})` }}
+                  />
+                  <CardContent className="p-8 flex flex-col justify-center">
+                    <Badge className="mb-4 w-fit bg-[#c9a961]/20 text-[#c9a961] border-[#c9a961]/30">
+                      Featured Article
+                    </Badge>
+                    <h2 className="text-3xl font-bold mb-4 text-[#c9a961] font-serif">
+                      {featuredArticle.title}
+                    </h2>
+                    <p className="text-gray-100 mb-6 leading-relaxed">{featuredArticle.excerpt}</p>
+                    <div className="flex items-center gap-4 text-sm text-gray-400 mb-6">
+                      <div className="flex items-center gap-2">
+                        <img
+                          src={featuredArticle.author.avatar}
+                          alt={featuredArticle.author.name}
+                          className="w-8 h-8 rounded-full"
+                        />
+                        <span>{featuredArticle.author.name}</span>
+                      </div>
+                      <span>•</span>
+                      <div className="flex items-center gap-1">
+                        <Clock className="w-4 h-4" />
+                        <span>{featuredArticle.readingTime} min read</span>
+                      </div>
+                    </div>
+                    <Button className="btn-premium w-fit">
+                      Read Full Article
+                      <ArrowRight className="ml-2 w-4 h-4" />
+                    </Button>
+                  </CardContent>
                 </div>
-              </div>
-              <div className="p-8">
-                <Badge className="mb-3">{articles[0].category}</Badge>
-                <h2 className="text-2xl font-bold mb-3">{articles[0].title}</h2>
-                <p className="text-gray-600 mb-4">{articles[0].excerpt}</p>
-                <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
-                  <div className="flex items-center gap-1">
-                    <Calendar className="w-4 h-4" />
-                    {articles[0].date}
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Clock className="w-4 h-4" />
-                    {articles[0].readTime}
-                  </div>
-                </div>
-                <button className="text-blue-600 font-semibold flex items-center gap-2 hover:gap-3 transition-all">
-                  Read Article <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </Card>
+              </Card>
+            </Link>
+          </FadeInSection>
         </div>
       </section>
 
       {/* Articles Grid */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="container mx-auto">
-          <h2 className="text-3xl font-bold mb-12">Latest Articles</h2>
+      <section className="pb-24 px-6">
+        <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {articles.slice(1).map((article, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <Badge className="mb-2 w-fit">{article.category}</Badge>
-                  <CardTitle className="text-xl">{article.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600 mb-4">{article.excerpt}</p>
-                  <div className="flex items-center gap-4 text-sm text-gray-500 mb-4">
-                    <div className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4" />
-                      {article.date}
-                    </div>
-                    <div className="flex items-center gap-1">
-                      <Clock className="w-4 h-4" />
-                      {article.readTime}
-                    </div>
-                  </div>
-                  <button className="text-blue-600 font-semibold flex items-center gap-2 hover:gap-3 transition-all">
-                    Read More <ArrowRight className="w-4 h-4" />
-                  </button>
-                </CardContent>
-              </Card>
+            {filteredArticles.slice(1).map((article, index) => (
+              <FadeInSection key={article.id} delay={index * 50}>
+                <Link to={`/blog/${article.slug}`}>
+                  <Card className="luxury-card hover:scale-105 transition-transform duration-300 h-full flex flex-col">
+                    <div
+                      className="h-48 bg-cover bg-center rounded-t-xl"
+                      style={{ backgroundImage: `url(${article.featuredImage})` }}
+                    />
+                    <CardContent className="p-6 flex-1 flex flex-col">
+                      <Badge className="mb-3 w-fit bg-[#c9a961]/20 text-[#c9a961] border-[#c9a961]/30 text-xs">
+                        {article.category}
+                      </Badge>
+                      <h3 className="text-xl font-semibold mb-3 text-[#c9a961] font-serif line-clamp-2">
+                        {article.title}
+                      </h3>
+                      <p className="text-gray-100 mb-4 leading-relaxed text-sm line-clamp-3 flex-1">
+                        {article.excerpt}
+                      </p>
+                      <div className="flex items-center justify-between text-xs text-gray-400 pt-4 border-t border-[#c9a961]/20">
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={article.author.avatar}
+                            alt={article.author.name}
+                            className="w-6 h-6 rounded-full"
+                          />
+                          <span>{article.author.name}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Clock className="w-3 h-3" />
+                          <span>{article.readingTime} min</span>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              </FadeInSection>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* AI Glossary */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold mb-4 text-center">AI Glossary</h2>
-          <p className="text-center text-gray-600 mb-12">
-            Essential AI terms and definitions to help you navigate the technology
-          </p>
-          <div className="grid md:grid-cols-2 gap-6">
-            {glossary.map((item, index) => (
-              <Card key={index}>
-                <CardHeader>
-                  <CardTitle className="text-lg">{item.term}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600">{item.definition}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          {filteredArticles.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-gray-400 text-lg">No articles found matching your search.</p>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Newsletter CTA */}
-      <section className="py-20 px-6 bg-gradient-to-r from-blue-600 to-purple-600">
-        <div className="container mx-auto text-center text-white max-w-2xl">
-          <h2 className="text-3xl font-bold mb-4">Stay Updated</h2>
-          <p className="text-blue-100 mb-8">
-            Subscribe to our newsletter for the latest AI insights, case studies, and industry trends.
-          </p>
-          <div className="flex gap-2 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="flex-1 px-4 py-3 rounded-lg text-gray-900"
-            />
-            <button className="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100">
-              Subscribe
-            </button>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+          <div className="container mx-auto max-w-4xl">
+            <Card className="luxury-card border-[#c9a961]/30">
+              <CardContent className="p-12 text-center">
+                <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
+                  Stay Ahead of the Curve
+                </h2>
+                <p className="text-xl mb-8 text-gray-100">
+                  Get weekly insights on AI automation, case studies, and practical tips delivered to your inbox.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                  <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    className="bg-black/50 border-[#c9a961]/30 text-white placeholder:text-gray-400"
+                  />
+                  <Button className="btn-premium whitespace-nowrap">Subscribe Now</Button>
+                </div>
+                <p className="text-sm text-gray-400 mt-4">
+                  No spam. Unsubscribe anytime. We respect your privacy.
+                </p>
+              </CardContent>
+            </Card>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       <Footer />
     </div>

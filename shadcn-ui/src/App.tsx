@@ -17,6 +17,7 @@ import Process from './pages/Process';
 import Contact from './pages/Contact';
 import FAQ from './pages/FAQ';
 import Blog from './pages/Blog';
+import BlogArticle from './pages/BlogArticle';
 import Careers from './pages/Careers';
 import Demo from './pages/Demo';
 import Security from './pages/Security';
@@ -49,6 +50,7 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
           <Route path="/careers" element={<Careers />} />
           <Route path="/demo" element={<Demo />} />
           <Route path="/security" element={<Security />} />
