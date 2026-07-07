@@ -33,9 +33,9 @@ export const blogArticles: BlogArticle[] = [
     readingTime: 8,
     featuredImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop',
     author: {
-      name: 'Sarah Mitchell',
-      bio: 'AI Automation Consultant with 10+ years helping small businesses scale through intelligent systems.',
-      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'Why Small Businesses Fail Without AI Automation in 2025',
@@ -170,9 +170,9 @@ Ready to stop drowning in busywork? Let's talk about what automation could look 
     readingTime: 10,
     featuredImage: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=1200&h=600&fit=crop',
     author: {
-      name: 'Marcus Chen',
-      bio: 'Customer Experience Director specializing in AI-powered support systems for mid-market companies.',
-      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'AI Chatbot Case Study: 68% Cost Reduction in Customer Service',
@@ -367,9 +367,9 @@ Want to see how an AI chatbot could work for your business? Let's talk specifics
     readingTime: 9,
     featuredImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=600&fit=crop',
     author: {
-      name: 'David Park',
-      bio: 'AI Implementation Strategist who has helped 200+ companies avoid costly automation mistakes.',
-      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: '5 Costly AI Automation Mistakes and How to Fix Them in 2025',
@@ -568,9 +568,9 @@ Because the goal isn't just to automate. It's to automate in a way that actually
     readingTime: 12,
     featuredImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop',
     author: {
-      name: 'Jessica Torres',
-      bio: 'Technical Writer and AI Implementation Specialist helping businesses deploy chatbot solutions.',
-      avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'How to Build an AI Chatbot: Complete Step-by-Step Guide 2025',
@@ -899,9 +899,9 @@ Need help getting started? We've helped dozens of companies build chatbots that 
     readingTime: 11,
     featuredImage: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&h=600&fit=crop',
     author: {
-      name: 'Robert Kim',
-      bio: 'Operations Consultant specializing in AI-driven manufacturing optimization and supply chain automation.',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'Manufacturing AI Case Study: 40% Cost Reduction Success Story',
@@ -1170,9 +1170,9 @@ Want to find out where your inefficiencies are hiding? Let's do an assessment. S
     readingTime: 10,
     featuredImage: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&h=600&fit=crop',
     author: {
-      name: 'Dr. Elena Rodriguez',
-      bio: 'Technology Strategist with a PhD in Computer Science, helping businesses navigate automation decisions.',
-      avatar: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'AI Automation vs Traditional Automation: Complete Comparison Guide',
@@ -1460,9 +1460,9 @@ Want help figuring out which type of automation makes sense for your specific si
     readingTime: 11,
     featuredImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=600&fit=crop',
     author: {
-      name: 'Amanda Foster',
-      bio: 'Retail Technology Consultant specializing in AI-driven customer experience and personalization strategies.',
-      avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'Retail AI Personalization Case Study: 35% Sales Increase',
@@ -1790,9 +1790,9 @@ Want to see what personalization could do for your retail business? Let's analyz
     readingTime: 13,
     featuredImage: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&h=600&fit=crop',
     author: {
-      name: 'Michael Chen',
-      bio: 'Sales Automation Expert helping B2B companies scale their lead generation without sacrificing quality.',
-      avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'How to Automate Lead Generation: Complete Guide 2025',
@@ -2153,9 +2153,9 @@ Want help building a lead generation system that scales without sacrificing qual
     readingTime: 10,
     featuredImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=600&fit=crop',
     author: {
-      name: 'Dr. Jennifer Walsh',
-      bio: 'Healthcare Operations Consultant helping medical practices optimize patient scheduling and reduce no-shows.',
-      avatar: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'Healthcare AI Scheduling Case Study: Eliminated No-Shows',
@@ -2519,9 +2519,9 @@ Want to see what AI scheduling could do for your practice? Let's analyze your no
     readingTime: 12,
     featuredImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop',
     author: {
-      name: 'Rachel Thompson',
-      bio: 'Content Strategist helping businesses leverage AI for content creation while maintaining authentic brand voice.',
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&h=150&fit=crop',
+      name: 'USD Vision AI Team',
+      bio: 'The USD Vision AI Team brings deep expertise across AI automation, machine learning, and business transformation.',
+      avatar: '',
     },
     seo: {
       metaTitle: 'How to Use AI for Content Creation: Complete Guide 2025',

@@ -33,7 +33,7 @@ export default function AISoftwareDevelopment() {
     {
       icon: Shield,
       title: 'Security & Compliance',
-      description: 'Enterprise-grade security with SOC 2, GDPR, and industry-specific compliance requirements.',
+      description: 'Enterprise-grade security practices aligned with SOC 2, GDPR, and industry-specific security frameworks.',
     },
     {
       icon: Layers,
@@ -80,7 +80,7 @@ export default function AISoftwareDevelopment() {
     },
     {
       question: 'How do you ensure data security and privacy?',
-      answer: 'We implement industry-standard security practices including encryption at rest and in transit, role-based access control, regular security audits, and compliance with GDPR, SOC 2, and other relevant regulations.',
+      answer: 'We implement industry-standard security practices including encryption at rest and in transit, role-based access control, and regular security audits. Our practices are aligned with GDPR, SOC 2, and other relevant security frameworks.',
     },
   ];
 

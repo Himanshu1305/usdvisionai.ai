@@ -62,7 +62,7 @@ export default function FAQ() {
         },
         {
           question: 'What happens to my data? Is it secure?',
-          answer: "Your data security is our top priority. Here's how we protect it: All data transmission is encrypted (SSL/TLS). We follow SOC 2 and GDPR compliance standards. AI models we use (like ChatGPT Enterprise or Claude) don't train on your data—your information stays private. We implement role-based access controls so only authorized people can access sensitive information. Regular security audits and updates keep systems protected. We can sign NDAs and data processing agreements. For highly sensitive data (like healthcare or financial), we can deploy on-premises or in your private cloud. We're happy to walk through our security measures in detail during your consultation.",
+          answer: "Your data security is our top priority. Here's how we protect it: All data transmission is encrypted (SSL/TLS). Our practices are aligned with SOC 2 and ISO 27001 security frameworks. AI models we use (like ChatGPT Enterprise or Claude) don't train on your data—your information stays private. We implement role-based access controls so only authorized people can access sensitive information. Regular security audits and updates keep systems protected. We can sign NDAs and data processing agreements. For highly sensitive data (like healthcare or financial), we can deploy on-premises or in your private cloud. We're happy to walk through our security measures in detail during your consultation.",
         },
         {
           question: 'Can I start small and scale up later?',

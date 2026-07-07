@@ -9,7 +9,7 @@ export default function Security() {
     {
       icon: Shield,
       title: 'Data Security',
-      description: 'Enterprise-grade encryption, secure data handling, and compliance with industry standards including SOC 2, GDPR, and HIPAA.',
+      description: 'Enterprise-grade encryption, secure data handling, and practices aligned with SOC 2, GDPR, and HIPAA security frameworks.',
     },
     {
       icon: Lock,
@@ -38,13 +38,13 @@ export default function Security() {
     },
   ];
 
-  const certifications = [
-    'SOC 2 Type II',
-    'ISO 27001',
-    'GDPR Compliant',
-    'HIPAA Compliant',
-    'CCPA Compliant',
-    'PCI DSS',
+  const securityPractices = [
+    'AES-256 encryption at rest, TLS 1.3 in transit',
+    'Role-based access control (RBAC) with MFA',
+    'Automated daily backups with 30-day retention',
+    'Network segmentation and dedicated customer environments',
+    '24/7 security monitoring and intrusion detection',
+    'Tamper-proof audit logging of all data operations',
   ];
 
   const policies = [
@@ -113,20 +113,20 @@ export default function Security() {
         </div>
       </section>
 
-      {/* Certifications */}
+      {/* Security Practices */}
       <section className="py-20 px-6 bg-gray-50">
         <div className="container mx-auto">
-          <h2 className="text-3xl font-bold mb-8 text-center">Certifications & Compliance</h2>
+          <h2 className="text-3xl font-bold mb-8 text-center">Our Security Practices</h2>
           <p className="text-center text-gray-600 mb-12 max-w-3xl mx-auto">
-            We maintain rigorous security standards and comply with international regulations
+            Our practices are aligned with SOC 2, ISO 27001, GDPR, and HIPAA security frameworks
           </p>
           <div className="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
-            {certifications.map((cert) => (
+            {securityPractices.map((practice) => (
               <div
-                key={cert}
+                key={practice}
                 className="px-8 py-4 bg-white rounded-lg shadow-sm hover:shadow-md transition-shadow border-2 border-blue-100"
               >
-                <span className="font-semibold text-gray-700">{cert}</span>
+                <span className="font-semibold text-gray-700">{practice}</span>
               </div>
             ))}
           </div>

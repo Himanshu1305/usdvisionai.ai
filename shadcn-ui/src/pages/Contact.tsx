@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { toast } from 'sonner';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
@@ -15,11 +16,29 @@ export default function Contact() {
     company: '',
     message: '',
   });
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    alert('Thank you for your message! We\'ll get back to you within 24 hours.');
-    setFormData({ name: '', email: '', company: '', message: '' });
+    setLoading(true);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, _honeypot: '' }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        toast.error(data.error ?? 'Something went wrong. Please try again.');
+      } else {
+        toast.success("Message sent! We'll get back to you within 24 hours.");
+        setFormData({ name: '', email: '', company: '', message: '' });
+      }
+    } catch {
+      toast.error('Network error. Please check your connection and try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -95,8 +114,8 @@ export default function Contact() {
                     />
                   </div>
                   
-                  <Button type="submit" className="w-full btn-premium py-6 rounded-full">
-                    Send Message
+                  <Button type="submit" disabled={loading} className="w-full btn-premium py-6 rounded-full">
+                    {loading ? 'Sending…' : 'Send Message'}
                   </Button>
                 </form>
               </CardContent>
