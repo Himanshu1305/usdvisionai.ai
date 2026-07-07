@@ -66,15 +66,17 @@ export default function Careers() {
               <CardContent className="p-10">
                 <h2 className="text-2xl font-bold mb-4 font-serif text-[#c9a961]">Who we are</h2>
                 <p className="text-gray-100 text-lg leading-relaxed mb-4">
-                  USD Vision AI is an AI automation agency based in Hyderabad, serving clients globally.
-                  We help small and medium businesses cut manual work by deploying intelligent systems built
-                  on Claude, GPT-4o, Make, n8n, and whatever else actually gets the job done.
+                  USD Vision AI is an AI automation company based in Hyderabad, designing and deploying
+                  intelligent systems for businesses globally. We build on frontier models — Claude,
+                  GPT-4o, and Gemini — and modern automation platforms including n8n, Make, and Airtable
+                  to eliminate manual work at its root. Our production systems handle document processing,
+                  conversational interfaces, workflow orchestration, and data pipelines — built to last, not to demo.
                 </p>
                 <p className="text-gray-100 text-lg leading-relaxed">
-                  We move fast, keep the team tight, and care deeply about whether our automations
-                  actually save our clients time. There's no bureaucracy, no six-month roadmaps before
-                  shipping, and no "that's not your job." If you want to own things and see them in
-                  production quickly, this is the right place.
+                  The team is deliberately small and senior. Decisions move fast, ownership is real, and
+                  every engagement ships to production. There are no approval layers or six-month roadmaps —
+                  if you identify a better approach, you implement it. We measure outcomes: hours recovered,
+                  error rates reduced, revenue influenced. If that is how you want to work, we want to hear from you.
                 </p>
               </CardContent>
             </Card>
