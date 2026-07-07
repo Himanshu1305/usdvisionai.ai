@@ -27,7 +27,7 @@ export default function Careers() {
     {
       title: 'Data Scientist',
       department: 'Data Science',
-      location: 'San Francisco, CA',
+      location: 'Hyderabad, India',
       type: 'Full-time',
       description: 'Develop predictive models and analytics solutions for enterprise clients.',
     },
@@ -41,7 +41,7 @@ export default function Careers() {
     {
       title: 'AI Product Manager',
       department: 'Product',
-      location: 'New York, NY',
+      location: 'Hyderabad, India',
       type: 'Full-time',
       description: 'Define product strategy and roadmap for AI-powered solutions.',
     },
@@ -55,9 +55,9 @@ export default function Careers() {
     {
       title: 'AI Research Scientist',
       department: 'Research',
-      location: 'Boston, MA',
+      location: 'Hyderabad, India',
       type: 'Full-time',
-      description: 'Conduct cutting-edge research in machine learning and publish findings.',
+      description: 'Conduct cutting-edge research in machine learning and push boundaries of applied AI.',
     },
   ];
 
