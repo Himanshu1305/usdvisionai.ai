@@ -11,9 +11,9 @@ interface SEOProps {
 
 export default function SEO({ title, description, keywords, ogImage, canonical }: SEOProps) {
   const location = useLocation();
-  const baseUrl = 'https://www.usdvisionai.com';
+  const baseUrl = 'https://usdvisionai.ai';
   const fullUrl = canonical || `${baseUrl}${location.pathname}`;
-  const defaultImage = `${baseUrl}/images/AIautomation.jpg`;
+  const defaultImage = `${baseUrl}/images/AIAutomation.jpg`;
 
   useEffect(() => {
     // Update title

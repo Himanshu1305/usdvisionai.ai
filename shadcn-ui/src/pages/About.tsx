@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Users, Target, Heart, Lightbulb, Shield } from 'lucide-react';
+import { ArrowRight, Users, Target, Heart, Lightbulb, Shield } from 'lucide-react';
 
 export default function About() {
   const values = [
@@ -51,25 +51,21 @@ export default function About() {
     },
   ];
 
-  const certifications = [
-    'AWS Certified Solutions Architect',
-    'Google Cloud Professional',
-    'Microsoft Azure AI Engineer',
-    'Certified Scrum Master',
-    'ISO 27001 Information Security',
-    'SOC 2 Type II Compliance',
-  ];
 
   // Organization structured data with expertise signals
   const organizationData = {
-    name: 'USD VISION AI',
-    description: 'Expert AI automation agency with 10+ years of experience helping businesses implement intelligent automation solutions. Certified in AWS, Google Cloud, and Azure with proven expertise across multiple industries.',
-    url: 'https://usdvisionai.com',
-    foundingDate: '2020',
+    name: 'USD Vision AI',
+    description: 'AI automation agency based in Hyderabad, India, helping businesses implement intelligent automation solutions across AI consulting, chatbots, lead generation, and custom AI development.',
+    url: 'https://usdvisionai.ai',
     founder: {
-      '@type': 'Person',
-      name: 'USD VISION AI Team',
-      jobTitle: 'AI Automation Specialists',
+      '@type': 'Organization',
+      name: 'USD Vision AI Team',
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      addressCountry: 'IN',
     },
     knowsAbout: [
       'Artificial Intelligence',
@@ -81,10 +77,7 @@ export default function About() {
       'Lead Generation',
       'Content Marketing Automation',
     ],
-    areaServed: {
-      '@type': 'Country',
-      name: 'United States',
-    },
+    areaServed: ['IN', 'US', 'Global'],
   };
 
   return (
@@ -172,24 +165,6 @@ export default function About() {
             ))}
           </div>
 
-          <FadeInSection delay={400}>
-            <Card className="luxury-card border-[#c9a961]/30">
-              <CardContent className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <Award className="w-8 h-8 text-[#c9a961]" />
-                  <h3 className="text-2xl font-semibold text-[#c9a961] font-serif">Certifications & Compliance</h3>
-                </div>
-                <div className="grid md:grid-cols-3 gap-4">
-                  {certifications.map((cert, index) => (
-                    <div key={index} className="flex items-center gap-2 bg-transparent/50 border border-[#c9a961]/20 rounded-lg p-3">
-                      <div className="w-2 h-2 bg-[#c9a961] rounded-full"></div>
-                      <span className="text-sm text-white">{cert}</span>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </FadeInSection>
         </div>
       </section>
 
@@ -265,8 +240,8 @@ export default function About() {
                 </div>
                 <h2 className="text-3xl font-bold text-center mb-6 font-serif text-[#c9a961]">Our Team</h2>
                 <p className="text-xl text-white text-center leading-relaxed mb-6">
-                  We're a team of AI engineers, business strategists, and automation specialists who've worked at companies like Google, Amazon, and Microsoft. 
-                  But more importantly, we've run our own businesses—we understand the challenges you face because we've faced them too.
+                  We're a team of AI engineers, business strategists, and automation specialists based in Hyderabad, India.
+                  We've built products and run businesses—we understand the challenges you face because we've faced them too.
                 </p>
                 <p className="text-lg text-gray-100 text-center leading-relaxed">
                   Every team member is certified in their area of expertise and stays current with the latest AI developments. 

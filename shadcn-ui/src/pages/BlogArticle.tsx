@@ -66,7 +66,7 @@ export default function BlogArticle() {
     keywords: article.seo.keywords.join(', '),
   };
 
-  const shareUrl = `https://usdvisionai.com/blog/${article.slug}`;
+  const shareUrl = `https://usdvisionai.ai/blog/${article.slug}`;
   const shareText = article.title;
 
   const handleShare = (platform: string) => {

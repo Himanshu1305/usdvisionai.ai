@@ -37,7 +37,7 @@ export default function FAQ() {
       questions: [
         {
           question: 'How much does AI automation cost?',
-          answer: "Investment varies based on what you need, but most small to medium businesses spend between $3,000-$15,000 for initial setup, then $500-$2,000 monthly for maintenance and optimization. That might sound like a lot, but consider this: if you're paying an employee $25/hour and they spend 20 hours a week on repetitive tasks, that's $26,000 per year in labor costs. AI can handle those tasks for a fraction of that cost, never takes vacation, and works 24/7. Most clients see positive ROI within 6-12 weeks. We offer a free consultation where we analyze your specific situation and show you exactly what the numbers would look like for your business.",
+          answer: "Custom pricing based on scope — contact us for a quote. Every project is different, and we price based on what will actually make a difference for your specific situation, not a one-size-fits-all package. Most clients see positive ROI within 6–12 weeks, and we'll walk you through realistic projections during your free consultation so you know exactly what to expect before committing to anything.",
         },
         {
           question: 'What kind of ROI can I expect?',

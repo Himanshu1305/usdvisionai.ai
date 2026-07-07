@@ -112,7 +112,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-lg mb-2 text-[#c9a961] font-serif">Email Us</h3>
-                      <p className="text-gray-100">info@usdvisionai.com</p>
+                      <p className="text-gray-100">contact@usdvisionai.ai</p>
                       <p className="text-sm text-gray-500 mt-2">We respond within 24 hours</p>
                     </div>
                   </div>

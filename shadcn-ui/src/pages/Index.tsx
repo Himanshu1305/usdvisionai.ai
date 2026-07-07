@@ -85,15 +85,21 @@ export default function Index() {
 
   // Organization structured data for SEO
   const organizationData = {
-    name: 'USD VISION AI',
+    name: 'USD Vision AI',
     description: 'AI automation agency helping small and medium-sized businesses save time and scale faster with intelligent automation solutions.',
-    url: 'https://usdvisionai.com',
+    url: 'https://usdvisionai.ai',
     logo: '/images/photo1768499917.jpg',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      addressCountry: 'IN',
+    },
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+1-XXX-XXX-XXXX',
+      email: 'contact@usdvisionai.ai',
       contactType: 'customer service',
-      areaServed: 'US',
+      areaServed: ['IN', 'US', 'Global'],
       availableLanguage: 'English',
     },
     sameAs: [
@@ -101,11 +107,6 @@ export default function Index() {
       'https://twitter.com/usdvisionai',
       'https://www.facebook.com/usdvisionai',
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.9',
-      reviewCount: '47',
-    },
   };
 
   return (

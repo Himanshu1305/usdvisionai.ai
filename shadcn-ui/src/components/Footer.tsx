@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, Mail, Phone, MapPin } from 'lucide-react';
+import { Sparkles, Mail, MapPin } from 'lucide-react';
 
 export default function Footer() {
   const services = [
@@ -43,31 +43,43 @@ export default function Footer() {
           <div>
             <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Quick Links</h3>
             <ul className="space-y-2">
-              <li>
-                <Link to="/" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link to="/about" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link to="/services" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link to="/case-studies" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  Case Studies
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
-                  Contact
-                </Link>
-              </li>
+              {[
+                { label: 'Home', to: '/' },
+                { label: 'About', to: '/about' },
+                { label: 'Services', to: '/services' },
+                { label: 'Case Studies', to: '/case-studies' },
+                { label: 'Process', to: '/process' },
+                { label: 'Blog', to: '/blog' },
+                { label: 'FAQ', to: '/faq' },
+                { label: 'Careers', to: '/careers' },
+                { label: 'Security', to: '/security' },
+                { label: 'Contact', to: '/contact' },
+              ].map(({ label, to }) => (
+                <li key={to}>
+                  <Link to={to} className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Industries */}
+          <div>
+            <h3 className="text-[#c9a961] font-semibold mb-4 font-serif">Industries</h3>
+            <ul className="space-y-2">
+              {[
+                { label: 'Banking & Finance', to: '/industries/banking' },
+                { label: 'Healthcare', to: '/industries/healthcare' },
+                { label: 'Manufacturing', to: '/industries/manufacturing' },
+                { label: 'Retail', to: '/industries/retail' },
+              ].map(({ label, to }) => (
+                <li key={to}>
+                  <Link to={to} className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -90,24 +102,22 @@ export default function Footer() {
 
         {/* Contact Section - Full Width Below */}
         <div className="border-t border-[#c9a961]/20 mt-12 pt-8">
-          <div className="grid md:grid-cols-3 gap-6 mb-8">
+          <div className="flex flex-wrap gap-6 mb-8">
             <div className="flex items-start gap-2 text-sm text-gray-100">
               <Mail className="w-4 h-4 text-[#c9a961] mt-0.5 flex-shrink-0" />
-              <span>contact@usdvisionai.com</span>
-            </div>
-            <div className="flex items-start gap-2 text-sm text-gray-100">
-              <Phone className="w-4 h-4 text-[#c9a961] mt-0.5 flex-shrink-0" />
-              <span>+1 (555) 123-4567</span>
+              <a href="mailto:contact@usdvisionai.ai" className="hover:text-[#c9a961] transition-colors">
+                contact@usdvisionai.ai
+              </a>
             </div>
             <div className="flex items-start gap-2 text-sm text-gray-100">
               <MapPin className="w-4 h-4 text-[#c9a961] mt-0.5 flex-shrink-0" />
-              <span>Worldwide Service</span>
+              <span>Hyderabad, Telangana, India</span>
             </div>
           </div>
           
           <div className="text-center">
             <p className="text-sm text-gray-500">
-              © 2025 USD VISION AI. All rights reserved. | Premium AI Solutions Provider
+              © 2025–2026 USD Vision AI LLP. All rights reserved. | Hyderabad, India
             </p>
           </div>
         </div>

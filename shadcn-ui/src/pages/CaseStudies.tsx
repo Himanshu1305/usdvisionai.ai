@@ -281,6 +281,9 @@ export default function CaseStudies() {
               </Link>
             </CardContent>
           </Card>
+          <p className="text-center text-xs text-gray-500 mt-6">
+            Case studies are representative examples of our solution capabilities.
+          </p>
         </div>
       </section>
 
