@@ -15,6 +15,9 @@ import { useRef } from 'react';
 import NeuralBackground from '@/components/NeuralBackground';
 import AIHeadline from '@/components/AIHeadline';
 import WebsiteAudit from '@/components/WebsiteAudit';
+import IndustryMorph from '@/components/IndustryMorph';
+import { useHero } from '@/context/HeroContext';
+import { AnimatePresence } from 'framer-motion';
 
 export default function Index() {
   const heroRef = useRef(null);
@@ -22,10 +25,11 @@ export default function Index() {
     target: heroRef,
     offset: ["start start", "end start"]
   });
-  
+
   const shouldReduceMotion = useReducedMotion();
   const y = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
   const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const { morphActive, morphData, activeMorphIndustry } = useHero();
 
   const services = [
     {
@@ -149,10 +153,20 @@ export default function Index() {
             </FadeInSection>
             
             <FadeInSection delay={400}>
-              <p className="text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
-                We are in the business of making you more profitable. 
-                Let AI take care of the boring stuff while you focus on growing your business and doing what you love.
-              </p>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={morphActive ? `morph-${activeMorphIndustry}` : 'default'}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto leading-relaxed"
+                >
+                  {morphActive && morphData
+                    ? morphData.subheadline
+                    : 'We are in the business of making you more profitable. Let AI take care of the boring stuff while you focus on growing your business and doing what you love.'}
+                </motion.p>
+              </AnimatePresence>
             </FadeInSection>
             
             <FadeInSection delay={600}>
@@ -163,7 +177,7 @@ export default function Index() {
                     whileTap={{ scale: 0.95 }}
                   >
                     <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                      Book Free Consultation
+                      {morphActive && morphData ? morphData.cta : 'Book Free Consultation'}
                       <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                     </Button>
                   </motion.div>
@@ -204,6 +218,9 @@ export default function Index() {
           </div>
         </div>
       </section>
+
+      {/* Industry Morph — personalises hero copy by industry */}
+      <IndustryMorph />
 
       {/* Value Proposition */}
       <FadeInSection>
