@@ -1,5 +1,6 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -61,7 +62,12 @@ export default function Careers() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="Careers at USD Vision AI | Join Our Team"
+        description="Join the USD Vision AI team in Hyderabad and help build the AI systems that transform how businesses work. We're hiring engineers, strategists, and AI specialists."
+        keywords="USD Vision AI careers, AI jobs Hyderabad, AI engineer jobs India, machine learning jobs Hyderabad"
+      />
       <Navigation />
 
       {/* Hero Section */}

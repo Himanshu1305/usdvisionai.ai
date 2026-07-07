@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ShoppingCart, TrendingUp, Users, Package } from 'lucide-react';
@@ -62,7 +63,12 @@ export default function IndustryRetail() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Solutions for Retail | USD Vision AI"
+        description="AI-driven personalisation, inventory optimisation, and demand forecasting for retail businesses. USD Vision AI helps retailers grow revenue while cutting operational costs."
+        keywords="AI retail solutions, retail personalisation AI, inventory automation, demand forecasting AI, retail AI India"
+      />
       <Navigation />
 
       {/* Hero Section */}

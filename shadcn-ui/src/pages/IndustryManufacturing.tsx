@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Factory, Wrench, TrendingUp, Shield } from 'lucide-react';
@@ -62,7 +63,12 @@ export default function IndustryManufacturing() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Solutions for Manufacturing | USD Vision AI"
+        description="Predictive maintenance, quality control AI, and supply chain optimisation for manufacturers. USD Vision AI reduces downtime and defects through intelligent automation."
+        keywords="AI manufacturing solutions, predictive maintenance AI, quality control automation, supply chain AI, smart factory India"
+      />
       <Navigation />
 
       {/* Hero Section */}

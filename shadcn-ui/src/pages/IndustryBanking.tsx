@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Shield, TrendingUp, Users, Zap } from 'lucide-react';
@@ -62,7 +63,12 @@ export default function IndustryBanking() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Solutions for Banking & Finance | USD Vision AI"
+        description="Fraud detection, compliance automation, and personalised banking experiences powered by AI. USD Vision AI delivers production-ready AI solutions for banks and financial services."
+        keywords="AI banking solutions, fintech AI, fraud detection AI, banking automation, AI compliance finance, AI financial services India"
+      />
       <Navigation />
 
       {/* Hero Section */}

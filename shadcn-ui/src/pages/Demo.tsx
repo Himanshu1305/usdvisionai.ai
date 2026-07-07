@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -24,7 +25,12 @@ export default function Demo() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="Live AI Demo | USD Vision AI"
+        description="Try our AI chatbot, analytics, and automation demos live. See exactly how USD Vision AI's solutions would work inside your business — no sign-up required."
+        keywords="AI demo, AI chatbot demo, AI automation demo, try AI free, AI proof of concept"
+      />
       <Navigation />
 
       {/* Hero Section */}

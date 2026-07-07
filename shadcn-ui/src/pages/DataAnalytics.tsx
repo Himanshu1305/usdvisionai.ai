@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -90,7 +91,12 @@ export default function DataAnalytics() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="Data Analytics Services | USD Vision AI"
+        description="Real-time dashboards, predictive analytics, and AI-powered business intelligence from USD Vision AI. Turn raw data into decisions that drive revenue and cut costs."
+        keywords="data analytics services, business intelligence, predictive analytics, AI dashboards, data visualisation India"
+      />
       <Navigation />
 
       {/* Hero Section */}

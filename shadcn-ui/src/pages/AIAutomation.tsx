@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -86,7 +87,12 @@ export default function AIAutomation() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Automation Services | USD Vision AI"
+        description="Deploy intelligent AI automation that runs 24/7. AI agents, process orchestration, RPA integration, and continuous optimisation for businesses in India and globally."
+        keywords="AI automation services, AI agents, process orchestration, RPA integration, workflow automation, India AI agency"
+      />
       <Navigation />
 
       {/* Hero Section */}

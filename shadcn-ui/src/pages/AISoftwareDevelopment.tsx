@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -84,7 +85,12 @@ export default function AISoftwareDevelopment() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Software Development | USD Vision AI"
+        description="Custom AI applications, LLM integrations, and production-ready AI platforms built by USD Vision AI. From GPT-4 to Claude — we build AI software that solves real business problems."
+        keywords="AI software development, custom AI apps, LLM integration, AI platform development, generative AI development India"
+      />
       <Navigation />
 
       {/* Hero Section */}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -86,7 +87,12 @@ export default function AIContentStudio() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Content Studio | USD Vision AI"
+        description="Generate blogs, videos, social posts, and ad copy at scale with USD Vision AI's content studio. AI-driven content creation that maintains your brand voice and drives engagement."
+        keywords="AI content creation, AI content studio, AI video generation, AI copywriting, automated content marketing, AI blog writing"
+      />
       <Navigation />
 
       {/* Hero Section */}

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -95,7 +96,12 @@ export default function AIConsulting() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Consulting Services | USD Vision AI"
+        description="Expert AI strategy, architecture design, and technology selection for your business. USD Vision AI's consultants guide you from AI roadmap to live deployment — Hyderabad, India."
+        keywords="AI consulting, AI strategy, AI roadmap, AI architecture, AI advisory India, AI consultants Hyderabad"
+      />
       <Navigation />
 
       {/* Hero Section */}

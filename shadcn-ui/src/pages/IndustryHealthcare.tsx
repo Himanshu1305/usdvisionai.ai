@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
+import SEO from '@/components/SEO';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Heart, Activity, Users, FileText } from 'lucide-react';
@@ -62,7 +63,12 @@ export default function IndustryHealthcare() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="AI Solutions for Healthcare | USD Vision AI"
+        description="AI-powered diagnostics, patient scheduling, and care coordination for hospitals and clinics. USD Vision AI helps healthcare providers deliver better outcomes with less admin overhead."
+        keywords="AI healthcare solutions, hospital AI, patient scheduling automation, healthcare AI India, clinical AI tools"
+      />
       <Navigation />
 
       {/* Hero Section */}

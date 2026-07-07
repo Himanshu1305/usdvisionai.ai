@@ -99,7 +99,7 @@ export default function BlogArticle() {
         title={article.seo.metaTitle}
         description={article.seo.metaDescription}
         keywords={article.seo.keywords.join(', ')}
-        image={article.featuredImage}
+        ogImage={article.featuredImage}
       />
       <StructuredData type="BlogPosting" data={articleStructuredData} />
       <Navigation />

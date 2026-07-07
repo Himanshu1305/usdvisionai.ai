@@ -1,5 +1,6 @@
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Shield, Lock, FileCheck, Users, Eye, CheckCircle } from 'lucide-react';
 
@@ -66,7 +67,12 @@ export default function Security() {
   ];
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-transparent">
+      <SEO
+        title="Security & Compliance | USD Vision AI"
+        description="USD Vision AI takes data security seriously — encryption, access controls, and compliance best practices built into every AI solution we deliver for your business."
+        keywords="AI security compliance, data security AI, AI GDPR compliance, secure AI deployment, enterprise AI security"
+      />
       <Navigation />
 
       {/* Hero Section */}

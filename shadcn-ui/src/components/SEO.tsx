@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 
 interface SEOProps {
@@ -9,60 +9,35 @@ interface SEOProps {
   canonical?: string;
 }
 
+const BASE_URL = 'https://usdvisionai.ai';
+const DEFAULT_IMAGE = `${BASE_URL}/images/AIAutomation.jpg`;
+
 export default function SEO({ title, description, keywords, ogImage, canonical }: SEOProps) {
   const location = useLocation();
-  const baseUrl = 'https://usdvisionai.ai';
-  const fullUrl = canonical || `${baseUrl}${location.pathname}`;
-  const defaultImage = `${baseUrl}/images/AIAutomation.jpg`;
+  const pageUrl = canonical || `${BASE_URL}${location.pathname}`;
+  const image = ogImage || DEFAULT_IMAGE;
 
-  useEffect(() => {
-    // Update title
-    document.title = title;
+  return (
+    <Helmet>
+      <title>{title}</title>
+      <meta name="description" content={description} />
+      {keywords && <meta name="keywords" content={keywords} />}
+      <link rel="canonical" href={pageUrl} />
 
-    // Update or create meta tags
-    const updateMetaTag = (name: string, content: string, isProperty = false) => {
-      const attribute = isProperty ? 'property' : 'name';
-      let element = document.querySelector(`meta[${attribute}="${name}"]`);
-      
-      if (!element) {
-        element = document.createElement('meta');
-        element.setAttribute(attribute, name);
-        document.head.appendChild(element);
-      }
-      
-      element.setAttribute('content', content);
-    };
+      {/* Open Graph */}
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={pageUrl} />
+      <meta property="og:image" content={image} />
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="USD Vision AI" />
 
-    // Primary meta tags
-    updateMetaTag('description', description);
-    if (keywords) {
-      updateMetaTag('keywords', keywords);
-    }
-
-    // Open Graph tags
-    updateMetaTag('og:title', title, true);
-    updateMetaTag('og:description', description, true);
-    updateMetaTag('og:url', fullUrl, true);
-    updateMetaTag('og:image', ogImage || defaultImage, true);
-
-    // Twitter tags
-    updateMetaTag('twitter:title', title, true);
-    updateMetaTag('twitter:description', description, true);
-    updateMetaTag('twitter:url', fullUrl, true);
-    updateMetaTag('twitter:image', ogImage || defaultImage, true);
-
-    // Update or create canonical link
-    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
-    
-    if (!canonicalLink) {
-      canonicalLink = document.createElement('link');
-      canonicalLink.setAttribute('rel', 'canonical');
-      document.head.appendChild(canonicalLink);
-    }
-    
-    canonicalLink.setAttribute('href', fullUrl);
-
-  }, [title, description, keywords, ogImage, fullUrl]);
-
-  return null;
+      {/* Twitter */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:url" content={pageUrl} />
+      <meta name="twitter:image" content={image} />
+    </Helmet>
+  );
 }
