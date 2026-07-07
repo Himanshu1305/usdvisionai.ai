@@ -6,7 +6,9 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint --quiet ./src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prerender": "node scripts/prerender.mjs",
+    "build:seo": "npm run build && npm run prerender"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
