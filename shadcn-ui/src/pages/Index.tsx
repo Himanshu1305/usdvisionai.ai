@@ -14,6 +14,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion
 import { useRef } from 'react';
 import NeuralBackground from '@/components/NeuralBackground';
 import AIHeadline from '@/components/AIHeadline';
+import WebsiteAudit from '@/components/WebsiteAudit';
 
 export default function Index() {
   const heroRef = useRef(null);
@@ -275,6 +276,9 @@ export default function Index() {
           </FadeInSection>
         </div>
       </section>
+
+      {/* AI Website Audit */}
+      <WebsiteAudit />
 
       {/* How It Works */}
       <FadeInSection>
