@@ -12,6 +12,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crown, AlertCircle } from 'lucide-react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
+import NeuralBackground from '@/components/NeuralBackground';
 
 export default function Index() {
   const heroRef = useRef(null);
@@ -111,6 +112,7 @@ export default function Index() {
 
   return (
     <div className="min-h-screen bg-transparent">
+      <NeuralBackground />
       <SEO
         title="USD VISION AI - AI Automation Agency | Save 20+ Hours Per Week"
         description="Transform your business with AI automation. We help SMBs cut costs by 60%, save 20+ hours weekly, and scale faster. Expert AI consulting, chatbots, workflow automation, and custom solutions. Free consultation available."
