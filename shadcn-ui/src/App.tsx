@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import AnimatedBackground from './components/AnimatedBackground';
 import ScrollToTop from './components/ScrollToTop';
+import { HeroProvider } from './context/HeroContext';
 import Index from './pages/Index';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -32,10 +33,11 @@ const queryClient = new QueryClient();
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
-      <Toaster />
-      <BrowserRouter>
-        <ScrollToTop />
-        <AnimatedBackground />
+      <HeroProvider>
+        <Toaster />
+        <BrowserRouter>
+          <ScrollToTop />
+          <AnimatedBackground />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
@@ -60,7 +62,8 @@ const App = () => (
           <Route path="/industries/retail" element={<IndustryRetail />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
-      </BrowserRouter>
+        </BrowserRouter>
+      </HeroProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );

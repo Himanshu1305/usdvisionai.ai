@@ -13,6 +13,7 @@ import { ArrowRight, Zap, TrendingUp, Clock, Sparkles, CheckCircle2, Brain, Crow
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { useRef } from 'react';
 import NeuralBackground from '@/components/NeuralBackground';
+import AIHeadline from '@/components/AIHeadline';
 
 export default function Index() {
   const heroRef = useRef(null);
@@ -143,13 +144,7 @@ export default function Index() {
             </FadeInSection>
             
             <FadeInSection delay={200}>
-              <h1 className="text-5xl md:text-7xl font-bold leading-tight tracking-tight font-serif">
-                Transform Your Business
-                <br />
-                <span className="gradient-text">
-                  With AI Automation
-                </span>
-              </h1>
+              <AIHeadline />
             </FadeInSection>
             
             <FadeInSection delay={400}>
