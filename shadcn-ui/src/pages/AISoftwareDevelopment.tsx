@@ -18,7 +18,7 @@ export default function AISoftwareDevelopment() {
     {
       icon: Cpu,
       title: 'LLM Integration',
-      description: 'Integrate state-of-the-art language models like GPT-4, Claude, and custom fine-tuned models.',
+      description: 'Integrate GPT-4o, Claude, and Gemini — or fine-tune open-source models on your proprietary data via Hugging Face.',
     },
     {
       icon: Cloud,
@@ -106,7 +106,7 @@ export default function AISoftwareDevelopment() {
               <h1 className="text-5xl font-bold leading-tight">
                 Build Intelligent Applications with{' '}
                 <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                  Cutting-Edge AI
+                  Production-Grade AI
                 </span>
               </h1>
               <p className="text-xl text-gray-600">
@@ -198,7 +198,7 @@ export default function AISoftwareDevelopment() {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Technology Stack</h2>
             <p className="text-lg text-gray-600">
-              We leverage industry-leading technologies to build robust, scalable AI applications
+              A battle-tested stack for building robust, production-ready AI applications
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
@@ -282,6 +282,28 @@ export default function AISoftwareDevelopment() {
                 </div>
               </div>
             </div>
+          </Card>
+        </div>
+      </section>
+
+      {/* How We Build It */}
+      <section className="py-20 px-6">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">How We Build It</h2>
+          </div>
+          <Card>
+            <CardContent className="p-8">
+              <p className="text-gray-600 leading-relaxed">
+                We build AI applications in Python using <strong>FastAPI</strong> for the backend layer and
+                <strong> LangChain</strong> for LLM orchestration, retrieval-augmented generation (RAG), and
+                multi-step agent chains. LLM calls route to <strong>Claude</strong> (via the Anthropic SDK) or
+                <strong> GPT-4o</strong> (OpenAI API) depending on the task. Vector stores use <strong>Supabase pgvector</strong>
+                or Pinecone for semantic search. Applications are containerised with Docker, deployed to AWS or
+                GCP, and instrumented with structured logging so you can audit every model call in production.
+                We hand over full source code, infrastructure-as-code (Terraform), and runbooks.
+              </p>
+            </CardContent>
           </Card>
         </div>
       </section>

@@ -180,7 +180,7 @@ export default function Services() {
     <div className="min-h-screen bg-transparent">
       <SEO
         title="AI Automation Services - USD VISION AI"
-        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, lead generation, customer support, content marketing, and workflow automation—we build systems that save time, reduce costs, and unlock growth."
+        description="Transform your operations with intelligent AI solutions. From AI consulting to chatbots, voice AI, lead generation, customer support, content marketing, and workflow automation—we build systems that save time, reduce costs, and drive growth."
         keywords="AI consulting, AI automation services, AI chatbots, voice AI, call automation, lead generation automation, customer support automation, content marketing automation, workflow automation, email automation, AI training, custom AI solutions, business process automation, AI website builder"
       />
       {serviceStructuredData.map((data, index) => (
@@ -199,7 +199,7 @@ export default function Services() {
               </span>
             </h1>
             <p className="text-xl text-gray-100">
-              We build intelligent systems that save time, reduce costs, and unlock growth—so you can focus on what matters most.
+              We build intelligent systems that save time, reduce costs, and drive growth—so you can focus on what matters most.
             </p>
           </FadeInSection>
         </div>

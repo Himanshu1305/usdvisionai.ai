@@ -19,8 +19,8 @@ export default function About() {
     },
     {
       icon: Lightbulb,
-      title: 'Innovation with Purpose',
-      description: 'We use cutting-edge AI technology, but only when it solves real problems. No tech for tech\'s sake.',
+      title: 'Practical Over Theoretical',
+      description: 'We reach for GPT-4o, Claude, or a lightweight open-source model—whichever fits the problem. No tech for tech\'s sake.',
     },
     {
       icon: Shield,

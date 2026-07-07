@@ -46,7 +46,7 @@ export default function AIAutomation() {
     { metric: '70%', label: 'Reduction in Processing Time' },
     { metric: '85%', label: 'Decrease in Manual Errors' },
     { metric: '3x', label: 'Increase in Throughput' },
-    { metric: '$2M+', label: 'Average Annual Savings' },
+    { metric: '24/7', label: 'Autonomous Operation' },
   ];
 
   const useCases = [
@@ -254,47 +254,23 @@ export default function AIAutomation() {
         </div>
       </section>
 
-      {/* Case Study */}
+      {/* How We Build It */}
       <section className="py-20 px-6 bg-gray-50">
         <div className="container mx-auto max-w-4xl">
-          <Card className="overflow-hidden">
-            <div className="grid md:grid-cols-2">
-              <div className="p-8 bg-white">
-                <div className="text-sm font-semibold text-purple-600 mb-2">CASE STUDY</div>
-                <h3 className="text-2xl font-bold mb-4">RetailMax Automation</h3>
-                <p className="text-gray-600 mb-6">
-                  Automated inventory management and order processing for a national retail chain, 
-                  handling 50,000+ daily transactions across 200+ locations.
-                </p>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Challenge</div>
-                    <p className="text-sm">Manual inventory tracking causing stockouts and overstock issues</p>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Solution</div>
-                    <p className="text-sm">AI-powered demand forecasting with automated replenishment</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gradient-to-br from-purple-600 to-blue-600 p-8 text-white flex flex-col justify-center">
-                <h4 className="text-lg font-semibold mb-6">Results</h4>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-3xl font-bold">35%</div>
-                    <div className="text-sm text-purple-100">Inventory Reduction</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">89%</div>
-                    <div className="text-sm text-purple-100">Forecast Accuracy</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">$4.2M</div>
-                    <div className="text-sm text-purple-100">Annual Savings</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">How We Build It</h2>
+          </div>
+          <Card>
+            <CardContent className="p-8">
+              <p className="text-gray-600 leading-relaxed">
+                Our automation workflows are built on <strong>n8n</strong> and <strong>Make</strong> for orchestration, with
+                <strong> LangChain</strong> powering any decision-making agents that need to reason over context.
+                Document extraction pipelines use LLM-based parsing (Claude or GPT-4o) for unstructured inputs.
+                We connect to your existing CRM, ERP, or ticketing system via REST APIs or native connectors, and
+                surface audit logs and monitoring through <strong>Airtable</strong> or custom dashboards. All credentials
+                are stored in environment-level secrets — never hardcoded.
+              </p>
+            </CardContent>
           </Card>
         </div>
       </section>

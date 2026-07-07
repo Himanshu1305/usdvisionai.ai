@@ -165,7 +165,7 @@ export default function AIContentStudio() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Studio Capabilities</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive content creation powered by cutting-edge AI technology
+              Comprehensive content creation using GPT-4o, Claude, and specialized generation models
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -320,10 +320,31 @@ export default function AIContentStudio() {
         </div>
       </section>
 
+      {/* How We Build It */}
+      <section className="py-20 px-6 bg-gray-50">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">How We Build It</h2>
+          </div>
+          <Card>
+            <CardContent className="p-8">
+              <p className="text-gray-600 leading-relaxed">
+                Our content pipelines start with a brand-voice ingestion step — we feed your existing
+                writing into fine-tuning or few-shot prompt templates so the outputs match your tone, not
+                generic AI boilerplate. <strong>GPT-4o</strong> handles long-form drafting and SEO-structured articles;
+                <strong> Claude</strong> excels at nuanced rewrites and brand-sensitive copy. Scheduling and publishing are
+                orchestrated through <strong>n8n</strong> or <strong>Make</strong>, connecting to Buffer, Later, or your CMS.
+                All content passes through a human review step before going live — AI drafts, humans approve.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* CTA */}
       <CTASection
         title="Ready to Scale Your Content Production?"
-        description="Let's create a custom content strategy that leverages AI to amplify your brand message."
+        description="Let's create a custom content strategy that uses AI to amplify your brand message."
         primaryButtonText="Get Started"
         primaryButtonLink="/contact"
       />

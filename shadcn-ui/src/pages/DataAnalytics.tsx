@@ -116,8 +116,8 @@ export default function DataAnalytics() {
                 </span>
               </h1>
               <p className="text-xl text-gray-600">
-                Unlock the full potential of your data with AI-powered analytics, real-time dashboards, 
-                and predictive intelligence that drives smarter decisions.
+                Turn raw data into decisions with AI-powered analytics, real-time dashboards,
+                and predictive models that surface what actually matters.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link to="/contact">
@@ -292,6 +292,29 @@ export default function DataAnalytics() {
         </div>
       </section>
 
+      {/* How We Build It */}
+      <section className="py-20 px-6 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div className="container mx-auto max-w-4xl">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">How We Build It</h2>
+          </div>
+          <Card>
+            <CardContent className="p-8">
+              <p className="text-gray-600 leading-relaxed">
+                Our data pipelines are built with Python-based ETL jobs that ingest from your databases,
+                SaaS APIs, or flat files into a centralised store — typically <strong>Supabase</strong>,
+                BigQuery, or Postgres. Dashboards are built in <strong>Metabase</strong>, Looker Studio, or
+                custom React components backed by a <strong>FastAPI</strong> layer. For predictive models
+                we use scikit-learn or LightGBM for tabular data, and <strong>GPT-4o</strong> or
+                <strong> Claude</strong> for natural-language-over-data queries (text-to-SQL, automated narrative
+                summaries). Pipelines are scheduled via <strong>n8n</strong> or Airflow and monitored with
+                data-quality checks so stale or malformed data never silently corrupts a report.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* FAQ */}
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-3xl">
@@ -313,7 +336,7 @@ export default function DataAnalytics() {
 
       {/* CTA */}
       <CTASection
-        title="Ready to Unlock Your Data's Potential?"
+        title="Ready to Put Your Data to Work?"
         description="Let's build a custom analytics solution that delivers the insights you need to drive growth."
         primaryButtonText="Schedule Demo"
         primaryButtonLink="/contact"

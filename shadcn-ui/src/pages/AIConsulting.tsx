@@ -237,11 +237,11 @@ export default function AIConsulting() {
             {[
               {
                 title: 'Industry Expertise',
-                description: 'Deep domain knowledge across multiple industries combined with cutting-edge AI expertise.',
+                description: 'Deep domain knowledge across multiple industries combined with hands-on AI implementation expertise.',
               },
               {
-                title: 'Proven Track Record',
-                description: '100+ successful AI transformations with measurable ROI and business impact.',
+                title: 'Outcome Focused',
+                description: 'We measure success by your results—time saved, costs reduced, revenue generated—not by lines of code shipped.',
               },
               {
                 title: 'Vendor Neutral',
@@ -265,47 +265,23 @@ export default function AIConsulting() {
         </div>
       </section>
 
-      {/* Case Study */}
+      {/* How We Build It */}
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
-          <Card className="overflow-hidden">
-            <div className="grid md:grid-cols-2">
-              <div className="p-8 bg-white">
-                <div className="text-sm font-semibold text-blue-600 mb-2">CASE STUDY</div>
-                <h3 className="text-2xl font-bold mb-4">Enterprise AI Transformation</h3>
-                <p className="text-gray-600 mb-6">
-                  Guided a Fortune 500 company through comprehensive AI transformation, 
-                  developing strategy, governance framework, and implementation roadmap.
-                </p>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Challenge</div>
-                    <p className="text-sm">Fragmented AI initiatives with no clear strategy or governance</p>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Solution</div>
-                    <p className="text-sm">Comprehensive AI strategy with governance framework and pilot programs</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-8 text-white flex flex-col justify-center">
-                <h4 className="text-lg font-semibold mb-6">Results</h4>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-3xl font-bold">$15M</div>
-                    <div className="text-sm text-blue-100">Annual Cost Savings</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">12</div>
-                    <div className="text-sm text-blue-100">AI Projects Launched</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">85%</div>
-                    <div className="text-sm text-blue-100">Employee AI Adoption</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-4">How We Approach Consulting</h2>
+          </div>
+          <Card>
+            <CardContent className="p-8">
+              <p className="text-gray-600 leading-relaxed">
+                Our consulting engagements start with a structured process audit — we map your existing
+                workflows, data flows, and tooling before recommending anything. Technology selection is
+                always use-case driven: we evaluate <strong>Claude</strong>, <strong>GPT-4o</strong>, and open-source alternatives
+                based on latency, cost, and data-sensitivity requirements. We design integration architecture
+                around tools you already own — <strong>n8n</strong>, <strong>Make</strong>, <strong>Supabase</strong>, or direct APIs — and
+                document every decision so your team owns the implementation, not just the vendor.
+              </p>
+            </CardContent>
           </Card>
         </div>
       </section>

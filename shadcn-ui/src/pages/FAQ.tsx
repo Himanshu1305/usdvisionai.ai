@@ -41,7 +41,7 @@ export default function FAQ() {
         },
         {
           question: 'What kind of ROI can I expect?',
-          answer: "Our clients typically see 300-600% ROI within the first year. Here's what that looks like in practice: A real estate agency saved 20 hours per week on lead qualification and closed an extra $180K in deals in Q1. A SaaS company reduced support costs by $45K annually while improving customer satisfaction from 3.2 to 4.8 stars. A marketing agency increased content output by 4x without hiring anyone new. The ROI comes from three places: direct cost savings (less manual labor), revenue growth (faster response times, more leads), and opportunity cost (your team can focus on high-value work instead of repetitive tasks). Use our ROI calculator on the homepage to see what your specific savings could be.",
+          answer: "ROI varies by project scope and the processes being automated, but most clients reach payback well within their first year. Here's what that has looked like in practice: A real estate agency saved 20 hours per week on lead qualification and closed an extra $180K in deals in Q1. A SaaS company reduced support costs by $45K annually while improving customer satisfaction from 3.2 to 4.8 stars. A marketing agency increased content output by 4x without hiring anyone new. The return comes from three places: direct cost savings (less manual labor), revenue growth (faster response times, more leads handled), and freed capacity (your team works on what grows the business). We'll walk you through realistic projections for your specific situation during a free consultation.",
         },
         {
           question: 'Are there any hidden costs I should know about?',
