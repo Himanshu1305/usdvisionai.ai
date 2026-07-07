@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Wrangler cache
+.wrangler/
+
 # Local secrets — never commit
 .dev.vars
 .env

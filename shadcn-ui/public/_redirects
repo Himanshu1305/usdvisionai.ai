@@ -1,1 +1,3 @@
-/* /index.html 200
+# Cloudflare Pages redirects
+# No SPA catch-all needed — all routes are prerendered to real HTML files.
+# CF Pages serves each route's HTML directly; unknown routes fall through to 404.
