@@ -129,10 +129,12 @@ export default function Index() {
 
       {/* Hero Section with Parallax */}
       <section ref={heroRef} className="pt-32 pb-24 px-6 relative overflow-hidden">
-        <motion.div 
+        <motion.div
           className="absolute inset-0 bg-gradient-to-b from-[#c9a961]/5 to-transparent"
           style={shouldReduceMotion ? {} : { y, opacity }}
         />
+        {/* Radial gold glow behind headline */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-[#c9a961]/8 rounded-full blur-3xl pointer-events-none" />
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center space-y-8">
             <FadeInSection>
@@ -193,6 +195,17 @@ export default function Index() {
                     </Button>
                   </motion.div>
                 </Link>
+                <Link to="/demo">
+                  <motion.div
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Button size="lg" variant="outline" className="border-[#c9a961]/50 text-[#c9a961] hover:bg-[#c9a961]/10 text-lg px-8 py-6 rounded-full group">
+                      Try Our Live AI Demo
+                      <Sparkles className="ml-2 w-5 h-5 group-hover:scale-110 transition-transform" />
+                    </Button>
+                  </motion.div>
+                </Link>
               </div>
             </FadeInSection>
 
@@ -221,6 +234,9 @@ export default function Index() {
 
       {/* Industry Morph — personalises hero copy by industry */}
       <IndustryMorph />
+
+      {/* AI Website Audit — immediately after hero */}
+      <WebsiteAudit />
 
       {/* Value Proposition */}
       <FadeInSection>
@@ -293,9 +309,6 @@ export default function Index() {
           </FadeInSection>
         </div>
       </section>
-
-      {/* AI Website Audit */}
-      <WebsiteAudit />
 
       {/* How It Works */}
       <FadeInSection>
@@ -405,20 +418,24 @@ export default function Index() {
       {/* Animated Statistics */}
       <FadeInSection>
         <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
-          <div className="container mx-auto max-w-4xl text-center">
-            <h2 className="text-4xl font-bold mb-12 font-serif text-[#c9a961]">Results That Matter</h2>
-            <div className="grid md:grid-cols-3 gap-8">
+          <div className="container mx-auto max-w-5xl text-center">
+            <h2 className="text-4xl font-bold mb-12 font-serif text-[#c9a961]">What AI Automation Delivers</h2>
+            <div className="grid md:grid-cols-4 gap-8">
+              <div>
+                <AnimatedCounter end={20} suffix="+ hrs" />
+                <p className="text-gray-100 mt-2">Saved per week</p>
+              </div>
               <div>
                 <AnimatedCounter end={60} suffix="%" />
-                <p className="text-gray-100 mt-2">Average cost reduction</p>
+                <p className="text-gray-100 mt-2">Reduction in manual task costs</p>
               </div>
               <div>
-                <AnimatedCounter end={20} suffix="+" />
-                <p className="text-gray-100 mt-2">Hours saved per week</p>
+                <div className="text-4xl md:text-5xl font-bold text-[#c9a961] mb-2 font-serif">24/7</div>
+                <p className="text-gray-100 mt-2">AI works while you sleep</p>
               </div>
               <div>
-                <AnimatedCounter end={24} suffix="/7" />
-                <p className="text-gray-100 mt-2">Automated operations</p>
+                <div className="text-4xl md:text-5xl font-bold text-[#c9a961] mb-2 font-serif">3-5x</div>
+                <p className="text-gray-100 mt-2">Faster turnaround on routine work</p>
               </div>
             </div>
           </div>

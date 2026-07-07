@@ -109,7 +109,7 @@ export default function NeuralBackground() {
           if (d >= MAX_DIST) continue;
           const base = 1 - d / MAX_DIST;
           const extra = (nodes[i].glow + nodes[j].glow) * 0.1 + (aiThinking ? base * 0.08 : 0);
-          const alpha = Math.min(0.25, base * 0.18 + extra);
+          const alpha = Math.min(0.3, base * 0.25 + extra);
           cx.beginPath();
           cx.moveTo(nodes[i].x, nodes[i].y);
           cx.lineTo(nodes[j].x, nodes[j].y);

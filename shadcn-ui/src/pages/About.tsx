@@ -3,6 +3,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import StructuredData from '@/components/StructuredData';
 import FadeInSection from '@/components/FadeInSection';
+import AnimatedCounter from '@/components/AnimatedCounter';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -31,28 +32,26 @@ export default function About() {
   const expertise = [
     {
       area: 'AI & Machine Learning',
-      years: '10+',
+      level: 'Core Strength',
       description: 'Deep expertise in NLP, computer vision, and generative AI models including GPT, Claude, and Gemini.',
     },
     {
       area: 'Business Process Automation',
-      years: '8+',
-      description: 'Proven track record automating workflows across CRM, ERP, marketing, and customer service systems.',
+      level: 'Primary Focus',
+      description: 'Designing and deploying automation across CRM, ERP, marketing, and customer service systems for measurable ROI.',
     },
     {
       area: 'Integration Architecture',
-      years: '12+',
-      description: 'Expert in connecting disparate systems using APIs, webhooks, and automation platforms like Make, Zapier, and n8n.',
+      level: 'Full-Stack',
+      description: 'Connecting disparate systems using APIs, webhooks, and automation platforms like Make, Zapier, and n8n.',
     },
     {
-      area: 'Industry Experience',
-      years: '15+',
-      description: 'Worked with businesses across real estate, healthcare, legal, SaaS, e-commerce, and professional services.',
+      area: 'Industry Verticals',
+      level: 'Cross-Industry',
+      description: 'Clients across real estate, healthcare, legal, SaaS, e-commerce, and professional services.',
     },
   ];
 
-
-  // Organization structured data with expertise signals
   const organizationData = {
     name: 'USD Vision AI',
     description: 'AI automation agency based in Hyderabad, India, helping businesses implement intelligent automation solutions across AI consulting, chatbots, lead generation, and custom AI development.',
@@ -83,9 +82,9 @@ export default function About() {
   return (
     <div className="min-h-screen bg-transparent">
       <SEO
-        title="About USD VISION AI - Expert AI Automation Agency | 10+ Years Experience"
-        description="Meet the team behind USD VISION AI. 10+ years of AI expertise, certified professionals, and proven results across 100+ businesses. Learn about our mission, values, and commitment to your success."
-        keywords="AI automation experts, AI consulting team, machine learning specialists, business automation professionals, certified AI engineers, AI agency about us"
+        title="About USD VISION AI — AI Automation Agency Built on the Latest AI Models"
+        description="Meet the team behind USD VISION AI. AI-native from day one, built on Claude, GPT, and Gemini. We help SMBs automate intelligently without the enterprise price tag."
+        keywords="AI automation experts, AI consulting team, machine learning specialists, business automation professionals, AI agency about us"
       />
       <StructuredData type="Organization" data={organizationData} />
       <Navigation />
@@ -95,7 +94,7 @@ export default function About() {
         <div className="container mx-auto max-w-4xl text-center">
           <FadeInSection>
             <Badge className="mb-6 bg-[#c9a961]/10 text-[#c9a961] border-[#c9a961]/30 px-4 py-2">
-              10+ Years of AI Expertise
+              AI-native from day one
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
               We're In The Business Of{' '}
@@ -104,7 +103,7 @@ export default function About() {
               </span>
             </h1>
             <p className="text-xl text-gray-100 max-w-3xl mx-auto">
-              USD VISION AI was founded on a simple belief: AI should make businesses more human, not less. 
+              USD VISION AI was founded on a simple belief: AI should make businesses more human, not less.
               We help you automate the boring stuff so you can focus on what really matters—serving your customers and growing your business.
             </p>
           </FadeInSection>
@@ -122,12 +121,12 @@ export default function About() {
                 </div>
                 <h2 className="text-3xl font-bold text-center mb-6 font-serif text-[#c9a961]">Our Mission</h2>
                 <p className="text-xl text-white text-center leading-relaxed mb-6">
-                  To democratize AI automation for small and medium-sized businesses. 
-                  We believe every business deserves access to the same powerful tools that Fortune 500 companies use—without the Fortune 500 price tag or complexity.
+                  To democratize AI automation for small and medium-sized businesses.
+                  We believe every business deserves access to the same powerful tools that large enterprises use—without the complexity or the price tag.
                 </p>
                 <p className="text-lg text-gray-100 text-center leading-relaxed">
-                  We've helped over 100 businesses save thousands of hours and hundreds of thousands of dollars through intelligent automation. 
-                  Our clients don't just survive—they thrive, grow, and outcompete larger competitors because they're more efficient.
+                  We're a young, fast-moving team that builds on the latest AI models—Claude, GPT-4o, Gemini—and we apply them to the real operational bottlenecks our clients face every day.
+                  No fluff, no pre-packaged demos: just automation that ships and saves time.
                 </p>
               </CardContent>
             </Card>
@@ -142,7 +141,7 @@ export default function About() {
             <div className="text-center mb-16">
               <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Our Expertise</h2>
               <p className="text-xl text-gray-100 max-w-2xl mx-auto">
-                Deep technical knowledge combined with real-world business experience
+                Built on the latest AI models and real-world business experience
               </p>
             </div>
           </FadeInSection>
@@ -155,7 +154,7 @@ export default function About() {
                     <div className="flex items-start justify-between mb-4">
                       <h3 className="text-2xl font-semibold text-[#c9a961] font-serif">{item.area}</h3>
                       <Badge className="bg-[#c9a961]/20 text-[#c9a961] border-[#c9a961]/30">
-                        {item.years} years
+                        {item.level}
                       </Badge>
                     </div>
                     <p className="text-gray-100 leading-relaxed">{item.description}</p>
@@ -164,7 +163,6 @@ export default function About() {
               </FadeInSection>
             ))}
           </div>
-
         </div>
       </section>
 
@@ -198,29 +196,29 @@ export default function About() {
         </section>
       </FadeInSection>
 
-      {/* Stats */}
+      {/* What AI Automation Delivers */}
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <FadeInSection>
             <Card className="luxury-card border-[#c9a961]/30">
               <CardContent className="p-12">
-                <h2 className="text-3xl font-bold text-center mb-12 font-serif text-[#c9a961]">By The Numbers</h2>
+                <h2 className="text-3xl font-bold text-center mb-12 font-serif text-[#c9a961]">What AI Automation Delivers</h2>
                 <div className="grid md:grid-cols-4 gap-8 text-center">
                   <div>
-                    <div className="text-4xl font-bold text-[#c9a961] mb-2">100+</div>
-                    <p className="text-gray-100">Businesses Transformed</p>
+                    <AnimatedCounter end={20} suffix="+ hrs" />
+                    <p className="text-gray-100 mt-2">Saved per week</p>
                   </div>
                   <div>
-                    <div className="text-4xl font-bold text-[#c9a961] mb-2">10+</div>
-                    <p className="text-gray-100">Years Experience</p>
+                    <AnimatedCounter end={60} suffix="%" />
+                    <p className="text-gray-100 mt-2">Reduction in manual task costs</p>
                   </div>
                   <div>
-                    <div className="text-4xl font-bold text-[#c9a961] mb-2">$5M+</div>
-                    <p className="text-gray-100">Client Savings</p>
+                    <div className="text-5xl font-bold text-[#c9a961]">24/7</div>
+                    <p className="text-gray-100 mt-2">AI works while you sleep</p>
                   </div>
                   <div>
-                    <div className="text-4xl font-bold text-[#c9a961] mb-2">98%</div>
-                    <p className="text-gray-100">Client Satisfaction</p>
+                    <div className="text-5xl font-bold text-[#c9a961]">3-5x</div>
+                    <p className="text-gray-100 mt-2">Faster turnaround on routine work</p>
                   </div>
                 </div>
               </CardContent>
@@ -241,11 +239,11 @@ export default function About() {
                 <h2 className="text-3xl font-bold text-center mb-6 font-serif text-[#c9a961]">Our Team</h2>
                 <p className="text-xl text-white text-center leading-relaxed mb-6">
                   We're a team of AI engineers, business strategists, and automation specialists based in Hyderabad, India.
-                  We've built products and run businesses—we understand the challenges you face because we've faced them too.
+                  We've built on the latest frontier models and we stay current with every major release—so you don't have to.
                 </p>
                 <p className="text-lg text-gray-100 text-center leading-relaxed">
-                  Every team member is certified in their area of expertise and stays current with the latest AI developments. 
-                  We're not just implementers—we're strategic partners invested in your long-term success.
+                  We're not just implementers—we're strategic partners. We care about whether the automation we build
+                  actually saves you time and money in the real world.
                 </p>
               </CardContent>
             </Card>

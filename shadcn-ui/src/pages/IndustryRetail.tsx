@@ -3,9 +3,11 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
+import FadeInSection from '@/components/FadeInSection';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { ShoppingCart, TrendingUp, Users, Package } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { ShoppingCart, TrendingUp, Users, Package, CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function IndustryRetail() {
   const challenges = [
@@ -71,206 +73,166 @@ export default function IndustryRetail() {
       />
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-purple-50 via-pink-50 to-white">
+      {/* Hero */}
+      <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-block">
-                <span className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
+            <FadeInSection>
+              <div className="space-y-6">
+                <Badge className="bg-[#c9a961]/10 text-[#c9a961] border-[#c9a961]/30 px-4 py-2">
                   Retail & eCommerce
-                </span>
+                </Badge>
+                <h1 className="text-5xl font-bold leading-tight font-serif">
+                  AI-Powered{' '}
+                  <span className="gradient-text">Retail Innovation</span>
+                </h1>
+                <p className="text-xl text-gray-100">
+                  Optimize inventory, personalize shopping experiences, and boost sales with
+                  AI-driven insights and automation tailored for modern retail.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Link to="/contact">
+                    <Button size="lg" className="btn-premium text-lg px-8 py-5 rounded-full group">
+                      Get Started
+                      <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                  <Link to="/case-studies">
+                    <Button size="lg" variant="outline" className="border-[#c9a961]/50 text-[#c9a961] hover:bg-[#c9a961]/10 text-lg px-8 py-5 rounded-full">
+                      View Success Stories
+                    </Button>
+                  </Link>
+                </div>
               </div>
-              <h1 className="text-5xl font-bold leading-tight">
-                AI-Powered{' '}
-                <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  Retail Innovation
-                </span>
-              </h1>
-              <p className="text-xl text-gray-600">
-                Optimize inventory, personalize shopping experiences, and boost sales with 
-                AI-driven insights and automation tailored for modern retail.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/contact">
-                  <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-                    Get Started
-                  </Button>
-                </Link>
-                <Link to="/case-studies">
-                  <Button size="lg" variant="outline" className="border-2 border-purple-600 text-purple-600 hover:bg-purple-50">
-                    View Success Stories
-                  </Button>
-                </Link>
+            </FadeInSection>
+            <FadeInSection delay={200}>
+              <div className="relative">
+                <img
+                  src="/assets/industry-retail_variant_1.jpg"
+                  alt="Retail AI Solutions"
+                  className="rounded-2xl shadow-2xl"
+                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
+                />
               </div>
-            </div>
-            <div className="relative">
-              <img
-                src="/assets/industry-retail_variant_1.jpg"
-                alt="Retail AI Solutions"
-                className="rounded-2xl shadow-2xl"
-              />
-            </div>
+            </FadeInSection>
           </div>
         </div>
       </section>
 
       {/* Challenges */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="container mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold mb-8 text-center">Retail Challenges</h2>
-          <div className="grid md:grid-cols-2 gap-4">
-            {challenges.map((challenge, index) => (
-              <div key={index} className="flex items-center bg-white p-4 rounded-lg shadow-sm">
-                <div className="w-8 h-8 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
-                  <span className="text-sm">!</span>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+          <div className="container mx-auto max-w-4xl">
+            <h2 className="text-4xl font-bold mb-10 text-center font-serif text-[#c9a961]">Retail Challenges</h2>
+            <div className="grid md:grid-cols-2 gap-4">
+              {challenges.map((challenge, index) => (
+                <div key={index} className="flex items-center bg-[#c9a961]/5 border border-[#c9a961]/20 p-4 rounded-xl">
+                  <div className="w-8 h-8 bg-[#c9a961]/20 rounded-lg flex items-center justify-center mr-3 flex-shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-[#c9a961]" />
+                  </div>
+                  <span className="text-gray-100">{challenge}</span>
                 </div>
-                <span className="text-gray-700">{challenge}</span>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       {/* Solutions */}
       <section className="py-20 px-6">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">AI Solutions for Retail</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Transform every aspect of your retail operations with intelligent automation
-            </p>
-          </div>
+        <div className="container mx-auto max-w-6xl">
+          <FadeInSection>
+            <div className="text-center mb-14">
+              <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">AI Solutions for Retail</h2>
+              <p className="text-xl text-gray-100 max-w-3xl mx-auto">
+                Transform every aspect of your retail operations with intelligent automation
+              </p>
+            </div>
+          </FadeInSection>
           <div className="grid md:grid-cols-2 gap-8">
             {solutions.map((solution, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg flex items-center justify-center mb-4">
-                    <solution.icon className="w-6 h-6 text-purple-600" />
-                  </div>
-                  <CardTitle className="text-xl">{solution.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-gray-600">{solution.description}</p>
-                  <div className="pt-4 border-t">
-                    <div className="text-sm font-semibold text-purple-600">{solution.impact}</div>
-                  </div>
-                </CardContent>
-              </Card>
+              <FadeInSection key={index} delay={index * 100}>
+                <Card className="luxury-card hover:scale-105 transition-transform duration-300">
+                  <CardContent className="p-8 space-y-4">
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-xl flex items-center justify-center shadow-lg shadow-[#c9a961]/30">
+                      <solution.icon className="w-6 h-6 text-black" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-[#c9a961] font-serif">{solution.title}</h3>
+                    <p className="text-gray-100">{solution.description}</p>
+                    <div className="pt-3 border-t border-[#c9a961]/20">
+                      <span className="text-sm font-semibold text-[#c9a961]">{solution.impact}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              </FadeInSection>
             ))}
           </div>
         </div>
       </section>
 
       {/* Use Cases */}
-      <section className="py-20 px-6 bg-gradient-to-br from-purple-50 to-pink-50">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Retail Use Cases</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Proven applications driving growth and efficiency
-            </p>
-          </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {useCases.map((useCase, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-xl">{useCase.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-gray-600">{useCase.description}</p>
-                  <div className="pt-4 border-t">
-                    <div className="text-sm font-semibold mb-3">Key Results:</div>
-                    <ul className="space-y-2">
-                      {useCase.results.map((result, idx) => (
-                        <li key={idx} className="flex items-center text-sm text-gray-600">
-                          <span className="text-purple-600 mr-2">✓</span>
-                          {result}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Case Study */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold">Success Story</h2>
-          </div>
-          <Card className="overflow-hidden">
-            <div className="grid md:grid-cols-2">
-              <div className="p-8 bg-white">
-                <div className="text-sm font-semibold text-purple-600 mb-2">CASE STUDY</div>
-                <h3 className="text-2xl font-bold mb-4">RetailMax</h3>
-                <p className="text-gray-600 mb-6">
-                  Deployed AI-powered inventory management and demand forecasting for a national 
-                  retail chain with 200+ locations and 50,000+ daily transactions.
-                </p>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Challenge</div>
-                    <p className="text-sm">Manual inventory tracking causing frequent stockouts and overstock situations</p>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Solution</div>
-                    <p className="text-sm">AI demand forecasting with automated replenishment and dynamic pricing</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-8 text-white flex flex-col justify-center">
-                <h4 className="text-lg font-semibold mb-6">Results</h4>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-3xl font-bold">35%</div>
-                    <div className="text-sm text-purple-100">Inventory Reduction</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">89%</div>
-                    <div className="text-sm text-purple-100">Forecast Accuracy</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">$4.2M</div>
-                    <div className="text-sm text-purple-100">Annual Savings</div>
-                  </div>
-                </div>
-              </div>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+          <div className="container mx-auto max-w-6xl">
+            <div className="text-center mb-14">
+              <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Retail Use Cases</h2>
+              <p className="text-xl text-gray-100 max-w-3xl mx-auto">
+                Proven applications driving growth and efficiency
+              </p>
             </div>
-          </Card>
-        </div>
-      </section>
+            <div className="grid md:grid-cols-3 gap-8">
+              {useCases.map((useCase, index) => (
+                <FadeInSection key={index} delay={index * 100}>
+                  <Card className="luxury-card h-full">
+                    <CardContent className="p-7 space-y-4">
+                      <h3 className="text-xl font-semibold text-[#c9a961] font-serif">{useCase.title}</h3>
+                      <p className="text-gray-100">{useCase.description}</p>
+                      <div className="pt-3 border-t border-[#c9a961]/20">
+                        <p className="text-sm font-semibold text-[#c9a961] mb-3">Key Results:</p>
+                        <ul className="space-y-2">
+                          {useCase.results.map((result, idx) => (
+                            <li key={idx} className="flex items-center text-sm text-gray-100">
+                              <CheckCircle2 className="w-4 h-4 text-[#c9a961] mr-2 flex-shrink-0" />
+                              {result}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </FadeInSection>
+              ))}
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
 
       {/* Metrics */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Industry Impact</h2>
-            <p className="text-lg text-gray-600">Average results across our retail clients</p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {[
-              { metric: '35%', label: 'Inventory Reduction' },
-              { metric: '3x', label: 'Higher Conversion' },
-              { metric: '89%', label: 'Forecast Accuracy' },
-              { metric: '40%', label: 'Better Retention' },
-            ].map((item, index) => (
-              <Card key={index} className="text-center">
-                <CardContent className="pt-8">
-                  <div className="text-4xl font-bold text-purple-600 mb-2">{item.metric}</div>
-                  <div className="text-sm text-gray-600">{item.label}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+      <section className="py-20 px-6">
+        <div className="container mx-auto max-w-4xl">
+          <FadeInSection>
+            <h2 className="text-4xl font-bold mb-12 text-center font-serif text-[#c9a961]">Industry Impact</h2>
+            <div className="grid md:grid-cols-4 gap-6">
+              {[
+                { metric: '35%', label: 'Inventory Reduction' },
+                { metric: '3x', label: 'Higher Conversion' },
+                { metric: '89%', label: 'Forecast Accuracy' },
+                { metric: '40%', label: 'Better Retention' },
+              ].map((item, index) => (
+                <FadeInSection key={index} delay={index * 80}>
+                  <Card className="luxury-card text-center">
+                    <CardContent className="pt-8 pb-7">
+                      <div className="text-4xl font-bold text-[#c9a961] mb-2">{item.metric}</div>
+                      <div className="text-sm text-gray-100">{item.label}</div>
+                    </CardContent>
+                  </Card>
+                </FadeInSection>
+              ))}
+            </div>
+          </FadeInSection>
         </div>
       </section>
 
-      {/* CTA */}
       <CTASection
         title="Ready to Transform Your Retail Business?"
         description="Let's discuss how AI can optimize your operations and create exceptional customer experiences."
