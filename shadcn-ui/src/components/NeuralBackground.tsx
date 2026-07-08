@@ -1,6 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
+const scrollToDemo = () =>
+  document.getElementById('neural-demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
 const R = 201, G = 169, B = 97; // gold #c9a961
 const MAX_DPR  = 2;
 const FPS      = 30;
@@ -104,14 +107,25 @@ function drawStatic(ctx: CanvasRenderingContext2D, w: number, h: number) {
 
 // ── component ────────────────────────────────────────────────────────────
 export default function NeuralBackground() {
-  const reduced = useReducedMotion();
-  const cvRef = useRef<HTMLCanvasElement>(null);
+  const reduced    = useReducedMotion();
+  const cvRef      = useRef<HTMLCanvasElement>(null);
+  const captionRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const cv = cvRef.current;
+    const cv  = cvRef.current;
+    const cap = captionRef.current;
     if (!cv) return;
     const ctx = cv.getContext('2d');
     if (!ctx) return;
+
+    // Scroll-based fade shared by canvas + caption
+    const updateFade = () => {
+      const sf = Math.max(0.10, 1 - window.scrollY / window.innerHeight).toFixed(3);
+      cv.style.opacity = sf;
+      if (cap) cap.style.opacity = sf;
+    };
+    updateFade();
+    window.addEventListener('scroll', updateFade, { passive: true });
 
     let w = 0, h = 0, dpr = 1;
     const applySize = () => {
@@ -127,7 +141,10 @@ export default function NeuralBackground() {
       drawStatic(ctx, w, h);
       const onR = () => { applySize(); drawStatic(ctx, w, h); };
       window.addEventListener('resize', onR);
-      return () => window.removeEventListener('resize', onR);
+      return () => {
+        window.removeEventListener('scroll', updateFade);
+        window.removeEventListener('resize', onR);
+      };
     }
 
     // ── network state ───────────────────────────────────────────────────
@@ -245,9 +262,6 @@ export default function NeuralBackground() {
       lastNow   = now;
       const spd = aiOn ? 2.0 : 1.0;
       const cap = aiOn ? MAX_PULSES * 2 : MAX_PULSES;
-
-      // Scroll-based canvas fade: full opacity in hero, dim below
-      cv.style.opacity = String(Math.max(0.10, (1 - window.scrollY / h)).toFixed(3));
 
       ctx.clearRect(0, 0, w, h);
 
@@ -393,6 +407,7 @@ export default function NeuralBackground() {
 
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', updateFade);
       window.removeEventListener('mousemove', onMov);
       window.removeEventListener('ai-thinking', onAI);
       window.removeEventListener('resize', onRes);
@@ -401,11 +416,35 @@ export default function NeuralBackground() {
   }, [reduced]);
 
   return (
-    <canvas
-      ref={cvRef}
-      aria-hidden="true"
-      className="fixed inset-0 pointer-events-none"
-      style={{ zIndex: 2 }}
-    />
+    <>
+      <canvas
+        ref={cvRef}
+        aria-hidden="true"
+        className="fixed inset-0 pointer-events-none"
+        style={{ zIndex: 2 }}
+      />
+      {/* Subtle ambient caption — hidden on mobile, fades with scroll */}
+      <button
+        ref={captionRef}
+        onClick={scrollToDemo}
+        aria-label="Scroll to neural network demo"
+        className="hidden md:block fixed bottom-6 right-7 pointer-events-auto z-[3] cursor-pointer bg-transparent border-0 p-0 text-left group"
+        style={{ opacity: 1 }}
+      >
+        <span
+          className="text-[10px] tracking-widest uppercase font-light leading-tight transition-colors"
+          style={{ color: 'rgba(201,169,97,0.35)' }}
+        >
+          Live neural network —<br />
+          signals, weights &amp; layers evolving
+        </span>
+        <span
+          className="block text-[9px] tracking-widest uppercase mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+          style={{ color: 'rgba(201,169,97,0.55)' }}
+        >
+          ↓ See full demo
+        </span>
+      </button>
+    </>
   );
 }

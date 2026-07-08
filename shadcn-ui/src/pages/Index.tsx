@@ -16,6 +16,7 @@ import NeuralBackground from '@/components/NeuralBackground';
 import AIHeadline from '@/components/AIHeadline';
 import WebsiteAudit from '@/components/WebsiteAudit';
 import IndustryMorph from '@/components/IndustryMorph';
+import LiveNeuralDemo from '@/components/LiveNeuralDemo';
 import { useHero } from '@/context/HeroContext';
 import { AnimatePresence } from 'framer-motion';
 
@@ -444,6 +445,9 @@ export default function Index() {
 
       {/* ROI Calculator */}
       <ROICalculator />
+
+      {/* Live Neural Network Demo */}
+      <LiveNeuralDemo />
 
       {/* Testimonials - HIDDEN FOR NOW */}
       {/* <Testimonials /> */}
