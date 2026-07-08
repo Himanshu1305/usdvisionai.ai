@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import Logo from '@/components/Logo';
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,17 +79,10 @@ export default function Navigation() {
 
   const NavContent = () => (
     <>
-      <Link to="/" className="flex items-center gap-2 group">
-        <motion.img
-          src="/images/photo1768499917.jpg"
-          alt=""
-          className="h-10 w-10 rounded-lg"
-          whileHover={{ scale: 1.05, rotate: 5 }}
-          transition={{ duration: 0.2 }}
-        />
-        <span className="text-xl font-bold gradient-text group-hover:scale-105 transition-transform">
-          USD VISION AI
-        </span>
+      <Link to="/" className="flex items-center group">
+        <motion.div whileHover={{ scale: 1.03 }} transition={{ duration: 0.2 }}>
+          <Logo size="nav" />
+        </motion.div>
       </Link>
 
       <div className="hidden md:flex items-center gap-8">

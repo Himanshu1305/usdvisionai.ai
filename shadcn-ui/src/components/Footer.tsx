@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/config/site';
+import Logo from '@/components/Logo';
 
 export default function Footer() {
   const services = [
@@ -26,15 +27,7 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-lg flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-black" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-bold gradient-text font-serif">USD VISION AI</span>
-                <span className="text-xs text-[#c9a961]/70 tracking-wider">PREMIUM AI SOLUTIONS</span>
-              </div>
-            </div>
+            <Logo size="footer" />
             <p className="text-sm text-gray-100 leading-relaxed">
               Transforming businesses through sophisticated AI automation and intelligent solutions.
             </p>
