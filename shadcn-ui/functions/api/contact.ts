@@ -1,3 +1,6 @@
+// TODO: re-wire Contact.tsx form to this endpoint once RESEND_API_KEY is set in
+// Cloudflare Pages → Settings → Environment variables. Until then the form uses
+// a mailto: fallback. See Contact.tsx handleSubmit for the switchover comment.
 import { Resend } from 'resend';
 
 // TODO: switch from to noreply@usdvisionai.com once domain is verified in Resend

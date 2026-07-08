@@ -16,29 +16,26 @@ export default function Contact() {
     company: '',
     message: '',
   });
-  const [loading, setLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  // TODO: re-wire to /api/contact once RESEND_API_KEY is configured in Cloudflare.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...formData, _honeypot: '' }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        toast.error(data.error ?? 'Something went wrong. Please try again.');
-      } else {
-        toast.success("Message sent! We'll get back to you within 24 hours.");
-        setFormData({ name: '', email: '', company: '', message: '' });
-      }
-    } catch {
-      toast.error('Network error. Please check your connection and try again.');
-    } finally {
-      setLoading(false);
+    const { name, email, company, message } = formData;
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      toast.error('Please fill in your name, email, and message.');
+      return;
     }
+    const subject = `Business Enquiry — ${name.trim()}${company.trim() ? `, ${company.trim()}` : ''}`;
+    const body = [
+      message.trim(),
+      '',
+      '---',
+      `From: ${name.trim()}`,
+      `Email: ${email.trim()}`,
+      company.trim() ? `Company: ${company.trim()}` : '',
+    ].filter((l) => l !== undefined).join('\n');
+    window.location.href = `mailto:contact@usdvisionai.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    toast.success("Thanks — your email client has opened with your message ready to send.");
+    setFormData({ name: '', email: '', company: '', message: '' });
   };
 
   return (
@@ -114,10 +111,16 @@ export default function Contact() {
                     />
                   </div>
                   
-                  <Button type="submit" disabled={loading} className="w-full btn-premium py-6 rounded-full">
-                    {loading ? 'Sending…' : 'Send Message'}
+                  <Button type="submit" className="w-full btn-premium py-6 rounded-full">
+                    Send Message
                   </Button>
                 </form>
+                <p className="mt-4 text-center text-sm text-gray-500">
+                  Prefer email?{' '}
+                  <a href="mailto:contact@usdvisionai.com" className="text-[#c9a961] hover:underline">
+                    Write to us at contact@usdvisionai.com
+                  </a>
+                </p>
               </CardContent>
             </Card>
 
