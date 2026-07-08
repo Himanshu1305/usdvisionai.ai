@@ -32,10 +32,10 @@ A modern, professional website for USD VISION AI - a leading AI solutions provid
 
 ```bash
 # Clone the repository
-git clone https://github.com/Himanshu1305/usdvisionai.ai.git
+git clone https://github.com/Himanshu1305/usdvisionai.com.git
 
 # Navigate to project directory
-cd usdvisionai.ai
+cd usdvisionai.com
 
 # Install dependencies
 pnpm install
@@ -71,7 +71,7 @@ npm run preview
 ## 📁 Project Structure
 
 ```
-usdvisionai.ai/
+usdvisionai.com/
 ├── public/              # Static assets
 │   ├── assets/         # Images, icons, and media files
 │   └── favicon.svg     # Site favicon
@@ -164,8 +164,8 @@ This project is proprietary and confidential. All rights reserved by USD VISION 
 ## 📞 Contact
 
 **USD VISION AI**
-- Website: [usdvisionai.ai](https://usdvisionai.ai)
-- Email: contact@usdvisionai.ai
+- Website: [usdvisionai.com](https://usdvisionai.com)
+- Email: contact@usdvisionai.com
 - Phone: +1 (555) 123-4567
 
 ## 🙏 Acknowledgments

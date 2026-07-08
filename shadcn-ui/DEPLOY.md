@@ -37,10 +37,10 @@ Set the following in **Settings → Environment Variables**.
 ## Custom Domain
 
 1. In Cloudflare Pages → your project → **Custom domains** → **Set up a custom domain**.
-2. Enter `usdvisionai.ai` (add `www` separately if needed).
+2. Enter `usdvisionai.com` (add `www` separately if needed).
 3. Cloudflare will provision an SSL certificate automatically.
 4. After domain verification, update `RESEND_API_KEY`'s from-address in `functions/api/contact.ts`:
-   - Change `onboarding@resend.dev` → `noreply@usdvisionai.ai`
+   - Change `onboarding@resend.dev` → `noreply@usdvisionai.com`
    - Verify the domain in Resend first: [Resend Domains](https://resend.com/domains)
 
 ## Local Development

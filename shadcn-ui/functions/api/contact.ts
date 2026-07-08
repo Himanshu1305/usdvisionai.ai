@@ -1,8 +1,8 @@
 import { Resend } from 'resend';
 
-// TODO: switch from to noreply@usdvisionai.ai once domain is verified in Resend
+// TODO: switch from to noreply@usdvisionai.com once domain is verified in Resend
 const FROM_ADDRESS = 'onboarding@resend.dev';
-const TO_ADDRESS = 'contact@usdvisionai.ai';
+const TO_ADDRESS = 'contact@usdvisionai.com';
 
 // TODO: replace with Cloudflare KV-based rate limiting for persistence across isolates
 // https://developers.cloudflare.com/kv/examples/rate-limiting/

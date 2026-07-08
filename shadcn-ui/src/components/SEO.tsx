@@ -9,7 +9,7 @@ interface SEOProps {
   canonical?: string;
 }
 
-const BASE_URL = 'https://usdvisionai.ai';
+const BASE_URL = 'https://usdvisionai.com';
 const DEFAULT_IMAGE = `${BASE_URL}/images/AIAutomation.jpg`;
 
 export default function SEO({ title, description, keywords, ogImage, canonical }: SEOProps) {

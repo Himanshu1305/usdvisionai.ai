@@ -131,15 +131,15 @@ export default function Careers() {
                 <p className="text-lg text-gray-100 mb-6 leading-relaxed">
                   We don't have a formal application form. Write to us at{' '}
                   <a
-                    href="mailto:contact@usdvisionai.ai"
+                    href="mailto:contact@usdvisionai.com"
                     className="text-[#c9a961] hover:underline font-semibold"
                   >
-                    contact@usdvisionai.ai
+                    contact@usdvisionai.com
                   </a>{' '}
                   and tell us what you'd want to build. Show us something you've made—a project,
                   an automation, a piece of writing, anything that shows how you think.
                 </p>
-                <a href="mailto:contact@usdvisionai.ai">
+                <a href="mailto:contact@usdvisionai.com">
                   <span className="inline-block px-8 py-4 bg-gradient-to-r from-[#c9a961] to-[#9d7e3a] text-black font-semibold rounded-full hover:shadow-lg hover:shadow-[#c9a961]/20 transition-all duration-300">
                     Write to us →
                   </span>

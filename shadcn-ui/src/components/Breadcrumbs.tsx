@@ -11,13 +11,13 @@ export default function Breadcrumbs() {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://usdvisionai.ai/',
+      item: 'https://usdvisionai.com/',
     },
     ...pathnames.map((name, index) => ({
       '@type': 'ListItem',
       position: index + 2,
       name: name.charAt(0).toUpperCase() + name.slice(1).replace(/-/g, ' '),
-      item: `https://usdvisionai.ai/${pathnames.slice(0, index + 1).join('/')}`,
+      item: `https://usdvisionai.com/${pathnames.slice(0, index + 1).join('/')}`,
     })),
   ];
 

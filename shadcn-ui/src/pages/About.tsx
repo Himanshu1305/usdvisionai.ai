@@ -55,7 +55,7 @@ export default function About() {
   const organizationData = {
     name: 'USD Vision AI',
     description: 'AI automation agency based in Hyderabad, India, helping businesses implement intelligent automation solutions across AI consulting, chatbots, lead generation, and custom AI development.',
-    url: 'https://usdvisionai.ai',
+    url: 'https://usdvisionai.com',
     founder: {
       '@type': 'Organization',
       name: 'USD Vision AI Team',

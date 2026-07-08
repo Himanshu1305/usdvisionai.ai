@@ -96,7 +96,7 @@ export default function Index() {
   const organizationData = {
     name: 'USD Vision AI',
     description: 'AI automation agency helping small and medium-sized businesses save time and scale faster with intelligent automation solutions.',
-    url: 'https://usdvisionai.ai',
+    url: 'https://usdvisionai.com',
     logo: '/images/photo1768499917.jpg',
     address: {
       '@type': 'PostalAddress',
@@ -106,7 +106,7 @@ export default function Index() {
     },
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'contact@usdvisionai.ai',
+      email: 'contact@usdvisionai.com',
       contactType: 'customer service',
       areaServed: ['IN', 'US', 'Global'],
       availableLanguage: 'English',
