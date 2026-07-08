@@ -12,6 +12,27 @@ import { ArrowRight, HelpCircle } from 'lucide-react';
 export default function FAQ() {
   const faqCategories = [
     {
+      category: 'India — Pricing & Context',
+      questions: [
+        {
+          question: 'How much does AI automation cost for a small business in India?',
+          answer: 'Most small business projects in India start between ₹1–3 lakh for a focused automation (chatbot, lead qualification, or email workflow). Larger multi-process implementations typically run ₹5–15 lakh. Pricing depends on scope, number of integrations, and ongoing support required — we never charge for features you won\'t use. During a free consultation we\'ll scope your specific situation and give you a realistic number with clear ROI projections before you commit to anything.',
+        },
+        {
+          question: 'How long does an AI automation project take from start to results?',
+          answer: 'You can typically see your first automated workflow live in 3–4 weeks. Most projects follow a four-step process: Discover (1 week), Design (1–2 weeks), Deploy (1–3 weeks), and Empower (1–2 weeks). We structure every project so you see early wins — a working chatbot or automated email sequence — before we move on to more complex integrations. We don\'t disappear after launch; we stay through the first month to fine-tune based on real usage.',
+        },
+        {
+          question: 'Do I need technical staff to use AI automation?',
+          answer: 'No technical staff required. We build systems your existing team can operate after a single training session — no code, no IT department needed. We handle all setup, integration, and configuration ourselves. Most teams are confidently using their new AI systems within a few days of the handover training. If anything breaks or your needs change, we\'re reachable via WhatsApp, email, or video call — no waiting for a ticket queue.',
+        },
+        {
+          question: 'Is my business data safe with AI automation?',
+          answer: 'Yes — your data stays private. The AI models we deploy (via OpenAI Enterprise, Anthropic Claude, or self-hosted open-source models) do not train on your business data. All data in transit is encrypted with SSL/TLS. We implement role-based access controls so only authorised users can see sensitive information, and we can sign NDAs and data processing agreements before any work begins. For regulated industries (healthcare, finance), we can deploy fully on-premises or in your private cloud.',
+        },
+      ],
+    },
+    {
       category: 'Getting Started',
       questions: [
         {
