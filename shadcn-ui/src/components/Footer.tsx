@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Sparkles, Mail, MapPin } from 'lucide-react';
+import { CONTACT_EMAIL } from '@/config/site';
 
 export default function Footer() {
   const services = [
@@ -105,8 +106,8 @@ export default function Footer() {
           <div className="flex flex-wrap gap-6 mb-8">
             <div className="flex items-start gap-2 text-sm text-gray-100">
               <Mail className="w-4 h-4 text-[#c9a961] mt-0.5 flex-shrink-0" />
-              <a href="mailto:contact@usdvisionai.ai" className="hover:text-[#c9a961] transition-colors">
-                contact@usdvisionai.ai
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#c9a961] transition-colors">
+                {CONTACT_EMAIL}
               </a>
             </div>
             <div className="flex items-start gap-2 text-sm text-gray-100">

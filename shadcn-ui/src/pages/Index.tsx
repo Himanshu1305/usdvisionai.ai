@@ -5,6 +5,7 @@ import SEO from '@/components/SEO';
 import StructuredData from '@/components/StructuredData';
 import AnimatedCounter from '@/components/AnimatedCounter';
 import FadeInSection from '@/components/FadeInSection';
+import { BOOKING_URL } from '@/config/site';
 // import Testimonials from '@/components/Testimonials';
 import ROICalculator from '@/components/ROICalculator';
 import { Button } from '@/components/ui/button';
@@ -174,17 +175,25 @@ export default function Index() {
             
             <FadeInSection delay={600}>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                <Link to="/contact">
-                  <motion.div
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                      {morphActive && morphData ? morphData.cta : 'Book Free Consultation'}
-                      <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </motion.div>
-                </Link>
+                {BOOKING_URL ? (
+                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                        {morphActive && morphData ? morphData.cta : 'Book Free Consultation'}
+                        <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </motion.div>
+                  </a>
+                ) : (
+                  <Link to="/contact">
+                    <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
+                        {morphActive && morphData ? morphData.cta : 'Book Free Consultation'}
+                        <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                      </Button>
+                    </motion.div>
+                  </Link>
+                )}
                 <Link to="/services">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
@@ -238,6 +247,9 @@ export default function Index() {
 
       {/* AI Website Audit — immediately after hero */}
       <WebsiteAudit />
+
+      {/* Live Neural Network Demo — right after audit so visitors see it early */}
+      <LiveNeuralDemo />
 
       {/* Value Proposition */}
       <FadeInSection>
@@ -445,9 +457,6 @@ export default function Index() {
 
       {/* ROI Calculator */}
       <ROICalculator />
-
-      {/* Live Neural Network Demo */}
-      <LiveNeuralDemo />
 
       {/* Testimonials - HIDDEN FOR NOW */}
       {/* <Testimonials /> */}
