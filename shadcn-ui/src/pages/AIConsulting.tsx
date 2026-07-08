@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -102,6 +103,21 @@ export default function AIConsulting() {
         description="Expert AI strategy, architecture design, and technology selection for your business. USD Vision AI's consultants guide you from AI roadmap to live deployment — Hyderabad, India."
         keywords="AI consulting, AI strategy, AI roadmap, AI architecture, AI advisory India, AI consultants Hyderabad"
       />
+      <StructuredData type="Service" data={{
+        name: 'AI Consulting Services',
+        url: 'https://usdvisionai.com/services/ai-consulting',
+        description: 'Expert AI strategy, architecture design, and technology selection — from AI roadmap to live deployment.',
+        provider: { '@type': 'Organization', name: 'USD Vision AI LLP', url: 'https://usdvisionai.com' },
+        areaServed: 'Worldwide',
+        serviceType: 'AI Consulting',
+      }} />
+      <StructuredData type="BreadcrumbList" data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://usdvisionai.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'AI Consulting', item: 'https://usdvisionai.com/services/ai-consulting' },
+        ],
+      }} />
       <Navigation />
 
       {/* Hero Section */}

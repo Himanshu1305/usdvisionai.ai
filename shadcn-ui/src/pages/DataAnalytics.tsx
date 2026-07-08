@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -97,6 +98,21 @@ export default function DataAnalytics() {
         description="Real-time dashboards, predictive analytics, and AI-powered business intelligence from USD Vision AI. Turn raw data into decisions that drive revenue and cut costs."
         keywords="data analytics services, business intelligence, predictive analytics, AI dashboards, data visualisation India"
       />
+      <StructuredData type="Service" data={{
+        name: 'Data Analytics & Business Intelligence',
+        url: 'https://usdvisionai.com/services/data-analytics',
+        description: 'Real-time dashboards, predictive analytics, and AI-powered business intelligence that turns raw data into actionable decisions.',
+        provider: { '@type': 'Organization', name: 'USD Vision AI LLP', url: 'https://usdvisionai.com' },
+        areaServed: 'Worldwide',
+        serviceType: 'Data Analytics',
+      }} />
+      <StructuredData type="BreadcrumbList" data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://usdvisionai.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'Data Analytics', item: 'https://usdvisionai.com/services/data-analytics' },
+        ],
+      }} />
       <Navigation />
 
       {/* Hero Section */}

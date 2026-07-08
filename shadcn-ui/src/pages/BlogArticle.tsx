@@ -102,6 +102,13 @@ export default function BlogArticle() {
         ogImage={article.featuredImage}
       />
       <StructuredData type="BlogPosting" data={articleStructuredData} />
+      <StructuredData type="BreadcrumbList" data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://usdvisionai.com/blog' },
+          { '@type': 'ListItem', position: 3, name: article.title, item: `https://usdvisionai.com/blog/${article.slug}` },
+        ],
+      }} />
       <Navigation />
 
       {/* Hero Section */}

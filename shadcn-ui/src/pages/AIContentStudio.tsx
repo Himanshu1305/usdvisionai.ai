@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -93,6 +94,21 @@ export default function AIContentStudio() {
         description="Generate blogs, videos, social posts, and ad copy at scale with USD Vision AI's content studio. AI-driven content creation that maintains your brand voice and drives engagement."
         keywords="AI content creation, AI content studio, AI video generation, AI copywriting, automated content marketing, AI blog writing"
       />
+      <StructuredData type="Service" data={{
+        name: 'AI Content Studio',
+        url: 'https://usdvisionai.com/services/ai-content-studio',
+        description: 'Generate blogs, videos, social posts, and ad copy at scale while maintaining your brand voice.',
+        provider: { '@type': 'Organization', name: 'USD Vision AI LLP', url: 'https://usdvisionai.com' },
+        areaServed: 'Worldwide',
+        serviceType: 'AI Content Creation',
+      }} />
+      <StructuredData type="BreadcrumbList" data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://usdvisionai.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'AI Content Studio', item: 'https://usdvisionai.com/services/ai-content-studio' },
+        ],
+      }} />
       <Navigation />
 
       {/* Hero Section */}

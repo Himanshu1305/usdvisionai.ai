@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -93,6 +94,21 @@ export default function AIAutomation() {
         description="Deploy intelligent AI automation that runs 24/7. AI agents, process orchestration, RPA integration, and continuous optimisation for businesses in India and globally."
         keywords="AI automation services, AI agents, process orchestration, RPA integration, workflow automation, India AI agency"
       />
+      <StructuredData type="Service" data={{
+        name: 'AI Automation Services',
+        url: 'https://usdvisionai.com/services/ai-automation',
+        description: 'Deploy intelligent AI automation that runs 24/7 — AI agents, process orchestration, RPA integration, and workflow optimisation.',
+        provider: { '@type': 'Organization', name: 'USD Vision AI LLP', url: 'https://usdvisionai.com' },
+        areaServed: 'Worldwide',
+        serviceType: 'AI Automation',
+      }} />
+      <StructuredData type="BreadcrumbList" data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://usdvisionai.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'AI Automation', item: 'https://usdvisionai.com/services/ai-automation' },
+        ],
+      }} />
       <Navigation />
 
       {/* Hero Section */}

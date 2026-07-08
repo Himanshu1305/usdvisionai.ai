@@ -3,6 +3,7 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
+import StructuredData from '@/components/StructuredData';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -91,6 +92,21 @@ export default function AISoftwareDevelopment() {
         description="Custom AI applications, LLM integrations, and production-ready AI platforms built by USD Vision AI. Frontier models from OpenAI, Anthropic, and Google — we build AI software that solves real business problems."
         keywords="AI software development, custom AI apps, LLM integration, AI platform development, generative AI development India"
       />
+      <StructuredData type="Service" data={{
+        name: 'AI Software Development',
+        url: 'https://usdvisionai.com/services/ai-software-development',
+        description: 'Custom AI applications, LLM integrations, and production-ready AI platforms using frontier models from OpenAI, Anthropic, and Google.',
+        provider: { '@type': 'Organization', name: 'USD Vision AI LLP', url: 'https://usdvisionai.com' },
+        areaServed: 'Worldwide',
+        serviceType: 'AI Software Development',
+      }} />
+      <StructuredData type="BreadcrumbList" data={{
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://usdvisionai.com/services' },
+          { '@type': 'ListItem', position: 3, name: 'AI Software Development', item: 'https://usdvisionai.com/services/ai-software-development' },
+        ],
+      }} />
       <Navigation />
 
       {/* Hero Section */}
