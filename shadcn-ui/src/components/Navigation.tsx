@@ -81,7 +81,7 @@ export default function Navigation() {
       <Link to="/" className="flex items-center gap-2 group">
         <motion.img
           src="/images/photo1768499917.jpg"
-          alt="USD VISION AI"
+          alt=""
           className="h-10 w-10 rounded-lg"
           whileHover={{ scale: 1.05, rotate: 5 }}
           transition={{ duration: 0.2 }}
