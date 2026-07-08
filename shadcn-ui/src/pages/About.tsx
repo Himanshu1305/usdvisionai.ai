@@ -110,29 +110,48 @@ export default function About() {
         </div>
       </section>
 
-      {/* Mission */}
-      <FadeInSection>
-        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
-          <div className="container mx-auto max-w-4xl">
-            <Card className="luxury-card">
-              <CardContent className="p-12">
-                <div className="flex items-center justify-center mb-6">
-                  <Target className="w-12 h-12 text-[#c9a961]" />
-                </div>
-                <h2 className="text-3xl font-bold text-center mb-6 font-serif text-[#c9a961]">Our Mission</h2>
-                <p className="text-xl text-white text-center leading-relaxed mb-6">
-                  To democratize AI automation for small and medium-sized businesses.
-                  We believe every business deserves access to the same powerful tools that large enterprises use—without the complexity or the price tag.
-                </p>
-                <p className="text-lg text-gray-100 text-center leading-relaxed">
-                  We're a fast-moving team that applies frontier AI to the real operational bottlenecks our clients face every day.
-                  No fluff, no pre-packaged demos: just automation that ships and saves time.
-                </p>
-              </CardContent>
-            </Card>
+      {/* Vision & Mission */}
+      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+        <div className="container mx-auto max-w-5xl">
+          <FadeInSection>
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-bold font-serif text-[#c9a961]">Vision &amp; Mission</h2>
+            </div>
+          </FadeInSection>
+          <div className="grid md:grid-cols-2 gap-8">
+            <FadeInSection delay={0}>
+              <Card className="luxury-card h-full">
+                <CardContent className="p-10">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] flex items-center justify-center flex-shrink-0">
+                      <Lightbulb className="w-5 h-5 text-black" />
+                    </div>
+                    <h3 className="text-2xl font-bold font-serif text-[#c9a961]">Vision</h3>
+                  </div>
+                  <p className="text-lg text-white leading-relaxed">
+                    A world where no business wastes human potential on repetitive work — where intelligent systems handle the routine, and people do the work only people can do.
+                  </p>
+                </CardContent>
+              </Card>
+            </FadeInSection>
+            <FadeInSection delay={120}>
+              <Card className="luxury-card h-full">
+                <CardContent className="p-10">
+                  <div className="flex items-center gap-3 mb-6">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] flex items-center justify-center flex-shrink-0">
+                      <Target className="w-5 h-5 text-black" />
+                    </div>
+                    <h3 className="text-2xl font-bold font-serif text-[#c9a961]">Mission</h3>
+                  </div>
+                  <p className="text-lg text-white leading-relaxed">
+                    We design, build, and deploy practical AI systems that measurably reduce manual effort for businesses — with the rigor of engineers and the accountability of partners.
+                  </p>
+                </CardContent>
+              </Card>
+            </FadeInSection>
           </div>
-        </section>
-      </FadeInSection>
+        </div>
+      </section>
 
       {/* Expertise & Credentials */}
       <section className="py-24 px-6">
