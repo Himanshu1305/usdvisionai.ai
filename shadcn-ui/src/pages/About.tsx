@@ -20,7 +20,7 @@ export default function About() {
     {
       icon: Lightbulb,
       title: 'Practical Over Theoretical',
-      description: 'We reach for GPT-4o, Claude, or a lightweight open-source model—whichever fits the problem. No tech for tech\'s sake.',
+      description: 'We choose the model that fits the problem — large or small, open or proprietary. No tech for tech\'s sake.',
     },
     {
       icon: Shield,
@@ -33,7 +33,7 @@ export default function About() {
     {
       area: 'AI & Machine Learning',
       level: 'Core Strength',
-      description: 'Deep expertise in NLP, computer vision, and generative AI models including GPT, Claude, and Gemini.',
+      description: 'Deep expertise in NLP, computer vision, and generative AI — from large frontier models to fine-tuned open-source deployments.',
     },
     {
       area: 'Business Process Automation',
@@ -83,7 +83,7 @@ export default function About() {
     <div className="min-h-screen bg-transparent">
       <SEO
         title="About USD VISION AI — AI Automation Agency Built on the Latest AI Models"
-        description="Meet the team behind USD VISION AI. AI-native from day one, built on Claude, GPT, and Gemini. We help SMBs automate intelligently without the enterprise price tag."
+        description="Meet the team behind USD VISION AI. AI-native from day one — we help SMBs automate intelligently using frontier AI models and modern automation platforms, without the enterprise price tag."
         keywords="AI automation experts, AI consulting team, machine learning specialists, business automation professionals, AI agency about us"
       />
       <StructuredData type="Organization" data={organizationData} />
@@ -125,7 +125,7 @@ export default function About() {
                   We believe every business deserves access to the same powerful tools that large enterprises use—without the complexity or the price tag.
                 </p>
                 <p className="text-lg text-gray-100 text-center leading-relaxed">
-                  We're a young, fast-moving team that builds on the latest AI models—Claude, GPT-4o, Gemini—and we apply them to the real operational bottlenecks our clients face every day.
+                  We're a fast-moving team that applies frontier AI to the real operational bottlenecks our clients face every day.
                   No fluff, no pre-packaged demos: just automation that ships and saves time.
                 </p>
               </CardContent>

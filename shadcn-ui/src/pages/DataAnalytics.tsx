@@ -305,8 +305,8 @@ export default function DataAnalytics() {
                 SaaS APIs, or flat files into a centralised store — typically <strong>Supabase</strong>,
                 BigQuery, or Postgres. Dashboards are built in <strong>Metabase</strong>, Looker Studio, or
                 custom React components backed by a <strong>FastAPI</strong> layer. For predictive models
-                we use scikit-learn or LightGBM for tabular data, and <strong>GPT-4o</strong> or
-                <strong> Claude</strong> for natural-language-over-data queries (text-to-SQL, automated narrative
+                we use scikit-learn or LightGBM for tabular data, and <strong>OpenAI's frontier models</strong> or
+                <strong>Anthropic's Claude</strong> for natural-language-over-data queries (text-to-SQL, automated narrative
                 summaries). Pipelines are scheduled via <strong>n8n</strong> or Airflow and monitored with
                 data-quality checks so stale or malformed data never silently corrupts a report.
               </p>

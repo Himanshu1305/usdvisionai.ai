@@ -276,7 +276,7 @@ export default function AIConsulting() {
               <p className="text-gray-600 leading-relaxed">
                 Our consulting engagements start with a structured process audit — we map your existing
                 workflows, data flows, and tooling before recommending anything. Technology selection is
-                always use-case driven: we evaluate <strong>Claude</strong>, <strong>GPT-4o</strong>, and open-source alternatives
+                always use-case driven: we evaluate <strong>Anthropic's Claude</strong>, <strong>OpenAI's frontier models</strong>, and open-source alternatives
                 based on latency, cost, and data-sensitivity requirements. We design integration architecture
                 around tools you already own — <strong>n8n</strong>, <strong>Make</strong>, <strong>Supabase</strong>, or direct APIs — and
                 document every decision so your team owns the implementation, not just the vendor.

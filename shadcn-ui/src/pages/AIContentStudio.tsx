@@ -165,7 +165,7 @@ export default function AIContentStudio() {
           <div className="text-center mb-16">
             <h2 className="text-4xl font-bold mb-4">Studio Capabilities</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive content creation using GPT-4o, Claude, and specialized generation models
+              Comprehensive content creation using frontier models from OpenAI and Anthropic, alongside specialized generation models
             </p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -331,8 +331,8 @@ export default function AIContentStudio() {
               <p className="text-gray-600 leading-relaxed">
                 Our content pipelines start with a brand-voice ingestion step — we feed your existing
                 writing into fine-tuning or few-shot prompt templates so the outputs match your tone, not
-                generic AI boilerplate. <strong>GPT-4o</strong> handles long-form drafting and SEO-structured articles;
-                <strong> Claude</strong> excels at nuanced rewrites and brand-sensitive copy. Scheduling and publishing are
+                generic AI boilerplate. <strong>OpenAI's frontier models</strong> handle long-form drafting and SEO-structured articles;
+                <strong>Anthropic's Claude</strong> excels at nuanced rewrites and brand-sensitive copy. Scheduling and publishing are
                 orchestrated through <strong>n8n</strong> or <strong>Make</strong>, connecting to Buffer, Later, or your CMS.
                 All content passes through a human review step before going live — AI drafts, humans approve.
               </p>

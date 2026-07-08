@@ -18,7 +18,7 @@ export default function AISoftwareDevelopment() {
     {
       icon: Cpu,
       title: 'LLM Integration',
-      description: 'Integrate GPT-4o, Claude, and Gemini — or fine-tune open-source models on your proprietary data via Hugging Face.',
+      description: 'Integrate frontier models from OpenAI, Anthropic, and Google — or fine-tune open-source models on your proprietary data via Hugging Face.',
     },
     {
       icon: Cloud,
@@ -88,7 +88,7 @@ export default function AISoftwareDevelopment() {
     <div className="min-h-screen bg-transparent">
       <SEO
         title="AI Software Development | USD Vision AI"
-        description="Custom AI applications, LLM integrations, and production-ready AI platforms built by USD Vision AI. From GPT-4 to Claude — we build AI software that solves real business problems."
+        description="Custom AI applications, LLM integrations, and production-ready AI platforms built by USD Vision AI. Frontier models from OpenAI, Anthropic, and Google — we build AI software that solves real business problems."
         keywords="AI software development, custom AI apps, LLM integration, AI platform development, generative AI development India"
       />
       <Navigation />
@@ -297,8 +297,8 @@ export default function AISoftwareDevelopment() {
               <p className="text-gray-600 leading-relaxed">
                 We build AI applications in Python using <strong>FastAPI</strong> for the backend layer and
                 <strong> LangChain</strong> for LLM orchestration, retrieval-augmented generation (RAG), and
-                multi-step agent chains. LLM calls route to <strong>Claude</strong> (via the Anthropic SDK) or
-                <strong> GPT-4o</strong> (OpenAI API) depending on the task. Vector stores use <strong>Supabase pgvector</strong>
+                multi-step agent chains. LLM calls route to <strong>Anthropic's Claude models</strong> (via the Anthropic SDK) or
+                <strong>OpenAI's frontier models</strong> (OpenAI API) depending on the task. Vector stores use <strong>Supabase pgvector</strong>
                 or Pinecone for semantic search. Applications are containerised with Docker, deployed to AWS or
                 GCP, and instrumented with structured logging so you can audit every model call in production.
                 We hand over full source code, infrastructure-as-code (Terraform), and runbooks.

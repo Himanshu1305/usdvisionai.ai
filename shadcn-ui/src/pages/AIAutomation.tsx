@@ -265,7 +265,7 @@ export default function AIAutomation() {
               <p className="text-gray-600 leading-relaxed">
                 Our automation workflows are built on <strong>n8n</strong> and <strong>Make</strong> for orchestration, with
                 <strong> LangChain</strong> powering any decision-making agents that need to reason over context.
-                Document extraction pipelines use LLM-based parsing (Claude or GPT-4o) for unstructured inputs.
+                Document extraction pipelines use LLM-based parsing (Anthropic's Claude models or OpenAI's frontier models) for unstructured inputs.
                 We connect to your existing CRM, ERP, or ticketing system via REST APIs or native connectors, and
                 surface audit logs and monitoring through <strong>Airtable</strong> or custom dashboards. All credentials
                 are stored in environment-level secrets — never hardcoded.

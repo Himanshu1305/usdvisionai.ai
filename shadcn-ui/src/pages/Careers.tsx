@@ -67,9 +67,8 @@ export default function Careers() {
                 <h2 className="text-2xl font-bold mb-4 font-serif text-[#c9a961]">Who we are</h2>
                 <p className="text-gray-100 text-lg leading-relaxed mb-4">
                   USD Vision AI is an AI automation company based in Hyderabad, designing and deploying
-                  intelligent systems for businesses globally. We build on frontier models — Claude,
-                  GPT-4o, and Gemini — and modern automation platforms including n8n, Make, and Airtable
-                  to eliminate manual work at its root. Our production systems handle document processing,
+                  intelligent systems for businesses globally. We build on frontier AI models and modern
+                  automation infrastructure — choosing the right tool for each problem, never the other way around. Our production systems handle document processing,
                   conversational interfaces, workflow orchestration, and data pipelines — built to last, not to demo.
                 </p>
                 <p className="text-gray-100 text-lg leading-relaxed">
