@@ -102,7 +102,7 @@ export default function Navigation() {
           >
             <Link
               to={link.path}
-              className={`text-sm font-medium transition-colors hover:text-[#c9a961] ${
+              className={`text-sm font-medium transition-colors hover:text-[#c9a961] nav-link-underline ${
                 location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
               }`}
             >
