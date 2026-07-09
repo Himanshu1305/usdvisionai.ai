@@ -1,12 +1,12 @@
 /**
  * Build-time prerenderer for USD Vision AI SPA.
- * Uses puppeteer-core + @sparticuz/chromium (Cloudflare Pages / Lambda compatible).
- * On macOS dev machines, falls back to a locally installed Chrome automatically.
+ * Uses playwright chromium — works on macOS dev machines and Ubuntu CI.
  *
  * Usage: node scripts/prerender.mjs
  * Called from: npm run build:seo  (via "vite build && node scripts/prerender.mjs")
  */
 
+import { chromium } from 'playwright';
 import { createServer } from 'http';
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname, extname } from 'path';
@@ -98,55 +98,6 @@ function startStaticServer() {
   });
 }
 
-// ── Browser launch (puppeteer-core + sparticuz, macOS Chrome fallback) ────────
-
-const LOCAL_CHROME_PATHS = [
-  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-  '/usr/bin/google-chrome',
-  '/usr/bin/chromium-browser',
-  '/usr/bin/chromium',
-];
-
-async function launchBrowser() {
-  const puppeteer = await import('puppeteer-core');
-  const puppeteerCore = puppeteer.default || puppeteer;
-
-  // On macOS: sparticuz ships Linux-only binaries, skip straight to local Chrome
-  if (process.platform !== 'darwin') {
-    try {
-      const chromiumMod = await import('@sparticuz/chromium');
-      const chromium = chromiumMod.default || chromiumMod;
-      const executablePath = await chromium.executablePath();
-      const browser = await puppeteerCore.launch({
-        executablePath,
-        args: chromium.args,
-        defaultViewport: chromium.defaultViewport,
-        headless: 'shell',
-      });
-      console.log('   Browser: @sparticuz/chromium');
-      return browser;
-    } catch (err) {
-      console.warn(`   sparticuz failed (${err.message}), trying local Chrome…`);
-    }
-  }
-
-  // macOS dev fallback — walk known Chrome install paths
-  for (const executablePath of LOCAL_CHROME_PATHS) {
-    if (!existsSync(executablePath)) continue;
-    try {
-      const browser = await puppeteerCore.launch({
-        executablePath,
-        args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-        headless: 'shell',
-      });
-      console.log(`   Browser: local Chrome (${executablePath})`);
-      return browser;
-    } catch {}
-  }
-
-  throw new Error('No Chromium executable found. Install Google Chrome or run on Linux with @sparticuz/chromium.');
-}
-
 // ── Per-route prerender ───────────────────────────────────────────────────────
 
 function writeRouteHtml(route, html) {
@@ -162,16 +113,10 @@ function writeRouteHtml(route, html) {
   return outPath;
 }
 
-function dirname2(p) {
-  const parts = p.split('/');
-  parts.pop();
-  return parts.join('/') || '/';
-}
-
 async function prerenderRoute(page, route, attempt = 1) {
   const url = BASE_URL + route;
   try {
-    await page.goto(url, { waitUntil: 'networkidle0', timeout: TIMEOUT_MS });
+    await page.goto(url, { waitUntil: 'networkidle', timeout: TIMEOUT_MS });
     // Let react-helmet-async flush deferred title/meta updates
     await page.evaluate(() => new Promise(r => setTimeout(r, 400)));
     const html = await page.content();
@@ -194,22 +139,11 @@ async function main() {
     process.exit(1);
   }
 
-  // Start static server
   const server = await startStaticServer();
   console.log(`\nStatic server: http://127.0.0.1:${PORT}`);
 
-  // Launch browser
-  let browser;
-  try {
-    browser = await launchBrowser();
-  } catch (err) {
-    server.close();
-    console.error('\n⚠️  PRERENDER SKIPPED — browser could not launch:');
-    console.error('   ' + err.message);
-    process.exit(1);
-  }
-
-  const context = await browser.createBrowserContext();
+  const browser = await chromium.launch();
+  const context = await browser.newContext();
   const page = await context.newPage();
   page.on('console', () => {});
   page.on('pageerror', () => {});
