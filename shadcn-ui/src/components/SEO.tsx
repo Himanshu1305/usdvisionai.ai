@@ -7,12 +7,13 @@ interface SEOProps {
   keywords?: string;
   ogImage?: string;
   canonical?: string;
+  noIndex?: boolean;
 }
 
 const BASE_URL = 'https://usdvisionai.com';
-const DEFAULT_IMAGE = `${BASE_URL}/images/AIAutomation.jpg`;
+const DEFAULT_IMAGE = `${BASE_URL}/images/og-default.jpg`;
 
-export default function SEO({ title, description, keywords, ogImage, canonical }: SEOProps) {
+export default function SEO({ title, description, keywords, ogImage, canonical, noIndex }: SEOProps) {
   const location = useLocation();
   const pageUrl = canonical || `${BASE_URL}${location.pathname}`;
   const image = ogImage || DEFAULT_IMAGE;
@@ -22,6 +23,7 @@ export default function SEO({ title, description, keywords, ogImage, canonical }
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
+      {noIndex && <meta name="robots" content="noindex, follow" />}
       <link rel="canonical" href={pageUrl} />
 
       {/* Open Graph */}

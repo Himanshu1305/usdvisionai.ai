@@ -4,6 +4,7 @@ import Footer from '@/components/Footer';
 import CTASection from '@/components/CTASection';
 import SEO from '@/components/SEO';
 import StructuredData from '@/components/StructuredData';
+import FadeInSection from '@/components/FadeInSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -112,250 +113,266 @@ export default function AIContentStudio() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="pt-32 pb-20 px-6 bg-gradient-to-br from-purple-50 via-pink-50 to-white">
+      <section className="pt-32 pb-20 px-6">
         <div className="container mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
-              <div className="inline-block">
-                <span className="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">
-                  AI Content & Media Studio
-                </span>
+            <FadeInSection>
+              <div className="space-y-6">
+                <div className="inline-block">
+                  <span className="px-4 py-2 bg-[#c9a961]/10 text-[#c9a961] border border-[#c9a961]/30 rounded-full text-sm font-medium">
+                    AI Content & Media Studio
+                  </span>
+                </div>
+                <h1 className="text-5xl md:text-6xl font-bold leading-tight font-serif">
+                  Create Content at Scale with{' '}
+                  <span className="gradient-text">AI-Powered Studio</span>
+                </h1>
+                <p className="text-xl text-gray-200">
+                  Generate high-quality videos, images, and written content 10x faster with AI automation
+                  while maintaining your brand voice and creative vision.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Link to="/contact">
+                    <Button size="lg" className="btn-premium">
+                      Start Creating
+                    </Button>
+                  </Link>
+                  <Link to="/demo">
+                    <Button size="lg" variant="outline" className="border-[#c9a961]/50 text-[#c9a961] hover:bg-[#c9a961]/10 hover:text-[#c9a961]">
+                      See Examples
+                    </Button>
+                  </Link>
+                </div>
               </div>
-              <h1 className="text-5xl font-bold leading-tight">
-                Create Content at Scale with{' '}
-                <span className="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
-                  AI-Powered Studio
-                </span>
-              </h1>
-              <p className="text-xl text-gray-600">
-                Generate high-quality videos, images, and written content 10x faster with AI automation 
-                while maintaining your brand voice and creative vision.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link to="/contact">
-                  <Button size="lg" className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700">
-                    Start Creating
-                  </Button>
-                </Link>
-                <Link to="/demo">
-                  <Button size="lg" variant="outline" className="border-2 border-purple-600 text-purple-600 hover:bg-purple-50">
-                    See Examples
-                  </Button>
-                </Link>
+            </FadeInSection>
+            <FadeInSection delay={150}>
+              <div className="relative">
+                <img
+                  src="/assets/content-studio_variant_1.jpg"
+                  alt="AI Content Studio"
+                  className="rounded-2xl shadow-2xl border border-[#c9a961]/20"
+                />
               </div>
-            </div>
-            <div className="relative">
-              <img
-                src="/assets/content-studio_variant_1.jpg"
-                alt="AI Content Studio"
-                className="rounded-2xl shadow-2xl"
-              />
-            </div>
+            </FadeInSection>
           </div>
         </div>
       </section>
 
       {/* Content Volume */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="container mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Scale Your Content Production</h2>
-            <p className="text-lg text-gray-600">Average monthly output per client</p>
-          </div>
-          <div className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-            {contentTypes.map((item, index) => (
-              <Card key={index} className="text-center">
-                <CardContent className="pt-8">
-                  <div className="text-3xl font-bold text-purple-600 mb-2">{item.volume}</div>
-                  <div className="text-sm text-gray-600">{item.type}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Studio Capabilities</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Comprehensive content creation using frontier models from OpenAI and Anthropic, alongside specialized generation models
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {capabilities.map((capability, index) => (
-              <Card key={index} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className="w-12 h-12 bg-gradient-to-br from-purple-100 to-pink-100 rounded-lg flex items-center justify-center mb-4">
-                    <capability.icon className="w-6 h-6 text-purple-600" />
-                  </div>
-                  <CardTitle className="text-xl">{capability.title}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-gray-600">{capability.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Content Workflow */}
-      <section className="py-20 px-6 bg-gradient-to-br from-purple-50 to-pink-50">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Content Creation Workflow</h2>
-            <p className="text-xl text-gray-600">From concept to publication in 4 simple steps</p>
-          </div>
-          <div className="max-w-5xl mx-auto">
-            <div className="grid md:grid-cols-4 gap-6">
-              {[
-                { step: 'Brief', desc: 'Define goals & requirements' },
-                { step: 'Generate', desc: 'AI creates content drafts' },
-                { step: 'Review', desc: 'Human review & refinement' },
-                { step: 'Publish', desc: 'Deploy across channels' },
-              ].map((item, index) => (
-                <Card key={index} className="text-center relative">
-                  <CardContent className="pt-6">
-                    <div className="w-12 h-12 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full flex items-center justify-center text-white font-bold mx-auto mb-3">
-                      {index + 1}
-                    </div>
-                    <div className="font-semibold mb-2">{item.step}</div>
-                    <div className="text-sm text-gray-600">{item.desc}</div>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-[#1a2744]/50 to-transparent">
+          <div className="container mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Scale Your Content Production</h2>
+              <p className="text-lg text-gray-200">Average monthly output per client</p>
+            </div>
+            <div className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+              {contentTypes.map((item, index) => (
+                <Card key={index} className="luxury-card text-center">
+                  <CardContent className="pt-8 pb-6">
+                    <div className="text-3xl font-bold text-[#c9a961] mb-2 font-serif">{item.volume}</div>
+                    <div className="text-sm text-gray-200">{item.type}</div>
                   </CardContent>
-                  {index < 3 && (
-                    <div className="hidden md:block absolute top-1/2 -right-3 transform translate-x-1/2 -translate-y-1/2">
-                      <div className="text-purple-600 text-2xl">→</div>
-                    </div>
-                  )}
                 </Card>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
-      {/* Use Cases */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Content Use Cases</h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Tailored solutions for every content marketing need
-            </p>
+      {/* Capabilities */}
+      <FadeInSection>
+        <section className="py-20 px-6">
+          <div className="container mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Studio Capabilities</h2>
+              <p className="text-xl text-gray-200 max-w-3xl mx-auto">
+                Comprehensive content creation using frontier models from OpenAI and Anthropic, alongside specialized generation models
+              </p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {capabilities.map((capability, index) => (
+                <Card key={index} className="luxury-card">
+                  <CardHeader>
+                    <div className="w-12 h-12 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-lg flex items-center justify-center mb-4">
+                      <capability.icon className="w-6 h-6 text-[#0f1d33]" />
+                    </div>
+                    <CardTitle className="text-xl font-serif text-[#c9a961]">{capability.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-gray-200">{capability.description}</p>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {useCases.map((useCase, index) => (
-              <Card key={index} className="hover:shadow-xl transition-shadow">
-                <CardHeader>
-                  <CardTitle className="text-xl">{useCase.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <p className="text-gray-600">{useCase.description}</p>
-                  <div className="pt-4 border-t">
-                    <div className="text-sm font-semibold mb-3">Deliverables:</div>
-                    <ul className="space-y-2">
-                      {useCase.deliverables.map((item, idx) => (
-                        <li key={idx} className="flex items-center text-sm text-gray-600">
-                          <span className="text-purple-600 mr-2">✓</span>
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
-      {/* Case Study */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="container mx-auto max-w-4xl">
-          <Card className="overflow-hidden">
-            <div className="grid md:grid-cols-2">
-              <div className="p-8 bg-white">
-                <div className="text-sm font-semibold text-purple-600 mb-2">CASE STUDY</div>
-                <h3 className="text-2xl font-bold mb-4">TechBrand Social Campaign</h3>
-                <p className="text-gray-600 mb-6">
-                  Launched a 90-day social media campaign for a B2B tech company, generating 
-                  1,200+ pieces of content across LinkedIn, Twitter, and Instagram.
-                </p>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Challenge</div>
-                    <p className="text-sm">Limited in-house resources for consistent content production</p>
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-500 mb-1">Solution</div>
-                    <p className="text-sm">AI-powered content studio with automated scheduling and optimization</p>
-                  </div>
-                </div>
-              </div>
-              <div className="bg-gradient-to-br from-purple-600 to-pink-600 p-8 text-white flex flex-col justify-center">
-                <h4 className="text-lg font-semibold mb-6">Results</h4>
-                <div className="space-y-4">
-                  <div>
-                    <div className="text-3xl font-bold">300%</div>
-                    <div className="text-sm text-purple-100">Increase in Engagement</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">85%</div>
-                    <div className="text-sm text-purple-100">Cost Reduction</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold">10x</div>
-                    <div className="text-sm text-purple-100">Content Output</div>
-                  </div>
-                </div>
+      {/* Content Workflow */}
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-[#1a2744]/50 to-transparent">
+          <div className="container mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Content Creation Workflow</h2>
+              <p className="text-xl text-gray-200">From concept to publication in 4 simple steps</p>
+            </div>
+            <div className="max-w-5xl mx-auto">
+              <div className="grid md:grid-cols-4 gap-6">
+                {[
+                  { step: 'Brief', desc: 'Define goals & requirements' },
+                  { step: 'Generate', desc: 'AI creates content drafts' },
+                  { step: 'Review', desc: 'Human review & refinement' },
+                  { step: 'Publish', desc: 'Deploy across channels' },
+                ].map((item, index) => (
+                  <Card key={index} className="luxury-card text-center relative">
+                    <CardContent className="pt-6 pb-4">
+                      <div className="w-12 h-12 bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] rounded-full flex items-center justify-center text-[#0f1d33] font-bold mx-auto mb-3">
+                        {index + 1}
+                      </div>
+                      <div className="font-semibold mb-2 text-white">{item.step}</div>
+                      <div className="text-sm text-gray-200">{item.desc}</div>
+                    </CardContent>
+                    {index < 3 && (
+                      <div className="hidden md:block absolute top-1/2 -right-3 transform translate-x-1/2 -translate-y-1/2">
+                        <div className="text-[#c9a961] text-2xl">→</div>
+                      </div>
+                    )}
+                  </Card>
+                ))}
               </div>
             </div>
-          </Card>
-        </div>
-      </section>
+          </div>
+        </section>
+      </FadeInSection>
+
+      {/* Use Cases */}
+      <FadeInSection>
+        <section className="py-20 px-6">
+          <div className="container mx-auto">
+            <div className="text-center mb-16">
+              <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Content Use Cases</h2>
+              <p className="text-xl text-gray-200 max-w-3xl mx-auto">
+                Tailored solutions for every content marketing need
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-8">
+              {useCases.map((useCase, index) => (
+                <Card key={index} className="luxury-card">
+                  <CardHeader>
+                    <CardTitle className="text-xl font-serif text-[#c9a961]">{useCase.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-gray-200">{useCase.description}</p>
+                    <div className="pt-4 border-t border-[#c9a961]/20">
+                      <div className="text-sm font-semibold mb-3 text-[#c9a961]">Deliverables:</div>
+                      <ul className="space-y-2">
+                        {useCase.deliverables.map((item, idx) => (
+                          <li key={idx} className="flex items-center text-sm text-gray-200">
+                            <span className="text-[#c9a961] mr-2">✓</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+      </FadeInSection>
+
+      {/* Case Study */}
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-[#1a2744]/50 to-transparent">
+          <div className="container mx-auto max-w-4xl">
+            <Card className="luxury-card overflow-hidden">
+              <div className="grid md:grid-cols-2">
+                <div className="p-8">
+                  <div className="text-sm font-semibold text-[#c9a961] mb-2">CASE STUDY</div>
+                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">TechBrand Social Campaign</h3>
+                  <p className="text-gray-200 mb-6">
+                    Launched a 90-day social media campaign for a B2B tech company, generating
+                    1,200+ pieces of content across LinkedIn, Twitter, and Instagram.
+                  </p>
+                  <div className="space-y-4">
+                    <div>
+                      <div className="text-sm text-[#c9a961] mb-1">Challenge</div>
+                      <p className="text-sm text-gray-200">Limited in-house resources for consistent content production</p>
+                    </div>
+                    <div>
+                      <div className="text-sm text-[#c9a961] mb-1">Solution</div>
+                      <p className="text-sm text-gray-200">AI-powered content studio with automated scheduling and optimization</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-gradient-to-br from-[#c9a961] to-[#9d7e3a] p-8 text-[#0f1d33] flex flex-col justify-center">
+                  <h4 className="text-lg font-semibold mb-6 font-serif">Results</h4>
+                  <div className="space-y-4">
+                    <div>
+                      <div className="text-3xl font-bold">300%</div>
+                      <div className="text-sm opacity-80">Increase in Engagement</div>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-bold">85%</div>
+                      <div className="text-sm opacity-80">Cost Reduction</div>
+                    </div>
+                    <div>
+                      <div className="text-3xl font-bold">10x</div>
+                      <div className="text-sm opacity-80">Content Output</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </section>
+      </FadeInSection>
 
       {/* FAQ */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-3xl">
-          <h2 className="text-3xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-          <Accordion type="single" collapsible className="space-y-4">
-            {faqs.map((faq, index) => (
-              <AccordionItem key={index} value={`item-${index}`} className="border rounded-lg px-6">
-                <AccordionTrigger className="text-left font-semibold">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-gray-600">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
+      <FadeInSection>
+        <section className="py-20 px-6">
+          <div className="container mx-auto max-w-3xl">
+            <h2 className="text-3xl font-bold mb-8 text-center font-serif text-[#c9a961]">Frequently Asked Questions</h2>
+            <Accordion type="single" collapsible className="space-y-4">
+              {faqs.map((faq, index) => (
+                <AccordionItem key={index} value={`item-${index}`} className="border border-[#c9a961]/20 rounded-lg px-6 bg-[#0a1628]/40">
+                  <AccordionTrigger className="text-left font-semibold text-white hover:text-[#c9a961]">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-gray-200">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </section>
+      </FadeInSection>
 
       {/* How We Build It */}
-      <section className="py-20 px-6 bg-gray-50">
-        <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold mb-4">How We Build It</h2>
+      <FadeInSection>
+        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-[#1a2744]/50 to-transparent">
+          <div className="container mx-auto max-w-4xl">
+            <div className="text-center mb-10">
+              <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">How We Build It</h2>
+            </div>
+            <Card className="luxury-card">
+              <CardContent className="p-8">
+                <p className="text-gray-200 leading-relaxed">
+                  Our content pipelines start with a brand-voice ingestion step — we feed your existing
+                  writing into fine-tuning or few-shot prompt templates so the outputs match your tone, not
+                  generic AI boilerplate. <strong className="text-white">OpenAI's frontier models</strong> handle long-form drafting and SEO-structured articles;
+                  <strong className="text-white"> Anthropic's Claude</strong> excels at nuanced rewrites and brand-sensitive copy. Scheduling and publishing are
+                  orchestrated through <strong className="text-white">n8n</strong> or <strong className="text-white">Make</strong>, connecting to Buffer, Later, or your CMS.
+                  All content passes through a human review step before going live — AI drafts, humans approve.
+                </p>
+              </CardContent>
+            </Card>
           </div>
-          <Card>
-            <CardContent className="p-8">
-              <p className="text-gray-600 leading-relaxed">
-                Our content pipelines start with a brand-voice ingestion step — we feed your existing
-                writing into fine-tuning or few-shot prompt templates so the outputs match your tone, not
-                generic AI boilerplate. <strong>OpenAI's frontier models</strong> handle long-form drafting and SEO-structured articles;
-                <strong>Anthropic's Claude</strong> excels at nuanced rewrites and brand-sensitive copy. Scheduling and publishing are
-                orchestrated through <strong>n8n</strong> or <strong>Make</strong>, connecting to Buffer, Later, or your CMS.
-                All content passes through a human review step before going live — AI drafts, humans approve.
-              </p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+        </section>
+      </FadeInSection>
 
       {/* CTA */}
       <CTASection
