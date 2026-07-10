@@ -6,15 +6,44 @@ import StructuredData from '@/components/StructuredData';
 import FadeInSection from '@/components/FadeInSection';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Phone, Globe, Code, Target, PenTool, Headphones } from 'lucide-react';
+import { Bot, Workflow, Mail, MessageSquare, Calendar, FileText, Database, Sparkles, Brain, ArrowRight, Phone, Globe, Code, Target, PenTool, Headphones, Zap } from 'lucide-react';
 
 export default function Services() {
   const services = [
+    {
+      icon: Zap,
+      title: 'AI Automation',
+      description: 'Deploy intelligent AI agents and automation systems that handle complex tasks, make decisions, and run 24/7 without supervision. From process orchestration to RPA integration—we build automation that actually thinks.',
+      features: [
+        'Autonomous AI agents for complex decision-making',
+        'End-to-end workflow orchestration',
+        'RPA + AI combined for maximum coverage',
+        'Process mining to find bottlenecks',
+        '70% reduction in processing time',
+        '24/7 autonomous operations with error handling',
+      ],
+      link: '/services/ai-automation',
+    },
     {
       icon: Brain,
       title: 'AI Consulting & Strategy',
       description: 'Not sure where to start with AI? We sit down with you, look at your business, and figure out exactly where AI can make the biggest impact. No fluff, no overselling—just honest advice on what will actually move the needle for you.',
       features: ['Free initial assessment', 'Custom AI roadmap for your business', 'Technology stack recommendations', 'ROI projections and timeline', 'Ongoing strategic guidance'],
+      link: '/services/ai-consulting',
+    },
+    {
+      icon: Code,
+      title: 'AI Software Development',
+      description: 'Custom AI-powered applications built from the ground up for your business. We integrate frontier LLMs, build scalable cloud-native APIs, and deliver production-ready software with enterprise-grade security and compliance.',
+      features: [
+        'Custom AI application development',
+        'LLM integration (OpenAI, Anthropic, Google)',
+        'Cloud-native architecture (AWS / Azure / GCP)',
+        'Robust, well-documented API development',
+        'Model fine-tuning on your proprietary data',
+        'SOC 2, GDPR, and compliance-ready builds',
+      ],
+      link: '/services/ai-software-development',
     },
     {
       icon: Bot,
@@ -83,6 +112,7 @@ export default function Services() {
         'Brand voice consistency across all content',
         'Integration with ChatGPT, Claude, and content platforms',
       ],
+      link: '/services/ai-content-studio',
     },
     {
       icon: Workflow,
@@ -141,6 +171,7 @@ export default function Services() {
       title: 'Data Transformation',
       description: 'Your data is scattered across five different systems, formatted differently, and nobody can make sense of it. We clean it up, connect it all, and turn it into dashboards that actually tell you what\'s happening in your business. Real insights, not just pretty charts.',
       features: ['Cleans messy data automatically', 'Connects all your data sources', 'Updates in real-time', 'Creates custom dashboards', 'Predicts trends before they happen'],
+      link: '/services/data-analytics',
     },
     {
       icon: Sparkles,
@@ -226,6 +257,14 @@ export default function Services() {
                         </li>
                       ))}
                     </ul>
+                    {service.link && (
+                      <div className="mt-6 pt-4 border-t border-[#c9a961]/20">
+                        <Link to={service.link} className="inline-flex items-center text-sm text-[#c9a961] font-medium hover:underline">
+                          Explore this service
+                          <ArrowRight className="ml-1 w-4 h-4" />
+                        </Link>
+                      </div>
+                    )}
                   </CardContent>
                 </Card>
               </FadeInSection>

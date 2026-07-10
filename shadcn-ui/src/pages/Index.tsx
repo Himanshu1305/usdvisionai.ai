@@ -210,7 +210,7 @@ export default function Index() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <Button size="lg" variant="outline" className="border-[#c9a961]/50 text-[#c9a961] hover:bg-[#c9a961]/10 text-lg px-8 py-6 rounded-full group">
+                    <Button size="lg" variant="outline" className="border-[#c9a961] text-[#c9a961] hover:bg-[#c9a961]/10 text-lg px-8 py-6 rounded-full group">
                       Try Our Live AI Demo
                       <Sparkles className="ml-2 w-5 h-5 group-hover:scale-110 transition-transform" />
                     </Button>

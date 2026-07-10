@@ -30,6 +30,7 @@ export default function Navigation() {
     { name: 'Case Studies', path: '/case-studies' },
     { name: 'Blog', path: '/blog' },
     { name: 'FAQ', path: '/faq' },
+    { name: 'Live Demo', path: '/demo', highlight: true },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -96,9 +97,15 @@ export default function Navigation() {
           >
             <Link
               to={link.path}
-              className={`text-sm font-medium transition-colors hover:text-[#c9a961] nav-link-underline ${
-                location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
-              }`}
+              className={
+                link.highlight
+                  ? `text-sm font-medium transition-colors text-[#c9a961] border border-[#c9a961]/60 rounded-full px-3 py-1 hover:bg-[#c9a961]/10 ${
+                      location.pathname === link.path ? 'bg-[#c9a961]/10' : ''
+                    }`
+                  : `text-sm font-medium transition-colors hover:text-[#c9a961] nav-link-underline ${
+                      location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
+                    }`
+              }
             >
               {link.name}
             </Link>
@@ -159,9 +166,15 @@ export default function Navigation() {
                 >
                   <Link
                     to={link.path}
-                    className={`block text-lg font-medium transition-colors hover:text-[#c9a961] ${
-                      location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
-                    }`}
+                    className={
+                      link.highlight
+                        ? `block text-lg font-medium transition-colors text-[#c9a961] border border-[#c9a961]/60 rounded-full px-4 py-2 text-center hover:bg-[#c9a961]/10 ${
+                            location.pathname === link.path ? 'bg-[#c9a961]/10' : ''
+                          }`
+                        : `block text-lg font-medium transition-colors hover:text-[#c9a961] ${
+                            location.pathname === link.path ? 'text-[#c9a961]' : 'text-gray-100'
+                          }`
+                    }
                   >
                     {link.name}
                   </Link>
