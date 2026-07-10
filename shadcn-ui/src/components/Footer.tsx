@@ -28,7 +28,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Logo height={32} />
-            <p className="text-xs text-[#c9a961]/60 tracking-widest uppercase font-light">
+            <p className="text-[1.05rem] text-[#c9a961] tracking-[0.15em] uppercase font-semibold font-serif">
               Where Vision Meets Automation.
             </p>
             <p className="text-sm text-gray-100 leading-relaxed">

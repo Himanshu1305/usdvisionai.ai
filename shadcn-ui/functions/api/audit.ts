@@ -124,15 +124,31 @@ export const onRequestPost = async (context: any): Promise<Response> => {
     const pageRes = await fetch(urlStr, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; USDVisionAI-Audit/1.0)',
-        Accept: 'text/html',
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.9',
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Cache-Control': 'no-cache',
       },
       redirect: 'follow',
     });
     clearTimeout(timer);
 
     if (!pageRes.ok) {
-      return jsonResponse({ error: `Could not fetch the URL (HTTP ${pageRes.status}).` }, 422);
+      const s = pageRes.status;
+      let friendlyError: string;
+      if (s === 403 || s === 401 || s === 407 || s === 530) {
+        friendlyError = 'This site is blocking automated analysis — try another URL, or contact us for a manual audit.';
+      } else if (s === 404) {
+        friendlyError = 'That URL returned a "page not found" error. Double-check the address and try again.';
+      } else if (s === 429) {
+        friendlyError = 'This site is rate-limiting requests — try again in a minute, or contact us for a manual audit.';
+      } else if (s >= 500) {
+        friendlyError = 'The target website is currently unavailable. Try again later, or contact us for a manual audit.';
+      } else {
+        friendlyError = "We couldn't reach that URL. Check the address is correct and the site is publicly accessible.";
+      }
+      return jsonResponse({ error: friendlyError }, 422);
     }
 
     const contentType = pageRes.headers.get('content-type') ?? '';

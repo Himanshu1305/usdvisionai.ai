@@ -1,4 +1,5 @@
 import Navigation from '@/components/Navigation';
+import Logo from '@/components/Logo';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import StructuredData from '@/components/StructuredData';
@@ -90,7 +91,7 @@ export default function About() {
       <Navigation />
 
       {/* Hero */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-32 pb-10 px-6">
         <div className="container mx-auto max-w-4xl text-center">
           <FadeInSection>
             <Badge className="mb-6 bg-[#c9a961]/10 text-[#c9a961] border-[#c9a961]/30 px-4 py-2">
@@ -106,7 +107,7 @@ export default function About() {
               USD VISION AI was founded on a simple belief: AI should make businesses more human, not less.
               We help you automate the boring stuff so you can focus on what really matters—serving your customers and growing your business.
             </p>
-            <p className="text-xs text-[#c9a961]/70 tracking-[0.3em] uppercase font-light mt-6">
+            <p className="text-[1.05rem] text-[#c9a961] tracking-[0.15em] uppercase font-semibold font-serif mt-6">
               Where Vision Meets Automation.
             </p>
           </FadeInSection>
@@ -114,10 +115,13 @@ export default function About() {
       </section>
 
       {/* Vision & Mission */}
-      <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+      <section className="py-12 md:py-16 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
         <div className="container mx-auto max-w-5xl">
           <FadeInSection>
-            <div className="text-center mb-12">
+            <div className="text-center mb-10">
+              <div className="flex justify-center mb-6">
+                <Logo height={64} />
+              </div>
               <h2 className="text-4xl font-bold font-serif text-[#c9a961]">Vision &amp; Mission</h2>
             </div>
           </FadeInSection>
@@ -157,10 +161,10 @@ export default function About() {
       </section>
 
       {/* Expertise & Credentials */}
-      <section className="py-24 px-6">
+      <section className="py-12 md:py-16 px-6">
         <div className="container mx-auto max-w-6xl">
           <FadeInSection>
-            <div className="text-center mb-16">
+            <div className="text-center mb-8">
               <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Our Expertise</h2>
               <p className="text-xl text-gray-100 max-w-2xl mx-auto">
                 Built on the latest AI models and real-world business experience
@@ -190,9 +194,9 @@ export default function About() {
 
       {/* Values */}
       <FadeInSection>
-        <section className="py-20 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
+        <section className="py-12 md:py-16 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
           <div className="container mx-auto max-w-6xl">
-            <div className="text-center mb-16">
+            <div className="text-center mb-8">
               <h2 className="text-4xl font-bold mb-4 font-serif text-[#c9a961]">Our Values</h2>
               <p className="text-xl text-gray-100 max-w-2xl mx-auto">
                 The principles that guide everything we do
@@ -219,7 +223,7 @@ export default function About() {
       </FadeInSection>
 
       {/* What AI Automation Delivers */}
-      <section className="py-20 px-6">
+      <section className="py-12 md:py-16 px-6">
         <div className="container mx-auto max-w-4xl">
           <FadeInSection>
             <Card className="luxury-card border-[#c9a961]/30">
@@ -251,7 +255,7 @@ export default function About() {
 
       {/* Team Approach */}
       <FadeInSection>
-        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+        <section className="py-12 md:py-16 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
           <div className="container mx-auto max-w-4xl">
             <Card className="luxury-card">
               <CardContent className="p-12">
@@ -274,7 +278,7 @@ export default function About() {
       </FadeInSection>
 
       {/* CTA */}
-      <section className="py-24 px-6">
+      <section className="py-12 md:py-16 px-6">
         <div className="container mx-auto max-w-4xl">
           <Card className="luxury-card border-[#c9a961]/30">
             <CardContent className="p-12 text-center">

@@ -135,7 +135,7 @@ export default function Demo() {
                   </div>
                   <div>
                     <p className="font-semibold text-white text-sm">USD Vision AI Assistant</p>
-                    <p className="text-xs text-gray-400">Powered by Claude</p>
+                    <p className="text-xs text-gray-400">Built on our production AI stack</p>
                   </div>
                   <div className="ml-auto flex items-center gap-2">
                     <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />

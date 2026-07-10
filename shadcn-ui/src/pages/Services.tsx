@@ -220,7 +220,7 @@ export default function Services() {
       <Navigation />
 
       {/* Hero */}
-      <section className="pt-32 pb-20 px-6">
+      <section className="pt-32 pb-10 px-6">
         <div className="container mx-auto max-w-4xl text-center">
           <FadeInSection>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
@@ -237,7 +237,7 @@ export default function Services() {
       </section>
 
       {/* Services Grid */}
-      <section className="pb-24 px-6">
+      <section className="pb-12 md:pb-16 px-6">
         <div className="container mx-auto max-w-6xl">
           <div className="grid md:grid-cols-2 gap-8">
             {services.map((service, index) => (
@@ -275,7 +275,7 @@ export default function Services() {
 
       {/* Value Proposition */}
       <FadeInSection>
-        <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+        <section className="py-12 md:py-16 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">Why Choose USD VISION AI?</h2>
             <div className="grid md:grid-cols-3 gap-8 mt-12">
@@ -297,7 +297,7 @@ export default function Services() {
       </FadeInSection>
 
       {/* CTA */}
-      <section className="py-24 px-6">
+      <section className="py-12 md:py-16 px-6">
         <div className="container mx-auto max-w-4xl">
           <Card className="luxury-card border-[#c9a961]/30">
             <CardContent className="p-12 text-center">
