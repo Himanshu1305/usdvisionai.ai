@@ -12,42 +12,32 @@ jobs:
         working-directory: shadcn-ui
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: '24'
+          cache: 'npm'
           cache-dependency-path: shadcn-ui/package-lock.json
 
-      - name: Install dependencies
-        run: npm ci
+      - run: npm ci
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium
 
-      - name: Build + prerender
-        run: npm run build:seo
+      - run: npm run build:seo
 
       - name: Verify prerender output
         run: |
-          if [ ! -f dist/faq/index.html ]; then
-            echo "ERROR: dist/faq/index.html missing — prerender failed"
-            exit 1
-          fi
-          COUNT=$(find dist -name index.html | wc -l)
-          echo "index.html count: $COUNT"
-          if [ "$COUNT" -lt 25 ]; then
-            echo "ERROR: only $COUNT index.html files found (expected ≥ 25)"
-            exit 1
-          fi
+          count=$(find dist -name index.html | wc -l)
+          echo "Prerendered $count routes"
+          if [ "$count" -lt 25 ]; then echo "FAIL: only $count routes" && exit 1; fi
+          if [ ! -f dist/faq/index.html ]; then echo "FAIL: dist/faq/index.html missing" && exit 1; fi
+          echo "Verification passed"
 
-      - name: Deploy to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
+      - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: shadcn-ui
           command: pages deploy dist --project-name=usdvisionai-site
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
