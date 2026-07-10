@@ -113,7 +113,7 @@ export default function IndustryMorph() {
   };
 
   return (
-    <div className="pb-8 px-6">
+    <div className="pb-2 px-6">
       <div className="container mx-auto max-w-4xl text-center space-y-5">
         <p className="text-sm text-[#c9a961]/60 uppercase tracking-widest">Personalise for your industry</p>
 

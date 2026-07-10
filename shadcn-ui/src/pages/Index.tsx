@@ -259,9 +259,9 @@ export default function Index() {
 
       {/* Value Proposition */}
       <FadeInSection>
-        <section className="py-12 md:py-16 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+        <section className="py-6 md:py-8 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
           <div className="container mx-auto max-w-5xl">
-            <div className="text-center mb-12">
+            <div className="text-center mb-6">
               <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
                 We Help Businesses Save Time and Scale Faster
               </h2>
@@ -275,7 +275,7 @@ export default function Index() {
       </FadeInSection>
 
       {/* Services Grid with Enhanced Animations */}
-      <section className="py-12 md:py-16 px-6">
+      <section className="py-6 md:py-8 px-6">
         <div className="container mx-auto max-w-6xl">
           <FadeInSection>
             <div className="text-center mb-8">
@@ -331,7 +331,7 @@ export default function Index() {
 
       {/* How It Works */}
       <FadeInSection>
-        <section className="py-12 md:py-16 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
+        <section className="py-6 md:py-8 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
           <div className="container mx-auto max-w-6xl">
             <div className="text-center mb-8">
               <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif text-[#c9a961]">Our Proven Process</h2>
@@ -388,7 +388,7 @@ export default function Index() {
       </FadeInSection>
 
       {/* Benefits */}
-      <section className="py-12 md:py-16 px-6">
+      <section className="py-6 md:py-8 px-6">
         <div className="container mx-auto max-w-5xl">
           <FadeInSection>
             <div className="text-center mb-8">
@@ -436,9 +436,9 @@ export default function Index() {
 
       {/* Animated Statistics */}
       <FadeInSection>
-        <section className="py-12 md:py-16 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
+        <section className="py-6 md:py-8 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
           <div className="container mx-auto max-w-5xl text-center">
-            <h2 className="text-4xl font-bold mb-12 font-serif text-[#c9a961]">What AI Automation Delivers</h2>
+            <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">What AI Automation Delivers</h2>
             <div className="grid md:grid-cols-4 gap-8">
               <div>
                 <AnimatedCounter end={20} suffix="+ hrs" />
@@ -469,10 +469,10 @@ export default function Index() {
 
       {/* Tools We Use */}
       <FadeInSection>
-        <section className="py-12 md:py-16 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
+        <section className="py-6 md:py-8 px-6 bg-gradient-to-b from-[#c9a961]/5 to-transparent">
           <div className="container mx-auto max-w-6xl text-center">
             <h2 className="text-3xl font-bold mb-4 font-serif text-[#c9a961]">Powered By Industry-Leading Tools</h2>
-            <p className="text-gray-100 mb-12">
+            <p className="text-gray-100 mb-6">
               We use the best AI platforms out there to build your solutions
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
@@ -517,7 +517,7 @@ export default function Index() {
 
       {/* Social Proof */}
       <FadeInSection>
-        <section className="py-12 md:py-16 px-6">
+        <section className="py-6 md:py-8 px-6">
           <div className="container mx-auto max-w-4xl">
             <motion.div
               whileHover={{ scale: 1.02 }}
@@ -545,7 +545,7 @@ export default function Index() {
 
       {/* CTA Section */}
       <FadeInSection>
-        <section className="py-12 md:py-16 px-6 bg-gradient-to-r from-[#c9a961]/10 via-purple-500/10 to-[#c9a961]/10 border-y border-[#c9a961]/20">
+        <section className="py-6 md:py-8 px-6 bg-gradient-to-r from-[#c9a961]/10 via-purple-500/10 to-[#c9a961]/10 border-y border-[#c9a961]/20">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
               Ready to Transform Your Business?

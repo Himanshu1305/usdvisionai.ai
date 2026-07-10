@@ -123,9 +123,9 @@ export default function WebsiteAudit() {
 
   return (
     <FadeInSection>
-      <section className="py-24 px-6">
+      <section className="py-6 md:py-8 px-6">
         <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12">
+          <div className="text-center mb-6">
             <h2 className="text-4xl md:text-5xl font-bold mb-4 font-serif">
               See what AI could do for{' '}
               <span className="gradient-text">YOUR business</span>

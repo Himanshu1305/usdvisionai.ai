@@ -342,7 +342,7 @@ export default function LiveNeuralDemo() {
           [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
         }
         batchStart = 0; batchEpoch++; epochV.v = batchEpoch;
-        if (import.meta.env.DEV && batchEpoch % 25 === 0) {
+        if (batchEpoch % 25 === 0) {
           const hc = mlpRef.current?.layers.slice(0, -1).map(L => L.W.length) ?? [];
           console.log(`[RealNN] epoch=${batchEpoch} loss=${lossV.v.toFixed(4)} hidden=[${hc}]`);
         }
@@ -631,16 +631,17 @@ export default function LiveNeuralDemo() {
   const colXF = colXFRef.current;
 
   return (
-    <section id="neural-demo" ref={sectionRef} className="py-20 px-6">
+    <section id="neural-demo" ref={sectionRef} className="py-6 md:py-8 px-6">
       <div className="container mx-auto max-w-6xl">
         <FadeInSection>
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold font-serif text-[#c9a961] mb-2">
-              This is a real neural network — training in your browser right now.
+              A real neural network — training live in your browser.
             </h2>
             <p className="text-sm" style={dimStyle}>
               {INPUT_N} inputs · {currentHidden.join('→')} hidden · {OUTPUT_N} output · BCE loss · SGD mini-batches
             </p>
+            <p className="text-xs text-gray-500 mt-1">(open your browser console to see the live loss values)</p>
           </div>
         </FadeInSection>
 
