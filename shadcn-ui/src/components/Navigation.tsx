@@ -82,7 +82,7 @@ export default function Navigation() {
     <>
       <Link to="/" className="flex items-center group">
         <motion.div whileHover={{ scale: 1.03 }} transition={{ duration: 0.2 }}>
-          <Logo size="nav" />
+          <Logo height={40} />
         </motion.div>
       </Link>
 

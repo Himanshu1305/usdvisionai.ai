@@ -27,7 +27,10 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="space-y-4">
-            <Logo size="footer" />
+            <Logo height={32} />
+            <p className="text-xs text-[#c9a961]/60 tracking-widest uppercase font-light">
+              Where Vision Meets Automation.
+            </p>
             <p className="text-sm text-gray-100 leading-relaxed">
               Transforming businesses through sophisticated AI automation and intelligent solutions.
             </p>

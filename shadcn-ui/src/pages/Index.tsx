@@ -173,6 +173,12 @@ export default function Index() {
               </AnimatePresence>
             </FadeInSection>
             
+            <FadeInSection delay={500}>
+              <p className="text-xs text-[#c9a961]/70 tracking-[0.3em] uppercase text-center font-light">
+                Where Vision Meets Automation.
+              </p>
+            </FadeInSection>
+
             <FadeInSection delay={600}>
               <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
                 {BOOKING_URL ? (

@@ -106,6 +106,9 @@ export default function About() {
               USD VISION AI was founded on a simple belief: AI should make businesses more human, not less.
               We help you automate the boring stuff so you can focus on what really matters—serving your customers and growing your business.
             </p>
+            <p className="text-xs text-[#c9a961]/70 tracking-[0.3em] uppercase font-light mt-6">
+              Where Vision Meets Automation.
+            </p>
           </FadeInSection>
         </div>
       </section>
