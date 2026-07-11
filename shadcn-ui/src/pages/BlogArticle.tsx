@@ -6,12 +6,108 @@ import SEO from '@/components/SEO';
 import StructuredData from '@/components/StructuredData';
 import FadeInSection from '@/components/FadeInSection';
 import TableOfContents from '@/components/TableOfContents';
+import LogoIcon from '@/components/LogoIcon';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
 import { Clock, Calendar, Share2, Linkedin, Twitter, Facebook, ArrowLeft } from 'lucide-react';
 import { blogArticles } from '@/data/blogArticles';
+
+function parseContent(content: string): string {
+  const lines = content.split('\n');
+  const html: string[] = [];
+  let inList = false;
+  let inOrderedList = false;
+  let listItems: string[] = [];
+
+  const flushList = () => {
+    if (inList && listItems.length > 0) {
+      html.push(`<ul class="my-5 ml-6 space-y-2">${listItems.map(item =>
+        `<li class="text-gray-300 leading-relaxed pl-2 relative before:content-[''] before:absolute before:left-[-1rem] before:top-[0.6rem] before:w-2 before:h-2 before:bg-[#c9a961] before:rounded-full">${item}</li>`
+      ).join('')}</ul>`);
+      listItems = [];
+      inList = false;
+    }
+    if (inOrderedList && listItems.length > 0) {
+      html.push(`<ol class="my-5 ml-6 space-y-2 list-decimal">${listItems.map(item =>
+        `<li class="text-gray-300 leading-relaxed pl-2">${item}</li>`
+      ).join('')}</ol>`);
+      listItems = [];
+      inOrderedList = false;
+    }
+  };
+
+  const processInline = (text: string): string => {
+    return text
+      .replace(/\*\*(.+?)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
+      .replace(/\*(.+?)\*/g, '<em class="text-gray-200 italic">$1</em>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, linkText, url) => {
+        const isExternal = url.startsWith('http');
+        return `<a href="${url}" class="text-[#c9a961] underline underline-offset-2 hover:text-[#e0c070] transition-colors"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${linkText}</a>`;
+      });
+  };
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+
+    if (!trimmed) {
+      flushList();
+      continue;
+    }
+
+    if (trimmed.startsWith('## ')) {
+      flushList();
+      html.push(`<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">${processInline(trimmed.slice(3))}</h2>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('### ')) {
+      flushList();
+      html.push(`<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">${processInline(trimmed.slice(4))}</h3>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('#### ')) {
+      flushList();
+      html.push(`<h4 class="text-lg font-semibold text-white mt-6 mb-2">${processInline(trimmed.slice(5))}</h4>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('> ')) {
+      flushList();
+      html.push(`<blockquote class="border-l-4 border-[#c9a961] pl-4 my-6 italic text-gray-300">${processInline(trimmed.slice(2))}</blockquote>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('---')) {
+      flushList();
+      html.push(`<hr class="my-8 border-[#c9a961]/20" />`);
+      continue;
+    }
+
+    const unorderedMatch = trimmed.match(/^[-*]\s+(.+)/);
+    if (unorderedMatch) {
+      if (inOrderedList) flushList();
+      inList = true;
+      listItems.push(processInline(unorderedMatch[1]));
+      continue;
+    }
+
+    const orderedMatch = trimmed.match(/^\d+\.\s+(.+)/);
+    if (orderedMatch) {
+      if (inList) flushList();
+      inOrderedList = true;
+      listItems.push(processInline(orderedMatch[1]));
+      continue;
+    }
+
+    flushList();
+    html.push(`<p class="text-gray-300 leading-relaxed mb-5 text-base">${processInline(trimmed)}</p>`);
+  }
+
+  flushList();
+  return html.join('\n');
+}
 
 export default function BlogArticle() {
   const { slug } = useParams<{ slug: string }>();
@@ -20,7 +116,6 @@ export default function BlogArticle() {
   useEffect(() => {
     if (!article) return;
 
-    // Add IDs to headings for TOC navigation
     const addHeadingIds = () => {
       const contentElement = document.querySelector('.article-content');
       if (!contentElement) return;
@@ -36,7 +131,6 @@ export default function BlogArticle() {
       });
     };
 
-    // Run after content is rendered
     setTimeout(addHeadingIds, 100);
   }, [article]);
 
@@ -76,22 +170,6 @@ export default function BlogArticle() {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`,
     };
     window.open(urls[platform as keyof typeof urls], '_blank', 'width=600,height=400');
-  };
-
-  // Convert markdown-style content to HTML with proper heading tags and links
-  const formatContent = (content: string) => {
-    return content
-      .replace(/^## (.+)$/gm, '<h2>$1</h2>')
-      .replace(/^### (.+)$/gm, '<h3>$1</h3>')
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-      .replace(/\n\n/g, '</p><p>')
-      .replace(/^(.+)$/gm, '<p>$1</p>')
-      .replace(/<p><h2>/g, '<h2>')
-      .replace(/<\/h2><\/p>/g, '</h2>')
-      .replace(/<p><h3>/g, '<h3>')
-      .replace(/<\/h3><\/p>/g, '</h3>')
-      .replace(/<p><\/p>/g, '');
   };
 
   return (
@@ -137,20 +215,8 @@ export default function BlogArticle() {
             </h1>
             <p className="text-xl text-gray-100 mb-8 leading-relaxed">{article.excerpt}</p>
 
-            {/* Meta Info */}
+            {/* Meta Info — date and reading time only */}
             <div className="flex flex-wrap items-center gap-6 text-sm text-gray-400 mb-8">
-              <div className="flex items-center gap-3">
-                <img
-                  src={article.author.avatar}
-                  alt={article.author.name}
-                  className="w-12 h-12 rounded-full border-2 border-[#c9a961]/30"
-                />
-                <div>
-                  <div className="text-white font-semibold">{article.author.name}</div>
-                  <div className="text-xs">{article.author.bio}</div>
-                </div>
-              </div>
-              <Separator orientation="vertical" className="h-12 bg-[#c9a961]/20" />
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
                 <span>{new Date(article.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
@@ -213,16 +279,8 @@ export default function BlogArticle() {
               <Card className="luxury-card">
                 <CardContent className="p-8 md:p-12">
                   <div
-                    className="article-content prose prose-invert prose-lg max-w-none
-                      prose-headings:font-serif prose-headings:text-[#c9a961]
-                      prose-h2:text-3xl prose-h2:mt-12 prose-h2:mb-6 prose-h2:scroll-mt-24
-                      prose-h3:text-2xl prose-h3:mt-8 prose-h3:mb-4 prose-h3:scroll-mt-24
-                      prose-p:text-gray-100 prose-p:leading-relaxed prose-p:mb-6
-                      prose-strong:text-white prose-strong:font-semibold
-                      prose-ul:text-gray-100 prose-ul:my-6
-                      prose-li:my-2
-                      prose-a:text-[#c9a961] prose-a:no-underline hover:prose-a:text-[#9d7e3a]"
-                    dangerouslySetInnerHTML={{ __html: formatContent(article.content) }}
+                    className="article-content max-w-3xl mx-auto"
+                    dangerouslySetInnerHTML={{ __html: parseContent(article.content) }}
                   />
                 </CardContent>
               </Card>
@@ -268,11 +326,9 @@ export default function BlogArticle() {
             <Card className="luxury-card border-[#c9a961]/30">
               <CardContent className="p-8">
                 <div className="flex flex-col sm:flex-row items-start gap-6">
-                  <img
-                    src={article.author.avatar}
-                    alt={article.author.name}
-                    className="w-24 h-24 rounded-full border-2 border-[#c9a961]/30"
-                  />
+                  <div className="flex-shrink-0 w-20 h-20 rounded-full border-2 border-[#c9a961]/30 bg-black/40 flex items-center justify-center overflow-hidden">
+                    <LogoIcon size={48} />
+                  </div>
                   <div className="flex-1">
                     <h3 className="text-2xl font-semibold mb-2 text-[#c9a961] font-serif">
                       About {article.author.name}

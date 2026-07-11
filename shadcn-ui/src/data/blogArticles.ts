@@ -30,7 +30,7 @@ export const blogArticles: BlogArticle[] = [
     excerpt: 'Most small businesses are drowning in repetitive tasks. Here\'s why AI automation isn\'t just a nice-to-have anymore—it\'s survival.',
     category: 'AI Automation',
     tags: ['Small Business', 'Automation', 'Productivity', 'Growth'],
-    publishedAt: '2025-01-15',
+    publishedAt: '2025-10-22',
     readingTime: 8,
     featuredImage: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=600&fit=crop',
     author: {
@@ -175,7 +175,7 @@ Ready to find out what AI automation could look like for your specific business?
     excerpt: 'A well-implemented AI chatbot typically resolves 50–65% of inquiries without human intervention and cuts response time from hours to under a minute. Here\'s what the implementation actually looks like.',
     category: 'Industry Insights',
     tags: ['AI Chatbot', 'Customer Service', 'ROI', 'Implementation'],
-    publishedAt: '2025-01-08',
+    publishedAt: '2025-11-05',
     readingTime: 10,
     featuredImage: 'https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=1200&h=600&fit=crop',
     author: {
@@ -338,7 +338,7 @@ The technology is mature. The [implementation process](/process) is well-underst
     excerpt: 'Most businesses implement AI automation wrong. Here are the costly mistakes we see every day—and the simple fixes that actually work.',
     category: 'Industry Insights',
     tags: ['AI Strategy', 'Common Mistakes', 'Business Efficiency', 'Cost Savings'],
-    publishedAt: '2025-01-22',
+    publishedAt: '2025-11-18',
     readingTime: 9,
     featuredImage: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=600&fit=crop',
     author: {
@@ -496,7 +496,7 @@ You might also want to read [AI automation vs. traditional automation](/blog/ai-
     excerpt: 'Want to build a chatbot but don\'t know where to start? This practical guide walks you through every step, from planning to launch.',
     category: 'How-To Guides',
     tags: ['AI Chatbot', 'Tutorial', 'Implementation', 'Customer Service'],
-    publishedAt: '2025-01-29',
+    publishedAt: '2025-11-27',
     readingTime: 12,
     featuredImage: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=600&fit=crop',
     author: {
@@ -755,7 +755,7 @@ Done right, a chatbot becomes a genuine team member—one that works 24/7, never
     excerpt: 'AI automation typically delivers 25–40% cost reductions in the processes it targets. Here\'s the implementation framework that makes those results achievable.',
     category: 'Industry Insights',
     tags: ['Manufacturing', 'AI Transformation', 'Cost Reduction', 'Operations'],
-    publishedAt: '2025-02-01',
+    publishedAt: '2025-12-11',
     readingTime: 11,
     featuredImage: 'https://images.unsplash.com/photo-1565043666747-69f6646db940?w=1200&h=600&fit=crop',
     author: {
@@ -938,7 +938,7 @@ The question isn't whether AI can improve your manufacturing operation. In most 
     excerpt: 'Everyone\'s talking about AI automation, but is it really different from regular automation? Here\'s what you need to know before investing.',
     category: 'Industry Insights',
     tags: ['AI Automation', 'Technology Comparison', 'Business Strategy', 'Decision Making'],
-    publishedAt: '2025-02-05',
+    publishedAt: '2026-01-08',
     readingTime: 10,
     featuredImage: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&h=600&fit=crop',
     author: {
@@ -1134,8 +1134,8 @@ For help thinking through which approach fits your specific processes, [talk to 
     title: 'AI-Powered Personalization in Retail: Realistic Results and How to Get There',
     excerpt: 'AI personalization lifts email open rates by 8–15 points, doubles conversion rates, and increases order value by 15–25%. Here\'s what the implementation actually looks like.',
     category: 'Industry Insights',
-    tags: ['Retail', 'Personalization', 'Sales Growth', 'AI Marketing'],
-    publishedAt: '2025-02-08',
+    tags: ['Retail', 'Personalization', 'Sales Growth', 'Playbook'],
+    publishedAt: '2026-01-23',
     readingTime: 11,
     featuredImage: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=600&fit=crop',
     author: {
@@ -1327,7 +1327,7 @@ The customers are already there. The purchase history is already there. The ques
     excerpt: 'Automation can help you scale lead generation, but only if you do it right. Here\'s how to automate effectively while keeping it human.',
     category: 'How-To Guides',
     tags: ['Lead Generation', 'Sales Automation', 'Marketing', 'Growth'],
-    publishedAt: '2025-02-12',
+    publishedAt: '2026-02-10',
     readingTime: 13,
     featuredImage: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&h=600&fit=crop',
     author: {
@@ -1554,7 +1554,7 @@ The question isn't whether to automate lead generation. It's how to automate it 
     excerpt: 'Patient no-show rates typically run 15–25%. AI-powered scheduling and reminders that address root causes can bring that under 5%. Here\'s how.',
     category: 'Industry Insights',
     tags: ['Healthcare', 'Scheduling', 'Patient Experience', 'Operations'],
-    publishedAt: '2025-02-15',
+    publishedAt: '2026-03-14',
     readingTime: 10,
     featuredImage: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1200&h=600&fit=crop',
     author: {
@@ -1746,7 +1746,7 @@ No-shows aren't inevitable. They're a solvable problem. [Talk to our team about 
     excerpt: 'AI can cut content research and drafting time by 50–70%, but only when you contribute what AI can\'t: real examples, genuine opinions, and your brand voice.',
     category: 'How-To Guides',
     tags: ['Content Marketing', 'AI Writing', 'Marketing Automation', 'Content Strategy'],
-    publishedAt: '2025-02-18',
+    publishedAt: '2026-04-07',
     readingTime: 12,
     featuredImage: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop',
     author: {
