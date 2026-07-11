@@ -55,7 +55,7 @@ export default function BlogArticle() {
     image: article.featuredImage,
     datePublished: article.publishedAt,
     author: {
-      '@type': 'Person',
+      '@type': 'Organization',
       name: article.author.name,
       description: article.author.bio,
     },
@@ -78,12 +78,13 @@ export default function BlogArticle() {
     window.open(urls[platform as keyof typeof urls], '_blank', 'width=600,height=400');
   };
 
-  // Convert markdown-style content to HTML with proper heading tags
+  // Convert markdown-style content to HTML with proper heading tags and links
   const formatContent = (content: string) => {
     return content
       .replace(/^## (.+)$/gm, '<h2>$1</h2>')
       .replace(/^### (.+)$/gm, '<h3>$1</h3>')
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
       .replace(/\n\n/g, '</p><p>')
       .replace(/^(.+)$/gm, '<p>$1</p>')
       .replace(/<p><h2>/g, '<h2>')
@@ -102,6 +103,15 @@ export default function BlogArticle() {
         ogImage={article.featuredImage}
       />
       <StructuredData type="BlogPosting" data={articleStructuredData} />
+      {article.faq && article.faq.length > 0 && (
+        <StructuredData type="FAQPage" data={{
+          mainEntity: article.faq.map(({ question, answer }) => ({
+            '@type': 'Question',
+            name: question,
+            acceptedAnswer: { '@type': 'Answer', text: answer },
+          })),
+        }} />
+      )}
       <StructuredData type="BreadcrumbList" data={{
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://usdvisionai.com' },
@@ -227,6 +237,29 @@ export default function BlogArticle() {
           </div>
         </div>
       </section>
+
+      {/* FAQ Section */}
+      {article.faq && article.faq.length > 0 && (
+        <section className="pb-12 px-6">
+          <div className="container mx-auto max-w-4xl">
+            <FadeInSection>
+              <Card className="luxury-card border-[#c9a961]/30">
+                <CardContent className="p-8 md:p-12">
+                  <h2 className="text-3xl font-bold mb-8 text-[#c9a961] font-serif">Frequently Asked Questions</h2>
+                  <div className="space-y-6">
+                    {article.faq.map(({ question, answer }, i) => (
+                      <div key={i} className="border-b border-[#c9a961]/20 pb-6 last:border-0 last:pb-0">
+                        <h3 className="text-lg font-semibold text-white mb-3">{question}</h3>
+                        <p className="text-gray-100 leading-relaxed">{answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </FadeInSection>
+          </div>
+        </section>
+      )}
 
       {/* Author Bio */}
       <section className="pb-12 px-6">

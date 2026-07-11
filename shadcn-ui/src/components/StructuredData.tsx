@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 interface StructuredDataProps {
-  type: 'Organization' | 'LocalBusiness' | 'FAQPage' | 'Article' | 'Service' | 'Review' | 'BreadcrumbList';
+  type: 'Organization' | 'LocalBusiness' | 'FAQPage' | 'Article' | 'BlogPosting' | 'Service' | 'Review' | 'BreadcrumbList';
   data: Record<string, unknown>;
 }
 
