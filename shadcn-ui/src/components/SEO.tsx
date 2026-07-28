@@ -15,7 +15,11 @@ const DEFAULT_IMAGE = `${BASE_URL}/images/og-default.jpg`;
 
 export default function SEO({ title, description, keywords, ogImage, canonical, noIndex }: SEOProps) {
   const location = useLocation();
-  const pageUrl = canonical || `${BASE_URL}${location.pathname}`;
+  // Normalize to a single canonical form: no trailing slash, except the root "/".
+  // Cloudflare Pages serves dist/<route>/index.html at both /route and /route/, so we
+  // must pick ONE and match it across canonical, og:url, and the sitemap.
+  const path = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+  const pageUrl = canonical || `${BASE_URL}${path}`;
   const image = ogImage || DEFAULT_IMAGE;
 
   return (

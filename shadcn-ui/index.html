@@ -16,8 +16,10 @@
   <meta name="revisit-after" content="7 days" />
 
   <!-- Open Graph / Facebook -->
+  <!-- NOTE: og:url, twitter:url, and canonical are emitted per-page by SEO.tsx (react-helmet).
+       Do NOT hardcode URL-bearing tags here — they would be inherited by every prerendered
+       page and make each one claim to be the homepage (duplicate-canonical SEO bug). -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://usdvisionai.com/" />
   <meta property="og:title" content="USD Vision AI - Transform Your Business With AI Automation" />
   <meta property="og:description" content="We're in the business of making you more profitable. Custom AI automation solutions that save time, reduce costs, and scale your business." />
   <meta property="og:image" content="/images/AIAutomation.jpg" />
@@ -26,7 +28,6 @@
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://usdvisionai.com/" />
   <meta property="twitter:title" content="USD Vision AI - Transform Your Business With AI Automation" />
   <meta property="twitter:description" content="We're in the business of making you more profitable. Custom AI automation solutions that save time, reduce costs, and scale your business." />
   <meta property="twitter:image" content="/images/AIAutomation.jpg" />
@@ -37,8 +38,7 @@
   <meta name="geo.position" content="17.3850;78.4867" />
   <meta name="ICBM" content="17.3850, 78.4867" />
 
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://usdvisionai.com/" />
+  <!-- Canonical URL is emitted per-page by SEO.tsx (react-helmet), self-referential. -->
 
   <!-- Structured Data / Schema.org -->
   <script type="application/ld+json">

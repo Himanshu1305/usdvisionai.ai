@@ -1,3 +1,12 @@
 # Cloudflare Pages redirects
 # No SPA catch-all needed — all routes are prerendered to real HTML files.
 # CF Pages serves each route's HTML directly; unknown routes fall through to 404.
+
+# ── www → non-www canonicalization ──────────────────────────────────────────
+# Force the non-www apex (usdvisionai.com) as the single canonical host.
+# WARNING: Cloudflare Pages _redirects matches the request PATH only — it does
+# NOT reliably match on hostname. This line may be ignored by Pages. The reliable
+# fix is a Cloudflare **Redirect Rule** (dashboard: Rules → Redirect Rules) or a
+# Bulk Redirect: "Hostname equals www.usdvisionai.com" → 301 to
+# https://usdvisionai.com/${path}. Keeping this here as documentation/fallback.
+https://www.usdvisionai.com/* https://usdvisionai.com/:splat 301!
