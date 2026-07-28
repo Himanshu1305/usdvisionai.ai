@@ -239,7 +239,7 @@ export default function Index() {
               >
                 <AlertCircle className="w-4 h-4 text-[#c9a961]" />
                 <span className="text-sm text-[#c9a961] font-semibold">
-                  Only 3 consultation slots left this month • Free consultation worth $500
+                  Only 3 consultation slots left this month • Free consultation
                 </span>
               </motion.div>
             </FadeInSection>

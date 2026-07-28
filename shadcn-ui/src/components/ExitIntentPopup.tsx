@@ -49,7 +49,7 @@ export default function ExitIntentPopup() {
               Wait! Before You Go...
             </DialogTitle>
             <DialogDescription className="text-lg text-white">
-              Get a <span className="text-[#c9a961] font-semibold">FREE AI Consultation</span> (worth $500)
+              Get a <span className="text-[#c9a961] font-semibold">complimentary strategy session</span>
             </DialogDescription>
           </DialogHeader>
 
