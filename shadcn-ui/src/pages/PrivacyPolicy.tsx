@@ -97,9 +97,12 @@ export default function PrivacyPolicy() {
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Hosting &amp; security</strong> — our website is hosted and protected via Cloudflare.</li>
               <li>
-                <strong>AI model providers</strong> — the interactive tools send your inputs to commercial AI APIs
-                (such as those provided by OpenAI and Anthropic) to generate results. These are used on business/API
-                terms configured so your inputs are not used to train their models.
+                <strong>AI provider</strong> — when you use the AI-powered tools on this site (such as the website
+                audit tool or the live demo chat), the text or URL you submit is transmitted to a third-party AI
+                provider to generate the response. We currently use Anthropic's Claude for this purpose. As our
+                services evolve, we may use other established AI providers such as Google (Gemini). In all cases,
+                the data you submit is processed subject to that provider's own privacy terms, and we do not use
+                your submissions to train AI models ourselves.
               </li>
             </ul>
             <p className="mt-3">
