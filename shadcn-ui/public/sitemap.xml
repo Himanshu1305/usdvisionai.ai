@@ -193,4 +193,18 @@
     <priority>0.6</priority>
   </url>
 
+  <!-- Legal -->
+  <url>
+    <loc>https://usdvisionai.com/privacy</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://usdvisionai.com/terms</loc>
+    <lastmod>2026-07-28</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+
 </urlset>

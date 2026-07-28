@@ -23,26 +23,26 @@ export default function IndustryManufacturing() {
     {
       icon: Wrench,
       title: 'Predictive Maintenance',
-      description: 'Monitor equipment health in real-time and predict failures before they occur, reducing downtime by 40%.',
-      impact: '40% less downtime',
+      description: 'Monitor equipment health in real-time and predict failures before they occur, cutting unplanned downtime.',
+      impact: 'Up to ~40% less downtime',
     },
     {
       icon: Shield,
       title: 'Quality Control AI',
       description: 'Computer vision systems that detect defects with 99%+ accuracy, ensuring consistent product quality.',
-      impact: '99% defect detection',
+      impact: 'Up to ~99% defect detection',
     },
     {
       icon: Factory,
       title: 'Smart Factory Automation',
       description: 'Optimize production processes with AI-driven scheduling, resource allocation, and workflow management.',
-      impact: '30% productivity boost',
+      impact: 'Up to ~30% productivity boost',
     },
     {
       icon: TrendingUp,
       title: 'Demand Planning',
       description: 'AI-powered forecasting that optimizes inventory levels and production schedules based on market demand.',
-      impact: '25% inventory reduction',
+      impact: 'Up to ~25% inventory reduction',
     },
   ];
 
@@ -50,7 +50,7 @@ export default function IndustryManufacturing() {
     {
       title: 'Predictive Maintenance',
       description: 'IoT sensors and ML models predict equipment failures 2-4 weeks in advance, enabling proactive maintenance.',
-      results: ['40% downtime reduction', '30% maintenance cost savings', '2-4 week advance warning'],
+      results: ['Up to ~40% downtime reduction', 'Up to ~30% maintenance cost savings', '2-4 week advance warning'],
     },
     {
       title: 'Visual Inspection',
@@ -60,7 +60,7 @@ export default function IndustryManufacturing() {
     {
       title: 'Energy Optimization',
       description: 'ML algorithms optimize energy consumption across facilities, reducing costs and environmental impact.',
-      results: ['20% energy savings', 'Lower carbon footprint', 'Real-time monitoring'],
+      results: ['Up to ~20% energy savings', 'Lower carbon footprint', 'Real-time monitoring'],
     },
   ];
 
@@ -211,13 +211,16 @@ export default function IndustryManufacturing() {
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <FadeInSection>
-            <h2 className="text-4xl font-bold mb-12 text-center font-serif text-[#c9a961]">Manufacturing Impact</h2>
+            <h2 className="text-4xl font-bold mb-4 text-center font-serif text-[#c9a961]">Illustrative Manufacturing Impact</h2>
+            <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+              Representative ranges based on typical outcomes across similar projects — not guaranteed results or specific client engagements.
+            </p>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { metric: '40%', label: 'Less Downtime' },
-                { metric: '99%', label: 'Quality Detection' },
-                { metric: '30%', label: 'Productivity Increase' },
-                { metric: '25%', label: 'Inventory Reduction' },
+                { metric: '30–40%', label: 'Less Downtime' },
+                { metric: '99%+', label: 'Quality Detection' },
+                { metric: '20–30%', label: 'Productivity Increase' },
+                { metric: '20–25%', label: 'Inventory Reduction' },
               ].map((item, index) => (
                 <FadeInSection key={index} delay={index * 80}>
                   <Card className="luxury-card text-center">

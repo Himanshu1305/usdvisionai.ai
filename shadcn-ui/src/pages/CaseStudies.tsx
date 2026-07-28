@@ -9,100 +9,103 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowRight, TrendingUp, Clock, DollarSign, Users, Target, Zap, CheckCircle2 } from 'lucide-react';
 
 export default function CaseStudies() {
+  // NOTE: These are illustrative scenarios that show how our solutions typically play out
+  // across industries — representative archetypes and typical ranges, NOT specific client
+  // engagements. Figures are illustrative and framed as ranges, not guaranteed outcomes.
   const caseStudies = [
     {
       id: 1,
       industry: 'Real Estate',
-      company: 'Real Estate Pro',
-      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=REP&backgroundColor=c9a961',
-      challenge: 'Manual lead qualification and follow-up was consuming 20+ hours per week. Sales team was overwhelmed with unqualified leads and missing opportunities due to slow response times.',
-      solution: 'Implemented AI-powered lead generation and qualification system with automated email sequences, CRM integration, and instant lead scoring. Added voice AI for 24/7 phone inquiries.',
+      company: 'Regional Real Estate Agency',
+      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=RE&backgroundColor=c9a961',
+      challenge: 'Manual lead qualification and follow-up was consuming 20+ hours per week. The sales team was overwhelmed with unqualified leads and missing opportunities due to slow response times.',
+      solution: 'AI-powered lead generation and qualification with automated email sequences, CRM integration, and instant lead scoring — plus voice AI for 24/7 phone inquiries.',
       results: [
-        { metric: '$180K', label: 'New Revenue (Q1)', icon: DollarSign },
-        { metric: '3x', label: 'More Qualified Leads', icon: Target },
-        { metric: '20 hrs', label: 'Saved Per Week', icon: Clock },
-        { metric: '85%', label: 'Lead Response Rate', icon: TrendingUp },
+        { metric: '3–5x', label: 'More Qualified Leads', icon: Target },
+        { metric: '15–20 hrs', label: 'Saved Per Week', icon: Clock },
+        { metric: 'Under 1 min', label: 'Lead Response Time', icon: TrendingUp },
+        { metric: '24/7', label: 'Inquiry Coverage', icon: Zap },
       ],
-      testimonial: '"The lead generation automation changed how we work. We closed $180K in new deals in the first quarter alone."',
-      author: 'Founder, Real Estate Agency',
-      timeline: '6 weeks',
-      roi: '450%',
+      testimonial: 'In a scenario like this, automating lead qualification and adding instant, round-the-clock follow-up typically reclaims 15–20 hours a week and cuts response times to under a minute — which tends to increase the share of leads that turn into real conversations.',
+      author: 'Illustrative scenario based on typical outcomes — not a specific client engagement.',
+      timeline: '4–6 weeks',
+      roi: 'Typically 3–5x',
       technologies: ['Make', 'ChatGPT', 'VAPI', 'HubSpot CRM'],
     },
     {
       id: 2,
       industry: 'SaaS',
-      company: 'TechStart Solutions',
-      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=TSS&backgroundColor=c9a961',
-      challenge: 'Customer support team was drowning in repetitive tickets. Average response time was 12 hours, leading to poor customer satisfaction (3.2/5 stars) and high churn.',
-      solution: 'Deployed multi-channel AI customer support system with chatbot, email automation, and voice AI. Integrated with Zendesk for seamless ticket management and human escalation.',
+      company: 'B2B SaaS Company',
+      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=SA&backgroundColor=c9a961',
+      challenge: 'The support team was drowning in repetitive tickets, with multi-hour response times leading to poor customer satisfaction and higher churn.',
+      solution: 'Multi-channel AI customer support with chatbot, email automation, and voice AI, integrated with the help desk for seamless ticket management and human escalation.',
       results: [
-        { metric: '$45K', label: 'Annual Savings', icon: DollarSign },
-        { metric: '65%', label: 'Cost Reduction', icon: TrendingUp },
-        { metric: '4.8★', label: 'Customer Satisfaction', icon: Users },
-        { metric: '80%', label: 'Tickets Automated', icon: Zap },
+        { metric: '60–70%', label: 'Tickets Automated', icon: Zap },
+        { metric: '40–60%', label: 'Lower Support Cost', icon: DollarSign },
+        { metric: 'Instant', label: 'First Response', icon: TrendingUp },
+        { metric: 'Higher', label: 'Satisfaction Scores', icon: Users },
       ],
-      testimonial: '"We went from 12-hour response times to instant replies. Customer satisfaction jumped from 3.2 to 4.8 stars."',
-      author: 'CEO, SaaS Company',
-      timeline: '4 weeks',
-      roi: '380%',
+      testimonial: 'For a support-heavy SaaS team, a multi-channel AI assistant can typically resolve 60–70% of routine tickets instantly and cut support costs by roughly 40–60%, while faster responses tend to lift customer-satisfaction scores.',
+      author: 'Illustrative scenario based on typical outcomes — not a specific client engagement.',
+      timeline: '3–5 weeks',
+      roi: 'Typically 3–4x',
       technologies: ['Chatbase', 'Claude', 'Zendesk', 'ElevenLabs'],
     },
     {
       id: 3,
       industry: 'Marketing Agency',
-      company: 'GrowthHub Agency',
-      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=GHA&backgroundColor=c9a961',
-      challenge: 'Struggling to maintain consistent content output across 5 social platforms for 15 clients. Team was working 60+ hour weeks and still falling behind on deadlines.',
-      solution: 'Implemented content marketing automation system with AI content generation, multi-platform scheduling, SEO optimization, and performance analytics dashboard.',
+      company: 'Digital Marketing Agency',
+      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=MA&backgroundColor=c9a961',
+      challenge: 'Struggling to maintain consistent content output across several social platforms for a growing client roster, with the team working long weeks and still falling behind on deadlines.',
+      solution: 'Content marketing automation with AI content generation, multi-platform scheduling, SEO optimization, and a performance analytics dashboard.',
       results: [
-        { metric: '140%', label: 'Engagement Increase', icon: TrendingUp },
-        { metric: '4x', label: 'Content Output', icon: Target },
-        { metric: '25 hrs', label: 'Saved Per Week', icon: Clock },
-        { metric: '15', label: 'Clients Managed', icon: Users },
+        { metric: '3–4x', label: 'Content Output', icon: Target },
+        { metric: '20–25 hrs', label: 'Saved Per Week', icon: Clock },
+        { metric: 'Higher', label: 'Engagement', icon: TrendingUp },
+        { metric: 'More', label: 'Clients Served', icon: Users },
       ],
-      testimonial: '"We\'re publishing 4x more content with the same team size. Our engagement is up 140%."',
-      author: 'Marketing Director, Digital Agency',
-      timeline: '5 weeks',
-      roi: '520%',
+      testimonial: 'Content automation across multiple platforms typically lets a small team produce 3–4x more content and reclaim 20–25 hours a week, which frees capacity to serve more clients without adding headcount.',
+      author: 'Illustrative scenario based on typical outcomes — not a specific client engagement.',
+      timeline: '4–6 weeks',
+      roi: 'Typically 4–5x',
       technologies: ['ChatGPT', 'Gemini', 'Buffer', 'Airtable'],
     },
     {
       id: 4,
       industry: 'Healthcare',
-      company: 'HealthCare Partners',
-      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=HCP&backgroundColor=c9a961',
-      challenge: 'High no-show rates (35%) for appointments. Front desk staff overwhelmed with scheduling calls during business hours. Patients frustrated by limited booking availability.',
-      solution: 'Deployed voice AI appointment scheduling system with 24/7 availability, automated reminders via SMS and email, and intelligent rescheduling capabilities.',
+      company: 'Multi-Location Healthcare Clinic',
+      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=HC&backgroundColor=c9a961',
+      challenge: 'High appointment no-show rates, with front-desk staff overwhelmed by scheduling calls during business hours and patients frustrated by limited booking availability.',
+      solution: 'Voice AI appointment scheduling with 24/7 availability, automated SMS and email reminders, and intelligent rescheduling.',
       results: [
-        { metric: '40%', label: 'Fewer No-Shows', icon: TrendingUp },
+        { metric: '30–40%', label: 'Fewer No-Shows', icon: TrendingUp },
         { metric: '24/7', label: 'Booking Availability', icon: Clock },
-        { metric: '90%', label: 'Patient Satisfaction', icon: Users },
-        { metric: '15 hrs', label: 'Staff Time Freed', icon: Zap },
+        { metric: '10–15 hrs', label: 'Staff Time Freed', icon: Zap },
+        { metric: 'Higher', label: 'Patient Satisfaction', icon: Users },
       ],
-      testimonial: '"Patients can book anytime without calling during office hours. No-show rates dropped by 40%."',
-      author: 'Practice Manager, Healthcare Clinic',
-      timeline: '3 weeks',
-      roi: '290%',
+      testimonial: 'A 24/7 voice-AI scheduling system with automated reminders typically reduces no-shows by 30–40% and frees 10–15 staff hours a week, letting front-desk teams focus on in-person care.',
+      author: 'Illustrative scenario based on typical outcomes — not a specific client engagement.',
+      timeline: '3–4 weeks',
+      roi: 'Typically 3–4x',
       technologies: ['VAPI', 'Calendly', 'Twilio', 'Google Calendar'],
     },
     {
       id: 5,
       industry: 'Legal Services',
-      company: 'Legal Advisors Group',
-      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=LAG&backgroundColor=c9a961',
-      challenge: 'Processing 500+ contracts monthly required 2 full-time paralegals spending 80 hours on manual data extraction. High error rates and slow turnaround times.',
-      solution: 'Implemented document intelligence system with AI-powered contract analysis, automatic key term extraction, and compliance checking with human review workflow.',
+      company: 'Mid-Sized Legal Firm',
+      logo: 'https://api.dicebear.com/7.x/initials/svg?seed=LG&backgroundColor=c9a961',
+      challenge: 'Processing hundreds of contracts monthly required full-time paralegals spending long hours on manual data extraction, with high error rates and slow turnaround.',
+      solution: 'Document intelligence with AI-powered contract analysis, automatic key-term extraction, and compliance checking — with a human review step in the workflow.',
       results: [
-        { metric: '95%', label: 'Time Saved', icon: Clock },
-        { metric: '500+', label: 'Contracts/Month', icon: Target },
-        { metric: '99.8%', label: 'Accuracy Rate', icon: TrendingUp },
-        { metric: '4 hrs', label: 'Review Time', icon: Zap },
+        { metric: '80–95%', label: 'Faster Processing', icon: Clock },
+        { metric: 'Hundreds', label: 'Contracts / Month', icon: Target },
+        { metric: 'High', label: 'Extraction Accuracy', icon: TrendingUp },
+        { metric: 'Human', label: 'Review Retained', icon: CheckCircle2 },
       ],
-      testimonial: '"What used to take 2 paralegals 80 hours now takes 4 hours to review. Accuracy is better than manual processing."',
-      author: 'Founder, Legal Services Firm',
-      timeline: '8 weeks',
-      roi: '650%',
+      testimonial: 'Document-intelligence workflows can typically cut contract processing time by 80–95% while keeping a human-in-the-loop review step, so accuracy stays high as volume scales into the hundreds per month.',
+      author: 'Illustrative scenario based on typical outcomes — not a specific client engagement.',
+      timeline: '6–8 weeks',
+      roi: 'Typically 4–6x',
       technologies: ['Claude', 'Document AI', 'Airtable', 'Zapier'],
     },
   ];
@@ -110,9 +113,9 @@ export default function CaseStudies() {
   return (
     <div className="min-h-screen bg-transparent">
       <SEO
-        title="Case Studies - Real Client Results | USD VISION AI"
-        description="See how businesses across industries are saving time and money with AI automation. Real case studies with measurable results: 60-80% cost reduction, 3-5x lead increases, and 20+ hours saved weekly."
-        keywords="AI automation case studies, client success stories, AI implementation results, business transformation, ROI case studies, real estate AI, healthcare automation, legal tech, marketing automation"
+        title="Illustrative Scenarios — AI Automation Outcomes | USD VISION AI"
+        description="See how AI automation typically plays out across industries — illustrative scenarios showing representative outcomes and where the value comes from. These are examples of our solution capabilities, not specific client engagements."
+        keywords="AI automation examples, AI use cases, AI implementation scenarios, business automation outcomes, AI for real estate, healthcare automation, legal tech, marketing automation"
       />
       <Navigation />
 
@@ -121,16 +124,16 @@ export default function CaseStudies() {
         <div className="container mx-auto max-w-4xl text-center">
           <FadeInSection>
             <Badge className="mb-6 bg-[#c9a961]/10 text-[#c9a961] border-[#c9a961]/30 px-4 py-2">
-              Real Results • Real Businesses
+              Illustrative Scenarios • Representative Outcomes
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold mb-6 font-serif">
-              Success Stories From{' '}
+              How AI Automation Plays Out{' '}
               <span className="gradient-text">
-                Businesses Like Yours
+                Across Industries
               </span>
             </h1>
             <p className="text-xl text-gray-100 max-w-3xl mx-auto">
-              See how companies across industries are transforming their operations with AI automation—with measurable results you can replicate.
+              Illustrative scenarios showing how our solutions typically work across industries — the challenge, the approach, and the kinds of outcomes you can realistically expect. These are representative examples, not specific client engagements.
             </p>
           </FadeInSection>
         </div>
@@ -167,7 +170,7 @@ export default function CaseStudies() {
                           <p className="text-white font-semibold">{study.timeline}</p>
                         </div>
                         <div>
-                          <h4 className="text-sm font-semibold text-gray-100 mb-1">ROI</h4>
+                          <h4 className="text-sm font-semibold text-gray-100 mb-1">Illustrative ROI</h4>
                           <p className="text-2xl font-bold text-[#c9a961]">{study.roi}</p>
                         </div>
                         <div>
@@ -222,8 +225,9 @@ export default function CaseStudies() {
 
                         <div className="pt-6 border-t border-[#c9a961]/20">
                           <div className="bg-[#c9a961]/10 border-l-4 border-[#c9a961] p-4 rounded-r-lg">
-                            <p className="text-white italic mb-2">{study.testimonial}</p>
-                            <p className="text-sm text-[#c9a961] font-semibold">— {study.author}</p>
+                            <h4 className="text-sm font-semibold text-[#c9a961] mb-2">What This Typically Looks Like</h4>
+                            <p className="text-white mb-2">{study.testimonial}</p>
+                            <p className="text-xs text-gray-400">{study.author}</p>
                           </div>
                         </div>
                       </div>
@@ -240,17 +244,20 @@ export default function CaseStudies() {
       <FadeInSection>
         <section className="py-20 px-6 bg-gradient-to-br from-[#c9a961]/5 via-purple-500/5 to-transparent">
           <div className="container mx-auto max-w-4xl">
-            <h2 className="text-4xl font-bold mb-12 text-center font-serif text-[#c9a961]">
-              Common Success Patterns
+            <h2 className="text-4xl font-bold mb-4 text-center font-serif text-[#c9a961]">
+              Patterns We Design Toward
             </h2>
+            <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+              Typical ranges we aim for when scoping an automation project. Actual results depend on your processes, data, and starting point.
+            </p>
             <div className="grid md:grid-cols-2 gap-6">
               {[
-                'Average 60-80% reduction in operational costs',
-                'ROI positive within 3-8 weeks',
-                '20+ hours saved per employee per week',
-                '3-5x increase in qualified leads',
-                '80-90% of repetitive tasks automated',
-                'Customer satisfaction scores improve 40-60%',
+                'Target 60–80% reduction in operational cost for automated processes',
+                'ROI typically positive within the first few months',
+                '15–20+ hours saved per employee per week on automated tasks',
+                '3–5x increase in qualified leads for sales automation',
+                '80–90% of repetitive, rules-based tasks automated',
+                'Meaningful improvement in customer-satisfaction scores',
               ].map((pattern, index) => (
                 <div key={index} className="flex items-start gap-3 luxury-card p-4 rounded-lg">
                   <CheckCircle2 className="w-5 h-5 text-[#c9a961] flex-shrink-0 mt-0.5" />
@@ -268,10 +275,10 @@ export default function CaseStudies() {
           <Card className="luxury-card border-[#c9a961]/30">
             <CardContent className="p-12 text-center">
               <h2 className="text-4xl font-bold mb-6 font-serif text-[#c9a961]">
-                Ready to Write Your Success Story?
+                Ready to Explore Your Scenario?
               </h2>
               <p className="text-xl mb-8 text-gray-100">
-                These results are real and replicable. Let's discuss how we can achieve similar outcomes for your business.
+                Let's discuss what AI automation could realistically achieve for your specific business and processes.
               </p>
               <Link to="/contact">
                 <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
@@ -282,7 +289,7 @@ export default function CaseStudies() {
             </CardContent>
           </Card>
           <p className="text-center text-xs text-gray-500 mt-6">
-            Case studies are representative examples of our solution capabilities.
+            The scenarios above are illustrative examples of our solution capabilities and typical outcome ranges — not specific client engagements.
           </p>
         </div>
       </section>

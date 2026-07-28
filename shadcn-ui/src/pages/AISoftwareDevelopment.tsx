@@ -275,20 +275,20 @@ export default function AISoftwareDevelopment() {
             <Card className="luxury-card overflow-hidden">
               <div className="grid md:grid-cols-2">
                 <div className="p-8">
-                  <div className="text-sm font-semibold text-[#c9a961] mb-2">CASE STUDY</div>
-                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">FinTech AI Platform</h3>
+                  <div className="text-sm font-semibold text-[#c9a961] mb-2">ILLUSTRATIVE SCENARIO</div>
+                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">Fraud Detection for Financial Services</h3>
                   <p className="text-gray-200 mb-6">
-                    Developed an AI-powered fraud detection system for a leading financial institution,
-                    processing 1M+ transactions daily with real-time risk assessment.
+                    A representative build: an AI-powered fraud detection system for a financial-services
+                    scenario, scoring high transaction volumes in real time for risk.
                   </p>
                   <div className="space-y-4">
                     <div>
                       <div className="text-sm text-[#c9a961] mb-1">Challenge</div>
-                      <p className="text-sm text-gray-200">Manual fraud review causing delays and $2M annual losses</p>
+                      <p className="text-sm text-gray-200">Manual fraud review causing delays and costly losses</p>
                     </div>
                     <div>
                       <div className="text-sm text-[#c9a961] mb-1">Solution</div>
-                      <p className="text-sm text-gray-200">ML-powered real-time fraud detection with 94% accuracy</p>
+                      <p className="text-sm text-gray-200">ML-powered real-time fraud detection with a human review step for edge cases</p>
                     </div>
                   </div>
                 </div>
@@ -296,21 +296,24 @@ export default function AISoftwareDevelopment() {
                   <h4 className="text-lg font-semibold mb-6 font-serif">Results</h4>
                   <div className="space-y-4">
                     <div>
-                      <div className="text-3xl font-bold">94%</div>
-                      <div className="text-sm opacity-80">Fraud Detection Rate</div>
+                      <div className="text-3xl font-bold">90%+</div>
+                      <div className="text-sm opacity-80">Typical Fraud Detection Rate</div>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold">60%</div>
-                      <div className="text-sm opacity-80">Cost Reduction</div>
+                      <div className="text-3xl font-bold">40–60%</div>
+                      <div className="text-sm opacity-80">Review Cost Reduction</div>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold">2.5x</div>
+                      <div className="text-3xl font-bold">2–3x</div>
                       <div className="text-sm opacity-80">Faster Processing</div>
                     </div>
                   </div>
                 </div>
               </div>
             </Card>
+            <p className="text-center text-xs text-gray-500 mt-6">
+              Illustrative scenario based on typical outcomes — not a specific client engagement.
+            </p>
           </div>
         </section>
       </FadeInSection>

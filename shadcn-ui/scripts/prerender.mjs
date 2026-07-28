@@ -43,6 +43,8 @@ const STATIC_ROUTES = [
   '/industries/healthcare',
   '/industries/manufacturing',
   '/industries/retail',
+  '/privacy',
+  '/terms',
   '/404',
 ];
 

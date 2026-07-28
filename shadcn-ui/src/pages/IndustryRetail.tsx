@@ -23,26 +23,26 @@ export default function IndustryRetail() {
     {
       icon: Package,
       title: 'Smart Inventory Management',
-      description: 'AI-powered demand forecasting and automated replenishment that reduces stockouts by 80% and overstock by 35%.',
-      impact: '35% inventory reduction',
+      description: 'AI-powered demand forecasting and automated replenishment that cuts both stockouts and overstock.',
+      impact: 'Up to ~35% inventory reduction',
     },
     {
       icon: ShoppingCart,
       title: 'Personalized Recommendations',
-      description: 'ML algorithms that analyze customer behavior to deliver personalized product recommendations, increasing conversion by 3x.',
-      impact: '3x higher conversion',
+      description: 'ML algorithms that analyze customer behavior to deliver personalized product recommendations that lift conversion.',
+      impact: 'Up to ~3x higher conversion',
     },
     {
       icon: TrendingUp,
       title: 'Dynamic Pricing',
       description: 'Real-time price optimization based on demand, competition, and inventory levels to maximize revenue and margins.',
-      impact: '15% revenue increase',
+      impact: 'Up to ~15% revenue increase',
     },
     {
       icon: Users,
       title: 'Customer Analytics',
       description: 'Predict customer lifetime value, churn risk, and segment audiences for targeted marketing campaigns.',
-      impact: '40% better retention',
+      impact: 'Up to ~40% better retention',
     },
   ];
 
@@ -50,7 +50,7 @@ export default function IndustryRetail() {
     {
       title: 'Demand Forecasting',
       description: 'Predict product demand with 89% accuracy using historical data, seasonality, trends, and external factors.',
-      results: ['89% forecast accuracy', '35% inventory reduction', '$4.2M annual savings'],
+      results: ['Up to ~89% forecast accuracy', 'Up to ~35% inventory reduction', 'Lower inventory carrying cost'],
     },
     {
       title: 'Visual Search',
@@ -60,7 +60,7 @@ export default function IndustryRetail() {
     {
       title: 'Chatbot Support',
       description: 'AI-powered customer service handling inquiries, orders, and returns 24/7 with human-like interactions.',
-      results: ['85% query resolution', '24/7 availability', '50% cost reduction'],
+      results: ['High query resolution', '24/7 availability', 'Up to ~50% cost reduction'],
     },
   ];
 
@@ -211,13 +211,16 @@ export default function IndustryRetail() {
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <FadeInSection>
-            <h2 className="text-4xl font-bold mb-12 text-center font-serif text-[#c9a961]">Industry Impact</h2>
+            <h2 className="text-4xl font-bold mb-4 text-center font-serif text-[#c9a961]">Illustrative Retail Impact</h2>
+            <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+              Representative ranges based on typical outcomes across similar projects — not guaranteed results or specific client engagements.
+            </p>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { metric: '35%', label: 'Inventory Reduction' },
-                { metric: '3x', label: 'Higher Conversion' },
-                { metric: '89%', label: 'Forecast Accuracy' },
-                { metric: '40%', label: 'Better Retention' },
+                { metric: '20–35%', label: 'Inventory Reduction' },
+                { metric: 'Up to ~3x', label: 'Higher Conversion' },
+                { metric: '85%+', label: 'Forecast Accuracy' },
+                { metric: '30–40%', label: 'Better Retention' },
               ].map((item, index) => (
                 <FadeInSection key={index} delay={index * 80}>
                   <Card className="luxury-card text-center">

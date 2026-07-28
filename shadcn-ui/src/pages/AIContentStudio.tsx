@@ -290,11 +290,11 @@ export default function AIContentStudio() {
             <Card className="luxury-card overflow-hidden">
               <div className="grid md:grid-cols-2">
                 <div className="p-8">
-                  <div className="text-sm font-semibold text-[#c9a961] mb-2">CASE STUDY</div>
-                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">TechBrand Social Campaign</h3>
+                  <div className="text-sm font-semibold text-[#c9a961] mb-2">ILLUSTRATIVE SCENARIO</div>
+                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">Social Campaign for a B2B Tech Brand</h3>
                   <p className="text-gray-200 mb-6">
-                    Launched a 90-day social media campaign for a B2B tech company, generating
-                    1,200+ pieces of content across LinkedIn, Twitter, and Instagram.
+                    A representative build: a 90-day social media campaign for a B2B tech scenario,
+                    producing a high volume of content across LinkedIn, Twitter, and Instagram.
                   </p>
                   <div className="space-y-4">
                     <div>
@@ -311,21 +311,24 @@ export default function AIContentStudio() {
                   <h4 className="text-lg font-semibold mb-6 font-serif">Results</h4>
                   <div className="space-y-4">
                     <div>
-                      <div className="text-3xl font-bold">300%</div>
-                      <div className="text-sm opacity-80">Increase in Engagement</div>
+                      <div className="text-3xl font-bold">Higher</div>
+                      <div className="text-sm opacity-80">Engagement</div>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold">85%</div>
-                      <div className="text-sm opacity-80">Cost Reduction</div>
+                      <div className="text-3xl font-bold">60–85%</div>
+                      <div className="text-sm opacity-80">Lower Cost per Asset</div>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold">10x</div>
+                      <div className="text-3xl font-bold">Several x</div>
                       <div className="text-sm opacity-80">Content Output</div>
                     </div>
                   </div>
                 </div>
               </div>
             </Card>
+            <p className="text-center text-xs text-gray-500 mt-6">
+              Illustrative scenario based on typical outcomes — not a specific client engagement.
+            </p>
           </div>
         </section>
       </FadeInSection>

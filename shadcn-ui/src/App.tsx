@@ -26,6 +26,8 @@ import IndustryBanking from './pages/IndustryBanking';
 import IndustryHealthcare from './pages/IndustryHealthcare';
 import IndustryManufacturing from './pages/IndustryManufacturing';
 import IndustryRetail from './pages/IndustryRetail';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import Terms from './pages/Terms';
 import NotFound from './pages/NotFound';
 
 const queryClient = new QueryClient();
@@ -60,6 +62,8 @@ const App = () => (
           <Route path="/industries/healthcare" element={<IndustryHealthcare />} />
           <Route path="/industries/manufacturing" element={<IndustryManufacturing />} />
           <Route path="/industries/retail" element={<IndustryRetail />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
         </BrowserRouter>

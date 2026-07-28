@@ -24,25 +24,25 @@ export default function IndustryHealthcare() {
       icon: Activity,
       title: 'AI Diagnostics',
       description: 'Advanced image analysis and pattern recognition for faster, more accurate diagnoses in radiology, pathology, and more.',
-      impact: '25% improved accuracy',
+      impact: 'Up to ~25% improved accuracy',
     },
     {
       icon: Heart,
       title: 'Patient Care Optimization',
       description: 'Predictive analytics for patient outcomes, readmission risk, and personalized treatment recommendations.',
-      impact: '30% better outcomes',
+      impact: 'Up to ~30% better outcomes',
     },
     {
       icon: Users,
       title: 'Resource Management',
       description: 'Optimize staff scheduling, bed allocation, and equipment utilization with AI-powered forecasting.',
-      impact: '40% efficiency gain',
+      impact: 'Up to ~40% efficiency gain',
     },
     {
       icon: FileText,
       title: 'Clinical Documentation',
-      description: 'Automated medical transcription and documentation that reduces administrative time by 60%.',
-      impact: '60% time savings',
+      description: 'Automated medical transcription and documentation that substantially reduces administrative time.',
+      impact: 'Up to ~60% time savings',
     },
   ];
 
@@ -60,7 +60,7 @@ export default function IndustryHealthcare() {
     {
       title: 'Drug Discovery',
       description: 'Accelerate drug development with AI-powered molecular analysis and clinical trial optimization.',
-      results: ['3x faster discovery', '40% cost reduction', 'Higher success rates'],
+      results: ['Faster discovery', 'Up to ~40% cost reduction', 'Higher success rates'],
     },
   ];
 
@@ -211,13 +211,16 @@ export default function IndustryHealthcare() {
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <FadeInSection>
-            <h2 className="text-4xl font-bold mb-12 text-center font-serif text-[#c9a961]">Healthcare Impact</h2>
+            <h2 className="text-4xl font-bold mb-4 text-center font-serif text-[#c9a961]">Illustrative Healthcare Impact</h2>
+            <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+              Representative ranges based on typical outcomes across similar projects — not guaranteed results or specific client engagements.
+            </p>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { metric: '25%', label: 'Better Patient Outcomes' },
-                { metric: '60%', label: 'Admin Time Reduction' },
-                { metric: '95%', label: 'Diagnostic Accuracy' },
-                { metric: '40%', label: 'Efficiency Improvement' },
+                { metric: '20–25%', label: 'Better Patient Outcomes' },
+                { metric: '50–60%', label: 'Admin Time Reduction' },
+                { metric: '90%+', label: 'Diagnostic Accuracy' },
+                { metric: '30–40%', label: 'Efficiency Improvement' },
               ].map((item, index) => (
                 <FadeInSection key={index} delay={index * 80}>
                   <Card className="luxury-card text-center">

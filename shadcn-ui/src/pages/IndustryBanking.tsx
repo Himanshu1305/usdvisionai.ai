@@ -23,26 +23,26 @@ export default function IndustryBanking() {
     {
       icon: Shield,
       title: 'AI-Powered Fraud Detection',
-      description: 'Real-time fraud detection with 94% accuracy, reducing false positives by 60% and processing millions of transactions daily.',
-      impact: '$2M+ annual savings',
+      description: 'Real-time fraud detection that scores transactions as they happen, cutting false positives while processing high volumes daily.',
+      impact: 'Up to ~60% fewer false positives',
     },
     {
       icon: TrendingUp,
       title: 'Credit Risk Assessment',
       description: 'ML models that analyze thousands of data points to predict credit risk with 90%+ accuracy, enabling faster loan decisions.',
-      impact: '50% faster approvals',
+      impact: 'Up to ~50% faster approvals',
     },
     {
       icon: Users,
       title: 'Personalized Banking',
       description: 'AI-driven customer insights and recommendations that increase engagement and cross-sell opportunities.',
-      impact: '3x higher conversion',
+      impact: 'Up to ~3x higher conversion',
     },
     {
       icon: Zap,
       title: 'Process Automation',
-      description: 'Automate KYC verification, document processing, and compliance reporting, reducing manual effort by 70%.',
-      impact: '70% cost reduction',
+      description: 'Automate KYC verification, document processing, and compliance reporting to cut manual effort substantially.',
+      impact: 'Up to ~70% less manual effort',
     },
   ];
 
@@ -60,7 +60,7 @@ export default function IndustryBanking() {
     {
       title: 'Chatbot & Virtual Assistant',
       description: '24/7 AI assistant handling customer inquiries, account management, and transaction support.',
-      results: ['80% query resolution', '24/7 availability', '40% cost savings'],
+      results: ['High query resolution', '24/7 availability', 'Up to ~40% cost savings'],
     },
   ];
 
@@ -211,13 +211,16 @@ export default function IndustryBanking() {
       <section className="py-20 px-6">
         <div className="container mx-auto max-w-4xl">
           <FadeInSection>
-            <h2 className="text-4xl font-bold mb-12 text-center font-serif text-[#c9a961]">Industry Impact</h2>
+            <h2 className="text-4xl font-bold mb-4 text-center font-serif text-[#c9a961]">Illustrative Industry Impact</h2>
+            <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+              Representative ranges based on typical outcomes across similar projects — not guaranteed results or specific client engagements.
+            </p>
             <div className="grid md:grid-cols-4 gap-6">
               {[
-                { metric: '94%', label: 'Fraud Detection Accuracy' },
-                { metric: '60%', label: 'Cost Reduction' },
-                { metric: '50%', label: 'Faster Processing' },
-                { metric: '85%', label: 'Customer Satisfaction' },
+                { metric: '90%+', label: 'Fraud Detection Accuracy' },
+                { metric: '40–60%', label: 'Cost Reduction' },
+                { metric: '30–50%', label: 'Faster Processing' },
+                { metric: '80%+', label: 'Customer Satisfaction' },
               ].map((item, index) => (
                 <FadeInSection key={index} delay={index * 80}>
                   <Card className="luxury-card text-center">

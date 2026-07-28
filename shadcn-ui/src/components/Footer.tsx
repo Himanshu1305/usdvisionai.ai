@@ -51,6 +51,8 @@ export default function Footer() {
                 { label: 'Careers', to: '/careers' },
                 { label: 'Security', to: '/security' },
                 { label: 'Contact', to: '/contact' },
+                { label: 'Privacy Policy', to: '/privacy' },
+                { label: 'Terms of Service', to: '/terms' },
               ].map(({ label, to }) => (
                 <li key={to}>
                   <Link to={to} className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">

@@ -281,11 +281,12 @@ export default function DataAnalytics() {
             <Card className="luxury-card overflow-hidden">
               <div className="grid md:grid-cols-2">
                 <div className="p-8">
-                  <div className="text-sm font-semibold text-[#c9a961] mb-2">CASE STUDY</div>
-                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">Healthcare Analytics Platform</h3>
+                  <div className="text-sm font-semibold text-[#c9a961] mb-2">ILLUSTRATIVE SCENARIO</div>
+                  <h3 className="text-2xl font-bold mb-4 font-serif text-white">Analytics for a Healthcare Network</h3>
                   <p className="text-gray-200 mb-6">
-                    Built a comprehensive analytics platform for a hospital network, integrating data from
-                    15+ systems to provide real-time insights into patient care, operations, and finances.
+                    A representative build: a unified analytics platform for a multi-site healthcare
+                    scenario, integrating data from many systems into real-time insights across patient
+                    care, operations, and finances.
                   </p>
                   <div className="space-y-4">
                     <div>
@@ -302,21 +303,24 @@ export default function DataAnalytics() {
                   <h4 className="text-lg font-semibold mb-6 font-serif">Results</h4>
                   <div className="space-y-4">
                     <div>
-                      <div className="text-3xl font-bold">25%</div>
-                      <div className="text-sm opacity-80">Improved Patient Outcomes</div>
+                      <div className="text-3xl font-bold">20–30%</div>
+                      <div className="text-sm opacity-80">Faster Clinical Decisions</div>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold">$3.5M</div>
-                      <div className="text-sm opacity-80">Annual Cost Savings</div>
+                      <div className="text-3xl font-bold">15–25%</div>
+                      <div className="text-sm opacity-80">Operational Cost Reduction</div>
                     </div>
                     <div>
-                      <div className="text-3xl font-bold">90%</div>
+                      <div className="text-3xl font-bold">80–90%</div>
                       <div className="text-sm opacity-80">Faster Reporting</div>
                     </div>
                   </div>
                 </div>
               </div>
             </Card>
+            <p className="text-center text-xs text-gray-500 mt-6">
+              Illustrative scenario based on typical outcomes — not a specific client engagement.
+            </p>
           </div>
         </section>
       </FadeInSection>
