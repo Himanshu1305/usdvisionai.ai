@@ -240,6 +240,9 @@
       if (node.nodeValue.includes("12 lessons · 4–5 hours · 100% browser-based")) {
         node.nodeValue = node.nodeValue.replace("12 lessons · 4–5 hours · 100% browser-based", "12 lessons · 8–10 hours · 100% browser-based");
       }
+      if (node.nodeValue.includes("This is a 4–5 hour guided foundation:")) {
+        node.nodeValue = node.nodeValue.replace("This is a 4–5 hour guided foundation:", "This is an 8–10 hour guided foundation:");
+      }
     }
   }
 
