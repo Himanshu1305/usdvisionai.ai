@@ -1,0 +1,757 @@
+[
+  {
+    "Path": ".gitattributes",
+    "Bytes": 709,
+    "SHA256": "6B64CA19CA3CD56FAF8ED137509ECC0DB27BEE70B2C54E1BB1F6A1BD1AC2132D"
+  },
+  {
+    "Path": "404/index.html",
+    "Bytes": 31962,
+    "SHA256": "1997D66AAB165C17F6B771A9465D03AF4B9049793DFC8666784F263AD6B30B68"
+  },
+  {
+    "Path": "about/index.html",
+    "Bytes": 46756,
+    "SHA256": "A0CC1057C576B55FF5CEE9F77FA0B0C86DE743D260537009CC1F8502BB733A74"
+  },
+  {
+    "Path": "academy/courses/ai-builder/index.html",
+    "Bytes": 42477,
+    "SHA256": "E49BD03193986D8C4F1E25E25BDB45541FDD885C2E3B6130592E2D4983686C5D"
+  },
+  {
+    "Path": "academy/courses/ai-deep-dive/index.html",
+    "Bytes": 45525,
+    "SHA256": "C3E032B85F11EC29DC772A513DD78BED47258DA4AA1BE156A7148902B20517BA"
+  },
+  {
+    "Path": "academy/courses/ai-foundations/index.html",
+    "Bytes": 43628,
+    "SHA256": "4C51516BF7014CEB1367418C0CB72A2355B48967934E38402AB1083DBD7F42A0"
+  },
+  {
+    "Path": "academy/courses/index.html",
+    "Bytes": 27439,
+    "SHA256": "D9BE2E2ED3B2D64572A8959E667078B1001E63A3FE3F46C902C84691B35A5463"
+  },
+  {
+    "Path": "academy/data-use/index.html",
+    "Bytes": 25631,
+    "SHA256": "1EB6C642A051B6DE33C468E66D1E6E2E067E0457D0B6EEA8EC4A8AA5F177F2BE"
+  },
+  {
+    "Path": "academy/faq/index.html",
+    "Bytes": 30825,
+    "SHA256": "869C26E25A87AC6D148863018AC5C6336DD29427D6CD7622105B30572DB948F8"
+  },
+  {
+    "Path": "academy/glossary/index.html",
+    "Bytes": 24880,
+    "SHA256": "E395082116CE788FDA1C47D150BDF0ED2387501FDB92A4FFE49C30B03992026D"
+  },
+  {
+    "Path": "academy/how-it-works/index.html",
+    "Bytes": 26144,
+    "SHA256": "27FB1A3DFE2E61EB6AA244DE90E65C7F4C70C87922FE3139FCF90DFD5335EB6A"
+  },
+  {
+    "Path": "academy/index.html",
+    "Bytes": 36960,
+    "SHA256": "340DCDEBC355BA3D7240BE768E1E0139741367C82C161ACEC88EDB998676C6B4"
+  },
+  {
+    "Path": "academy/judge/grounding-evaluation/index.html",
+    "Bytes": 38515,
+    "SHA256": "56B5FD1D5BF218C104773533132C77AF22B03FB9049B239C331CDA602EFE4702"
+  },
+  {
+    "Path": "academy/labs/agent-permissions/index.html",
+    "Bytes": 28266,
+    "SHA256": "2E333540BF4F1C74BDD8068CA6A9C619242912D31159E483999FCC849E6B378D"
+  },
+  {
+    "Path": "academy/labs/ai-economics/index.html",
+    "Bytes": 30306,
+    "SHA256": "129E54375AC348A3E89F1310CCADB0A95E50C1E089345DF9DBD4D75B0FA020B2"
+  },
+  {
+    "Path": "academy/labs/evaluation-coverage/index.html",
+    "Bytes": 32857,
+    "SHA256": "BE4E8ACCCC8DE1373F31C08D203B259738915F8774E8E63A6D7C7D72F4B63F5F"
+  },
+  {
+    "Path": "academy/labs/index.html",
+    "Bytes": 31970,
+    "SHA256": "663227EE8136900999520671CDF9F3DB88EEE90AA8932F721D61A03CAEEA5C1A"
+  },
+  {
+    "Path": "academy/labs/next-token-sampling/index.html",
+    "Bytes": 29262,
+    "SHA256": "19A124EEA95186B53EC896F0337E8E6A0FEBEA1B712172C780D8395641271107"
+  },
+  {
+    "Path": "academy/labs/prompt-injection-boundary/index.html",
+    "Bytes": 28425,
+    "SHA256": "B951B9B1CA7192854D0A2B3C02A53ED8E2563F46A66C72E5477981C8157BF4EE"
+  },
+  {
+    "Path": "academy/labs/release-gate/index.html",
+    "Bytes": 28226,
+    "SHA256": "CC5543EC5CE467F7529F15880DDB317C8083402CB5D942A3DCEF5D7B6E9C4317"
+  },
+  {
+    "Path": "academy/labs/retrieval-source-trust/index.html",
+    "Bytes": 28427,
+    "SHA256": "CBEA3B4BD2F950ACBDCA2928B649383FAD53792820FCA92ACCBD7DBEF42675DD"
+  },
+  {
+    "Path": "academy/labs/structured-output-validation/index.html",
+    "Bytes": 28176,
+    "SHA256": "2FD68F4038055F0F24629466B6F3C4B214FBE335360980C1E81F3A1191697D6D"
+  },
+  {
+    "Path": "academy/labs/tokenizer/index.html",
+    "Bytes": 26966,
+    "SHA256": "647AAF8F83AD1590DEE8738494D0FCC7C7B42E95287E2FDD20A0DB074B02B683"
+  },
+  {
+    "Path": "academy/labs/training-inference/index.html",
+    "Bytes": 29207,
+    "SHA256": "06A8B1CAFD81327D3097532C538A8D7B06EC34E8324F922195445953D8C84A28"
+  },
+  {
+    "Path": "academy/learn/demo/index.html",
+    "Bytes": 25233,
+    "SHA256": "FD7C1BF072E29D08B78F93C86DF55B1F16A4BB5A8052CE7CDDA7529D6197D83B"
+  },
+  {
+    "Path": "academy/scenarios/index.html",
+    "Bytes": 27559,
+    "SHA256": "D999A4F980E40F9519A5B07EFC0B867672662C2937CEFDFC8279913BA6E10186"
+  },
+  {
+    "Path": "academy/students/index.html",
+    "Bytes": 35809,
+    "SHA256": "8858B1AC2BEACB69C16B95D357A3895C1C9C4679E26DE7928EEB5BC60F04C6EA"
+  },
+  {
+    "Path": "academy/why-this-academy/index.html",
+    "Bytes": 34819,
+    "SHA256": "755947D650111A312E59A0F94AC284F3E55AE00A65028ABA833DA207930CD29A"
+  },
+  {
+    "Path": "assets/%23n/index.html",
+    "Bytes": 89890,
+    "SHA256": "E0CE9E4FA15E5417E5E1FD2F7522FC2389AD49EDE63D60405177253B97F6A75D"
+  },
+  {
+    "Path": "assets/AcademyPages-DhnSUj9w.css",
+    "Bytes": 42727,
+    "SHA256": "5F417C8C38392EC2136CE5B93182DC7159B3F49C500EF9D2E9C8D3DBA52499A8"
+  },
+  {
+    "Path": "assets/AcademyPages-DVAoT1cs.js",
+    "Bytes": 217919,
+    "SHA256": "0E77C6EC7E737F316F4D4C3669D70612DC3797CC173A4C6A885B770B676E95C3"
+  },
+  {
+    "Path": "assets/AcademySignIn-BhSPILL6.js",
+    "Bytes": 3506,
+    "SHA256": "41AE181BEC8E99E7F59FF2402B5008202AEF18F247AAB4638344724F39F48B8B"
+  },
+  {
+    "Path": "assets/AcademyWhy-B8o3Jw_4.js",
+    "Bytes": 9789,
+    "SHA256": "AC6397F9EE5E3594815E4812E6F08C0FCEF8ADBC3F341CCE7DEBE488D05A39AF"
+  },
+  {
+    "Path": "assets/AdvancedControlLabs-C1Glg9Q3.js",
+    "Bytes": 10476,
+    "SHA256": "571D8C16C48FFF921782CC005D78CE6B48A0C64D8B749C67C6C6083076B1582F"
+  },
+  {
+    "Path": "assets/AIEconomicsLab-B2QjearO.js",
+    "Bytes": 10371,
+    "SHA256": "4D62186751D5EFC04614FBB8596766E0CEF6DB613B4E7AD90DB50F6A07E700BF"
+  },
+  {
+    "Path": "assets/AIEconomicsLab-yPPvBfx_.css",
+    "Bytes": 2707,
+    "SHA256": "F25C36AB1E5EE7D0A3E0D7B9B866D3660482A42D1A7C4B0CC70C81152D0FFC16"
+  },
+  {
+    "Path": "assets/analytics-dashboard_variant_1.jpg",
+    "Bytes": 186290,
+    "SHA256": "8C4DF186F81DFB712CF0A4A79AB5CDBB466825BCB41FD2619932A8E0F5FD9570"
+  },
+  {
+    "Path": "assets/analytics-dashboard.jpg",
+    "Bytes": 185082,
+    "SHA256": "A9A8930B68B72C4AAD7A176736468AFC80246A2BAF142B221E515C0A701EA47C"
+  },
+  {
+    "Path": "assets/automation-workflow_variant_1.jpg",
+    "Bytes": 200037,
+    "SHA256": "F8C62A5063A13C4B6DA4D845CC75421FE812F113937661B8458194A1D7093C92"
+  },
+  {
+    "Path": "assets/automation-workflow.jpg",
+    "Bytes": 152352,
+    "SHA256": "E77E0B434D19F630E79276D15C6B3549CC9B657CEBFCC41F380B26EF8CDB0C68"
+  },
+  {
+    "Path": "assets/case-study-success_variant_1.jpg",
+    "Bytes": 241845,
+    "SHA256": "A560D95CFE0B7EA9D96F0904027FCA35AAF46A66392815CBAEA1890B29E8B7C2"
+  },
+  {
+    "Path": "assets/case-study-success_variant_2.jpg",
+    "Bytes": 138234,
+    "SHA256": "3817286A77F1CD8F6416713E7F89A5D7016B10C0FD7F0C2B286EA02CBB22F49C"
+  },
+  {
+    "Path": "assets/case-study-success_variant_3.jpg",
+    "Bytes": 300378,
+    "SHA256": "3D704DFEF0F8A910D78B7F642CB4A5FA78B69A4A99F7B5544F27C36E8E1EA425"
+  },
+  {
+    "Path": "assets/case-study-success_variant_4.jpg",
+    "Bytes": 253990,
+    "SHA256": "7402B4EA00AD8806DB8D6F1E2321CF6C8017DCBD8D0F196340FE806240FBA774"
+  },
+  {
+    "Path": "assets/case-study-success_variant_5.jpg",
+    "Bytes": 226737,
+    "SHA256": "2F3666B238D541BE676C8FE5F2A75CE2C771BBDD98882720DF707B90CC43EBB0"
+  },
+  {
+    "Path": "assets/case-study-success_variant_6.jpg",
+    "Bytes": 232657,
+    "SHA256": "1205DF180A790A8BFCFD74A54876FF495D17C9159D1453DD5A6C39D8DBEE6469"
+  },
+  {
+    "Path": "assets/case-study-success.jpg",
+    "Bytes": 324884,
+    "SHA256": "5FE233A2F8C59A82EAD05C4C869C9B9054AA8E55B34F69ADAD1CE951970B3621"
+  },
+  {
+    "Path": "assets/consulting-strategy_variant_1.jpg",
+    "Bytes": 292552,
+    "SHA256": "755E9BCB7D262C43B83979CA8AECABCE0D0F6F8DBFE6DF1FE2FD667CB2DEE2AA"
+  },
+  {
+    "Path": "assets/consulting-strategy.jpg",
+    "Bytes": 327430,
+    "SHA256": "A3C03EF33FBCE07605CD2A3E11FBEE0D747E922FA0D52741819D8B8992BFBB60"
+  },
+  {
+    "Path": "assets/content-studio_variant_1.jpg",
+    "Bytes": 228174,
+    "SHA256": "E57DCA69B98C8239E857690FC94485C8C7E26C3E6FA27FD054D89902D51C176B"
+  },
+  {
+    "Path": "assets/content-studio.jpg",
+    "Bytes": 287837,
+    "SHA256": "93EDF60DB5B58EF25D8315314320989AAC48B4185858C937BC2DCE135483DD0C"
+  },
+  {
+    "Path": "assets/course-learning-ClaCTfDl.js",
+    "Bytes": 19143,
+    "SHA256": "C5EE219F38110E98C5114B0D25E98C1C8133385B0019108B6263F40733DCCB92"
+  },
+  {
+    "Path": "assets/course-learning-n7Auh_kz.css",
+    "Bytes": 24967,
+    "SHA256": "912609E999E59170DCB4B1535B30E14E803B1A236FE18BC5C1AC1B23A700529D"
+  },
+  {
+    "Path": "assets/EvaluationCoverageLab-CMuvmIQp.css",
+    "Bytes": 2783,
+    "SHA256": "A734DB8E778918C99610DA792AD1E7E8E888E76177C108ACD29FCCA85750348E"
+  },
+  {
+    "Path": "assets/EvaluationCoverageLab-CY7VWCrF.js",
+    "Bytes": 10702,
+    "SHA256": "1553674A65A8B8C372385DDC3597EB8BFAD4F85F37521D840553A869DE878D4A"
+  },
+  {
+    "Path": "assets/GroundingEvaluationMission-Bc_h5p3M.js",
+    "Bytes": 18405,
+    "SHA256": "891B2A01CA6F74E0B2F5391910060CDB3FAE609337A5F152F461F255A10478C5"
+  },
+  {
+    "Path": "assets/GroundingEvaluationMission-IZSqrd0k.css",
+    "Bytes": 3993,
+    "SHA256": "E8A4F83BB0D0C9BAF669B8CC8A681B9F54EB8CAE97DD63EF458B203C2B9C14EA"
+  },
+  {
+    "Path": "assets/hero-ai-network_variant_1.jpg",
+    "Bytes": 419174,
+    "SHA256": "BCF0E1013974F80E876411F2B1C105767CD2834A2499F6D73A3F79064DDCB4DE"
+  },
+  {
+    "Path": "assets/hero-ai-network_variant_2.jpg",
+    "Bytes": 324237,
+    "SHA256": "21102050865DAA2DDA5D5E025554613396CF24980A207131736E5A6748F7D2B7"
+  },
+  {
+    "Path": "assets/hero-ai-network.jpg",
+    "Bytes": 212102,
+    "SHA256": "68B86876B93BEA9774987B138C59A73468C2126C7B6A6C7351CBB8415DC7D2D2"
+  },
+  {
+    "Path": "assets/HindiAcademy-DzIuHMY6.js",
+    "Bytes": 68250,
+    "SHA256": "6757BE703DAF3CD82BBD25E45F4D4A95BC812B84D8FF9D6AF6CCB0171FBB51D4"
+  },
+  {
+    "Path": "assets/index-6pBz37V1.js",
+    "Bytes": 1192828,
+    "SHA256": "96EF2742D6194A1655D5D6069E89EE2B6BDFC0145CAB0580DFB55AB56A2BA26A"
+  },
+  {
+    "Path": "assets/index-BuPVdpKp.css",
+    "Bytes": 82518,
+    "SHA256": "87FF4EC90E1A0CCF459AAF6A8D05588DAE501E5E611AF75698237063F45B9597"
+  },
+  {
+    "Path": "assets/industry-banking_variant_1.jpg",
+    "Bytes": 352839,
+    "SHA256": "2F306FABFAF6DBD1E1C846E5B89D624EA902063C21CE453B1EA2A0377789F1F5"
+  },
+  {
+    "Path": "assets/industry-banking.jpg",
+    "Bytes": 177912,
+    "SHA256": "44F7D48B8E1DCEE361214FEC3E4B34FB9519C03487FC34456207F0492C0746FD"
+  },
+  {
+    "Path": "assets/industry-healthcare_variant_1.jpg",
+    "Bytes": 331709,
+    "SHA256": "8BC8A5596FE5BB77ABC144242F401A10832D73F765F811CB63C02576C2C3670F"
+  },
+  {
+    "Path": "assets/industry-healthcare.jpg",
+    "Bytes": 244912,
+    "SHA256": "CFB16994D81A7ACFED3CD0276020DDF8700E1058FB633509C8DB5320FD050071"
+  },
+  {
+    "Path": "assets/industry-manufacturing_variant_1.jpg",
+    "Bytes": 409366,
+    "SHA256": "FE3AC6540614A451CC76B163DA7B3E6AB772ED593315592D7B900995EBC6F82F"
+  },
+  {
+    "Path": "assets/industry-manufacturing.jpg",
+    "Bytes": 250755,
+    "SHA256": "9164AE979F367902B25F5F8839E0ACB27E965742BCBC88EAEC51BBCEA31B7568"
+  },
+  {
+    "Path": "assets/industry-retail_variant_1.jpg",
+    "Bytes": 375468,
+    "SHA256": "8FC66A4E72B249E741373830B1E54D3B45DE0B090DE16B63FD634BFE4227CE6B"
+  },
+  {
+    "Path": "assets/industry-retail.jpg",
+    "Bytes": 152075,
+    "SHA256": "570A2A235E263FE7E49EE6F7354C34E91A2D6014673A8E488334ABBC1751537D"
+  },
+  {
+    "Path": "assets/learner-platform-D7TuCGwq.css",
+    "Bytes": 2305,
+    "SHA256": "31FA2B4EB2E4A8918BE158E19C594979D69D87E070C1381ED741C40C85B3A4B7"
+  },
+  {
+    "Path": "assets/LearnerPortal-CefcL6dp.js",
+    "Bytes": 10061,
+    "SHA256": "4CFFD707DB3D1143209E842E4E29EC00BC4319C99402A9A9FC063DCC06A28BF9"
+  },
+  {
+    "Path": "assets/NextTokenSamplingLab-C7TPgW0U.css",
+    "Bytes": 1887,
+    "SHA256": "5A5A54C1C60C6F251125D4C2734B4F64514876FF4D46BF1C7332420171AEB50C"
+  },
+  {
+    "Path": "assets/NextTokenSamplingLab-D-qjqAI7.js",
+    "Bytes": 8966,
+    "SHA256": "65A1F01076F2D1DD3844311ADEB043FE0D0302CF13F286080B769357FBC10973"
+  },
+  {
+    "Path": "assets/RetrievalTrustLab-C3WMRIKx.js",
+    "Bytes": 6138,
+    "SHA256": "399B6A437692B5EF8D6DD796804E665A29C88F7B1B996DE953B6801801108BC9"
+  },
+  {
+    "Path": "assets/shield-alert-DpI4rFsa.js",
+    "Bytes": 521,
+    "SHA256": "CD4E5B97CC4DCBABC4A8FC10A4640CE2E0EDC64E72302435DA58A5ADB6B66DC1"
+  },
+  {
+    "Path": "assets/StudentLaunchpad-DoZnioQ6.js",
+    "Bytes": 11161,
+    "SHA256": "F653C3D30DC2BCC62F196AF182828860F03D482A05A3571B0BCA9DCA8D41EE4F"
+  },
+  {
+    "Path": "assets/TokenizerLab-CZF6F9d9.js",
+    "Bytes": 5556,
+    "SHA256": "2B52F24F2B5AA4CBCC3BC1F5C30C704A491B0381D3A29A8F3A5EB412756C73B3"
+  },
+  {
+    "Path": "assets/TrainingInferenceLab-BgqU0l_d.js",
+    "Bytes": 8643,
+    "SHA256": "D4FF18CBD4B6401C37F6C057512E89E24C149E33AAEBADC886791EAE711DA4DC"
+  },
+  {
+    "Path": "blog/ai-automation-mistakes-costing-money/index.html",
+    "Bytes": 65797,
+    "SHA256": "A93FD81A9905EF73927D278998E44AF3B80FA7E27AB1E0BEE218D1798C142E3D"
+  },
+  {
+    "Path": "blog/ai-chatbot-transformed-customer-service/index.html",
+    "Bytes": 69580,
+    "SHA256": "F80D8F0647BD7D818AEBCE8C922F131E6FEBC379DFF78473148806E47A5FB26D"
+  },
+  {
+    "Path": "blog/ai-content-creation-marketing-guide/index.html",
+    "Bytes": 74920,
+    "SHA256": "B5586B3CABFB47611764FA01A14CCF7D189AF8737A889CBA2EE19F7CDBAF2BDD"
+  },
+  {
+    "Path": "blog/ai-vs-traditional-automation-guide/index.html",
+    "Bytes": 73033,
+    "SHA256": "C5A2CE45865E65D00EDFE7DBAE2325B4791B6FC80754B006D650B72D38C8553B"
+  },
+  {
+    "Path": "blog/automate-lead-generation-complete-guide/index.html",
+    "Bytes": 77798,
+    "SHA256": "A01074FEF05EC611B811712DB0CF0BD46789635C9E508F858D1C25D113797F1E"
+  },
+  {
+    "Path": "blog/build-ai-chatbot-step-by-step-guide/index.html",
+    "Bytes": 80536,
+    "SHA256": "C7AEA73690E482BE76F7F91C932AC949B89B361E52B49EF41EF15EBB854FAC91"
+  },
+  {
+    "Path": "blog/healthcare-practice-ai-scheduling/index.html",
+    "Bytes": 73169,
+    "SHA256": "2E57429A6C71A6AD89DB0ABAAAF67BD4673DDDBBB2ACA53B8C835CFAE6985376"
+  },
+  {
+    "Path": "blog/index.html",
+    "Bytes": 61606,
+    "SHA256": "620A1B4F7A4F723E5B7E7540C0C534108082B00C8422385DB643CBB2183A22B8"
+  },
+  {
+    "Path": "blog/manufacturing-company-ai-transformation/index.html",
+    "Bytes": 73250,
+    "SHA256": "E189DEBB2D4BAC4F7E56E09CB5CB67FC30A0C077FD78F178B25B7510E713862B"
+  },
+  {
+    "Path": "blog/retail-business-ai-personalization/index.html",
+    "Bytes": 73593,
+    "SHA256": "4F68DF4C6647BE2FC94FA99DAA85D882816033EA76B1D26BD4B5F34F23663B82"
+  },
+  {
+    "Path": "blog/why-small-businesses-fail-without-ai-automation/index.html",
+    "Bytes": 62850,
+    "SHA256": "9D8053E31A67BA26788A461BD9BCBAA7888D12A65402B56D7C9A3D22067DE323"
+  },
+  {
+    "Path": "careers/index.html",
+    "Bytes": 39002,
+    "SHA256": "4C4EAC7D639C815B6A24085CA34B42AA7891B6F5D9039863474B0E55DFB6BDAD"
+  },
+  {
+    "Path": "case-studies/index.html",
+    "Bytes": 72890,
+    "SHA256": "66B786F5E47E701997990EFD9923131479174BBA51851FE2A4FA8CD27563F1B6"
+  },
+  {
+    "Path": "contact/index.html",
+    "Bytes": 36485,
+    "SHA256": "0004A0CBBAF00C7FC725042C9B35824696A7C924C91E8B3A66182800F26634D6"
+  },
+  {
+    "Path": "demo/index.html",
+    "Bytes": 36350,
+    "SHA256": "D41FFBDEA24224C45994B810B087FF474216C6CC74E3C635C7879211E115FE55"
+  },
+  {
+    "Path": "faq/index.html",
+    "Bytes": 83343,
+    "SHA256": "87D5BA37AA9206CE940876C5AF5B767DFAAD3890F87C69766820695E29296199"
+  },
+  {
+    "Path": "favicon.svg",
+    "Bytes": 724,
+    "SHA256": "34A0763060A52F5AD92B669FBBF098567C3D377511FBDC56EF0B0106A15F9E1A"
+  },
+  {
+    "Path": "hi/academy/courses/ai-builder/index.html",
+    "Bytes": 31744,
+    "SHA256": "AB449B24367E03555AE346AAB145A1C1052A2AAA14E0A74DEBC413FE2836C871"
+  },
+  {
+    "Path": "hi/academy/courses/ai-deep-dive/index.html",
+    "Bytes": 32106,
+    "SHA256": "A7650857E7A3F022C9DBD140CFAC46167AFDC57BFA8050456EB1D23D84517076"
+  },
+  {
+    "Path": "hi/academy/courses/ai-foundations/index.html",
+    "Bytes": 33370,
+    "SHA256": "27FD2773507636BD79B296EAB03202F52FB8084D4FC0E3ACCBABD45EF911DED7"
+  },
+  {
+    "Path": "hi/academy/courses/index.html",
+    "Bytes": 27713,
+    "SHA256": "7A71C8BBAF7A5D9640DAE21D005BC7C979D3AAB317696BACA9AD7526EA4B6734"
+  },
+  {
+    "Path": "hi/academy/data-use/index.html",
+    "Bytes": 25552,
+    "SHA256": "0A26894C4BB34829AEF1576012BCED782B2086B48283B93E36FE719156B6D484"
+  },
+  {
+    "Path": "hi/academy/faq/index.html",
+    "Bytes": 25045,
+    "SHA256": "788DC82DDAA291F50FF53AA57AC6B155D43C75E7C07588B47A658F5F5979002F"
+  },
+  {
+    "Path": "hi/academy/glossary/index.html",
+    "Bytes": 25248,
+    "SHA256": "7F59809D805E5DF71269D98F6186AB17DD6ED8B915E8118D58F9A9395B444C13"
+  },
+  {
+    "Path": "hi/academy/how-it-works/index.html",
+    "Bytes": 24719,
+    "SHA256": "3E2F4BF6254F0546774F3201CB0C3D1B091A05F2DBD2849A6B02210568C7573C"
+  },
+  {
+    "Path": "hi/academy/index.html",
+    "Bytes": 30890,
+    "SHA256": "DD404008015DECD87DC2ACE1EA47AF89C9BAC37DCFADEB5460556849748411FD"
+  },
+  {
+    "Path": "hi/academy/judge/grounding-evaluation/index.html",
+    "Bytes": 35778,
+    "SHA256": "8947AB2F5C00D3D519D70A41D6185C74E22C2F9B7CD38E982E91AC48C14E53A7"
+  },
+  {
+    "Path": "hi/academy/labs/agent-permissions/index.html",
+    "Bytes": 27251,
+    "SHA256": "F65FE3584FEC0F2363E905FCA28267A7D1305520F39833C7CEA09B23AA0D8072"
+  },
+  {
+    "Path": "hi/academy/labs/ai-economics/index.html",
+    "Bytes": 27285,
+    "SHA256": "A54C534A33B9060D53C2EEF93B1B217E616AC4896205DB716596D9B0DB06D5BC"
+  },
+  {
+    "Path": "hi/academy/labs/evaluation-coverage/index.html",
+    "Bytes": 27367,
+    "SHA256": "97372C52E90DA5975780C8B0A0F68175D8AF2F211368AEFC3EEA38F6AF6F2DDA"
+  },
+  {
+    "Path": "hi/academy/labs/index.html",
+    "Bytes": 35158,
+    "SHA256": "82283C9F7F035CCD50087802BBB948DE712E93A1CD98F33A72DE74AB1E1FF435"
+  },
+  {
+    "Path": "hi/academy/labs/next-token-sampling/index.html",
+    "Bytes": 27446,
+    "SHA256": "CC9B39CAB8F41B90B754CF9FCFC1E9BAEA5A9757911A7B078055B5C749763234"
+  },
+  {
+    "Path": "hi/academy/labs/prompt-injection-boundary/index.html",
+    "Bytes": 27368,
+    "SHA256": "5238C9C105CB8ECEA48103C7D08DEF916A774BEEB887AE289369CE3619EF9BEE"
+  },
+  {
+    "Path": "hi/academy/labs/release-gate/index.html",
+    "Bytes": 27394,
+    "SHA256": "E1E7A45D6518FEC09D39053190692ECF51235C585E06EC1014AD060364BDAED1"
+  },
+  {
+    "Path": "hi/academy/labs/retrieval-source-trust/index.html",
+    "Bytes": 27305,
+    "SHA256": "65E851319C9F1684184745AB41B9ADD3C0A5FCFFB476086FFF9E4F1972E4FE1D"
+  },
+  {
+    "Path": "hi/academy/labs/structured-output-validation/index.html",
+    "Bytes": 27449,
+    "SHA256": "962324B53F8CEE52B4E3A459AD0AB4207F892722D66148AFCDD81E396E9531CE"
+  },
+  {
+    "Path": "hi/academy/labs/tokenizer/index.html",
+    "Bytes": 27255,
+    "SHA256": "2BFC6F54E0C298CF677FEF12CDA384F4DA51EC807E0E5F16A6290F5953DC66B6"
+  },
+  {
+    "Path": "hi/academy/labs/training-inference/index.html",
+    "Bytes": 27394,
+    "SHA256": "04E62CD6C212FAA81146E8249984DF5D1F318E7CFF67C8C8541EB816CF009CE4"
+  },
+  {
+    "Path": "hi/academy/learn/demo/index.html",
+    "Bytes": 27316,
+    "SHA256": "8C4870C4BEC1DB56A57BCDBF4BCD25F4630C890F3F5D1A7ACAD29CC631675974"
+  },
+  {
+    "Path": "hi/academy/scenarios/index.html",
+    "Bytes": 25384,
+    "SHA256": "2893D79065E24E72AB86FEAC3D9172C220D93462E6CA234CD6BA8F9157F1EC11"
+  },
+  {
+    "Path": "hi/academy/students/index.html",
+    "Bytes": 24884,
+    "SHA256": "37C4CB46A0FEBEB776E7606CFA486155AD4208A3D9AC676CA0B763A365FB8A64"
+  },
+  {
+    "Path": "hi/academy/why-this-academy/index.html",
+    "Bytes": 24926,
+    "SHA256": "18001A6F4D4E8A6F16768260C3E432D44E6A09F7E23B82D9AD09BF83846990F4"
+  },
+  {
+    "Path": "images/AIAutomation.jpg",
+    "Bytes": 164607,
+    "SHA256": "C9E4D73AA7962E65EE5CDB99D972CE63F3BE856402AAEEFB506525FBD952C4E7"
+  },
+  {
+    "Path": "images/Claude.jpg",
+    "Bytes": 194317,
+    "SHA256": "362AE48857A0CC6DB4F6DB6C63B6CB69D0E5C699ECA7181FEF87AA0FFCC8954B"
+  },
+  {
+    "Path": "images/OpenAI.jpg",
+    "Bytes": 86841,
+    "SHA256": "E3ED50D33CC4D75696304A3C689466E2024C53FD96BAE1B76600DEDA9455AD50"
+  },
+  {
+    "Path": "images/photo1764409675.jpg",
+    "Bytes": 103136,
+    "SHA256": "9C749E6AFF3E757BC35CFF22AF03AC6FF99C1CF851D19D09F593AAF7E23214EE"
+  },
+  {
+    "Path": "images/photo1764656592.jpg",
+    "Bytes": 79860,
+    "SHA256": "FB376FEA69EC3B24E40840C8AE02B314120E7203ECEBA114E9807B68BC9F2695"
+  },
+  {
+    "Path": "images/photo1768499536.jpg",
+    "Bytes": 79860,
+    "SHA256": "FB376FEA69EC3B24E40840C8AE02B314120E7203ECEBA114E9807B68BC9F2695"
+  },
+  {
+    "Path": "images/photo1768499917.jpg",
+    "Bytes": 164607,
+    "SHA256": "C9E4D73AA7962E65EE5CDB99D972CE63F3BE856402AAEEFB506525FBD952C4E7"
+  },
+  {
+    "Path": "images/photo1768499918.jpg",
+    "Bytes": 79860,
+    "SHA256": "FB376FEA69EC3B24E40840C8AE02B314120E7203ECEBA114E9807B68BC9F2695"
+  },
+  {
+    "Path": "images/Postman.jpg",
+    "Bytes": 79860,
+    "SHA256": "FB376FEA69EC3B24E40840C8AE02B314120E7203ECEBA114E9807B68BC9F2695"
+  },
+  {
+    "Path": "images/RetellAI.jpg",
+    "Bytes": 103136,
+    "SHA256": "9C749E6AFF3E757BC35CFF22AF03AC6FF99C1CF851D19D09F593AAF7E23214EE"
+  },
+  {
+    "Path": "index.html",
+    "Bytes": 89890,
+    "SHA256": "E0CE9E4FA15E5417E5E1FD2F7522FC2389AD49EDE63D60405177253B97F6A75D"
+  },
+  {
+    "Path": "industries/banking/index.html",
+    "Bytes": 51562,
+    "SHA256": "EBD0CF03B73C0342BCB78D1E92EF4540BC4933F6735C736B42F7B16A8B2F9532"
+  },
+  {
+    "Path": "industries/healthcare/index.html",
+    "Bytes": 51461,
+    "SHA256": "E871C8A2F7529FA14AEF12424F33976FD2CA2A6515C03A63A4625B6121CE91C2"
+  },
+  {
+    "Path": "industries/manufacturing/index.html",
+    "Bytes": 51414,
+    "SHA256": "303451C7775BA5710C3CC7AA7719BC69DA598B7C7BA5F6934393BACD98D222DF"
+  },
+  {
+    "Path": "industries/retail/index.html",
+    "Bytes": 51465,
+    "SHA256": "FC48FA6F745AE55BD69B2D7B9A9202B9095F230AF4CB1866860BC6215999E345"
+  },
+  {
+    "Path": "llms.txt",
+    "Bytes": 3002,
+    "SHA256": "9E844E36E0B3FEDC82B45BF2265ADF10CD3AE3FB5EB2B2CAE4DC227758C54CCB"
+  },
+  {
+    "Path": "prerender-results.json",
+    "Bytes": 2769,
+    "SHA256": "6899034C81F27C140BCC257EDE10AE80E406EDA5C850FEC77A90F0695F1BB990"
+  },
+  {
+    "Path": "privacy/index.html",
+    "Bytes": 38528,
+    "SHA256": "3CF532A1BF7CB65D321660AF07D7FA8D854D58129FFC5550375B47416C4F41DB"
+  },
+  {
+    "Path": "process/index.html",
+    "Bytes": 55952,
+    "SHA256": "55B1C8DD32AA0D2D07B91CF5990919CCA05EBD999F71DFC58C8153DCE9FAA83C"
+  },
+  {
+    "Path": "robots.txt",
+    "Bytes": 483,
+    "SHA256": "39C68B8630EF25BCA508A9D19B04AC6F5594330DE7023A7FF570CF33C9136929"
+  },
+  {
+    "Path": "security/index.html",
+    "Bytes": 49833,
+    "SHA256": "2ACB495C1200832A00271A6B7D0B7FE965B988B767FBB93175CDCE8027D8AAA5"
+  },
+  {
+    "Path": "services/ai-automation/index.html",
+    "Bytes": 57475,
+    "SHA256": "1B16131AFA29CD2E0BB1BDB6FC30B50D8A4996FEF82F0D3E4BE6EFCA96653FD7"
+  },
+  {
+    "Path": "services/ai-consulting/index.html",
+    "Bytes": 56290,
+    "SHA256": "72D4278186B1199B1D244A2887159687303D4092EFEF412991B4DDBB5988C356"
+  },
+  {
+    "Path": "services/ai-content-studio/index.html",
+    "Bytes": 57395,
+    "SHA256": "24012268430A61EF420C19566E8E4E7BD2FD4564EEF0F544A0F7CE85F67DF31C"
+  },
+  {
+    "Path": "services/ai-software-development/index.html",
+    "Bytes": 56061,
+    "SHA256": "D6D217130D3731571677B385DBAA4EE658A1CA0CF55E499191FA97AA3438AF21"
+  },
+  {
+    "Path": "services/data-analytics/index.html",
+    "Bytes": 58216,
+    "SHA256": "FB8E398FF9B4A7C2800485DE6BA03B4C361409043F6B8C252252A62B07EC87C6"
+  },
+  {
+    "Path": "services/index.html",
+    "Bytes": 91985,
+    "SHA256": "4EF23B33F54A0678F245E2B4970ADCA2380420666278DE4CF6A7C4425E538514"
+  },
+  {
+    "Path": "sitemap.xml",
+    "Bytes": 14723,
+    "SHA256": "E2EA21F9605003F14B4EC1E611C6BE4D57C682A5412B3460D9D4198D20CA0E7F"
+  },
+  {
+    "Path": "terms/index.html",
+    "Bytes": 36229,
+    "SHA256": "8CA77E474C669A1ED91BD01EF30DFF59C3C48D761A6224FF718B0095BE2CEB22"
+  }
+]

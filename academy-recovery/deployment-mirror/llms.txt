@@ -1,0 +1,29 @@
+# USD Vision AI LLP
+
+> AI automation agency based in Hyderabad, India. We design, build, and deploy practical AI systems that measurably reduce manual effort for businesses — with the rigor of engineers and the accountability of partners. Clients in India, the US, and globally.
+
+Contact: contact@usdvisionai.com
+
+---
+
+## Key Pages
+
+- [Home](https://usdvisionai.com/): Overview of AI automation services, hero section with industry-specific messaging, live neural network demo, ROI calculator, and audit tool.
+- [About](https://usdvisionai.com/about): Company vision ("no business wastes human potential on repetitive work"), mission, team expertise, and values.
+- [Services](https://usdvisionai.com/services): Full catalogue of 14 AI automation and consulting services offered.
+- [AI Automation](https://usdvisionai.com/services/ai-automation): AI agents, process orchestration, RPA integration, and workflow optimisation — core offering.
+- [AI Consulting](https://usdvisionai.com/services/ai-consulting): Strategy, architecture design, technology selection, and AI roadmapping.
+- [AI Content Studio](https://usdvisionai.com/services/ai-content-studio): AI-driven blog, social, video, and ad copy generation at scale.
+- [AI Software Development](https://usdvisionai.com/services/ai-software-development): Custom AI applications and LLM integrations using OpenAI, Anthropic, and Google frontier models.
+- [Data Analytics](https://usdvisionai.com/services/data-analytics): Real-time dashboards, predictive analytics, and business intelligence pipelines.
+- [Case Studies](https://usdvisionai.com/case-studies): Real client results — cost savings, lead generation, and operational improvements across industries.
+- [Process](https://usdvisionai.com/process): Four-step engagement model: Discover, Design, Deploy, Empower.
+- [Blog](https://usdvisionai.com/blog): Practical articles on AI automation, implementation guides, and industry-specific use cases.
+- [FAQ](https://usdvisionai.com/faq): Common questions on cost (INR pricing for India), timelines, data security, and technical requirements.
+- [Contact](https://usdvisionai.com/contact): Book a free consultation or reach us directly.
+- [Industries — Banking](https://usdvisionai.com/industries/banking): AI automation use cases for banking and financial services.
+- [Industries — Healthcare](https://usdvisionai.com/industries/healthcare): AI scheduling, patient communication, and clinical workflow automation.
+- [Industries — Manufacturing](https://usdvisionai.com/industries/manufacturing): Quality control, supply chain, and operational AI for manufacturers.
+- [Industries — Retail](https://usdvisionai.com/industries/retail): Customer personalisation, inventory, and marketing automation for retail.
+- [Careers](https://usdvisionai.com/careers): Open roles at USD Vision AI LLP.
+- [Security](https://usdvisionai.com/security): Data handling, encryption, compliance practices, and privacy commitments.

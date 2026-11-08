@@ -1,0 +1,218 @@
+[
+  {
+    "Path": "/assets/analytics-dashboard.jpg",
+    "Status": 200,
+    "Bytes": 185082,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/analytics-dashboard_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 186290,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/automation-workflow.jpg",
+    "Status": 200,
+    "Bytes": 152352,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/automation-workflow_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 200037,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success.jpg",
+    "Status": 200,
+    "Bytes": 324884,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 241845,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success_variant_2.jpg",
+    "Status": 200,
+    "Bytes": 138234,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success_variant_3.jpg",
+    "Status": 200,
+    "Bytes": 300378,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success_variant_4.jpg",
+    "Status": 200,
+    "Bytes": 253990,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success_variant_5.jpg",
+    "Status": 200,
+    "Bytes": 226737,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/case-study-success_variant_6.jpg",
+    "Status": 200,
+    "Bytes": 232657,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/consulting-strategy.jpg",
+    "Status": 200,
+    "Bytes": 327430,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/consulting-strategy_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 292552,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/content-studio.jpg",
+    "Status": 200,
+    "Bytes": 287837,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/content-studio_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 228174,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/hero-ai-network.jpg",
+    "Status": 200,
+    "Bytes": 212102,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/hero-ai-network_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 419174,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/hero-ai-network_variant_2.jpg",
+    "Status": 200,
+    "Bytes": 324237,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-banking.jpg",
+    "Status": 200,
+    "Bytes": 177912,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-banking_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 352839,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-healthcare.jpg",
+    "Status": 200,
+    "Bytes": 244912,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-healthcare_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 331709,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-manufacturing.jpg",
+    "Status": 200,
+    "Bytes": 250755,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-manufacturing_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 409366,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-retail.jpg",
+    "Status": 200,
+    "Bytes": 152075,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/assets/industry-retail_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 375468,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/AIAutomation.jpg",
+    "Status": 200,
+    "Bytes": 164607,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/Claude.jpg",
+    "Status": 200,
+    "Bytes": 194317,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/OpenAI.jpg",
+    "Status": 200,
+    "Bytes": 86841,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/Postman.jpg",
+    "Status": 200,
+    "Bytes": 79860,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/RetellAI.jpg",
+    "Status": 200,
+    "Bytes": 103136,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/photo1764409675.jpg",
+    "Status": 200,
+    "Bytes": 103136,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/photo1764656592.jpg",
+    "Status": 200,
+    "Bytes": 79860,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/photo1768499536.jpg",
+    "Status": 200,
+    "Bytes": 79860,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/photo1768499917.jpg",
+    "Status": 200,
+    "Bytes": 164607,
+    "ContentType": "image/jpeg"
+  },
+  {
+    "Path": "/images/photo1768499918.jpg",
+    "Status": 200,
+    "Bytes": 79860,
+    "ContentType": "image/jpeg"
+  }
+]

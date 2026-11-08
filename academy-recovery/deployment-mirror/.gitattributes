@@ -1,0 +1,14 @@
+# Ship real image binaries directly in Git — NOT via Git LFS.
+#
+# The monorepo-root .gitattributes routes *.jpg/*.png/*.svg/etc. through Git LFS.
+# Cloudflare Pages' build does not materialize LFS objects, so those pointer
+# stubs (131 bytes) were being deployed as broken images. This override disables
+# the LFS filter for everything under public/ so `git add` stores the actual
+# binary content, which every build/checkout then serves directly.
+*.jpg   -filter -diff -merge -text
+*.jpeg  -filter -diff -merge -text
+*.png   -filter -diff -merge -text
+*.gif   -filter -diff -merge -text
+*.webp  -filter -diff -merge -text
+*.svg   -filter -diff -merge -text
+*.ico   -filter -diff -merge -text

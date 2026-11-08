@@ -1,0 +1,872 @@
+[
+  {
+    "Kind": "route",
+    "Path": "/about",
+    "Status": 200,
+    "Bytes": 46719
+  },
+  {
+    "Kind": "route",
+    "Path": "/services/ai-software-development",
+    "Status": 200,
+    "Bytes": 56038
+  },
+  {
+    "Kind": "route",
+    "Path": "/services/data-analytics",
+    "Status": 200,
+    "Bytes": 58157
+  },
+  {
+    "Kind": "route",
+    "Path": "/process",
+    "Status": 200,
+    "Bytes": 55937
+  },
+  {
+    "Kind": "route",
+    "Path": "/services",
+    "Status": 200,
+    "Bytes": 91924
+  },
+  {
+    "Kind": "route",
+    "Path": "/contact",
+    "Status": 200,
+    "Bytes": 36476
+  },
+  {
+    "Kind": "route",
+    "Path": "/",
+    "Status": 200,
+    "Bytes": 89843
+  },
+  {
+    "Kind": "route",
+    "Path": "/case-studies",
+    "Status": 200,
+    "Bytes": 72785
+  },
+  {
+    "Kind": "route",
+    "Path": "/faq",
+    "Status": 200,
+    "Bytes": 83256
+  },
+  {
+    "Kind": "route",
+    "Path": "/services/ai-consulting",
+    "Status": 200,
+    "Bytes": 56247
+  },
+  {
+    "Kind": "route",
+    "Path": "/services/ai-content-studio",
+    "Status": 200,
+    "Bytes": 57348
+  },
+  {
+    "Kind": "route",
+    "Path": "/services/ai-automation",
+    "Status": 200,
+    "Bytes": 57454
+  },
+  {
+    "Kind": "route",
+    "Path": "/careers",
+    "Status": 200,
+    "Bytes": 38977
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog",
+    "Status": 200,
+    "Bytes": 61563
+  },
+  {
+    "Kind": "route",
+    "Path": "/demo",
+    "Status": 200,
+    "Bytes": 36329
+  },
+  {
+    "Kind": "route",
+    "Path": "/industries/banking",
+    "Status": 200,
+    "Bytes": 51547
+  },
+  {
+    "Kind": "route",
+    "Path": "/security",
+    "Status": 200,
+    "Bytes": 49810
+  },
+  {
+    "Kind": "route",
+    "Path": "/industries/healthcare",
+    "Status": 200,
+    "Bytes": 51444
+  },
+  {
+    "Kind": "route",
+    "Path": "/industries/manufacturing",
+    "Status": 200,
+    "Bytes": 51397
+  },
+  {
+    "Kind": "route",
+    "Path": "/industries/retail",
+    "Status": 200,
+    "Bytes": 51450
+  },
+  {
+    "Kind": "route",
+    "Path": "/privacy",
+    "Status": 200,
+    "Bytes": 38489
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy",
+    "Status": 200,
+    "Bytes": 36936
+  },
+  {
+    "Kind": "route",
+    "Path": "/terms",
+    "Status": 200,
+    "Bytes": 36180
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/courses",
+    "Status": 200,
+    "Bytes": 27429
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/courses/ai-foundations",
+    "Status": 200,
+    "Bytes": 43571
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/courses/ai-deep-dive",
+    "Status": 200,
+    "Bytes": 45464
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/courses/ai-builder",
+    "Status": 200,
+    "Bytes": 42443
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/how-it-works",
+    "Status": 200,
+    "Bytes": 26134
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/faq",
+    "Status": 200,
+    "Bytes": 30819
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/glossary",
+    "Status": 200,
+    "Bytes": 24878
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/scenarios",
+    "Status": 200,
+    "Bytes": 27551
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/data-use",
+    "Status": 200,
+    "Bytes": 25629
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/why-this-academy",
+    "Status": 200,
+    "Bytes": 34807
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs",
+    "Status": 200,
+    "Bytes": 31966
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/students",
+    "Status": 200,
+    "Bytes": 35796
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/learn/demo",
+    "Status": 200,
+    "Bytes": 25222
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/judge/grounding-evaluation",
+    "Status": 200,
+    "Bytes": 38502
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/tokenizer",
+    "Status": 200,
+    "Bytes": 26960
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/training-inference",
+    "Status": 200,
+    "Bytes": 29196
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/next-token-sampling",
+    "Status": 200,
+    "Bytes": 29248
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/evaluation-coverage",
+    "Status": 200,
+    "Bytes": 32835
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/agent-permissions",
+    "Status": 200,
+    "Bytes": 28259
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/retrieval-source-trust",
+    "Status": 200,
+    "Bytes": 28417
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/structured-output-validation",
+    "Status": 200,
+    "Bytes": 28169
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/prompt-injection-boundary",
+    "Status": 200,
+    "Bytes": 28406
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/ai-economics",
+    "Status": 200,
+    "Bytes": 30292
+  },
+  {
+    "Kind": "route",
+    "Path": "/academy/labs/release-gate",
+    "Status": 200,
+    "Bytes": 28219
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy",
+    "Status": 200,
+    "Bytes": 28903
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/courses/ai-foundations",
+    "Status": 200,
+    "Bytes": 30190
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/courses",
+    "Status": 200,
+    "Bytes": 26351
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/courses/ai-deep-dive",
+    "Status": 200,
+    "Bytes": 30036
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/courses/ai-builder",
+    "Status": 200,
+    "Bytes": 29964
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/how-it-works",
+    "Status": 200,
+    "Bytes": 24050
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/faq",
+    "Status": 200,
+    "Bytes": 24238
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/scenarios",
+    "Status": 200,
+    "Bytes": 24664
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/glossary",
+    "Status": 200,
+    "Bytes": 24439
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/data-use",
+    "Status": 200,
+    "Bytes": 24761
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs",
+    "Status": 200,
+    "Bytes": 33718
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/why-this-academy",
+    "Status": 200,
+    "Bytes": 24221
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/students",
+    "Status": 200,
+    "Bytes": 24263
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/learn/demo",
+    "Status": 200,
+    "Bytes": 26125
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/judge/grounding-evaluation",
+    "Status": 200,
+    "Bytes": 33259
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/training-inference",
+    "Status": 200,
+    "Bytes": 26203
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/tokenizer",
+    "Status": 200,
+    "Bytes": 26126
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/evaluation-coverage",
+    "Status": 200,
+    "Bytes": 26250
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/next-token-sampling",
+    "Status": 200,
+    "Bytes": 26293
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/ai-economics",
+    "Status": 200,
+    "Bytes": 26178
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/retrieval-source-trust",
+    "Status": 200,
+    "Bytes": 26218
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/agent-permissions",
+    "Status": 200,
+    "Bytes": 26160
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/structured-output-validation",
+    "Status": 200,
+    "Bytes": 26326
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/prompt-injection-boundary",
+    "Status": 200,
+    "Bytes": 26259
+  },
+  {
+    "Kind": "route",
+    "Path": "/hi/academy/labs/release-gate",
+    "Status": 200,
+    "Bytes": 26231
+  },
+  {
+    "Kind": "route",
+    "Path": "/404",
+    "Status": 200,
+    "Bytes": 31953
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/why-small-businesses-fail-without-ai-automation",
+    "Status": 200,
+    "Bytes": 62765
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/ai-automation-mistakes-costing-money",
+    "Status": 200,
+    "Bytes": 65732
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/ai-chatbot-transformed-customer-service",
+    "Status": 200,
+    "Bytes": 69469
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/build-ai-chatbot-step-by-step-guide",
+    "Status": 200,
+    "Bytes": 80439
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/manufacturing-company-ai-transformation",
+    "Status": 200,
+    "Bytes": 73105
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/ai-vs-traditional-automation-guide",
+    "Status": 200,
+    "Bytes": 72946
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/retail-business-ai-personalization",
+    "Status": 200,
+    "Bytes": 73462
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/automate-lead-generation-complete-guide",
+    "Status": 200,
+    "Bytes": 77719
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/healthcare-practice-ai-scheduling",
+    "Status": 200,
+    "Bytes": 73017
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AcademyPages-DhnSUj9w.css",
+    "Status": 200,
+    "Bytes": 42727
+  },
+  {
+    "Kind": "route",
+    "Path": "/blog/ai-content-creation-marketing-guide",
+    "Status": 200,
+    "Bytes": 74863
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AIEconomicsLab-yPPvBfx_.css",
+    "Status": 200,
+    "Bytes": 2707
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AIEconomicsLab-B2QjearO.js",
+    "Status": 200,
+    "Bytes": 10359
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AcademySignIn-BhSPILL6.js",
+    "Status": 200,
+    "Bytes": 3504
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AcademyPages-DVAoT1cs.js",
+    "Status": 200,
+    "Bytes": 217580
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AcademyWhy-B8o3Jw_4.js",
+    "Status": 200,
+    "Bytes": 9779
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/AdvancedControlLabs-C1Glg9Q3.js",
+    "Status": 200,
+    "Bytes": 10463
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/automation-workflow.jpg",
+    "Status": 200,
+    "Bytes": 541654
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success_variant_2.jpg",
+    "Status": 200,
+    "Bytes": 490697
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/analytics-dashboard.jpg",
+    "Status": 200,
+    "Bytes": 662682
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/analytics-dashboard_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 667312
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/automation-workflow_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 715943
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/course-learning-ClaCTfDl.js",
+    "Status": 200,
+    "Bytes": 19121
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/course-learning-n7Auh_kz.css",
+    "Status": 200,
+    "Bytes": 24965
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/EvaluationCoverageLab-CMuvmIQp.css",
+    "Status": 200,
+    "Bytes": 2783
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/EvaluationCoverageLab-CY7VWCrF.js",
+    "Status": 200,
+    "Bytes": 10690
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success_variant_5.jpg",
+    "Status": 200,
+    "Bytes": 813634
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 867863
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/GroundingEvaluationMission-Bc_h5p3M.js",
+    "Status": 200,
+    "Bytes": 18391
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success_variant_6.jpg",
+    "Status": 200,
+    "Bytes": 835529
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/GroundingEvaluationMission-IZSqrd0k.css",
+    "Status": 200,
+    "Bytes": 3993
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success_variant_4.jpg",
+    "Status": 200,
+    "Bytes": 912277
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/HindiAcademy-DzIuHMY6.js",
+    "Status": 200,
+    "Bytes": 51709
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success_variant_3.jpg",
+    "Status": 200,
+    "Bytes": 1077602
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/index-BuPVdpKp.css",
+    "Status": 200,
+    "Bytes": 82518
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/index-6pBz37V1.js",
+    "Status": 200,
+    "Bytes": 1191626
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/consulting-strategy_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 1048028
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/case-study-success.jpg",
+    "Status": 200,
+    "Bytes": 1166029
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/content-studio_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 819154
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/content-studio.jpg",
+    "Status": 200,
+    "Bytes": 1029886
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/consulting-strategy.jpg",
+    "Status": 200,
+    "Bytes": 1176529
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/hero-ai-network.jpg",
+    "Status": 200,
+    "Bytes": 760939
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-banking.jpg",
+    "Status": 200,
+    "Bytes": 634243
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/learner-platform-D7TuCGwq.css",
+    "Status": 200,
+    "Bytes": 2305
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/LearnerPortal-CefcL6dp.js",
+    "Status": 200,
+    "Bytes": 10052
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/NextTokenSamplingLab-C7TPgW0U.css",
+    "Status": 200,
+    "Bytes": 1887
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/NextTokenSamplingLab-D-qjqAI7.js",
+    "Status": 200,
+    "Bytes": 8958
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/RetrievalTrustLab-C3WMRIKx.js",
+    "Status": 200,
+    "Bytes": 6134
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/shield-alert-DpI4rFsa.js",
+    "Status": 200,
+    "Bytes": 521
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/StudentLaunchpad-DoZnioQ6.js",
+    "Status": 200,
+    "Bytes": 11145
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/TokenizerLab-CZF6F9d9.js",
+    "Status": 200,
+    "Bytes": 5531
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/TrainingInferenceLab-BgqU0l_d.js",
+    "Status": 200,
+    "Bytes": 8634
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/%23n/index.html",
+    "Status": 200,
+    "Bytes": 89843
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-healthcare.jpg",
+    "Status": 200,
+    "Bytes": 878616
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/hero-ai-network_variant_2.jpg",
+    "Status": 200,
+    "Bytes": 1165209
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-manufacturing.jpg",
+    "Status": 200,
+    "Bytes": 899001
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-retail.jpg",
+    "Status": 200,
+    "Bytes": 541731
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-healthcare_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 1191988
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-banking_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 1266079
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/OpenAI.jpg",
+    "Status": 200,
+    "Bytes": 308187
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/hero-ai-network_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 1506603
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/photo1764656592.jpg",
+    "Status": 200,
+    "Bytes": 281710
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/photo1764409675.jpg",
+    "Status": 200,
+    "Bytes": 362370
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/photo1768499536.jpg",
+    "Status": 200,
+    "Bytes": 281710
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/AIAutomation.jpg",
+    "Status": 200,
+    "Bytes": 576683
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/photo1768499918.jpg",
+    "Status": 200,
+    "Bytes": 281710
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-manufacturing_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 1470983
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/Postman.jpg",
+    "Status": 200,
+    "Bytes": 281710
+  },
+  {
+    "Kind": "asset",
+    "Path": "/assets/industry-retail_variant_1.jpg",
+    "Status": 200,
+    "Bytes": 1348657
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/Claude.jpg",
+    "Status": 200,
+    "Bytes": 694143
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/RetellAI.jpg",
+    "Status": 200,
+    "Bytes": 362370
+  },
+  {
+    "Kind": "asset",
+    "Path": "/images/photo1768499917.jpg",
+    "Status": 200,
+    "Bytes": 576683
+  }
+]
