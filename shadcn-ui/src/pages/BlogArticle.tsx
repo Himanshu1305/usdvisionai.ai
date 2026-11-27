@@ -148,16 +148,32 @@ export default function BlogArticle() {
     description: article.excerpt,
     image: article.featuredImage,
     datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    url: `https://usdvisionai.com/blog/${article.slug}`,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `https://usdvisionai.com/blog/${article.slug}`,
+    },
     author: {
       '@type': 'Organization',
       name: article.author.name,
       description: article.author.bio,
+      url: 'https://usdvisionai.com',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'USD VISION AI',
+      name: 'USD Vision AI',
+      url: 'https://usdvisionai.com',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://usdvisionai.com/images/photo1768499917.jpg',
+        width: 512,
+        height: 512,
+      },
     },
     keywords: article.seo.keywords.join(', '),
+    articleSection: article.category,
+    inLanguage: 'en-IN',
   };
 
   const shareUrl = `https://usdvisionai.com/blog/${article.slug}`;

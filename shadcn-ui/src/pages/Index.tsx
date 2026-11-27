@@ -96,7 +96,12 @@ export default function Index() {
     name: 'USD Vision AI',
     description: 'AI automation agency helping small and medium-sized businesses save time and scale faster with intelligent automation solutions.',
     url: 'https://usdvisionai.com',
-    logo: '/images/photo1768499917.jpg',
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://usdvisionai.com/images/photo1768499917.jpg',
+      width: 512,
+      height: 512,
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Hyderabad',
