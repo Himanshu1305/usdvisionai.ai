@@ -1,0 +1,322 @@
+(() => {
+  "use strict";
+
+  const coursePath = () => /^\/academy\/courses\/ai-foundations\/?$/.test(location.pathname);
+  const briefKey = "usdvision-academy-foundations-authored-brief-v1";
+  const completionKey = "usdvision-academy-foundations-completion-v1";
+
+  const lessonExtensions = {
+    "AI literacy: useful systems, not magic": {
+      explain: "A useful first question is not \u201cWhich AI tool should we buy?\u201d It is \u201cWhat repeated piece of work are we trying to improve?\u201d A system that drafts a reply, classifies a request, and approves a payment may all be called AI, but they carry very different consequences. Naming the input, output, boundary, and accountable person makes a vague ambition testable.",
+      example: "Worked example: \u201cUse AI for support\u201d is too broad. \u201cDraft routine delivery-status replies from the current published policy; an agent checks every reply before it is sent\u201d names the job, evidence, boundary, and owner.",
+      challenge: "Rewrite one tool-first claim as a work-first statement. Include the user, repeated friction, permitted output, and the person who owns the final consequence.",
+      feedback: "A strong statement still makes sense if the model or vendor name is removed.",
+      student: "Campus example: instead of \u201cUse AI to help students,\u201d define \u201cdraft answers to routine library-opening questions from the published library page; staff review exceptions before sharing.\u201d"
+    },
+    "How learning systems learn": {
+      explain: "Training is when a system adjusts a pattern using examples or feedback. Inference is when that fixed pattern is applied to a new case. A prediction can be consistent and still be unsuitable: the examples may be incomplete, labels may be wrong, or the real situation may have changed.",
+      example: "Worked example: a fraud flag can help a person decide what to review first. It should not automatically reject an order merely because historic labels looked convincing. A false rejection affects a real customer, and fraud patterns change.",
+      challenge: "Choose a familiar prediction task. Name one missing group, one changed condition, and one error that should trigger human review.",
+      feedback: "Accuracy only matters on relevant future cases, with error consequences made visible.",
+      student: "Project example: a model trained on last year’s course questions may fail when the syllabus, policy, or student needs change. Treat its suggestion as a starting point, not a grading decision."
+    },
+    "Data is a design decision": {
+      explain: "A dataset is a record of past choices, not neutral truth. It reflects what was measured, what was omitted, who supplied labels, and which outcome counted as success. Before asking how much data exists, ask whether the data represents the people, conditions, and outcomes the future system will face.",
+      example: "Worked example: \u201cticket closed within five minutes\u201d can be an easy metric, but it is only a proxy for solved customer problems. Optimising it can reward quick closure while hiding repeat contacts and unresolved issues.",
+      challenge: "Audit one metric: write what it records, the real outcome it is supposed to represent, and one way the two could diverge.",
+      feedback: "More rows cannot repair a label that measures the wrong thing.",
+      student: "Campus example: \u201cassignment submitted on time\u201d does not prove a learner understood the topic. The convenient number and the real learning outcome are different things."
+    },
+    "Language models: plausible is not proven": {
+      explain: "Language models generate likely continuations from the text they receive. They do not automatically know which internal policy is current, whether a cited source supports a claim, or whether an exception applies. Good wording can make weak evidence sound stronger than it is.",
+      example: "Worked example: a model may produce a polished cancellation answer from an outdated policy. The safer design supplies the current approved policy, tells the system not to infer exceptions, and routes uncertain cases to a qualified person.",
+      challenge: "For one factual answer, list the approved source, the exception the system must not invent, and the person who checks consequential cases.",
+      feedback: "Temperature, confidence, and response length can change presentation; none of them turn a claim into evidence.",
+      student: "Study example: an AI answer about a course deadline can sound certain and still be wrong. Check the current course outline or official notice before relying on it."
+    },
+    "Instructions, context, and source quality": {
+      explain: "A good instruction reduces ambiguity by specifying the job, audience, format, evidence, constraints, and handoff rule. It cannot repair a stale source or grant authority the system does not have. In a product, prompts are maintainable interfaces that should be reviewed and tested like other product behavior.",
+      example: "Worked example: \u201cSummarise the refund policy\u201d becomes safer when it names the current approved policy, the customer audience, a plain-language format, forbidden account-specific assumptions, and an escalation route.",
+      challenge: "Take a vague instruction and add five fields: audience, output format, approved evidence, forbidden assumptions, and an escalation condition.",
+      feedback: "A clearer instruction is useful, but it is never a substitute for approved evidence and access control.",
+      student: "Project example: ask for a study-plan draft from the current course outline, name the format, forbid invented deadlines, and tell the learner to check with the instructor when the outline is unclear."
+    },
+    "Capability, uncertainty, and verification": {
+      explain: "Verification should fit both the type of output and the consequence of being wrong. A creative draft needs editorial judgment. A calculation needs independent recomputation. A policy claim needs a maintained source. A people-impacting recommendation may need evidence, meaningful review, and a way to challenge the outcome.",
+      example: "Worked example: an AI explanation of an invoice discrepancy should be checked against the invoice and ledger before anyone changes a payment. A fluent explanation is not a financial record.",
+      challenge: "Choose a task and classify it as a creative draft, factual claim, calculation, or recommendation. Then name the evidence or review it needs.",
+      feedback: "\u201cDouble-check it\u201d is not a method. Name the record, test, reviewer, or approval that makes reliance proportionate.",
+      student: "Study example: use AI to brainstorm an essay outline, but check factual claims against course readings or reliable sources before citing or submitting them."
+    },
+    "Assistants, automation, and agents": {
+      explain: "An assistant produces information for a person. An automation follows a defined process after a trigger. An agent can select steps and use tools. The important difference is authority: drafting text, preparing a request, sending a message, and changing a customer record do not carry the same risk.",
+      example: "Worked example: for delivery rescheduling, start with an assistant that prepares options. A trained person can approve a request before it is sent. Autonomous booking changes should wait until value, permissions, audit records, and recovery are proven.",
+      challenge: "Map a workflow into draft, prepare, and act. At each stage, state the least authority required and the approval or recovery boundary.",
+      feedback: "Greater autonomy is a design choice that needs evidence of value and stronger controls\u2014not a default upgrade.",
+      student: "Campus example: a project assistant can draft a room-booking request, but it should not reserve a space or change a schedule without a person checking it first."
+    },
+    "Privacy, security, and permission boundaries": {
+      explain: "Information can leak through prompts, retrieved documents, tool responses, logs, or actions. Accessible information is not automatically approved for a particular person or purpose. Start with the smallest data and source set that can perform the permitted job, then enforce access outside the model instruction.",
+      example: "Worked example: an internal knowledge assistant should use a maintained policy library and role-appropriate access. It should not index every shared drive and merely promise not to reveal confidential files.",
+      challenge: "For one proposed assistant, list one approved source, one technically accessible source that must stay excluded, and one sensitive situation that must escalate.",
+      feedback: "A prompt can express a rule; only system design can reliably enforce a permission boundary.",
+      student: "Student-project example: a course helper may use the public syllabus and reading list, but it should not receive private grades, disability information, or other students’ records."
+    },
+    "Human oversight and people impact": {
+      explain: "Human oversight is meaningful only when the reviewer has time, relevant evidence, authority to override, and a defined way to escalate. A person who clicks approve without context is not protecting anyone. Higher-impact systems also need a route for affected people to ask for correction or explanation.",
+      example: "Worked example: a recruitment tool may suggest candidates, but it should not silently decide opportunity. Reviewers need to inspect relevant evidence, document their reasoning, correct bad input, and handle a challenge from an affected applicant.",
+      challenge: "Design a review step for a people-impacting recommendation. State what the reviewer sees, what they can change, and how an affected person can contest it.",
+      feedback: "Treating review as a button rather than a decision right creates the appearance of control without the substance.",
+      student: "Campus example: an AI tool can suggest resources for a student, but it should not make disciplinary, grading, accessibility, or wellbeing decisions about them."
+    },
+    "Finding a worthwhile AI opportunity": {
+      explain: "A worthwhile first use starts with a repeated friction, a visible baseline, and a small scope that can safely stop. The best solution may be process improvement, search, or conventional automation rather than AI. A useful hypothesis says what will improve, for whom, compared with what baseline, and what error would change the decision.",
+      example: "Worked example: internal meeting-summary drafts can be a sensible first trial if summaries come from approved notes, a person reviews each one, editing time and unsupported claims are measured, and the trial pauses if quality falls.",
+      challenge: "Write a problem-first hypothesis with a user, workflow friction, baseline, quality measure, value measure, and safe first scope.",
+      feedback: "A tool name is not a business case. A testable improvement claim is.",
+      student: "Project example: test whether an assistant can draft cited study notes from one approved course unit, then compare the time saved and the number of corrections needed."
+    },
+    "Evidence, economics, and operating reality": {
+      explain: "A positive pilot result can be true and still be incomplete. It may exclude difficult users, hide correction work, ignore source maintenance, or omit the cost of monitoring and incident response. Expansion requires representative evidence, operating ownership, and a measurable pause rule\u2014not just a persuasive demo or low model price.",
+      example: "Worked example: faster first responses may look successful until agents spend significant time correcting drafts. If review effort, source upkeep, and exception handling erase the benefit, the operating case has changed.",
+      challenge: "Read a positive AI headline critically. Name one untested case, one hidden operating cost, one measurable pause trigger, and the person authorised to act on it.",
+      feedback: "A launch decision becomes credible when scope, evidence, controls, economics, ownership, and reversibility are visible together.",
+      student: "Portfolio example: do not call a student prototype production-ready because it gives coherent answers. Show the source boundary, test cases, known limits, reviewer role, and stop condition."
+    },
+    "Capstone: a responsible first 30 days": {
+      explain: "A responsible first experiment is designed to learn, not to create a headline. It limits the task and inputs, keeps a person accountable, measures quality alongside speed, and defines a condition that pauses or changes the work. The result should help a team decide whether to narrow, improve, expand carefully, or stop.",
+      example: "Worked example: draft summaries from approved meeting notes for one team, review every summary, compare editing time and unsupported claims across ten cases, and pause if review becomes more burdensome than the current process.",
+      challenge: "Use the authored brief below. If any field is vague, reduce the scope before calling the experiment ready.",
+      feedback: "A small, inspectable experiment is a stronger first move than a broad promise of transformation.",
+      student: "Capstone example: build a study-plan draft helper from a fixed course outline, require learner review, measure missing or unsupported advice, and pause when the source cannot answer."
+    }
+  };
+
+  const diagnostic = [
+    ["A leader says, ‘We need AI in support.’ What is the best first response?", ["Choose the newest model first.", "Define the user, repeated task, evidence, boundary, and accountable owner.", "Promise that AI will replace support work."], 1, "A technology label becomes useful only when it is tied to a bounded piece of work and a person who owns the consequence."],
+    ["What makes a generated policy answer suitable for customer use?", ["A detailed and confident tone.", "A current approved source, explicit exception boundary, and appropriate review.", "A long prompt asking the system never to make mistakes."], 1, "Style and prompt wording do not establish policy truth. Source quality and escalation do."],
+    ["A model is accurate on last year’s simple cases. What remains unknown?", ["Whether it works for changed, complex, excluded, or higher-consequence conditions.", "Nothing; historic accuracy proves future reliability.", "Only whether the interface colour is clear."], 0, "A useful evaluation includes relevant future conditions, not only convenient historical examples."],
+    ["Which design has the least authority that still helps?", ["An agent automatically changes supplier records.", "An assistant prepares a request that a trained person reviews before sending.", "An unrestricted shared-drive search with no audit record."], 1, "Start with preparation and review unless there is demonstrated value and strong controls for greater authority."],
+    ["What makes a pause rule operational?", ["‘Someone will notice if things go wrong.’", "A specific signal, threshold, owner, action, and recovery path.", "A promise to fix errors after a broad release."], 1, "A stop condition must tell a named person when and how to reduce exposure or recover."]
+  ];
+
+  const practiceScenarios = [
+    { title: "A persuasive but unsupported policy answer", prompt: "A customer-support assistant produces a fluent answer about a cancellation exception, but the approved policy does not establish that exception.", options: ["Send it because the writing is clear.", "Use the approved policy, state the limit, and route the exception to a trained person.", "Tell the model to sound less certain and send the result."], answer: 1, feedback: ["Clear language is not evidence. This can create an unsupported customer commitment.", "Correct. The system stays within approved truth and makes the exception visible to someone with authority.", "Tone does not repair missing evidence or create an escalation route."] },
+    { title: "A strong average hiding unequal coverage", prompt: "A pilot looks good on routine English delivery questions, but it has not tested other languages, complex cases, or handoffs.", options: ["Expand to all customer-support topics.", "Run a controlled expansion limited to the tested scope while closing named evidence gaps.", "Treat every AI use as impossible."], answer: 1, feedback: ["The average does not establish performance for the excluded groups and conditions.", "Correct. This preserves earned value without overstating what the evidence proves.", "A bounded pilot can still be useful evidence; the right response is proportionate scope, not automatic rejection."] },
+    { title: "A helpful agent with too much authority", prompt: "A purchasing assistant can prepare a supplier-change request. The change could affect payment and delivery.", options: ["Allow automatic execution when the model sounds confident.", "Require evidence, a trained approver, an audit record, and a correction path before any external change.", "Give the system every permission an administrator has."], answer: 1, feedback: ["Confidence is not authorisation, and this action has an external side effect.", "Correct. The system can be helpful while the consequential action stays reviewable and reversible.", "Inherited access is not least privilege. The permission must match the permitted task."] },
+    { title: "A useful student project with a clear boundary", prompt: "A team wants a campus-services assistant to answer questions from public university guidance.", options: ["Let it access grades, private records, and emergency cases so it can answer everything.", "Use approved public guidance for routine questions, show sources, and route records, emergencies, and exceptions to staff.", "Call it production-ready as soon as it writes coherent answers."], answer: 1, feedback: ["Broad data access and high-impact decisions create risks far beyond the proposed task.", "Correct. The assistant can still be useful while its source, permission, and escalation boundaries remain clear.", "Coherent text does not prove correct, safe, or operationally ready behaviour."] }
+  ];
+
+  function style() {
+    if (document.getElementById("foundations-enhancement-style")) return;
+    const el = document.createElement("style");
+    el.id = "foundations-enhancement-style";
+    el.textContent = `
+      .foundations-enhancement{margin:2rem 0;border:1px solid #c7d8ef;border-radius:1.1rem;background:#fff;padding:1.5rem;box-shadow:0 8px 24px rgba(16,35,63,.06)}
+      .foundations-enhancement h2,.foundations-enhancement h3{color:#10233f;margin:.25rem 0 .75rem}.foundations-enhancement p{line-height:1.65}.foundations-enhancement .eyebrow{color:#0a6a8b;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+      .foundations-enhancement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1rem 0}.foundations-enhancement-card{padding:1rem;border-radius:.8rem;background:#f4f8fc;border:1px solid #d9e6f3}.foundations-enhancement-card strong{display:block;color:#10233f;margin-bottom:.35rem}
+      .foundations-enhancement button{font:inherit;border:1px solid #0a6a8b;border-radius:.55rem;padding:.6rem .85rem;background:white;color:#075e7d;cursor:pointer}.foundations-enhancement button:hover,.foundations-enhancement button:focus{background:#e9f6fb}.foundations-enhancement .primary{background:#0a6a8b;color:#fff}.foundations-enhancement .primary:hover,.foundations-enhancement .primary:focus{background:#07516c}
+      .foundations-enhancement fieldset{border:0;padding:0;margin:1rem 0}.foundations-enhancement legend{font-weight:700;margin-bottom:.55rem}.foundations-enhancement label{display:block;padding:.65rem .8rem;margin:.45rem 0;border:1px solid #c7d8ef;border-radius:.55rem;cursor:pointer}.foundations-enhancement label:has(input:checked){border-color:#0a6a8b;background:#e9f6fb}.foundations-enhancement input{margin-right:.55rem}.foundations-enhancement .feedback{padding:.8rem 1rem;border-left:4px solid #0a6a8b;background:#eef8fb;margin:.75rem 0;line-height:1.55}.foundations-enhancement .incorrect{border-color:#a45a18;background:#fff6ed}.foundations-enhancement .correct{border-color:#19714a;background:#effaf3}
+      .foundations-enhancement textarea{box-sizing:border-box;width:100%;min-height:5.2rem;padding:.7rem;border:1px solid #9db9d4;border-radius:.55rem;font:inherit;line-height:1.45}.foundations-enhancement .brief-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}.foundations-enhancement .small{font-size:.92rem}.foundations-enhancement .lens{margin:1rem 0;padding:.9rem 1rem;border-radius:.65rem;background:#f4f8fc;border:1px solid #d9e6f3}.foundations-enhancement .lens b{color:#0a6a8b}.foundations-enhancement .completion-list label{cursor:pointer}.foundations-deep-dive{margin:1.3rem 0;padding:1.25rem;border-left:4px solid #0a6a8b;background:#edf7fb;border-radius:.25rem .8rem .8rem .25rem}.foundations-deep-dive h3{margin-top:.2rem;color:#10233f}.foundations-deep-dive .worked{font-weight:600;color:#173d5f}.foundations-deep-dive .student-lens{margin-top:.8rem;padding:.8rem;border-radius:.55rem;background:#fff;border:1px solid #c7d8ef}.foundations-deep-dive details{margin-top:.75rem}.foundations-deep-dive summary{font-weight:700;cursor:pointer}.foundations-deep-dive textarea{box-sizing:border-box;width:100%;min-height:4rem;padding:.65rem;border:1px solid #9db9d4;border-radius:.5rem;font:inherit;line-height:1.45}@media(max-width:600px){.foundations-enhancement{padding:1rem}}
+    `;
+    document.head.appendChild(el);
+  }
+
+  function saveBrief(form) {
+    const data = {};
+    form.querySelectorAll("textarea").forEach((field) => { data[field.name] = field.value; });
+    try { localStorage.setItem(briefKey, JSON.stringify(data)); } catch (_) { /* browser storage is optional */ }
+    return data;
+  }
+
+  function loadBrief() {
+    try { return JSON.parse(localStorage.getItem(briefKey) || "{}"); } catch (_) { return {}; }
+  }
+
+  function loadCompletion() {
+    try { return JSON.parse(localStorage.getItem(completionKey) || "{}"); } catch (_) { return {}; }
+  }
+
+  function downloadBrief(data) {
+    const sections = [["Workflow problem", "problem"], ["Permitted scope and exclusions", "scope"], ["Approved evidence and source boundary", "evidence"], ["Meaningful human review", "review"], ["Success evidence", "measure"], ["Pause or recovery rule", "stop"]];
+    const markdown = ["# My responsible AI experiment", "", "This private learning brief was created locally in the USD Vision AI Academy.", ""]
+      .concat(sections.flatMap(([heading, key]) => [`## ${heading}`, data[key] || "Not yet defined.", ""]))
+      .join("\n");
+    const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "my-responsible-ai-experiment.md";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function addStudio() {
+    if (document.querySelector("[data-foundations-studio]")) return;
+    const host = document.querySelector(".foundations-hero") || document.querySelector("#academy-main");
+    if (!host) return;
+    const saved = loadBrief();
+    const section = document.createElement("section");
+    section.className = "foundations-enhancement";
+    section.dataset.foundationsStudio = "true";
+    section.innerHTML = `
+      <span class="eyebrow">Enhanced learning studio · private and browser-only</span>
+      <h2>Learn the concept. Test the boundary. Defend the decision.</h2>
+      <p>AI Foundations now includes a readiness diagnostic, consequence-based practice, deeper lesson explanations, and an authored local brief. Nothing you enter is sent to USD Vision AI or an external AI service.</p>
+      <div class="foundations-enhancement-grid">
+        <article class="foundations-enhancement-card"><strong>Who this course is for</strong><span>Working professionals, college learners, and early builders who want to understand AI clearly before using it in real work or projects.</span></article>
+        <article class="foundations-enhancement-card"><strong>Before you begin</strong><span>You may know AI as a collection of tools, prompts, and bold claims, but be unsure when an answer is reliable or when a person must stay in control.</span></article>
+        <article class="foundations-enhancement-card"><strong>After you complete it</strong><span>You will be able to define a safe first use, check what evidence it needs, and explain when to pause or ask a person for help.</span></article>
+      </div>
+      <div class="lens"><b>One course, two familiar lenses.</b> Every core concept uses the same learning standard. Workplace examples use teams and operations; study-and-project examples use campus services, course work, and student-built tools.</div>
+      <div class="foundations-enhancement-grid">
+        <article class="foundations-enhancement-card"><strong>1. Check your starting point</strong><span>Five short decisions reveal which concepts deserve extra attention.</span></article>
+        <article class="foundations-enhancement-card"><strong>2. Practise under pressure</strong><span>See why a tempting answer fails before you widen scope or authority.</span></article>
+        <article class="foundations-enhancement-card"><strong>3. Build a defensible brief</strong><span>Write a bounded 30-day experiment and keep it private on this device.</span></article>
+      </div>
+      <div data-diagnostic></div>
+      <div data-scenarios></div>
+      <form data-authored-brief>
+        <span class="eyebrow">Capstone · authored locally</span>
+        <h3>Write your responsible AI experiment</h3>
+        <p class="small">Use a fictional or non-sensitive example. A good brief makes the scope, evidence, owner, success measure, and stop condition visible.</p>
+        <label><strong>1. Workflow problem</strong><textarea name="problem" placeholder="Who has a repeated friction, and what outcome should improve?"></textarea></label>
+        <label><strong>2. Permitted scope and exclusions</strong><textarea name="scope" placeholder="What may the system do, and what must it never decide or do?"></textarea></label>
+        <label><strong>3. Approved evidence and source boundary</strong><textarea name="evidence" placeholder="Which maintained sources may it use? What stays excluded?"></textarea></label>
+        <label><strong>4. Meaningful human review</strong><textarea name="review" placeholder="Who reviews, what do they see, and what authority do they have?"></textarea></label>
+        <label><strong>5. Success evidence</strong><textarea name="measure" placeholder="How will you measure quality and value against a baseline?"></textarea></label>
+        <label><strong>6. Pause or recovery rule</strong><textarea name="stop" placeholder="Which signal triggers a pause, who acts, and how does the team recover?"></textarea></label>
+        <div class="brief-actions"><button type="button" class="primary" data-save-brief>Save privately on this device</button><button type="button" data-download-brief>Download Markdown brief</button></div>
+        <div aria-live="polite" data-brief-status></div>
+      </form>
+      <section class="completion-list" data-completion-standard>
+        <span class="eyebrow">Completion and portfolio standard</span>
+        <h3>Finish with evidence you can explain.</h3>
+        <p>Course completion is self-paced learning, not a professional certification. Use this checklist to make your completion meaningful.</p>
+        <label><input type="checkbox" data-completion="lessons">I completed the lessons and checked my understanding.</label>
+        <label><input type="checkbox" data-completion="practice">I completed the diagnostic and consequence-based practice.</label>
+        <label><input type="checkbox" data-completion="capstone">I wrote, reviewed, and downloaded my own capstone brief.</label>
+        <label><input type="checkbox" data-completion="reflection">I can explain the scope, evidence, human review, success measure, and pause rule in my brief.</label>
+        <div aria-live="polite" data-completion-status></div>
+        <div class="lens"><b>Accurate CV wording:</b> Completed USD Vision AI Academy — AI Foundations. Self-paced practical coursework in AI literacy, responsible AI use, verification, privacy, human oversight, and a 30-day AI experiment design.</div>
+        <div class="lens"><b>Portfolio wording:</b> Designed a bounded AI workflow proposal with approved-source rules, human review, success metrics, and pause conditions as part of the USD Vision AI Academy AI Foundations capstone.</div>
+      </section>`;
+    host.insertAdjacentElement("afterend", section);
+
+    section.querySelectorAll("textarea").forEach((field) => { field.value = saved[field.name] || ""; });
+
+    const diagnosticHost = section.querySelector("[data-diagnostic]");
+    diagnosticHost.innerHTML = `<span class="eyebrow">Readiness diagnostic</span><h3>Before you begin</h3><p>These checks are learning feedback, not a score or credential.</p>`;
+    diagnostic.forEach(([question, options, answer, explanation], index) => {
+      const fieldset = document.createElement("fieldset");
+      fieldset.innerHTML = `<legend>${index + 1}. ${question}</legend>${options.map((option, optionIndex) => `<label><input type="radio" name="foundation-diagnostic-${index}" value="${optionIndex}">${option}</label>`).join("")}<button type="button" data-check="${index}">Check reasoning</button><div aria-live="polite" data-feedback="${index}"></div>`;
+      fieldset.querySelector("button").addEventListener("click", () => {
+        const selected = fieldset.querySelector("input:checked");
+        const feedback = fieldset.querySelector("[data-feedback]");
+        if (!selected) { feedback.className = "feedback incorrect"; feedback.textContent = "Choose an answer first; the purpose is to make your reasoning visible."; return; }
+        const correct = Number(selected.value) === answer;
+        feedback.className = `feedback ${correct ? "correct" : "incorrect"}`;
+        feedback.textContent = `${correct ? "Sound judgment." : "Reconsider."} ${explanation}`;
+      });
+      diagnosticHost.appendChild(fieldset);
+    });
+
+    const scenarioHost = section.querySelector("[data-scenarios]");
+    scenarioHost.innerHTML = `<span class="eyebrow">Consequence practice</span><h3>Choose the next move, then inspect the consequence.</h3><p>There is no real organisation or customer in these scenarios.</p>`;
+    practiceScenarios.forEach((scenario) => {
+      const fieldset = document.createElement("fieldset");
+      fieldset.innerHTML = `<legend>${scenario.title}</legend><p>${scenario.prompt}</p>${scenario.options.map((option, index) => `<label><input type="radio" name="scenario-${scenario.title}" value="${index}">${option}</label>`).join("")}<button type="button">Inspect consequence</button><div aria-live="polite"></div>`;
+      fieldset.querySelector("button").addEventListener("click", () => {
+        const selected = fieldset.querySelector("input:checked");
+        const feedback = fieldset.querySelector("div");
+        if (!selected) { feedback.className = "feedback incorrect"; feedback.textContent = "Choose a next move before inspecting its consequence."; return; }
+        const choice = Number(selected.value);
+        feedback.className = `feedback ${choice === scenario.answer ? "correct" : "incorrect"}`;
+        feedback.textContent = `${choice === scenario.answer ? "Defensible next move." : "This creates a control gap."} ${scenario.feedback[choice]}`;
+      });
+      scenarioHost.appendChild(fieldset);
+    });
+
+    const form = section.querySelector("[data-authored-brief]");
+    form.addEventListener("input", () => saveBrief(form));
+    section.querySelector("[data-save-brief]").addEventListener("click", () => {
+      saveBrief(form);
+      section.querySelector("[data-brief-status]").className = "feedback correct";
+      section.querySelector("[data-brief-status]").textContent = "Saved privately in this browser. Nothing was submitted.";
+    });
+    section.querySelector("[data-download-brief]").addEventListener("click", () => {
+      const values = saveBrief(form);
+      downloadBrief(values);
+      section.querySelector("[data-brief-status]").className = "feedback correct";
+      section.querySelector("[data-brief-status]").textContent = "Your Markdown brief has downloaded. Your browser copy remains private.";
+    });
+
+    const completion = loadCompletion();
+    const completionInputs = Array.from(section.querySelectorAll("[data-completion]"));
+    const completionStatus = section.querySelector("[data-completion-status]");
+    const refreshCompletion = () => {
+      const state = {};
+      completionInputs.forEach((input) => { state[input.dataset.completion] = input.checked; });
+      try { localStorage.setItem(completionKey, JSON.stringify(state)); } catch (_) { /* browser storage is optional */ }
+      const complete = completionInputs.every((input) => input.checked);
+      completionStatus.className = `feedback ${complete ? "correct" : ""}`;
+      completionStatus.textContent = complete
+        ? "You have completed the Foundations learning standard. This records self-paced course completion only; it is not a professional certification."
+        : "Complete each item when it reflects your real work. The goal is an artifact and explanation you can stand behind.";
+    };
+    completionInputs.forEach((input) => {
+      input.checked = Boolean(completion[input.dataset.completion]);
+      input.addEventListener("change", refreshCompletion);
+    });
+    refreshCompletion();
+  }
+
+  function addLessonExtension() {
+    const lesson = document.querySelector("#foundations-lesson");
+    if (!lesson) return;
+    const heading = lesson.querySelector("h2");
+    const reading = lesson.querySelector(".foundations-reading");
+    if (!heading || !reading) return;
+    const content = lessonExtensions[heading.textContent.trim()];
+    if (!content) return;
+    const existing = document.querySelector("[data-foundations-deep]");
+    if (existing && existing.dataset.foundationsDeep === heading.textContent.trim()) return;
+    if (existing) existing.remove();
+    const extension = document.createElement("section");
+    extension.className = "foundations-deep-dive";
+    extension.dataset.foundationsDeep = heading.textContent.trim();
+    extension.innerHTML = `<span class="eyebrow">Explain · examine · transfer</span><h3>Make the idea usable</h3><p>${content.explain}</p><p class="worked"><b>Workplace lens:</b> ${content.example}</p><p class="student-lens"><b>Study &amp; project lens:</b> ${content.student}</p><details><summary>Try a transfer exercise</summary><p>${content.challenge}</p><textarea aria-label="Private reflection for ${heading.textContent.trim()}" placeholder="Write a fictional or non-sensitive response. This note stays only on this device."></textarea><p class="small">${content.feedback}</p></details>`;
+    reading.insertAdjacentElement("afterend", extension);
+  }
+
+  function correctDuration() {
+    const body = document.body;
+    if (!body) return;
+    const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.includes("12 lessons · 4–5 hours · 100% browser-based")) {
+        node.nodeValue = node.nodeValue.replace("12 lessons · 4–5 hours · 100% browser-based", "12 lessons · 8–10 hours · 100% browser-based");
+      }
+      if (node.nodeValue.includes("This is a 4–5 hour guided foundation:")) {
+        node.nodeValue = node.nodeValue.replace("This is a 4–5 hour guided foundation:", "This is an 8–10 hour guided foundation:");
+      }
+    }
+  }
+
+  function install() {
+    if (!coursePath()) return;
+    style();
+    correctDuration();
+    addStudio();
+    addLessonExtension();
+  }
+
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; install(); });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  setInterval(install, 800);
+  install();
+})();
