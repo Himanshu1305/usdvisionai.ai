@@ -137,6 +137,11 @@
       .foundations-enhancement textarea{box-sizing:border-box;width:100%;min-height:5.2rem;padding:.7rem;border:1px solid #9db9d4;border-radius:.55rem;font:inherit;line-height:1.45}.foundations-enhancement .brief-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}.foundations-enhancement .small{font-size:.92rem}.foundations-enhancement .lens{margin:1rem 0;padding:.9rem 1rem;border-radius:.65rem;background:#f4f8fc;border:1px solid #d9e6f3}.foundations-enhancement .lens b{color:#0a6a8b}.foundations-enhancement .completion-list label{cursor:pointer}.foundations-deep-dive{margin:1.3rem 0;padding:1.25rem;border-left:4px solid #0a6a8b;background:#edf7fb;border-radius:.25rem .8rem .8rem .25rem}.foundations-deep-dive h3{margin-top:.2rem;color:#10233f}.foundations-deep-dive .worked{font-weight:600;color:#173d5f}.foundations-deep-dive .student-lens{margin-top:.8rem;padding:.8rem;border-radius:.55rem;background:#fff;border:1px solid #c7d8ef}.foundations-deep-dive details{margin-top:.75rem}.foundations-deep-dive summary{font-weight:700;cursor:pointer}.foundations-deep-dive textarea{box-sizing:border-box;width:100%;min-height:4rem;padding:.65rem;border:1px solid #9db9d4;border-radius:.5rem;font:inherit;line-height:1.45}@media(max-width:600px){.foundations-enhancement{padding:1rem}}
       .lesson-done{opacity:.75}.lesson-check{margin-left:.5rem;color:#19714a;font-weight:700;font-size:.9rem}
       .foundations-resume-widget{margin:1.5rem auto;max-width:860px;padding:1.25rem 1.5rem;border:1px solid #c7d8ef;border-radius:1rem;background:#fff;box-shadow:0 4px 16px rgba(16,35,63,.07)}.resume-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0a6a8b}.resume-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.6rem 0}.resume-row p{margin:.2rem 0;color:#444;font-size:.95rem}.resume-btn{display:inline-block;padding:.6rem 1.1rem;background:#0a6a8b;color:#fff;border-radius:.55rem;text-decoration:none;font-weight:600;white-space:nowrap}.resume-btn:hover{background:#07516c}.resume-bar{height:6px;border-radius:3px;background:#d9e6f3;overflow:hidden;margin:.5rem 0}.resume-bar-fill{height:100%;border-radius:3px;background:#0a6a8b;transition:width .4s}.resume-meta{margin:.35rem 0 0;font-size:.82rem;color:#666}@media(max-width:600px){.resume-row{flex-direction:column;align-items:flex-start}}
+      .gloss-term{border-bottom:1px dashed #0a6a8b;cursor:help;color:inherit}.gloss-term:focus{outline:2px solid #0a6a8b;outline-offset:1px;border-radius:2px}
+      #gloss-tooltip{position:absolute;z-index:9999;max-width:280px;padding:.55rem .75rem;background:#10233f;color:#fff;border-radius:.5rem;font-size:.85rem;line-height:1.45;pointer-events:none;display:none}#gloss-tooltip.visible{display:block}
+      [data-cert-btn-wrap]{margin-top:1rem}
+      @media print{body>*:not(#foundations-cert-print){display:none!important}#foundations-cert-print{display:block!important;position:fixed;inset:0;background:#fff;z-index:99999}}
+      @media(max-width:640px){.foundations-enhancement{padding:.85rem}.foundations-enhancement-grid{grid-template-columns:1fr}.foundations-deep-dive{padding:.9rem}.foundations-resume-widget{padding:1rem}.resume-row{flex-direction:column;align-items:flex-start}.foundations-deep-dive details summary{font-size:.95rem}.foundations-enhancement fieldset legend{font-size:.95rem}.foundations-enhancement label{padding:.55rem .7rem}}
     `;
     document.head.appendChild(el);
   }
@@ -468,6 +473,236 @@
     addLessonExtension();
     refreshProgress();
     wireButtons();
+    addCertDownload();
+    addLessonAssessment();
+    addGlossaryPanel();
+    highlightGlossaryTerms();
+  }
+
+  // ── Feature 1: Certificate of completion ──────────────────────────────
+  function addCertDownload() {
+    if (!coursePath()) return;
+    const completionSection = document.querySelector("[data-completion-standard]");
+    if (!completionSection) return;
+    if (document.querySelector("[data-cert-btn]")) return;
+    const prog = loadProgress();
+    const completion = loadCompletion();
+    const allLessons = prog && prog.completed && prog.completed.length >= lessonTitles.length;
+    const allChecks = ["lessons", "practice", "capstone", "reflection"].every(k => completion[k]);
+    const unlocked = allLessons && allChecks;
+    const wrapper = document.createElement("div");
+    wrapper.dataset.certBtn = "1";
+    wrapper.style.marginTop = "1rem";
+    if (unlocked) {
+      const btn = document.createElement("button");
+      btn.className = "primary";
+      btn.textContent = "Download certificate (PDF)";
+      btn.style.marginTop = ".25rem";
+      btn.addEventListener("click", () => {
+        const cert = document.createElement("div");
+        cert.id = "foundations-cert-print";
+        cert.innerHTML = `<div style="text-align:center;padding:3rem 2rem;font-family:Georgia,serif;"><p style="font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:#0a6a8b;margin:0 0 1.5rem">USD Vision AI Academy</p><h1 style="font-size:2rem;margin:0 0 .5rem;color:#10233f">Certificate of Completion</h1><p style="font-size:1.1rem;color:#444;margin:0 0 2rem">AI Foundations — Responsible AI Literacy</p><p style="font-size:.95rem;color:#555;margin:0 0 .5rem">This certifies the completion of self-paced coursework in</p><p style="font-size:.85rem;color:#666;max-width:480px;margin:0 auto 2rem">AI literacy, responsible AI use, verification, privacy, human oversight, and 30-day AI experiment design.</p><p style="font-size:.8rem;color:#888;border-top:1px solid #c7d8ef;padding-top:1rem;margin-top:2rem">Self-paced course completion · Not a professional certification · usdvisionai.com/academy</p></div>`;
+        document.body.appendChild(cert);
+        window.print();
+        setTimeout(() => cert.remove(), 500);
+      });
+      wrapper.appendChild(btn);
+    } else {
+      const note = document.createElement("p");
+      note.className = "small";
+      note.style.color = "#666";
+      note.textContent = "Complete all 12 lessons and all four completion checklist items to unlock your certificate.";
+      wrapper.appendChild(note);
+    }
+    completionSection.appendChild(wrapper);
+  }
+
+  // ── Feature 2: Assessment checkpoints ─────────────────────────────────
+  const lessonAssessments = {
+    "AI literacy: useful systems, not magic": { scenario: "A manager says: 'Let’s just buy the AI tool and have support use it.' What is the most useful next question?", options: ["Which tool has the best reviews?", "What specific repeated task should it improve, and who checks the output?", "How much does it cost per month?"], answer: 1, explanation: "A tool name and a team are not a system. Naming the task, boundary, and accountable person makes the proposal testable." },
+    "How learning systems learn": { scenario: "A model trained on last year’s customer queries is 94% accurate on a test set. Is it ready for production?", options: ["Yes — 94% is very high accuracy.", "Not necessarily — the test set may not represent changed conditions, excluded users, or higher-consequence cases.", "Yes, as long as it is monitored."], answer: 1, explanation: "Historic accuracy on a convenient test set does not prove readiness. Relevant future conditions, edge cases, and error consequences must also be evaluated." },
+    "Data is a design decision": { scenario: "A dataset labels customer cases as ‘resolved’ when a ticket is closed within 5 minutes. What is the main concern?", options: ["The labels are probably accurate enough.", "Fast closure may measure speed, not actual problem resolution — the proxy may reward the wrong outcome.", "More data will fix any labelling issues."], answer: 1, explanation: "A metric that is easy to collect is not necessarily the right label. Optimising the proxy can diverge from the real goal." },
+    "Language models: plausible is not proven": { scenario: "An AI answer about a refund policy sounds confident and detailed. What must you check before sharing it with a customer?", options: ["Whether it is longer than the previous answer.", "Whether the claims match the current approved policy document.", "Whether the model’s confidence score is above 0.9."], answer: 1, explanation: "Fluency and confidence in tone are not evidence. Only the current approved source confirms whether a policy claim is accurate." },
+    "Instructions, context, and source quality": { scenario: "A prompt says ‘Answer questions using company policy.’ What is still missing for a production deployment?", options: ["Nothing — the instruction is clear.", "A named, maintained policy source, an exception boundary, and an escalation route for uncertain cases.", "A longer, more detailed instruction."], answer: 1, explanation: "An instruction cannot repair a stale or missing source. Source quality, exception handling, and escalation paths must be designed separately." },
+    "Capability, uncertainty, and verification": { scenario: "An AI explanation of an invoice discrepancy looks correct. What should happen before anyone adjusts the payment?", options: ["Nothing — the explanation is clear.", "Check the explanation against the actual invoice and ledger records before any payment change.", "Ask the AI to re-explain it once more."], answer: 1, explanation: "A fluent explanation is not a financial record. Consequential actions need verification against primary sources, not just a plausible account." },
+    "Assistants, automation, and agents": { scenario: "A team wants an AI agent to automatically send supplier change requests when it detects a price discrepancy. What is the right first step?", options: ["Deploy it immediately — automation saves time.", "Start with an assistant that prepares the request for a trained person to review and send.", "Give the agent full administrator access so it can act quickly."], answer: 1, explanation: "Automatic external actions require demonstrated value, audit records, and recovery paths first. Start with the least authority that still helps." },
+    "Privacy, security, and permission boundaries": { scenario: "An internal knowledge assistant can technically access every shared folder in the organisation. Should it?", options: ["Yes — broad access makes it more helpful.", "No — it should use only the maintained approved sources for its permitted task.", "Only if no one complains."], answer: 1, explanation: "Accessible is not the same as approved. Start with the smallest data set that performs the permitted job, and enforce access outside the model instruction." },
+    "Human oversight and people impact": { scenario: "A reviewer is shown an AI recommendation and clicks Approve without reading it. Is this meaningful oversight?", options: ["Yes — a human made the decision.", "No — meaningful oversight requires time, relevant evidence, authority to override, and a way to escalate.", "Yes, as long as the reviewer is qualified."], answer: 1, explanation: "A rubber-stamp approval creates the appearance of control without the substance. Reviewers need context, authority, and an escalation path." },
+    "Finding a worthwhile AI opportunity": { scenario: "A team wants to use AI because a competitor announced they are. Is this a good reason to start?", options: ["Yes — staying competitive is important.", "Not on its own — a worthwhile use starts with a repeated friction, a visible baseline, and a safe first scope.", "Yes, as long as it is cheap."], answer: 1, explanation: "A tool name or a competitor announcement is not a business case. A testable improvement claim with a named user, baseline, and scope is." },
+    "Evidence, economics, and operating reality": { scenario: "A pilot showed 30% faster first-response times. The team wants to expand to all support channels immediately. What should they check first?", options: ["Nothing — the result is clear.", "Whether the pilot excluded difficult cases, hid review effort, and whether source maintenance and incident costs were included.", "Whether the model is the latest version."], answer: 1, explanation: "A positive pilot can be true and still be incomplete. Expansion requires representative evidence and a clear view of full operating costs." },
+    "Capstone: a responsible first 30 days": { scenario: "A 30-day experiment produced positive results for a small team. A stakeholder wants to announce a company-wide rollout. What should happen first?", options: ["Agree — results are results.", "Review whether the evidence covers diverse users and conditions, whether controls are proven, and whether a pause rule exists.", "Wait for more AI tools to become available."], answer: 1, explanation: "A small positive result is evidence for a decision, not a mandate for expansion. Scope, evidence quality, controls, and reversibility must all be visible." }
+  };
+
+  // ── Feature 3: Glossary ───────────────────────────────────────────────
+  const glossary = [
+    { term: "Training", def: "The process of adjusting a model’s internal parameters using examples or feedback until it performs the intended task." },
+    { term: "Inference", def: "Applying a trained, fixed model to a new input to produce an output — this is what happens when you use an AI tool." },
+    { term: "Model", def: "A mathematical function whose parameters were set during training; it maps inputs to outputs." },
+    { term: "Parameter", def: "A numerical weight inside a model that is adjusted during training and fixed during inference." },
+    { term: "Prompt", def: "The text or input you provide to a language model to guide what it generates." },
+    { term: "Context window", def: "The maximum amount of text a language model can attend to in a single call, including the prompt and the generated response." },
+    { term: "Token", def: "The unit a language model processes — roughly a word or word fragment; both input and output count toward context limits." },
+    { term: "Hallucination", def: "A confident-sounding model output that is factually incorrect or unsupported by the available evidence." },
+    { term: "Temperature", def: "A setting that controls how random or deterministic a model’s outputs are; higher values produce more varied responses." },
+    { term: "Embedding", def: "A numerical representation of text in a high-dimensional space, used to measure semantic similarity." },
+    { term: "Fine-tuning", def: "Continuing the training of a pre-trained model on a narrower dataset to specialise its behaviour for a specific task." },
+    { term: "Retrieval-augmented generation", def: "A design pattern that fetches relevant documents at query time and supplies them as context to a language model, grounding its answer in a maintained source." },
+    { term: "Agent", def: "An AI system that can select actions and use tools — not just produce text — often running multiple steps before returning a result." },
+    { term: "Tool use", def: "The ability of a model to call external functions (search, code execution, APIs) during a generation, expanding what it can do beyond text." },
+    { term: "System prompt", def: "Instructions given to a language model at the start of a session, before the user’s input, to shape its behaviour and persona." },
+    { term: "Grounding", def: "Connecting a model’s output to a specific, verifiable source — reducing reliance on parametric knowledge alone." },
+    { term: "Latency", def: "The time between sending a request to a model and receiving the first token of its response." },
+    { term: "Throughput", def: "How many requests or tokens a model can process in a given time period — relevant for production system design." },
+    { term: "Overfitting", def: "When a model performs well on training data but poorly on new data, because it has memorised patterns rather than generalised." },
+    { term: "Bias", def: "Systematic errors in model outputs that reflect imbalances or design choices in training data, labels, or objectives." },
+    { term: "Evaluation", def: "The process of measuring how well a model performs on a defined task, using metrics and test cases chosen to reflect real use." },
+    { term: "Human-in-the-loop", def: "A system design where a person reviews, corrects, or approves model outputs before they take effect." },
+    { term: "Least privilege", def: "Giving a system only the permissions it needs for its permitted task — a key principle for safe AI system design." },
+    { term: "Audit log", def: "A tamper-evident record of actions taken by a system, essential for oversight, incident investigation, and accountability." },
+    { term: "Escalation path", def: "A defined route for passing an uncertain, sensitive, or high-consequence case to a qualified human for review." },
+    { term: "Responsible AI", def: "Designing, deploying, and operating AI systems so that their benefits are real, their harms are limited, and affected people have recourse." },
+    { term: "Generative AI", def: "Models that produce new content — text, images, code, audio — rather than classifying or predicting from a fixed label set." },
+    { term: "Foundation model", def: "A large model trained on broad data that can be adapted to many tasks, often by prompting or fine-tuning." },
+    { term: "Capability", def: "What a model can do — the set of tasks it performs reliably enough to be useful in a given context." },
+    { term: "Scope", def: "The boundary of what an AI system is permitted to do, what data it may use, and what decisions it may influence." }
+  ];
+
+  function addLessonAssessment() {
+    const lesson = document.querySelector("#foundations-lesson");
+    if (!lesson) return;
+    const heading = lesson.querySelector("h2");
+    const deep = document.querySelector("[data-foundations-deep]");
+    if (!heading || !deep) return;
+    const title = heading.textContent.trim();
+    const assessment = lessonAssessments[title];
+    if (!assessment) return;
+    const existing = document.querySelector("[data-lesson-assessment]");
+    if (existing) {
+      if (existing.dataset.forLesson === title) return;
+      existing.remove();
+    }
+    const assessKey = "usdvision-academy-foundations-assessments-v1";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(assessKey) || "{}"); } catch (_) {}
+    const answered = saved[title];
+    const slugName = "assess-" + title.replace(/\W+/g, "-");
+    const section = document.createElement("section");
+    section.className = "foundations-enhancement";
+    section.dataset.lessonAssessment = "1";
+    section.dataset.forLesson = title;
+    section.innerHTML = `<span class="eyebrow">Checkpoint · judgment scenario</span><h3 style="margin-top:.3rem">Apply the idea</h3><fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:600;margin-bottom:.6rem">${assessment.scenario}</legend>${assessment.options.map((opt, i) => `<label><input type="radio" name="${slugName}" value="${i}">${opt}</label>`).join("")}</fieldset><button type="button" class="primary" style="margin-top:.75rem" data-assess-check>Check judgment</button><div aria-live="polite" data-assess-feedback></div>`;
+    if (answered !== undefined) {
+      const fb = section.querySelector("[data-assess-feedback]");
+      fb.className = `feedback ${answered === assessment.answer ? "correct" : "incorrect"}`;
+      fb.textContent = `${answered === assessment.answer ? "Sound judgment." : "Reconsider."} ${assessment.explanation}`;
+      const inp = section.querySelectorAll("input")[answered];
+      if (inp) inp.checked = true;
+    }
+    section.querySelector("[data-assess-check]").addEventListener("click", () => {
+      const selected = section.querySelector("input:checked");
+      const fb = section.querySelector("[data-assess-feedback]");
+      if (!selected) { fb.className = "feedback incorrect"; fb.textContent = "Choose an option to check your judgment."; return; }
+      const choice = Number(selected.value);
+      const correct = choice === assessment.answer;
+      fb.className = `feedback ${correct ? "correct" : "incorrect"}`;
+      fb.textContent = `${correct ? "Sound judgment." : "Reconsider."} ${assessment.explanation}`;
+      saved[title] = choice;
+      try { localStorage.setItem(assessKey, JSON.stringify(saved)); } catch (_) {}
+    });
+    deep.insertAdjacentElement("afterend", section);
+  }
+
+  function addGlossaryPanel() {
+    if (!coursePath()) return;
+    if (document.querySelector("[data-foundations-glossary]")) return;
+    const lesson = document.querySelector("#foundations-lesson");
+    if (!lesson) return;
+    const panel = document.createElement("details");
+    panel.className = "foundations-enhancement";
+    panel.dataset.foundationsGlossary = "1";
+    panel.style.marginTop = "1.5rem";
+    panel.innerHTML = `<summary style="font-weight:700;cursor:pointer;list-style:none;display:flex;align-items:center;gap:.5rem"><span>&#128218;</span> AI Foundations Glossary <span style="font-size:.8rem;font-weight:400;color:#0a6a8b;margin-left:.3rem">${glossary.length} terms</span></summary><div style="margin-top:1rem"><input type="search" placeholder="Search terms…" aria-label="Search glossary" data-gloss-search style="box-sizing:border-box;width:100%;padding:.6rem .8rem;border:1px solid #9db9d4;border-radius:.5rem;font:inherit;margin-bottom:.75rem"><dl data-gloss-list style="margin:0;display:grid;gap:.5rem"></dl></div>`;
+    const dl = panel.querySelector("[data-gloss-list]");
+    const renderGloss = (filter) => {
+      const q = (filter || "").toLowerCase();
+      dl.innerHTML = "";
+      glossary.filter(g => !q || g.term.toLowerCase().includes(q) || g.def.toLowerCase().includes(q)).forEach(g => {
+        const dt = document.createElement("dt");
+        dt.style.cssText = "font-weight:700;color:#10233f;padding:.5rem .75rem .1rem;margin:0";
+        dt.textContent = g.term;
+        const dd = document.createElement("dd");
+        dd.style.cssText = "margin:0;padding:.1rem .75rem .5rem 1.5rem;color:#444;font-size:.93rem;border-bottom:1px solid #eef2f8;line-height:1.55";
+        dd.textContent = g.def;
+        dl.appendChild(dt);
+        dl.appendChild(dd);
+      });
+    };
+    renderGloss("");
+    panel.querySelector("[data-gloss-search]").addEventListener("input", e => renderGloss(e.target.value));
+    lesson.appendChild(panel);
+  }
+
+  function highlightGlossaryTerms() {
+    const lesson = document.querySelector("#foundations-lesson");
+    if (!lesson || lesson.dataset.glossHighlighted) return;
+    let tooltip = document.getElementById("gloss-tooltip");
+    if (!tooltip) {
+      tooltip = document.createElement("div");
+      tooltip.id = "gloss-tooltip";
+      tooltip.setAttribute("role", "tooltip");
+      document.body.appendChild(tooltip);
+    }
+    const terms = glossary.map(g => ({ term: g.term, def: g.def, re: new RegExp("\\b" + g.term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i") }));
+    const walker = document.createTreeWalker(lesson, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const p = node.parentElement;
+        if (!p) return NodeFilter.FILTER_REJECT;
+        if (["SCRIPT", "STYLE", "INPUT", "TEXTAREA", "BUTTON", "A"].includes(p.tagName)) return NodeFilter.FILTER_REJECT;
+        if (p.closest("[data-foundations-glossary],[data-lesson-assessment]")) return NodeFilter.FILTER_REJECT;
+        if (p.classList.contains("gloss-term")) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    const seen = new Set();
+    const nodes = [];
+    let n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(node => {
+      const matched = terms.find(t => !seen.has(t.term) && t.re.test(node.nodeValue));
+      if (!matched) return;
+      seen.add(matched.term);
+      const idx = node.nodeValue.search(matched.re);
+      if (idx < 0) return;
+      const before = node.nodeValue.slice(0, idx);
+      const word = node.nodeValue.slice(idx, idx + matched.term.length);
+      const after = node.nodeValue.slice(idx + matched.term.length);
+      const span = document.createElement("span");
+      span.className = "gloss-term";
+      span.dataset.glossTerm = matched.term;
+      span.textContent = word;
+      span.setAttribute("tabindex", "0");
+      span.setAttribute("title", matched.def);
+      const show = () => {
+        tooltip.textContent = matched.def;
+        try {
+          const r = span.getBoundingClientRect();
+          tooltip.style.left = Math.max(8, r.left + window.scrollX) + "px";
+          tooltip.style.top = (r.bottom + window.scrollY + 6) + "px";
+        } catch (_) {}
+        tooltip.classList.add("visible");
+      };
+      const hide = () => tooltip.classList.remove("visible");
+      span.addEventListener("mouseenter", show);
+      span.addEventListener("focus", show);
+      span.addEventListener("mouseleave", hide);
+      span.addEventListener("blur", hide);
+      const frag = document.createDocumentFragment();
+      if (before) frag.appendChild(document.createTextNode(before));
+      frag.appendChild(span);
+      if (after) frag.appendChild(document.createTextNode(after));
+      try { node.parentNode.replaceChild(frag, node); } catch (_) {}
+    });
+    lesson.dataset.glossHighlighted = "1";
   }
 
   let queued = false;
