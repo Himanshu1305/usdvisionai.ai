@@ -2,8 +2,25 @@
   "use strict";
 
   const coursePath = () => /^\/academy\/courses\/ai-foundations\/?$/.test(location.pathname);
+  const academyHomePath = () => /^\/academy\/?$/.test(location.pathname);
   const briefKey = "usdvision-academy-foundations-authored-brief-v1";
   const completionKey = "usdvision-academy-foundations-completion-v1";
+  const lessonProgressKey = "usdvision-academy-foundations-lesson-progress-v1";
+
+  const lessonTitles = [
+    "AI literacy: useful systems, not magic",
+    "How learning systems learn",
+    "Data is a design decision",
+    "Language models: plausible is not proven",
+    "Instructions, context, and source quality",
+    "Capability, uncertainty, and verification",
+    "Assistants, automation, and agents",
+    "Privacy, security, and permission boundaries",
+    "Human oversight and people impact",
+    "Finding a worthwhile AI opportunity",
+    "Evidence, economics, and operating reality",
+    "Capstone: a responsible first 30 days"
+  ];
 
   const lessonExtensions = {
     "AI literacy: useful systems, not magic": {
@@ -118,6 +135,8 @@
       .foundations-enhancement button{font:inherit;border:1px solid #0a6a8b;border-radius:.55rem;padding:.6rem .85rem;background:white;color:#075e7d;cursor:pointer}.foundations-enhancement button:hover,.foundations-enhancement button:focus{background:#e9f6fb}.foundations-enhancement .primary{background:#0a6a8b;color:#fff}.foundations-enhancement .primary:hover,.foundations-enhancement .primary:focus{background:#07516c}
       .foundations-enhancement fieldset{border:0;padding:0;margin:1rem 0}.foundations-enhancement legend{font-weight:700;margin-bottom:.55rem}.foundations-enhancement label{display:block;padding:.65rem .8rem;margin:.45rem 0;border:1px solid #c7d8ef;border-radius:.55rem;cursor:pointer}.foundations-enhancement label:has(input:checked){border-color:#0a6a8b;background:#e9f6fb}.foundations-enhancement input{margin-right:.55rem}.foundations-enhancement .feedback{padding:.8rem 1rem;border-left:4px solid #0a6a8b;background:#eef8fb;margin:.75rem 0;line-height:1.55}.foundations-enhancement .incorrect{border-color:#a45a18;background:#fff6ed}.foundations-enhancement .correct{border-color:#19714a;background:#effaf3}
       .foundations-enhancement textarea{box-sizing:border-box;width:100%;min-height:5.2rem;padding:.7rem;border:1px solid #9db9d4;border-radius:.55rem;font:inherit;line-height:1.45}.foundations-enhancement .brief-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}.foundations-enhancement .small{font-size:.92rem}.foundations-enhancement .lens{margin:1rem 0;padding:.9rem 1rem;border-radius:.65rem;background:#f4f8fc;border:1px solid #d9e6f3}.foundations-enhancement .lens b{color:#0a6a8b}.foundations-enhancement .completion-list label{cursor:pointer}.foundations-deep-dive{margin:1.3rem 0;padding:1.25rem;border-left:4px solid #0a6a8b;background:#edf7fb;border-radius:.25rem .8rem .8rem .25rem}.foundations-deep-dive h3{margin-top:.2rem;color:#10233f}.foundations-deep-dive .worked{font-weight:600;color:#173d5f}.foundations-deep-dive .student-lens{margin-top:.8rem;padding:.8rem;border-radius:.55rem;background:#fff;border:1px solid #c7d8ef}.foundations-deep-dive details{margin-top:.75rem}.foundations-deep-dive summary{font-weight:700;cursor:pointer}.foundations-deep-dive textarea{box-sizing:border-box;width:100%;min-height:4rem;padding:.65rem;border:1px solid #9db9d4;border-radius:.5rem;font:inherit;line-height:1.45}@media(max-width:600px){.foundations-enhancement{padding:1rem}}
+      .lesson-done{opacity:.75}.lesson-check{margin-left:.5rem;color:#19714a;font-weight:700;font-size:.9rem}
+      .foundations-resume-widget{margin:1.5rem auto;max-width:860px;padding:1.25rem 1.5rem;border:1px solid #c7d8ef;border-radius:1rem;background:#fff;box-shadow:0 4px 16px rgba(16,35,63,.07)}.resume-eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0a6a8b}.resume-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.6rem 0}.resume-row p{margin:.2rem 0;color:#444;font-size:.95rem}.resume-btn{display:inline-block;padding:.6rem 1.1rem;background:#0a6a8b;color:#fff;border-radius:.55rem;text-decoration:none;font-weight:600;white-space:nowrap}.resume-btn:hover{background:#07516c}.resume-bar{height:6px;border-radius:3px;background:#d9e6f3;overflow:hidden;margin:.5rem 0}.resume-bar-fill{height:100%;border-radius:3px;background:#0a6a8b;transition:width .4s}.resume-meta{margin:.35rem 0 0;font-size:.82rem;color:#666}@media(max-width:600px){.resume-row{flex-direction:column;align-items:flex-start}}
     `;
     document.head.appendChild(el);
   }
@@ -135,6 +154,140 @@
 
   function loadCompletion() {
     try { return JSON.parse(localStorage.getItem(completionKey) || "{}"); } catch (_) { return {}; }
+  }
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(lessonProgressKey) || "null"); } catch (_) { return null; }
+  }
+
+  function saveProgress(data) {
+    try { localStorage.setItem(lessonProgressKey, JSON.stringify(data)); } catch (_) {}
+  }
+
+  function refreshProgress() {
+    const prog = loadProgress();
+    const completed = prog ? prog.completed : [];
+    const items = document.querySelectorAll(".foundations-path li");
+    if (!items.length) return;
+
+    // Update progress bar
+    const pct = Math.round((completed.length / lessonTitles.length) * 100);
+    const bar = document.querySelector(".foundations-progress span");
+    const barWrap = document.querySelector(".foundations-progress");
+    if (bar) bar.style.width = pct + "%";
+    if (barWrap) barWrap.setAttribute("aria-valuenow", pct);
+
+    // Update aside label if present
+    const asideLabel = document.querySelector(".foundations-progress-label");
+    if (asideLabel) asideLabel.textContent = completed.length + " of " + lessonTitles.length + " lessons complete";
+
+    // Update lesson list items
+    items.forEach((li, i) => {
+      if (completed.includes(i)) {
+        li.classList.add("lesson-done");
+        if (!li.querySelector(".lesson-check")) {
+          const check = document.createElement("span");
+          check.className = "lesson-check";
+          check.textContent = "✓";
+          check.setAttribute("aria-label", "complete");
+          li.appendChild(check);
+        }
+      } else {
+        li.classList.remove("lesson-done");
+        const check = li.querySelector(".lesson-check");
+        if (check) check.remove();
+      }
+    });
+  }
+
+  function getCurrentLessonIndex() {
+    const items = Array.from(document.querySelectorAll(".foundations-path li"));
+    const active = items.findIndex((li) => li.classList.contains("active"));
+    return active >= 0 ? active : 0;
+  }
+
+  function wireButtons() {
+    // "Mark lesson complete"
+    const markBtn = document.querySelector("#foundations-lesson footer .academy-actions .academy-button:not(.secondary)");
+    if (markBtn && !markBtn.dataset.wired) {
+      markBtn.dataset.wired = "1";
+      markBtn.addEventListener("click", () => {
+        const prog = loadProgress() || { currentLesson: 0, completed: [] };
+        const idx = getCurrentLessonIndex();
+        if (!prog.completed.includes(idx)) prog.completed.push(idx);
+        prog.currentLesson = idx;
+        saveProgress(prog);
+        refreshProgress();
+      });
+    }
+
+    // "Next lesson"
+    const nextBtn = document.querySelector("#foundations-lesson footer .academy-actions .academy-button.secondary");
+    if (nextBtn && !nextBtn.dataset.wired) {
+      nextBtn.dataset.wired = "1";
+      nextBtn.addEventListener("click", () => {
+        const idx = getCurrentLessonIndex();
+        const prog = loadProgress() || { currentLesson: 0, completed: [] };
+        prog.currentLesson = Math.min(idx + 1, lessonTitles.length - 1);
+        saveProgress(prog);
+        // Let React handle navigation — just update progress
+      });
+    }
+
+    // "Reset local progress"
+    const resetBtn = document.querySelector(".academy-text-button");
+    if (resetBtn && !resetBtn.dataset.wired) {
+      resetBtn.dataset.wired = "1";
+      resetBtn.addEventListener("click", () => {
+        try { localStorage.removeItem(lessonProgressKey); } catch (_) {}
+        try { localStorage.removeItem(briefKey); } catch (_) {}
+        try { localStorage.removeItem(completionKey); } catch (_) {}
+        refreshProgress();
+      });
+    }
+
+    // "Begin with lesson 1" — resume at saved lesson or start at 0
+    const heroActions = document.querySelector(".foundations-hero .academy-actions");
+    const beginBtn = heroActions ? heroActions.querySelector(".academy-button:not(.secondary)") : null;
+    if (beginBtn && !beginBtn.dataset.wired) {
+      beginBtn.dataset.wired = "1";
+      const prog = loadProgress();
+      if (prog && prog.currentLesson > 0) {
+        beginBtn.textContent = "Resume lesson " + (prog.currentLesson + 1);
+        beginBtn.addEventListener("click", () => {
+          const items = document.querySelectorAll(".foundations-path li button");
+          const target = items[prog.currentLesson];
+          if (target) target.click();
+        });
+      }
+    }
+  }
+
+  function addResumeWidget() {
+    if (document.querySelector("[data-foundations-resume]")) return;
+    const prog = loadProgress();
+    if (!prog || prog.completed.length === 0) return;
+    const main = document.querySelector("#academy-main") || document.querySelector("main");
+    if (!main) return;
+    const pct = Math.round((prog.completed.length / lessonTitles.length) * 100);
+    const nextIdx = prog.currentLesson || 0;
+    const nextTitle = lessonTitles[nextIdx] || lessonTitles[0];
+    const widget = document.createElement("div");
+    widget.className = "foundations-resume-widget";
+    widget.dataset.foundationsResume = "true";
+    widget.innerHTML = `
+      <span class="resume-eyebrow">AI Foundations · in progress</span>
+      <div class="resume-row">
+        <div>
+          <strong>Pick up where you left off</strong>
+          <p>Lesson ${nextIdx + 1}: ${nextTitle}</p>
+        </div>
+        <a href="/academy/courses/ai-foundations/" class="resume-btn">Continue →</a>
+      </div>
+      <div class="resume-bar"><div class="resume-bar-fill" style="width:${pct}%"></div></div>
+      <p class="resume-meta">${prog.completed.length} of ${lessonTitles.length} lessons complete · ${pct}%</p>
+    `;
+    main.insertAdjacentElement("afterbegin", widget);
   }
 
   function downloadBrief(data) {
@@ -304,11 +457,17 @@
   }
 
   function install() {
-    if (!coursePath()) return;
     style();
+    if (academyHomePath()) {
+      addResumeWidget();
+      return;
+    }
+    if (!coursePath()) return;
     correctDuration();
     addStudio();
     addLessonExtension();
+    refreshProgress();
+    wireButtons();
   }
 
   let queued = false;
