@@ -96,7 +96,7 @@ Q5. A reviewer approves every AI recommendation without reading them. Is this me
 Correct answers: b, b, b, b, b (index 1 for all).
 
 ### Pre-assessment trigger
-- Runs in `install()` when `coursePath()` is true
+- Runs in `install()` **only on lesson 1** — detect lesson 1 by checking `window.location.pathname` for the slug `lesson-1` OR by checking that the lesson heading text (the first `<h1>` or `[data-lesson-title]` on the page) matches the first entry in the courseOutline array (title: "AI literacy: useful systems, not magic"). Use the URL check first; fall back to heading text match. Do NOT fire on other lesson pages.
 - Check: `localStorage.getItem("usdvision-academy-foundations-preassess-v1")` — if not set, show modal
 - Modal overlays the page (fixed, z-index 9000), does NOT block scrolling
 - Heading: "Quick check-in before you begin (5 questions)"
@@ -129,7 +129,7 @@ Correct answers: b, b, b, b, b (index 1 for all).
 ### New functions to add (before `})();`)
 - `const roleCallouts` — nested object `{lessonTitle: {legal, finance, hr, operations}}`
 - `const prePostQuestions` — array of 5 `{q, options, answer}` objects
-- `function addRolePicker()` — renders picker on course page, re-renders callout on change
+- `function addRolePicker()` — renders picker on course page; each role button gets a `click` listener that: (1) saves the slug to localStorage, (2) updates all buttons' `aria-pressed`, (3) calls `renderRoleCallout()` immediately so the callout updates without a page reload
 - `function renderRoleCallout()` — reads saved role, inserts/updates callout for current lesson
 - `function runPreAssessment()` — shows pre-modal if not done
 - `function runPostAssessment()` — shows post-modal if cert unlocked and post not done
@@ -173,6 +173,26 @@ Everything goes into `foundations-enhancement.js`. Existing structure, constants
 4. Grep for all 6 new function names → all must exist
 5. Grep for `roleCallouts` → must exist
 6. Grep for `prePostQuestions` → must exist
+
+## Bug-fix loop (run if any verification step fails)
+
+**If `node --check` fails:**
+- Read the error — it gives a line number. Go to that line and fix the syntax (unclosed brace, missing comma, unterminated string). Re-run `node --check` until clean before doing anything else.
+
+**If pre-assessment modal fires on every lesson (not just lesson 1):**
+- Check the lesson-1 detection logic in `runPreAssessment()`. Add a console.log of `window.location.pathname` and the detected lesson title. Confirm the URL slug check (`/lesson-1`) or heading text match is actually comparing against the first lesson title string exactly.
+
+**If role callout doesn't update on role change (requires page reload):**
+- Confirm the click listener inside `addRolePicker()` is calling `renderRoleCallout()` after saving to localStorage. Check that `renderRoleCallout()` removes the old `[data-role-callout]` element before inserting the new one (not just appending a second one).
+
+**If localStorage isn't persisting between page loads:**
+- Force-test: in browser console run `localStorage.setItem("usdvision-academy-foundations-role-v1", "legal")` then reload. If callout appears, the read logic is fine but the write path is broken — check the click handler. If callout still doesn't appear, the read path is broken — check `renderRoleCallout()`.
+
+**If post-assessment never triggers at cert unlock:**
+- Confirm `runPostAssessment()` is called inside `addCertDownload()` AFTER the cert-unlock condition block, not before it. Force-test by running in console: `localStorage.removeItem("usdvision-academy-foundations-postassess-v1")` then reload the page when all 12 lessons are marked complete. If modal still doesn't appear, add a `console.log("cert unlocked")` inside `addCertDownload()` to confirm the unlock block is being reached.
+
+**If the pre-assessment key is already set and you need to re-test the modal:**
+- Run in console: `localStorage.removeItem("usdvision-academy-foundations-preassess-v1")` then reload lesson 1.
 
 ---
 
