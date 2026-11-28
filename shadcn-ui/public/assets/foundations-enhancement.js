@@ -141,6 +141,10 @@
       #gloss-tooltip{position:absolute;z-index:9999;max-width:280px;padding:.55rem .75rem;background:#10233f;color:#fff;border-radius:.5rem;font-size:.85rem;line-height:1.45;pointer-events:none;display:none}#gloss-tooltip.visible{display:block}
       [data-cert-btn-wrap]{margin-top:1rem}
       @media print{body>*:not(#foundations-cert-print){display:none!important}#foundations-cert-print{display:block!important;position:fixed;inset:0;background:#fff;z-index:99999}}
+      .role-picker-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 .5rem}.foundations-enhancement .role-btn{border-radius:999px;padding:.45rem 1rem;font-weight:600}.foundations-enhancement .role-btn[aria-pressed="true"]{background:#0a6a8b;color:#fff;border-color:#0a6a8b}.role-picker-status{margin:.25rem 0 0;color:#444;font-size:.92rem}
+      [data-role-callout]{margin:1.25rem 0;padding:1rem 1.25rem;border-left:4px solid #19714a;background:#effaf3}[data-role-callout] .role-callout-label{display:block;font-weight:700;color:#10233f;margin-bottom:.35rem}[data-role-callout] p{margin:0}
+      #foundations-assess-modal{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:1rem;background:rgba(16,35,63,.55)}#foundations-assess-modal .assess-card{box-sizing:border-box;width:100%;max-width:640px;max-height:calc(100vh - 2rem);overflow-y:auto;margin:0}#foundations-assess-modal .assess-actions{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1rem}.foundations-enhancement .assess-skip{border:0;background:none;padding:.4rem 0;text-decoration:underline;color:#075e7d}
+      .delta-card .delta-scores{font-size:1.15rem;font-weight:700;color:#10233f;margin:.4rem 0}.delta-card .delta-improved{color:#19714a;font-weight:700}.delta-card .delta-neutral{color:#444}
       @media(max-width:640px){.foundations-enhancement{padding:.85rem}.foundations-enhancement-grid{grid-template-columns:1fr}.foundations-deep-dive{padding:.9rem}.foundations-resume-widget{padding:1rem}.resume-row{flex-direction:column;align-items:flex-start}.foundations-deep-dive details summary{font-size:.95rem}.foundations-enhancement fieldset legend{font-size:.95rem}.foundations-enhancement label{padding:.55rem .7rem}}
     `;
     document.head.appendChild(el);
@@ -473,6 +477,9 @@
     addLessonExtension();
     refreshProgress();
     wireButtons();
+    addRolePicker();
+    renderRoleCallout();
+    runPreAssessment();
     addCertDownload();
     addLessonAssessment();
     addGlossaryPanel();
@@ -515,6 +522,7 @@
       wrapper.appendChild(note);
     }
     completionSection.appendChild(wrapper);
+    runPostAssessment();
   }
 
   // ── Feature 2: Assessment checkpoints ─────────────────────────────────
@@ -703,6 +711,297 @@
       try { node.parentNode.replaceChild(frag, node); } catch (_) {}
     });
     lesson.dataset.glossHighlighted = "1";
+  }
+
+  // ── Phase 2 · Feature A: Role-specific pathways ───────────────────────
+  const roleKey = "usdvision-academy-foundations-role-v1";
+  const roleLabels = { legal: "Legal", finance: "Finance", hr: "HR", operations: "Operations" };
+  let sessionRole = null; // fallback when browser storage is unavailable
+
+  const roleCallouts = {
+    "AI literacy: useful systems, not magic": {
+      legal: "AI tools that draft contracts or summarise precedents still need a named lawyer to own every output. Name the task, the evidence source, and the reviewer before any tool goes live.",
+      finance: "AI tools that model forecasts or flag anomalies still need a named analyst to own every number. Define the task, the data source, and the sign-off before deployment.",
+      hr: "AI tools that screen CVs or draft job descriptions still need a named HR professional to own every decision. Name the task, the boundary, and who checks the output.",
+      operations: "AI tools that schedule, route, or flag exceptions still need a named operator to own every action. Define the task, the data source, and the escalation path first."
+    },
+    "How learning systems learn": {
+      legal: "A model trained on past legal outcomes inherits the biases of past courts and counsel. Know what the training distribution was before trusting a prediction.",
+      finance: "A model trained on historical financials inherits past accounting choices and market regimes. Understand the training window before trusting a forecast.",
+      hr: "A model trained on past hiring decisions inherits past bias. Audit training data for demographic skew before using any candidate-scoring tool.",
+      operations: "A model trained on past ops data inherits past bottlenecks and seasonal patterns. Know the training window and what edge cases were excluded."
+    },
+    "Data is a design decision": {
+      legal: "“Resolved” in a matter-management system may mean settled, won, or simply closed. The label drives the model — verify what it actually measures.",
+      finance: "“Profitable” in a training set depends on accounting method and reporting period. Know how the label was constructed before trusting a model trained on it.",
+      hr: "“High performer” in an HR system often reflects manager bias, not output. Question every label before training or buying a people-analytics tool.",
+      operations: "“On time” in an ops system may mean the ticket closed, not the problem resolved. Verify what your labels actually measure."
+    },
+    "Language models: plausible is not proven": {
+      legal: "A fluent contract summary is not a legally verified one. Cite the clause, the jurisdiction, and the reviewer — never the model’s confidence.",
+      finance: "A fluent earnings summary is not an audited one. Cite the source document and the analyst who verified it — never the model’s output alone.",
+      hr: "A fluent job-match explanation is not a lawful one. Employment law in most jurisdictions requires that decisions can be explained by a qualified person, not an AI.",
+      operations: "A fluent incident summary is not a root-cause analysis. Verify every claim against the source log or ticket before acting on it."
+    },
+    "Instructions, context, and source quality": {
+      legal: "A legal AI tool is only as current as its last source update. Know the cutoff date of every knowledge base your tools use — statutes change.",
+      finance: "A finance AI tool is only as current as its last data feed. Know the lag between source and model, especially for rates, prices, and regulatory thresholds.",
+      hr: "An HR AI tool is only as current as its last policy update. Know when each tool’s knowledge base was last refreshed — employment law changes frequently.",
+      operations: "An ops AI tool is only as current as its last configuration update. Know the lag between process change and model knowledge."
+    },
+    "Capability, uncertainty, and verification": {
+      legal: "Before acting on an AI-generated legal summary, check it against the source document and have a qualified lawyer confirm any consequential claim.",
+      finance: "Before acting on an AI-generated financial figure, check it against the source ledger and have a qualified analyst confirm any consequential number.",
+      hr: "Before acting on an AI-generated HR recommendation, check it against policy and have a qualified HR professional confirm any consequential decision.",
+      operations: "Before acting on an AI-generated ops recommendation, check it against the live system state and have a qualified operator confirm any consequential action."
+    },
+    "Assistants, automation, and agents": {
+      legal: "Start with an assistant that drafts contract summaries for a lawyer to review — not an agent that files or signs. Build trust in the output before expanding scope.",
+      finance: "Start with an assistant that flags anomalies for an analyst to review — not an agent that adjusts entries. Build trust in the output before expanding scope.",
+      hr: "Start with an assistant that drafts interview questions or offer letters for HR review — not an agent that sends them. Build trust in the output before expanding scope.",
+      operations: "Start with an assistant that surfaces exceptions for an operator to act on — not an agent that reroutes or escalates automatically. Build trust before expanding scope."
+    },
+    "Privacy, security, and permission boundaries": {
+      legal: "Client privilege is not preserved by policy alone — every legal AI tool that processes client data needs a data-processing agreement and a named data controller.",
+      finance: "Client and regulatory data fed into AI tools must stay within agreed jurisdictions. Know where your finance AI vendor processes and stores data before connecting any source.",
+      hr: "Candidate and employee data fed into AI tools carries GDPR, CCPA, and local employment law obligations. Know your legal basis for each processing activity before connecting any HR data source.",
+      operations: "Operational data fed into AI tools may include PII from customers or staff. Map every data flow before connecting a live ops system to any AI tool."
+    },
+    "Human oversight and people impact": {
+      legal: "A lawyer who approves an AI summary without reading the source document is not providing meaningful oversight — and may be providing a false assurance to a client.",
+      finance: "A finance professional who approves an AI-generated report without checking the underlying data is not providing meaningful oversight — and carries the liability for any error.",
+      hr: "An HR professional who approves an AI screening decision without reviewing the evidence is not providing meaningful oversight — and exposes the organisation to discrimination claims.",
+      operations: "An ops lead who approves an AI-generated exception list without verifying the source data is not providing meaningful oversight — and may miss the real issue."
+    },
+    "Finding a worthwhile AI opportunity": {
+      legal: "The highest-value legal AI opportunities are in high-volume, low-consequence tasks: first-pass contract review, precedent search, billing time classification. Start there.",
+      finance: "The highest-value finance AI opportunities are in high-volume, low-consequence tasks: invoice matching, expense categorisation, variance flagging. Start there.",
+      hr: "The highest-value HR AI opportunities are in high-volume, low-consequence tasks: FAQ response, onboarding document drafting, policy lookup. Start there.",
+      operations: "The highest-value ops AI opportunities are in high-volume, low-consequence tasks: ticket routing, exception flagging, status summarisation. Start there."
+    },
+    "Evidence, economics, and operating reality": {
+      legal: "A legal AI pilot that excluded complex matters, appeals, or cross-border work is not a reliable basis for firm-wide rollout. Check what the pilot excluded before expanding.",
+      finance: "A finance AI pilot that excluded period-end close, audit queries, or regulatory reporting is not a reliable basis for org-wide rollout. Check what the pilot excluded.",
+      hr: "An HR AI pilot that excluded sensitive cases, appeals, or minority-group candidates is not a reliable basis for org-wide rollout. Check what the pilot excluded.",
+      operations: "An ops AI pilot that excluded peak-load periods, edge cases, or manual overrides is not a reliable basis for org-wide rollout. Check what the pilot excluded."
+    },
+    "Capstone: a responsible first 30 days": {
+      legal: "A responsible first legal AI experiment: pick one high-volume, low-consequence task; name the source; set a human review step; measure accuracy against the existing process; decide at 30 days whether to expand, narrow, or stop.",
+      finance: "A responsible first finance AI experiment: pick one high-volume, low-consequence task; name the data source; set a human review step; measure accuracy against the existing process; decide at 30 days whether to expand, narrow, or stop.",
+      hr: "A responsible first HR AI experiment: pick one high-volume, low-consequence task; name the policy source; set a human review step; measure fairness and accuracy against the existing process; decide at 30 days whether to expand, narrow, or stop.",
+      operations: "A responsible first ops AI experiment: pick one high-volume, low-consequence task; name the data source; set a human review step; measure accuracy and exception rate against the existing process; decide at 30 days whether to expand, narrow, or stop."
+    }
+  };
+
+  function loadRole() {
+    let stored = null;
+    try { stored = localStorage.getItem(roleKey); } catch (_) { /* browser storage is optional */ }
+    if (roleLabels[stored]) return stored;
+    return roleLabels[sessionRole] ? sessionRole : null;
+  }
+
+  function addRolePicker() {
+    if (!coursePath()) return;
+    if (document.querySelector("[data-role-picker]")) return;
+    const lesson = document.querySelector("#foundations-lesson");
+    if (!lesson) return;
+    const section = document.createElement("section");
+    section.className = "foundations-enhancement";
+    section.dataset.rolePicker = "1";
+    section.setAttribute("aria-label", "Personalise this course for your role");
+    section.innerHTML = `<span class="eyebrow">Personalise this course for your role</span><div class="role-picker-buttons" role="group" aria-label="Choose your role">${Object.keys(roleLabels).map((slug) => `<button type="button" class="role-btn" data-role="${slug}" aria-pressed="false">${roleLabels[slug]}</button>`).join("")}</div><p class="role-picker-status" aria-live="polite" data-role-status></p>`;
+    const sync = () => {
+      const role = loadRole();
+      section.querySelectorAll("[data-role]").forEach((btn) => btn.setAttribute("aria-pressed", btn.dataset.role === role ? "true" : "false"));
+      section.querySelector("[data-role-status]").textContent = role
+        ? `Showing the ${roleLabels[role]} lens for each lesson.`
+        : "Choose a role to add a short, role-specific lens to every lesson.";
+    };
+    section.querySelectorAll("[data-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sessionRole = btn.dataset.role;
+        try { localStorage.setItem(roleKey, btn.dataset.role); } catch (_) { /* browser storage is optional */ }
+        sync();
+        renderRoleCallout();
+      });
+    });
+    sync();
+    lesson.insertAdjacentElement("beforebegin", section);
+  }
+
+  function renderRoleCallout() {
+    const existing = document.querySelector("[data-role-callout]");
+    const role = loadRole();
+    const deep = document.querySelector("[data-foundations-deep]");
+    const title = deep ? deep.dataset.foundationsDeep : "";
+    const text = role && roleCallouts[title] ? roleCallouts[title][role] : "";
+    if (!text) {
+      if (existing) existing.remove();
+      return;
+    }
+    // Runs on every install() tick: leave the DOM alone when nothing changed.
+    if (existing && existing.dataset.forLesson === title && existing.dataset.role === role) return;
+    if (existing) existing.remove();
+    const callout = document.createElement("div");
+    callout.className = "foundations-enhancement";
+    callout.dataset.roleCallout = "1";
+    callout.dataset.forLesson = title;
+    callout.dataset.role = role;
+    const label = document.createElement("span");
+    label.className = "role-callout-label";
+    label.textContent = `\u{1F3AF} ${roleLabels[role]} lens`;
+    const body = document.createElement("p");
+    body.textContent = text;
+    callout.appendChild(label);
+    callout.appendChild(body);
+    // Keep a stable order (lesson extension → checkpoint → role lens) whichever is inserted first.
+    const assessment = document.querySelector("[data-lesson-assessment]");
+    const anchor = assessment && assessment.dataset.forLesson === title ? assessment : deep;
+    anchor.insertAdjacentElement("afterend", callout);
+  }
+
+  // ── Phase 2 · Feature B: Pre/post assessment delta ────────────────────
+  const preAssessKey = "usdvision-academy-foundations-preassess-v1";
+  const postAssessKey = "usdvision-academy-foundations-postassess-v1";
+  const assessShown = { pre: false, post: false }; // at most one prompt of each kind per page view
+
+  const prePostQuestions = [
+    { q: "An AI tool gives you a confident, detailed answer about a policy. What is the right next step?", options: ["Share it — the detail shows it is reliable.", "Check the claim against the current approved policy document before sharing.", "Ask the AI to give you a shorter version."], answer: 1 },
+    { q: "A team wants to “use AI for customer support.” What is missing from this plan?", options: ["Nothing — it is clear enough to start.", "A named repeated task, the data source, a reviewer, and an escalation path.", "A larger budget."], answer: 1 },
+    { q: "A pilot showed 30% faster response times. The team wants to roll out to all channels immediately. What should happen first?", options: ["Roll out — results are results.", "Check whether the pilot excluded difficult cases and whether review effort was counted.", "Wait for a newer model to become available."], answer: 1 },
+    { q: "An AI agent can technically access every shared folder in the organisation. Should it?", options: ["Yes — broad access makes it more helpful.", "No — it should use only the approved sources for its permitted task.", "Only if the team leader agrees."], answer: 1 },
+    { q: "A reviewer approves every AI recommendation without reading them. Is this meaningful oversight?", options: ["Yes — a human made the decision.", "No — meaningful oversight requires time, evidence, authority to override, and an escalation path.", "Yes, as long as the reviewer is qualified."], answer: 1 }
+  ];
+
+  function loadAssess(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; }
+  }
+
+  function saveAssess(key, data) {
+    try { localStorage.setItem(key, JSON.stringify(data)); } catch (_) { /* browser storage is optional */ }
+  }
+
+  function isLessonOne() {
+    // URL slug first (exact segment, so lesson-10/11/12 never match), then the rendered lesson heading.
+    if (/\/lesson-1(\/|$)/.test(location.pathname)) return true;
+    const heading = document.querySelector("[data-lesson-title]") || document.querySelector("#foundations-lesson h2");
+    return Boolean(heading) && heading.textContent.trim() === lessonTitles[0];
+  }
+
+  function showAssessmentModal(heading, subtext, onSubmit, options) {
+    const opts = options || {};
+    if (document.getElementById("foundations-assess-modal")) return;
+    const previousFocus = document.activeElement;
+    const overlay = document.createElement("div");
+    overlay.id = "foundations-assess-modal";
+    overlay.innerHTML = `<div class="foundations-enhancement assess-card" role="dialog" aria-modal="true" aria-labelledby="foundations-assess-title" aria-describedby="foundations-assess-sub"><span class="eyebrow">AI Foundations check-in</span><h2 id="foundations-assess-title" tabindex="-1">${heading}</h2><p id="foundations-assess-sub">${subtext}</p><form data-assess-form novalidate>${prePostQuestions.map((item, i) => `<fieldset><legend>${i + 1}. ${item.q}</legend>${item.options.map((option, j) => `<label><input type="radio" name="prepost-q${i}" value="${j}">${option}</label>`).join("")}</fieldset>`).join("")}<div aria-live="polite" data-assess-status></div><div class="assess-actions"><button type="submit" class="primary">Submit answers</button>${opts.skipLabel ? `<button type="button" class="assess-skip" data-assess-skip>${opts.skipLabel}</button>` : ""}</div></form></div>`;
+    const card = overlay.querySelector(".assess-card");
+    const form = overlay.querySelector("[data-assess-form]");
+    const status = overlay.querySelector("[data-assess-status]");
+    const onKey = (event) => {
+      if (event.key === "Escape") { close(); return; } // dismiss for this page view only
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(card.querySelectorAll("input,button,[tabindex='-1']")).filter((el) => !el.disabled);
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    const close = () => {
+      overlay.remove();
+      document.removeEventListener("keydown", onKey);
+      if (previousFocus && typeof previousFocus.focus === "function") { try { previousFocus.focus(); } catch (_) {} }
+    };
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const answers = prePostQuestions.map((_, i) => {
+        const selected = form.querySelector(`input[name="prepost-q${i}"]:checked`);
+        return selected ? Number(selected.value) : null;
+      });
+      const missing = answers.indexOf(null);
+      if (missing >= 0) {
+        status.className = "feedback incorrect";
+        status.textContent = `Please choose an answer for question ${missing + 1}.`;
+        const target = form.querySelector(`input[name="prepost-q${missing}"]`);
+        if (target) target.focus();
+        return;
+      }
+      const score = answers.reduce((total, answer, i) => total + (answer === prePostQuestions[i].answer ? 1 : 0), 0);
+      close();
+      onSubmit({ score, answers });
+    });
+    const skip = overlay.querySelector("[data-assess-skip]");
+    if (skip) skip.addEventListener("click", () => { close(); if (opts.onSkip) opts.onSkip(); });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+    overlay.querySelector("#foundations-assess-title").focus();
+  }
+
+  function runPreAssessment() {
+    if (!coursePath() || assessShown.pre) return;
+    if (document.getElementById("foundations-assess-modal")) return;
+    if (!isLessonOne()) return;
+    if (loadAssess(preAssessKey)) return;
+    // Only a true starting point: learners who already completed lessons are past "before you begin".
+    const prog = loadProgress();
+    if (prog && Array.isArray(prog.completed) && prog.completed.length > 0) return;
+    assessShown.pre = true;
+    showAssessmentModal(
+      "Quick check-in before you begin (5 questions)",
+      "No right or wrong here — just your current thinking. We’ll ask again at the end to show your progress.",
+      (result) => saveAssess(preAssessKey, { score: result.score, answers: result.answers, done: true, skipped: false }),
+      { skipLabel: "Skip for now", onSkip: () => saveAssess(preAssessKey, { skipped: true }) }
+    );
+  }
+
+  function certUnlocked() {
+    const prog = loadProgress();
+    const completion = loadCompletion();
+    const allLessons = Boolean(prog && prog.completed && prog.completed.length >= lessonTitles.length);
+    return allLessons && ["lessons", "practice", "capstone", "reflection"].every((k) => completion[k]);
+  }
+
+  function renderDeltaCard(post) {
+    if (!post || !post.done) return;
+    const certWrap = document.querySelector("[data-cert-btn]");
+    if (!certWrap) return;
+    const existing = document.querySelector("[data-delta-card]");
+    if (existing) existing.remove();
+    const total = prePostQuestions.length;
+    const pre = loadAssess(preAssessKey);
+    const hasPre = Boolean(pre && pre.done && typeof pre.score === "number");
+    const diff = hasPre ? post.score - pre.score : 0;
+    let message;
+    let tone = "delta-neutral";
+    if (!hasPre) message = "You skipped the starting check-in, so there is no before score to compare.";
+    else if (diff > 0) { message = `You improved by +${diff} point${diff === 1 ? "" : "s"}`; tone = "delta-improved"; }
+    else if (diff === 0) message = "Same score — you were already thinking this way.";
+    else message = `Your score changed by ${diff}. Revisit the lessons on verification, scope, and oversight.`;
+    const card = document.createElement("div");
+    card.className = "foundations-enhancement delta-card";
+    card.dataset.deltaCard = "1";
+    card.setAttribute("aria-live", "polite");
+    card.innerHTML = `<span class="eyebrow">Your progress check-in</span><p class="delta-scores">Before: ${hasPre ? `${pre.score}/${total}` : "—"} → After: ${post.score}/${total}</p><p class="${tone}">${message}</p>`;
+    certWrap.insertAdjacentElement("afterend", card);
+  }
+
+  function runPostAssessment() {
+    if (!coursePath()) return;
+    const post = loadAssess(postAssessKey);
+    if (post && post.done) { renderDeltaCard(post); return; }
+    if (assessShown.post || document.getElementById("foundations-assess-modal")) return;
+    if (!certUnlocked()) return;
+    assessShown.post = true;
+    showAssessmentModal(
+      "You’ve completed the course — one more check-in",
+      "The same five questions you saw at the start. Answer with your current thinking to see how it has changed.",
+      (result) => {
+        const saved = { score: result.score, answers: result.answers, done: true };
+        saveAssess(postAssessKey, saved);
+        renderDeltaCard(saved);
+      },
+      { skipLabel: "Not now" }
+    );
   }
 
   let queued = false;
