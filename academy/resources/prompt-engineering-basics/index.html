@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Prompt Engineering Basics: A Practical Guide for Professionals | USD Vision AI Academy</title>
+<meta name="description" content="Master prompt engineering basics with this practical guide. Learn how to write better prompts, get more consistent AI outputs, and use AI tools effectively at work.">
+<meta name="keywords" content="prompt engineering basics, how to write prompts, AI prompts, better AI outputs, prompt writing tips">
+<meta name="author" content="USD VISION AI">
+<meta name="robots" content="index, follow">
+<meta name="language" content="English">
+<meta name="revisit-after" content="7 days">
+<meta name="geo.region" content="IN-TG">
+<meta name="geo.placename" content="Hyderabad, India">
+<meta name="geo.position" content="17.3850;78.4867">
+<meta name="ICBM" content="17.3850, 78.4867">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt Engineering Basics: A Practical Guide for Professionals">
+<meta property="og:description" content="Master prompt engineering basics with this practical guide. Learn how to write better prompts, get more consistent AI outputs, and use AI tools effectively at work.">
+<meta property="og:url" content="https://usdvisionai.ai/academy/resources/prompt-engineering-basics/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&h=600&fit=crop">
+<meta property="og:site_name" content="USD Vision AI Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prompt Engineering Basics: A Practical Guide for Professionals">
+<meta name="twitter:description" content="Master prompt engineering basics with this practical guide. Learn how to write better prompts, get more consistent AI outputs, and use AI tools effectively at work.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&h=600&fit=crop">
+<link rel="canonical" href="https://usdvisionai.ai/academy/resources/prompt-engineering-basics/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"USD Vision AI","url":"https://usdvisionai.ai","logo":"https://usdvisionai.ai/favicon.svg","sameAs":["https://www.linkedin.com/company/usd-vision-ai"],"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"USD Vision AI Academy","url":"https://usdvisionai.ai","potentialAction":{"@type":"SearchAction","target":"https://usdvisionai.ai/academy/resources/?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Prompt Engineering Basics: A Practical Guide for Professionals","description":"Master prompt engineering basics with this practical guide. Learn how to write better prompts, get more consistent AI outputs, and use AI tools effectively at work.","image":"https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&h=600&fit=crop","author":{"@type":"Organization","name":"USD Vision AI Team","url":"https://usdvisionai.ai"},"publisher":{"@type":"Organization","name":"USD Vision AI","logo":{"@type":"ImageObject","url":"https://usdvisionai.ai/favicon.svg"}},"datePublished":"2025-01-20","dateModified":"2025-06-01","mainEntityOfPage":{"@type":"WebPage","@id":"https://usdvisionai.ai/academy/resources/prompt-engineering-basics/"},"keywords":"prompt engineering basics, AI prompts, professional AI use","articleSection":"AI Literacy","wordCount":1800}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the most important element of a good prompt?","acceptedAnswer":{"@type":"Answer","text":"Context is typically the most important element. AI tools generate responses based on what they are given. A prompt that explains what you are trying to achieve, who the output is for, and what constraints apply will almost always produce better results than a prompt that simply states the task without any background."}},{"@type":"Question","name":"How long should a prompt be?","acceptedAnswer":{"@type":"Answer","text":"A prompt should be as long as it needs to be to provide the necessary context, and no longer. Very short prompts often lack the detail needed for good outputs. Very long prompts can confuse the model with competing instructions. For most professional tasks, a prompt of two to six sentences is typically sufficient."}},{"@type":"Question","name":"Why do I keep getting inconsistent outputs from AI?","acceptedAnswer":{"@type":"Answer","text":"Inconsistent outputs are almost always a function of inconsistent or underspecified prompts. If you want consistent outputs, you need consistent inputs — the same context, format specifications, and constraints every time. Building and saving a library of tested prompts for your common tasks is the most effective way to get reliable AI outputs."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://usdvisionai.ai/"},{"@type":"ListItem","position":2,"name":"Academy","item":"https://usdvisionai.ai/academy/resources/"},{"@type":"ListItem","position":3,"name":"Prompt Engineering Basics","item":"https://usdvisionai.ai/academy/resources/prompt-engineering-basics/"}]}</script>
+<script type="module" crossorigin="" src="/assets/index-6pBz37V1.js"></script>
+<link rel="stylesheet" crossorigin="" href="/assets/index-BuPVdpKp.css">
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-[#c9a961]/20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<a href="/" class="flex items-center gap-2">
+<svg width="124.44" height="40" viewBox="0 0 280 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="USD Vision AI — Where Vision Meets Automation"><defs><mask id="usd-eye-r0"><rect width="280" height="90" fill="white"></rect><path d="M71,38 C79,31 109,31 117,38 C109,45 79,45 71,38 Z" fill="black"></path></mask></defs><g mask="url(#usd-eye-r0)"><text x="2" y="62" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="64" font-weight="900" letter-spacing="4" fill="#c9a961">USD</text></g><circle cx="94" cy="38" r="4" fill="#c9a961"></circle><line x1="2" y1="67" x2="126" y2="67" stroke="#c9a961" stroke-width="1" stroke-opacity="0.65"></line><text x="64" y="82" font-family="'Montserrat','Gill Sans MT',Arial,sans-serif" font-size="12" font-weight="400" letter-spacing="6" fill="#c9a961" text-anchor="middle">VISION AI</text></svg>
+</a>
+<div class="hidden md:flex items-center gap-8">
+<a href="/" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">Home</a>
+<a href="/academy/resources/" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">Academy</a>
+<a href="/#services" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">Services</a>
+<a href="/#contact" class="bg-[#c9a961] text-black px-4 py-2 rounded text-sm font-semibold hover:bg-[#b8934f] transition-colors">Get Started</a>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-16">
+<div class="relative h-72 md:h-96 overflow-hidden">
+<img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&h=600&fit=crop" alt="Prompt Engineering Basics" class="w-full h-full object-cover opacity-40">
+<div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-[#0a0a0a]/60 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 md:p-12 max-w-4xl mx-auto">
+<span class="inline-block bg-[#c9a961]/20 text-[#c9a961] text-xs font-semibold px-3 py-1 rounded-full border border-[#c9a961]/30 mb-3">AI Literacy</span>
+<h1 class="text-3xl md:text-5xl font-bold text-white font-serif leading-tight">Prompt Engineering Basics: A Practical Guide for Professionals</h1>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<div class="flex flex-col lg:flex-row gap-10">
+<article class="flex-1 min-w-0">
+<div class="flex items-center gap-4 mb-8 pb-6 border-b border-white/10">
+<div class="text-sm text-gray-400">By <span class="text-[#c9a961] font-medium">USD Vision AI Team</span> &nbsp;|&nbsp; June 2025 &nbsp;|&nbsp; 9 min read</div>
+</div>
+<div class="bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-lg p-6 mb-8">
+<h2 class="text-lg font-bold text-[#c9a961] mb-3">Key Takeaways</h2>
+<ul class="space-y-2">
+<li class="text-gray-300 text-sm flex gap-2"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Prompt engineering basics are learnable by any professional without a technical background.</li>
+<li class="text-gray-300 text-sm flex gap-2"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Context, specificity, and format instructions are the three most powerful levers in any prompt.</li>
+<li class="text-gray-300 text-sm flex gap-2"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Iterating on prompts based on output quality is how fluency is built over time.</li>
+<li class="text-gray-300 text-sm flex gap-2"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Saving and reusing your best prompts saves significant time and delivers more consistent results.</li>
+<li class="text-gray-300 text-sm flex gap-2"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Critical review of AI outputs remains essential regardless of how good your prompts are.</li>
+</ul>
+</div>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Prompt engineering basics are the foundation of productive AI use in any professional setting. The difference between getting a vague, generic AI output and getting something genuinely useful comes down almost entirely to how the prompt was written. This guide covers the core principles that will immediately improve the quality and usefulness of AI-generated outputs in your work.</p>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Prompt engineering is not a technical skill in the way that coding is. It is a communication skill — the ability to describe a task, its context, and your expectations clearly enough that an AI tool can produce something worth using. Any professional can learn it.</p>
+
+<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">What Is a Prompt?</h2>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">A prompt is the instruction or input you give to an AI tool. It is everything the AI has to work with. If a prompt is vague, the AI fills in the gaps with its best guess, which may or may not align with what you actually need. If a prompt is specific, the AI has what it needs to produce output that matches your intent.</p>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Most poor AI experiences are not failures of the AI tool — they are failures of the prompt. Understanding this shifts your relationship with AI tools from frustration to control.</p>
+
+<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">The Three Elements of a Good Prompt</h2>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Almost every effective prompt contains three things, in some form.</p>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Context</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Context is what the AI needs to know about the situation. This includes who you are, what you are trying to achieve, who the audience is, and what constraints apply. AI tools have no memory of previous conversations and no knowledge of your specific situation unless you tell them. Even a sentence or two of context dramatically improves output quality.</p>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">For example, "Write an email to a client about project delays" produces generic output. "Write a brief, professional email to a mid-level corporate client explaining that our software integration project will be delayed by two weeks due to unexpected data migration issues. The tone should be apologetic but confident. We will offer a revised timeline in the email." produces something far more useful.</p>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Task</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">The task is what you want the AI to do. Be specific. Use active verbs. "Write," "summarise," "analyse," "compare," "draft," "explain," "list." Avoid vague instructions like "help me with" or "think about." The more precisely you define the task, the more precisely the AI can execute it.</p>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Format</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Format instructions tell the AI how you want the output structured. Without format guidance, the AI chooses its own format, which may not suit your needs. Specifying the format — a bulleted list, a table, three paragraphs, a numbered step-by-step guide, under 200 words — makes output immediately more usable. If you are going to paste the output into a specific document or platform, describe its requirements.</p>
+
+<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Core Prompt Engineering Techniques</h2>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Role Prompting</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Assign the AI a role or persona. Starting a prompt with "Act as an experienced employment lawyer reviewing a contract" or "You are a senior financial analyst producing a client briefing" gives the AI a frame of reference that shapes the entire response. The AI adjusts its tone, vocabulary, and depth of analysis to fit the role you have assigned.</p>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Step-by-Step Instructions</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">For complex tasks, ask the AI to work through the problem step by step. Including a phrase like "Think through this carefully before answering" or "Work through each step sequentially" encourages the model to reason more carefully rather than jumping to a conclusion. This is particularly useful for analytical tasks.</p>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Providing Examples</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">If you have a specific style, format, or quality of output in mind, show the AI an example. "Here is an example of the kind of output I am looking for: [example]. Please produce something similar for [new task]." Even a brief example dramatically improves alignment between your expectations and the AI's output.</p>
+<h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Constraints and Boundaries</h3>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Tell the AI what to exclude as well as what to include. "Do not include technical jargon," "avoid passive voice," "do not make assumptions about the reader's prior knowledge," "keep it under 150 words" — these negative constraints are as useful as positive instructions and prevent common output problems.</p>
+
+<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Iterating on Prompts</h2>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">The first prompt rarely produces the best output. Iteration is a normal and expected part of prompt engineering, not a sign that something has gone wrong. When you get output that is close but not quite right, follow up with specific corrections: "This is good but the tone is too formal — make it slightly more conversational" or "The summary misses the financial impact point — please add a brief section on cost implications."</p>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Each iteration teaches you something about how the AI interprets instructions, which makes your future prompts better. Keep a note of what adjustments improved output quality for particular types of tasks.</p>
+
+<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Building a Personal Prompt Library</h2>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">The most practical productivity gain from prompt engineering comes from building a personal library of prompts for your most common tasks. When you produce a prompt that consistently generates useful output for a particular task, save it. A document containing your best prompts for the five or ten tasks you use AI for most frequently will save you significant time and produce more consistent results than reinventing prompts each time.</p>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Treat your prompt library as a living document. Update prompts when you find improvements, add new prompts as your AI use expands, and annotate them with notes on what they work best for and what their limitations are.</p>
+
+<h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">What Good Prompting Cannot Do</h2>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Even well-crafted prompts have limits. AI tools can hallucinate — generating confident, plausible-sounding content that is factually wrong. Prompting cannot prevent this. It can reduce it (by asking the AI to cite sources, acknowledge uncertainty, or flag areas where it is less confident), but it cannot eliminate it. All AI-generated output that makes factual claims requires human review against reliable sources.</p>
+<p class="text-gray-300 leading-relaxed mb-5 text-base">Good prompting also cannot make an AI tool competent at tasks it fundamentally cannot perform well. Understanding the limitations of the tools you are using is as important as knowing how to prompt them effectively.</p>
+
+<div class="mt-12 border-t border-white/10 pt-8">
+<h2 class="text-2xl font-bold text-white font-serif mb-6">Frequently Asked Questions</h2>
+<div class="space-y-6">
+<div class="bg-white/5 rounded-lg p-6">
+<h3 class="text-lg font-semibold text-[#c9a961] mb-2">What is the most important element of a good prompt?</h3>
+<p class="text-gray-300 leading-relaxed">Context is typically the most important element. AI tools generate responses based on what they are given. A prompt that explains what you are trying to achieve, who the output is for, and what constraints apply will almost always produce better results than a prompt that simply states the task without any background.</p>
+</div>
+<div class="bg-white/5 rounded-lg p-6">
+<h3 class="text-lg font-semibold text-[#c9a961] mb-2">How long should a prompt be?</h3>
+<p class="text-gray-300 leading-relaxed">A prompt should be as long as it needs to be to provide the necessary context, and no longer. Very short prompts often lack the detail needed for good outputs. Very long prompts can confuse the model with competing instructions. For most professional tasks, a prompt of two to six sentences is typically sufficient.</p>
+</div>
+<div class="bg-white/5 rounded-lg p-6">
+<h3 class="text-lg font-semibold text-[#c9a961] mb-2">Why do I keep getting inconsistent outputs from AI?</h3>
+<p class="text-gray-300 leading-relaxed">Inconsistent outputs are almost always a function of inconsistent or underspecified prompts. If you want consistent outputs, you need consistent inputs — the same context, format specifications, and constraints every time. Building and saving a library of tested prompts for your common tasks is the most effective way to get reliable AI outputs.</p>
+</div>
+</div>
+</div>
+
+<div class="mt-12 border-t border-white/10 pt-8">
+<div class="flex items-center gap-4">
+<svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="USD Vision AI"><defs><mask id="usd-icon-eye-r1"><rect width="80" height="80" fill="white"></rect><path d="M56,39 C59,35 71,35 74,39 C71,43 59,43 56,39 Z" fill="black"></path></mask></defs><g mask="url(#usd-icon-eye-r1)"><text x="3" y="55" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="44" font-weight="900" letter-spacing="2" fill="#c9a961">USD</text></g><circle cx="65" cy="39" r="2.5" fill="#c9a961"></circle></svg>
+<div>
+<p class="text-white font-semibold">USD Vision AI Team</p>
+<p class="text-gray-400 text-sm">AI education specialists helping professionals build practical AI literacy for the modern workplace.</p>
+</div>
+</div>
+</div>
+</article>
+
+<aside class="lg:w-72 shrink-0">
+<div class="sticky top-24 space-y-6">
+<div class="bg-white/5 border border-white/10 rounded-lg p-5">
+<h3 class="text-sm font-semibold text-[#c9a961] uppercase tracking-wider mb-4">Contents</h3>
+<nav class="space-y-2 text-sm">
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">What Is a Prompt?</a>
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">Three Elements of a Good Prompt</a>
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">Core Techniques</a>
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">Iterating on Prompts</a>
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">Building a Prompt Library</a>
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">Limitations</a>
+<a href="#" class="block text-gray-400 hover:text-white transition-colors">FAQs</a>
+</nav>
+</div>
+<div class="bg-[#c9a961]/10 border border-[#c9a961]/20 rounded-lg p-5">
+<h3 class="text-sm font-semibold text-[#c9a961] uppercase tracking-wider mb-3">Related Articles</h3>
+<div class="space-y-3">
+<a href="/academy/resources/what-is-ai-literacy/" class="block text-gray-300 hover:text-white text-sm transition-colors">What Is AI Literacy?</a>
+<a href="/academy/resources/ai-upskilling-for-professionals/" class="block text-gray-300 hover:text-white text-sm transition-colors">AI Upskilling for Professionals</a>
+<a href="/academy/resources/evaluating-ai-tools/" class="block text-gray-300 hover:text-white text-sm transition-colors">Evaluating AI Tools</a>
+</div>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-lg p-5">
+<h3 class="text-sm font-semibold text-white mb-2">Build Your AI Skills</h3>
+<p class="text-gray-400 text-sm mb-3">Explore structured AI training for professionals with USD Vision AI Academy.</p>
+<a href="/academy/resources/" class="block text-center bg-[#c9a961] text-black text-sm font-semibold py-2 px-4 rounded hover:bg-[#b8934f] transition-colors">Browse All Resources</a>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<footer class="bg-black/50 border-t border-white/10 mt-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="flex flex-col gap-3">
+<a href="/"><svg width="124.44" height="40" viewBox="0 0 280 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="USD Vision AI"><defs><mask id="usd-eye-footer"><rect width="280" height="90" fill="white"></rect><path d="M71,38 C79,31 109,31 117,38 C109,45 79,45 71,38 Z" fill="black"></path></mask></defs><g mask="url(#usd-eye-footer)"><text x="2" y="62" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="64" font-weight="900" letter-spacing="4" fill="#c9a961">USD</text></g><circle cx="94" cy="38" r="4" fill="#c9a961"></circle><line x1="2" y1="67" x2="126" y2="67" stroke="#c9a961" stroke-width="1" stroke-opacity="0.65"></line><text x="64" y="82" font-family="'Montserrat','Gill Sans MT',Arial,sans-serif" font-size="12" font-weight="400" letter-spacing="6" fill="#c9a961" text-anchor="middle">VISION AI</text></svg></a>
+<p class="text-gray-400 text-sm max-w-xs">Practical AI education for professionals navigating the age of intelligent automation.</p>
+</div>
+<div class="flex gap-12">
+<div><h4 class="text-sm font-semibold text-white mb-3">Academy</h4><div class="space-y-2"><a href="/academy/resources/" class="block text-gray-400 hover:text-white text-sm transition-colors">All Resources</a><a href="/academy/resources/what-is-ai-literacy/" class="block text-gray-400 hover:text-white text-sm transition-colors">AI Literacy</a><a href="/academy/resources/prompt-engineering-basics/" class="block text-gray-400 hover:text-white text-sm transition-colors">Prompt Engineering</a></div></div>
+<div><h4 class="text-sm font-semibold text-white mb-3">Company</h4><div class="space-y-2"><a href="/" class="block text-gray-400 hover:text-white text-sm transition-colors">Home</a><a href="/#services" class="block text-gray-400 hover:text-white text-sm transition-colors">Services</a><a href="/#contact" class="block text-gray-400 hover:text-white text-sm transition-colors">Contact</a></div></div>
+</div>
+</div>
+<div class="border-t border-white/10 mt-8 pt-8 text-center text-gray-500 text-sm"><p>&copy; 2025 USD Vision AI. All rights reserved.</p></div>
+</div>
+</footer>
+</body></html>

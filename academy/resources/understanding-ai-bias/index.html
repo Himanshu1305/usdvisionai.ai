@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Understanding AI Bias: A Practical Guide for Professionals | USD Vision AI Academy</title>
+<meta name="description" content="Understand AI bias, where it comes from, and how to spot and address it in your workplace. A practical, jargon-free guide for professionals in every sector.">
+<meta name="keywords" content="understanding AI bias, AI bias in the workplace, algorithmic bias, AI fairness, responsible AI for professionals">
+<meta name="author" content="USD VISION AI">
+<meta name="robots" content="index, follow">
+<meta name="language" content="English">
+<meta name="revisit-after" content="7 days">
+<meta name="geo.region" content="IN-TG">
+<meta name="geo.placename" content="Hyderabad, India">
+<meta name="geo.position" content="17.3850;78.4867">
+<meta name="ICBM" content="17.3850, 78.4867">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Understanding AI Bias: A Practical Guide for Professionals">
+<meta property="og:description" content="Understand AI bias, where it comes from, and how to spot and address it in your workplace. A practical, jargon-free guide for professionals in every sector.">
+<meta property="og:url" content="https://usdvisionai.ai/academy/resources/understanding-ai-bias/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=600&fit=crop">
+<meta property="og:site_name" content="USD Vision AI Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Understanding AI Bias: A Practical Guide for Professionals">
+<meta name="twitter:description" content="Understand AI bias, where it comes from, and how to spot and address it in your workplace. A practical, jargon-free guide for professionals in every sector.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=600&fit=crop">
+<link rel="canonical" href="https://usdvisionai.ai/academy/resources/understanding-ai-bias/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"USD Vision AI","url":"https://usdvisionai.ai","logo":"https://usdvisionai.ai/favicon.svg","sameAs":["https://www.linkedin.com/company/usd-vision-ai"],"address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"USD Vision AI Academy","url":"https://usdvisionai.ai","potentialAction":{"@type":"SearchAction","target":"https://usdvisionai.ai/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Understanding AI Bias: A Practical Guide for Professionals","description":"Understand AI bias, where it comes from, and how to spot and address it in your workplace. A practical, jargon-free guide for professionals in every sector.","image":"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=600&fit=crop","author":{"@type":"Organization","name":"USD Vision AI Team"},"publisher":{"@type":"Organization","name":"USD Vision AI","logo":{"@type":"ImageObject","url":"https://usdvisionai.ai/favicon.svg"}},"datePublished":"2024-11-01","dateModified":"2024-11-01","mainEntityOfPage":{"@type":"WebPage","@id":"https://usdvisionai.ai/academy/resources/understanding-ai-bias/"},"keywords":"understanding AI bias, AI bias in the workplace, algorithmic bias, AI fairness","articleSection":"AI Literacy","inLanguage":"en-GB"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What causes AI bias?","acceptedAnswer":{"@type":"Answer","text":"AI bias most commonly originates from biased training data, flawed problem framing, or design choices made during model development. When historical data reflects past discrimination, models trained on that data learn and reproduce those patterns. Poor representation of certain groups in training data, and misaligned objectives during development, are equally common causes."}},{"@type":"Question","name":"How can I tell if an AI tool used at work is biased?","acceptedAnswer":{"@type":"Answer","text":"Look for consistent patterns of different outcomes across demographic groups, check whether the tool was tested on diverse populations before deployment, and ask the vendor for bias audits or fairness documentation. If the tool makes decisions affecting people, treat unexplained disparities as a signal worth investigating."}},{"@type":"Question","name":"Who is responsible for addressing AI bias in an organisation?","acceptedAnswer":{"@type":"Answer","text":"Responsibility is shared. Technology teams are responsible for bias testing and model documentation. Procurement and legal teams are responsible for vendor evaluation and contractual protections. Business leaders are responsible for establishing oversight processes. Every professional using AI tools shares responsibility for flagging unexpected outcomes and questioning outputs that do not make sense."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://usdvisionai.ai/"},{"@type":"ListItem","position":2,"name":"Academy","item":"https://usdvisionai.ai/academy/resources/"},{"@type":"ListItem","position":3,"name":"Understanding AI Bias","item":"https://usdvisionai.ai/academy/resources/understanding-ai-bias/"}]}</script>
+<script type="module" crossorigin="" src="/assets/index-6pBz37V1.js"></script>
+<link rel="stylesheet" crossorigin="" href="/assets/index-BuPVdpKp.css">
+</head>
+<body class="bg-[#0a0a0a] text-gray-100 min-h-screen">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[#0a0a0a]/95 backdrop-blur-sm border-b border-[#c9a961]/20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="/" class="flex items-center gap-2">
+        <svg width="124.44" height="40" viewBox="0 0 280 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="USD Vision AI — Where Vision Meets Automation"><defs><mask id="usd-eye-r0"><rect width="280" height="90" fill="white"></rect><path d="M71,38 C79,31 109,31 117,38 C109,45 79,45 71,38 Z" fill="black"></path></mask></defs><g mask="url(#usd-eye-r0)"><text x="2" y="62" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="64" font-weight="900" letter-spacing="4" fill="#c9a961">USD</text></g><circle cx="94" cy="38" r="4" fill="#c9a961"></circle><line x1="2" y1="67" x2="126" y2="67" stroke="#c9a961" stroke-width="1" stroke-opacity="0.65"></line><text x="64" y="82" font-family="'Montserrat','Gill Sans MT',Arial,sans-serif" font-size="12" font-weight="400" letter-spacing="6" fill="#c9a961" text-anchor="middle">VISION AI</text></svg>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">Home</a>
+        <a href="/about" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">About</a>
+        <a href="/services" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">Services</a>
+        <a href="/academy/resources/" class="text-[#c9a961] transition-colors text-sm font-medium">Academy</a>
+        <a href="/contact" class="text-gray-300 hover:text-[#c9a961] transition-colors text-sm font-medium">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main class="pt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-6">
+      <a href="/academy/resources/" class="text-[#c9a961] hover:underline text-sm">&larr; Back to Academy</a>
+    </div>
+    <div class="flex flex-col lg:flex-row gap-10">
+      <article class="flex-1 min-w-0">
+        <div class="mb-4 flex items-center gap-3">
+          <span class="bg-[#c9a961]/10 text-[#c9a961] text-xs font-semibold px-3 py-1 rounded-full border border-[#c9a961]/30">AI Literacy</span>
+          <span class="text-gray-500 text-xs">10 min read</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold text-white font-serif mb-4 leading-tight">Understanding AI Bias: A Practical Guide for Professionals</h1>
+        <div class="flex items-center gap-3 mb-6 text-sm text-gray-400">
+          <span>By USD Vision AI Team</span>
+          <span>&middot;</span>
+          <time datetime="2024-11-01">1 November 2024</time>
+        </div>
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=600&fit=crop" alt="Diverse faces representing AI fairness and bias considerations" class="w-full rounded-xl mb-8 object-cover max-h-80">
+
+        <div class="bg-[#c9a961]/5 border border-[#c9a961]/20 rounded-xl p-6 mb-8">
+          <h2 class="text-lg font-bold text-[#c9a961] mb-4">Key Takeaways</h2>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2 text-gray-300 text-sm"><span class="text-[#c9a961] mt-0.5">&#10003;</span>AI bias usually originates in training data or design choices, not in the AI itself being malicious.</li>
+            <li class="flex items-start gap-2 text-gray-300 text-sm"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Bias can be subtle and systemic, making it easy to miss without deliberate scrutiny.</li>
+            <li class="flex items-start gap-2 text-gray-300 text-sm"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Every professional using AI tools has a role to play in spotting and reporting bias.</li>
+            <li class="flex items-start gap-2 text-gray-300 text-sm"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Diverse teams and structured review processes are among the most effective mitigations.</li>
+            <li class="flex items-start gap-2 text-gray-300 text-sm"><span class="text-[#c9a961] mt-0.5">&#10003;</span>Questioning AI outputs is not scepticism; it is responsible professional practice.</li>
+          </ul>
+        </div>
+
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">Understanding AI bias is one of the most important competencies for any professional working with or alongside artificial intelligence. Bias in AI systems is not a theoretical concern or a future risk; it is a present reality with documented consequences in hiring, lending, healthcare, and law enforcement. Knowing what it is, where it comes from, and how to respond to it makes you a more effective and more responsible user of these technologies.</p>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">What AI Bias Actually Means</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">AI bias refers to systematic and unfair differences in AI outputs that disadvantage particular groups of people based on characteristics such as gender, race, age, disability, or socioeconomic background. The word "bias" can be misleading; it suggests intentional prejudice. In most cases, AI bias is an unintended consequence of how systems are designed and trained.</p>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">When an AI produces consistently different outcomes for people who should be treated similarly, that is bias. It may be subtle, surfacing only in statistical patterns across large datasets, or it may be blatant, producing visibly skewed recommendations in everyday use.</p>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Where Bias Comes From</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">AI systems learn from data. If that data reflects historical patterns of inequality or discrimination, the model will learn those patterns and reproduce them. This is the most common source of AI bias, known as training data bias.</p>
+        <h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Historical Data Bias</h3>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">Hiring algorithms trained on historical hiring decisions inherit the preferences of past decision-makers, which may systematically disadvantage certain groups. Credit scoring models trained on past lending outcomes embed the redlining and discriminatory lending practices of previous decades. Medical diagnostic models trained predominantly on data from one demographic group perform less accurately on others.</p>
+        <h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Sampling and Representation Bias</h3>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">When training data does not adequately represent the full range of people who will be affected by the system, the model's performance degrades for underrepresented groups. Facial recognition systems have demonstrated significantly higher error rates for darker-skinned women compared with lighter-skinned men, largely because of unrepresentative training datasets.</p>
+        <h3 class="text-xl font-semibold text-[#c9a961] mt-8 mb-3">Measurement and Label Bias</h3>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">Bias can also be introduced in how outcomes are labelled or measured. If the proxy variable used to define success reflects biased processes, the model optimises for a biased objective. Recidivism prediction models in criminal justice, for example, have been criticised for using prior arrest records as a proxy for criminal tendency, despite arrest rates being themselves influenced by policing patterns.</p>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">How Bias Shows Up at Work</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">In a professional context, AI bias may appear in ways that are not immediately visible. An AI-assisted CV screening tool may systematically filter out candidates from certain universities or postcodes. A sentiment analysis tool used to evaluate customer feedback may interpret language patterns associated with particular demographic groups less accurately. A sales forecasting model may underestimate demand in regions where it has historically had less training data.</p>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">The common thread is that outcomes differ systematically in ways that cannot be explained by legitimate factors. Spotting this requires knowing what to look for and creating conditions in which people feel safe raising concerns.</p>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">The Role of Every Professional</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">Addressing AI bias is not solely the responsibility of data scientists or AI developers. Every professional who uses AI-assisted tools, reviews AI-generated recommendations, or makes decisions informed by AI outputs has a role to play.</p>
+        <ul class="my-5 ml-6 space-y-2">
+          <li class="text-gray-300 leading-relaxed pl-2 relative before:content-[''] before:absolute before:left-[-1rem] before:top-[0.6rem] before:w-2 before:h-2 before:bg-[#c9a961] before:rounded-full"><strong class="text-white">Ask questions.</strong> When an AI tool recommends a decision, ask what factors drove it. Does the explanation make logical sense?</li>
+          <li class="text-gray-300 leading-relaxed pl-2 relative before:content-[''] before:absolute before:left-[-1rem] before:top-[0.6rem] before:w-2 before:h-2 before:bg-[#c9a961] before:rounded-full"><strong class="text-white">Look for patterns.</strong> Over time, pay attention to whether outcomes are consistently different across groups in ways that are not explained by relevant factors.</li>
+          <li class="text-gray-300 leading-relaxed pl-2 relative before:content-[''] before:absolute before:left-[-1rem] before:top-[0.6rem] before:w-2 before:h-2 before:bg-[#c9a961] before:rounded-full"><strong class="text-white">Report concerns.</strong> Create or use existing channels to flag potential bias. Silence allows biased systems to continue unchecked.</li>
+          <li class="text-gray-300 leading-relaxed pl-2 relative before:content-[''] before:absolute before:left-[-1rem] before:top-[0.6rem] before:w-2 before:h-2 before:bg-[#c9a961] before:rounded-full"><strong class="text-white">Maintain human judgement.</strong> AI recommendations should inform, not replace, professional judgement on decisions that affect people's lives.</li>
+        </ul>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Organisational Mitigations</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">Organisations deploying AI tools have both ethical and legal obligations to address bias. Effective approaches include requiring bias audits before deployment, maintaining diverse teams involved in AI design and review, documenting model limitations and performance variations across demographic groups, and establishing clear escalation paths for bias-related concerns.</p>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">Procurement teams should ask vendors for bias testing documentation as a standard part of due diligence. Contracts should specify performance standards across demographic groups and include provisions for remediation when disparities are identified post-deployment.</p>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Regulatory Context</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">AI bias is increasingly subject to regulatory scrutiny. The EU AI Act classifies systems used in high-risk contexts, including hiring, credit, and essential services, as requiring mandatory bias testing and transparency documentation. In the United Kingdom, existing equality law applies to algorithmic decision-making, and regulators including the ICO and the EHRC have published guidance on AI and discrimination. Professionals working in these sectors need to understand both the technical and legal dimensions of AI bias.</p>
+
+        <h2 class="text-2xl font-bold text-white font-serif mt-10 mb-4 pb-2 border-b border-[#c9a961]/20">Building a Fairness-Conscious Culture</h2>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">The most durable mitigation for AI bias is an organisational culture that treats fairness as a core value rather than a compliance checkbox. This means creating psychological safety for raising concerns, taking reported disparities seriously, and involving affected communities in the design and evaluation of AI systems where possible.</p>
+        <p class="text-gray-300 leading-relaxed mb-5 text-base">AI literacy, including an understanding of bias, should be part of every professional's development at organisations using AI at scale. The more widely shared this understanding is, the more robust the organisation's ability to identify and address problems before they cause harm.</p>
+
+        <div class="mt-12 bg-[#0f0f0f] border border-[#c9a961]/20 rounded-xl p-8">
+          <h2 class="text-2xl font-bold text-white font-serif mb-6">Frequently Asked Questions</h2>
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-lg font-semibold text-[#c9a961] mb-2">What causes AI bias?</h3>
+              <p class="text-gray-300 leading-relaxed text-sm">AI bias most commonly originates from biased training data, flawed problem framing, or design choices made during model development. When historical data reflects past discrimination, models trained on that data learn and reproduce those patterns. Poor representation of certain groups in training data, and misaligned objectives during development, are equally common causes.</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-[#c9a961] mb-2">How can I tell if an AI tool used at work is biased?</h3>
+              <p class="text-gray-300 leading-relaxed text-sm">Look for consistent patterns of different outcomes across demographic groups, check whether the tool was tested on diverse populations before deployment, and ask the vendor for bias audits or fairness documentation. If the tool makes decisions affecting people, treat unexplained disparities as a signal worth investigating.</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-semibold text-[#c9a961] mb-2">Who is responsible for addressing AI bias in an organisation?</h3>
+              <p class="text-gray-300 leading-relaxed text-sm">Responsibility is shared. Technology teams are responsible for bias testing and model documentation. Procurement and legal teams are responsible for vendor evaluation and contractual protections. Business leaders are responsible for establishing oversight processes. Every professional using AI tools shares responsibility for flagging unexpected outcomes and questioning outputs that do not make sense.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex items-start gap-4 bg-[#0f0f0f] border border-[#c9a961]/20 rounded-xl p-6">
+          <div class="w-12 h-12 rounded-full bg-[#c9a961]/10 border border-[#c9a961]/30 flex items-center justify-center flex-shrink-0">
+            <svg width="48" height="48" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="USD Vision AI"><defs><mask id="usd-icon-eye-r1"><rect width="80" height="80" fill="white"></rect><path d="M56,39 C59,35 71,35 74,39 C71,43 59,43 56,39 Z" fill="black"></path></mask></defs><g mask="url(#usd-icon-eye-r1)"><text x="3" y="55" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="44" font-weight="900" letter-spacing="2" fill="#c9a961">USD</text></g><circle cx="65" cy="39" r="2.5" fill="#c9a961"></circle></svg>
+          </div>
+          <div>
+            <p class="text-white font-semibold text-sm">USD Vision AI Team</p>
+            <p class="text-gray-400 text-xs mt-1">The USD Vision AI editorial team brings together practitioners in AI strategy, workforce transformation, and responsible technology adoption. Our goal is to help professionals navigate the AI landscape with clarity and confidence.</p>
+          </div>
+        </div>
+      </article>
+
+      <aside class="lg:w-72 flex-shrink-0">
+        <div class="sticky top-24 space-y-6">
+          <div class="bg-[#0f0f0f] border border-[#c9a961]/20 rounded-xl p-5">
+            <h3 class="text-sm font-bold text-[#c9a961] uppercase tracking-wider mb-4">Contents</h3>
+            <nav class="space-y-2 text-sm">
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">What AI Bias Actually Means</a>
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">Where Bias Comes From</a>
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">How Bias Shows Up at Work</a>
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">The Role of Every Professional</a>
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">Organisational Mitigations</a>
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">Regulatory Context</a>
+              <a href="#" class="block text-gray-400 hover:text-[#c9a961] transition-colors">Building a Fairness-Conscious Culture</a>
+            </nav>
+          </div>
+          <div class="bg-[#0f0f0f] border border-[#c9a961]/20 rounded-xl p-5">
+            <h3 class="text-sm font-bold text-[#c9a961] uppercase tracking-wider mb-4">Related Articles</h3>
+            <div class="space-y-3 text-sm">
+              <a href="/academy/resources/ai-ethics-at-work/" class="block text-gray-400 hover:text-[#c9a961] transition-colors">AI Ethics at Work</a>
+              <a href="/academy/resources/ai-data-privacy/" class="block text-gray-400 hover:text-[#c9a961] transition-colors">AI and Data Privacy</a>
+              <a href="/academy/resources/evaluating-ai-tools/" class="block text-gray-400 hover:text-[#c9a961] transition-colors">Evaluating AI Tools</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="border-t border-[#c9a961]/20 mt-16 py-10 bg-[#0a0a0a]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2">
+        <svg width="124.44" height="40" viewBox="0 0 280 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="USD Vision AI"><defs><mask id="usd-eye-footer"><rect width="280" height="90" fill="white"></rect><path d="M71,38 C79,31 109,31 117,38 C109,45 79,45 71,38 Z" fill="black"></path></mask></defs><g mask="url(#usd-eye-footer)"><text x="2" y="62" font-family="'Bebas Neue','Arial Narrow',Impact,sans-serif" font-size="64" font-weight="900" letter-spacing="4" fill="#c9a961">USD</text></g><circle cx="94" cy="38" r="4" fill="#c9a961"></circle><line x1="2" y1="67" x2="126" y2="67" stroke="#c9a961" stroke-width="1" stroke-opacity="0.65"></line><text x="64" y="82" font-family="'Montserrat','Gill Sans MT',Arial,sans-serif" font-size="12" font-weight="400" letter-spacing="6" fill="#c9a961" text-anchor="middle">VISION AI</text></svg>
+      </a>
+      <p class="text-gray-500 text-xs">&copy; 2024 USD Vision AI. All rights reserved.</p>
+      <div class="flex gap-6 text-xs text-gray-500">
+        <a href="/privacy" class="hover:text-[#c9a961] transition-colors">Privacy</a>
+        <a href="/terms" class="hover:text-[#c9a961] transition-colors">Terms</a>
+        <a href="/contact" class="hover:text-[#c9a961] transition-colors">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body></html>
