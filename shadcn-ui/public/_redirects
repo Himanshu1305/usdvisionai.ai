@@ -10,3 +10,9 @@
 # Bulk Redirect: "Hostname equals www.usdvisionai.com" → 301 to
 # https://usdvisionai.com/${path}. Keeping this here as documentation/fallback.
 https://www.usdvisionai.com/* https://usdvisionai.com/:splat 301!
+
+# ── Academy trailing-slash redirects ─────────────────────────────────────────
+# CF Pages does NOT auto-add a trailing slash for static directories.
+# Without these, /academy and /academy/resources 404 instead of serving index.html.
+/academy /academy/ 301
+/academy/resources /academy/resources/ 301
