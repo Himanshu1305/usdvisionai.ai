@@ -28,6 +28,7 @@ export default function Navigation() {
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Case Studies', path: '/case-studies' },
+    { name: 'Academy', path: '/academy' },
     { name: 'Blog', path: '/blog' },
     { name: 'FAQ', path: '/faq' },
     { name: 'Live Demo', path: '/demo', highlight: true },
