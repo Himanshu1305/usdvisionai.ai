@@ -35,6 +35,7 @@ const STATIC_ROUTES = [
   '/process',
   '/contact',
   '/faq',
+  '/academy',
   '/blog',
   '/careers',
   '/demo',
