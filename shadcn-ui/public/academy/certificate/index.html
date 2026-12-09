@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Certificate | USD Vision AI Academy</title>
+<meta name="description" content="Completed a USD Vision AI Academy course? Generate your certificate with a public verification link and add it to your LinkedIn profile.">
+<meta name="robots" content="noindex"><link rel="canonical" href="https://usdvisionai.com/academy/certificate/"><link rel="icon" href="/favicon.svg">
+<style>
+:root{--ink:#10233f;--teal:#0a6a8b;--line:#c7d8ef;--bg:#f4f8fd}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--bg)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 16px 60px}a{color:var(--teal)}
+h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2em 0}.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+.course{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #e6eef8}.course:last-child{border:0}
+.tag{font-size:.8rem;border-radius:99px;padding:2px 10px;background:#e6eef8}.tag.ok{background:#d9f3e4;color:#0b5a2b}
+input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:1rem}
+button,.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;cursor:pointer;text-decoration:none}
+button[disabled]{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+#cert{display:none;background:#fff;border:3px double var(--teal);border-radius:6px;padding:40px 24px;text-align:center;font-family:Georgia,serif;margin:16px 0}
+#cert .org{letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-size:.85rem}#cert h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:.4em 0}
+#cert .nm{font-size:clamp(1.6rem,5vw,2.4rem);margin:.3em 0;border-bottom:1px solid var(--line);display:inline-block;padding:0 20px}
+#cert .fine{font-size:.78rem;color:#667;margin-top:22px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.err{color:#b00020}
+@media print{body{background:#fff}.wrap>*:not(#cert){display:none!important}#cert{display:block!important;border-width:3px}}
+</style></head><body><div class="wrap">
+<p><a href="/academy/">← USD Vision AI Academy</a></p>
+<h1>Your certificate</h1>
+<p>Finish a course, enter your name, and get a certificate with a public verification link. Your progress is read from this browser, so open this page on the same device and browser you learned on.</p>
+<div class="card" id="courses"></div>
+<div class="card" id="form" style="display:none">
+<label for="nm"><strong>Name as it should appear</strong></label><br><input id="nm" type="text" maxlength="80" autocomplete="name" placeholder="Your full name">
+<div class="row"><button id="go">Generate certificate</button></div><p class="err" id="err" role="alert"></p>
+<p style="font-size:.85rem;color:#556">Your name is stored inside the signed verification link you share, and nowhere else. We do not keep a database of certificates.</p></div>
+<div id="cert"><div class="org">USD Vision AI Academy</div><h2>Certificate of Completion</h2><p>This certifies that</p><div class="nm" id="cn"></div><p>completed the self-paced course</p><p style="font-size:1.25rem"><strong id="cc"></strong></p><p id="cd"></p><p id="ci" style="font-size:.9rem"></p>
+<p class="fine">Self-paced course completion, recorded on the learner's own device. Not a professional certification or exam. Verify at <span id="cu"></span></p></div>
+<div class="card" id="share" style="display:none"><strong>Share it</strong><div class="row"><a class="btn" id="li" target="_blank" rel="noopener">Add to LinkedIn profile</a><a class="btn alt" id="lp" target="_blank" rel="noopener">Share as LinkedIn post</a><button class="alt btn" id="pr" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Download / print PDF</button><button class="alt btn" id="cp" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Copy verify link</button></div></div>
+</div>
+<script>
+(function(){
+var C=[{k:'F',t:'AI Foundations',u:'/academy/courses/ai-foundations'},{k:'D',t:'AI Deep Dive',u:'/academy/courses/ai-deep-dive'},{k:'B',t:'AI Builder',u:'/academy/courses/ai-builder'}];
+function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+function done(k){
+ if(k==='F'){var p=j('usdvision-academy-foundations-lesson-progress-v1'),c=j('usdvision-academy-foundations-completion-v1')||{};
+  return !!(p&&p.completed&&p.completed.length>=12&&['lessons','practice','capstone','reflection'].every(function(x){return c[x]}));}
+ var p2=j(k==='D'?'usdvision-academy-deep-dive-v1':'usdvision-academy-builder-v1');return !!(p2&&p2.completed&&p2.completed.length>=12);}
+var sel=new URLSearchParams(location.search).get('course'),pick=null,box=document.getElementById('courses'),any=false;
+C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement('div');d.className='course';
+ d.innerHTML='<span><strong>'+c.t+'</strong> <span class="tag'+(ok?' ok':'')+'">'+(ok?'All lessons complete':'In progress or not started')+'</span></span>'+(ok?'<button type="button" data-k="'+c.k+'">Get certificate</button>':'<a href="'+c.u+'">Open course</a>');
+ box.appendChild(d);if(ok&&(sel===c.k||(!pick&&!sel)))pick=pick||c.k;});
+box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){choose(b.dataset.k)}});
+function choose(k){pick=k;document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
+if(any&&pick)choose(pick);
+if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course (and, for AI Foundations, its four completion checks) to unlock its certificate.';box.appendChild(n)}
+var TITLES={F:'AI Foundations — Responsible AI Literacy',D:'AI Deep Dive',B:'AI Builder'};
+document.getElementById('go').onclick=function(){
+ var err=document.getElementById('err');err.textContent='';var name=document.getElementById('nm').value;
+ if(!pick||!done(pick)){err.textContent='Complete the course first.';return}
+ this.disabled=true;var self=this;
+ fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,course:pick})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
+  self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';return}
+  var b=x.b,url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
+  document.getElementById('cn').textContent=b.name;document.getElementById('cc').textContent=b.course;
+  document.getElementById('cd').textContent='Issued '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  document.getElementById('ci').textContent='Certificate ID '+b.id;document.getElementById('cu').textContent=url;
+  document.getElementById('cert').style.display='block';document.getElementById('share').style.display='block';
+  var q='https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name='+encodeURIComponent(b.course+' — USD Vision AI Academy')+'&organizationName='+encodeURIComponent('USD Vision AI Academy')+'&issueYear='+dt.getUTCFullYear()+'&issueMonth='+(dt.getUTCMonth()+1)+'&certUrl='+encodeURIComponent(url)+'&certId='+encodeURIComponent(b.id);
+  document.getElementById('li').href=q;document.getElementById('lp').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
+  document.getElementById('pr').onclick=function(){window.print()};
+  document.getElementById('cp').onclick=function(){var t=this;navigator.clipboard.writeText(url).then(function(){t.textContent='Copied'})};
+  document.getElementById('cert').scrollIntoView({behavior:'smooth'});
+ }).catch(function(){self.disabled=false;err.textContent='Network error. Please try again.'});
+};
+})();
+</script></body></html>

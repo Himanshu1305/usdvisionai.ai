@@ -1,6 +1,6 @@
 (() => {
   const script = document.createElement("script");
-  script.src = "/assets/foundations-enhancement.js?edition=2";
+  script.src = "/assets/foundations-enhancement.js?edition=3";
   script.defer = true;
   document.head.appendChild(script);
 })();

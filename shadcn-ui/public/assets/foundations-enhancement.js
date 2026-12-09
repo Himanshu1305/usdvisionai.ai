@@ -503,16 +503,9 @@
     if (unlocked) {
       const btn = document.createElement("button");
       btn.className = "primary";
-      btn.textContent = "Download certificate (PDF)";
+      btn.textContent = "Get your certificate + add to LinkedIn";
       btn.style.marginTop = ".25rem";
-      btn.addEventListener("click", () => {
-        const cert = document.createElement("div");
-        cert.id = "foundations-cert-print";
-        cert.innerHTML = `<div style="text-align:center;padding:3rem 2rem;font-family:Georgia,serif;"><p style="font-size:.9rem;letter-spacing:.12em;text-transform:uppercase;color:#0a6a8b;margin:0 0 1.5rem">USD Vision AI Academy</p><h1 style="font-size:2rem;margin:0 0 .5rem;color:#10233f">Certificate of Completion</h1><p style="font-size:1.1rem;color:#444;margin:0 0 2rem">AI Foundations — Responsible AI Literacy</p><p style="font-size:.95rem;color:#555;margin:0 0 .5rem">This certifies the completion of self-paced coursework in</p><p style="font-size:.85rem;color:#666;max-width:480px;margin:0 auto 2rem">AI literacy, responsible AI use, verification, privacy, human oversight, and 30-day AI experiment design.</p><p style="font-size:.8rem;color:#888;border-top:1px solid #c7d8ef;padding-top:1rem;margin-top:2rem">Self-paced course completion · Not a professional certification · usdvisionai.com/academy</p></div>`;
-        document.body.appendChild(cert);
-        window.print();
-        setTimeout(() => cert.remove(), 500);
-      });
+      btn.addEventListener("click", () => { window.location.href = "/academy/certificate/?course=F"; });
       wrapper.appendChild(btn);
     } else {
       const note = document.createElement("p");
