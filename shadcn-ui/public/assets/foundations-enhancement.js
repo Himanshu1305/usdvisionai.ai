@@ -129,7 +129,7 @@
     const el = document.createElement("style");
     el.id = "foundations-enhancement-style";
     el.textContent = `
-      .foundations-enhancement{margin:2rem 0;border:1px solid #c7d8ef;border-radius:1.1rem;background:#fff;padding:1.5rem;box-shadow:0 8px 24px rgba(16,35,63,.06)}
+      .foundations-enhancement{margin:2rem 0;border:1px solid #c7d8ef;border-radius:1.1rem;background:#fff;color:#10233f;padding:1.5rem;box-shadow:0 8px 24px rgba(16,35,63,.06)}
       .foundations-enhancement h2,.foundations-enhancement h3{color:#10233f;margin:.25rem 0 .75rem}.foundations-enhancement p{line-height:1.65}.foundations-enhancement .eyebrow{color:#0a6a8b;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
       .foundations-enhancement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin:1rem 0}.foundations-enhancement-card{padding:1rem;border-radius:.8rem;background:#f4f8fc;border:1px solid #d9e6f3}.foundations-enhancement-card strong{display:block;color:#10233f;margin-bottom:.35rem}
       .foundations-enhancement button{font:inherit;border:1px solid #0a6a8b;border-radius:.55rem;padding:.6rem .85rem;background:white;color:#075e7d;cursor:pointer}.foundations-enhancement button:hover,.foundations-enhancement button:focus{background:#e9f6fb}.foundations-enhancement .primary{background:#0a6a8b;color:#fff}.foundations-enhancement .primary:hover,.foundations-enhancement .primary:focus{background:#07516c}
