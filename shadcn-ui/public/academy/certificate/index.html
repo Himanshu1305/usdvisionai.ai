@@ -12,11 +12,24 @@ h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:.2em 0}.card{background:#fff;border
 input[type=text]{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:1rem}
 button,.btn{display:inline-block;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 18px;font-size:1rem;cursor:pointer;text-decoration:none}
 button[disabled]{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:var(--teal);border:1px solid var(--teal)}
-#cert{display:none;background:#fff;border:3px double var(--teal);border-radius:6px;padding:40px 24px;text-align:center;font-family:Georgia,serif;margin:16px 0}
-#cert .org{letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-size:.85rem}#cert h2{font-size:clamp(1.5rem,4vw,2.1rem);margin:.4em 0}
-#cert .nm{font-size:clamp(1.6rem,5vw,2.4rem);margin:.3em 0;border-bottom:1px solid var(--line);display:inline-block;padding:0 20px}
-#cert .fine{font-size:.78rem;color:#667;margin-top:22px}.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.err{color:#b00020}
-@media print{body{background:#fff}.wrap>*:not(#cert){display:none!important}#cert{display:block!important;border-width:3px}}
+#cert{display:none;position:relative;margin:18px 0;padding:14px;background:#f6efe0;background-image:radial-gradient(circle at 50% 0,#fbf6ea 0,#f6efe0 70%);border:1px solid #b8923f;border-radius:4px;font-family:Georgia,"Times New Roman",serif;color:#10233f;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:0 8px 28px rgba(16,35,63,.12)}
+#cert .in{position:relative;border:2px solid #0a4f6b;outline:1px solid #b8923f;outline-offset:-8px;padding:38px 28px 30px;text-align:center;background:#fbf7ec}
+#cert .corner{position:absolute;width:26px;height:26px;border:2px solid #b8923f}#cert .c1{top:12px;left:12px;border-right:0;border-bottom:0}#cert .c2{top:12px;right:12px;border-left:0;border-bottom:0}#cert .c3{bottom:12px;left:12px;border-right:0;border-top:0}#cert .c4{bottom:12px;right:12px;border-left:0;border-top:0}
+#cert .seal{width:84px;height:84px;margin:0 auto 6px;display:block}
+#cert .org{letter-spacing:.2em;text-transform:uppercase;color:#0a4f6b;font-size:.82rem;font-weight:700}
+#cert h2{font-size:clamp(1.6rem,4.4vw,2.35rem);margin:.25em 0 .1em;letter-spacing:.02em;font-weight:700}
+#cert .orn{color:#b8923f;letter-spacing:.5em;font-size:.9rem;margin:2px 0 10px}
+#cert .lead{font-style:italic;color:#4a5a73;margin:6px 0}
+#cert .nm{font-size:clamp(1.8rem,5.6vw,2.7rem);margin:.15em auto .25em;display:inline-block;padding:0 28px 4px;border-bottom:1.5px solid #b8923f;font-style:italic}
+#cert .crs{font-size:clamp(1.1rem,3vw,1.4rem);font-weight:700;margin:.2em 0 .4em;color:#0a4f6b}
+#cert .meta{font-size:.92rem;color:#3b4a63}
+#cert .foot{display:flex;align-items:flex-end;gap:56px;margin-top:22px;text-align:center;flex-wrap:wrap;justify-content:center}
+#cert .sig{flex:0 1 280px;min-width:200px}#cert .sig .sg{font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-size:1.6rem;color:#0a4f6b;line-height:1.2;padding-bottom:2px}
+#cert .sig .ln{border-top:1.5px solid #10233f;padding-top:6px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#3b4a63}
+#cert .qr{flex:0 0 auto}#cert .qr canvas,#cert .qr img{width:92px;height:92px;display:block;margin:0 auto;background:#fff;padding:4px;border:1px solid #d9c9a3}#cert .qr small{display:block;font-size:.68rem;color:#556;margin-top:4px}
+#cert .fine{font-size:.72rem;color:#667;margin-top:18px;line-height:1.45}#cert .fine span{word-break:break-all}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.err{color:#b00020}
+@media print{@page{size:A4 landscape;margin:8mm}#cert{padding:8px}#cert .in{padding:16px 22px 14px}#cert .seal{width:62px;height:62px;margin-bottom:0}#cert h2{font-size:1.9rem;margin:.1em 0 0}#cert .orn{margin:0 0 4px}#cert .nm{font-size:2.1rem}#cert .foot{margin-top:12px}#cert .qr canvas,#cert .qr img{width:78px;height:78px}#cert .fine{margin-top:8px}#cert{break-inside:avoid;page-break-inside:avoid}body{background:#f6efe0;-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap>*:not(#cert){display:none!important}.wrap{padding:0}#cert{display:block!important;box-shadow:none;margin:0}}
 </style></head><body><div class="wrap">
 <p><a href="/academy/">← USD Vision AI Academy</a></p>
 <h1>Your certificate</h1>
@@ -26,10 +39,14 @@ button[disabled]{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:v
 <label for="nm"><strong>Name as it should appear</strong></label><br><input id="nm" type="text" maxlength="80" autocomplete="name" placeholder="Your full name">
 <div class="row"><button id="go">Generate certificate</button></div><p class="err" id="err" role="alert"></p>
 <p style="font-size:.85rem;color:#556">Your name is stored inside the signed verification link you share, and nowhere else. We do not keep a database of certificates.</p></div>
-<div id="cert"><div class="org">USD Vision AI Academy</div><h2>Certificate of Completion</h2><p>This certifies that</p><div class="nm" id="cn"></div><p>completed the self-paced course</p><p style="font-size:1.25rem"><strong id="cc"></strong></p><p id="cd"></p><p id="ci" style="font-size:.9rem"></p>
-<p class="fine">Self-paced course completion, recorded on the learner's own device. Not a professional certification or exam. Verify at <span id="cu"></span></p></div>
+<div id="cert"><div class="in"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b866"/><stop offset="1" stop-color="#a47a28"/></linearGradient></defs><g fill="url(#g)"><path d="M50 3l6 6 8-2 4 7 8 1 1 8 7 4-2 8 6 6-6 6 2 8-7 4-1 8-8 1-4 7-8-2-6 6-6-6-8 2-4-7-8-1-1-8-7-4 2-8-6-6 6-6-2-8 7-4 1-8 8-1 4-7 8 2z"/></g><circle cx="50" cy="50" r="31" fill="#0a4f6b" stroke="#f6efe0" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="#d9b866" stroke-width=".8"/><path d="M50 30l16 8v10c0 10-7 17-16 21-9-4-16-11-16-21V38z" fill="none" stroke="#f6efe0" stroke-width="2"/><path d="M42 50l6 6 11-12" fill="none" stroke="#d9b866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="org">USD Vision AI Academy</div><h2>Certificate of Completion</h2><div class="orn">&#9670; &#9670; &#9670;</div>
+<p class="lead">This certifies that</p><div class="nm" id="cn"></div><p class="lead">has completed the self-paced course</p><div class="crs" id="cc"></div>
+<div class="meta" id="cd"></div><div class="meta" id="ci"></div>
+<div class="foot"><div class="sig"><div class="sg">USD Vision AI Team</div><div class="ln">Authorised by USD Vision AI Academy</div></div><div class="qr"><div id="qr"></div><small>Scan to verify</small></div></div>
+<p class="fine">Self-paced course completion, recorded on the learner's own device. Not a professional certification or exam.<br>Verify at <span id="cu"></span></p></div></div>
 <div class="card" id="share" style="display:none"><strong>Share it</strong><div class="row"><a class="btn" id="li" target="_blank" rel="noopener">Add to LinkedIn profile</a><a class="btn alt" id="lp" target="_blank" rel="noopener">Share as LinkedIn post</a><button class="alt btn" id="pr" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Download / print PDF</button><button class="alt btn" id="cp" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Copy verify link</button></div></div>
 </div>
+<script src="/assets/qrcode-generator.js"></script>
 <script>
 (function(){
 var C=[{k:'F',t:'AI Foundations',u:'/academy/courses/ai-foundations'},{k:'D',t:'AI Deep Dive',u:'/academy/courses/ai-deep-dive'},{k:'B',t:'AI Builder',u:'/academy/courses/ai-builder'}];
@@ -54,7 +71,7 @@ document.getElementById('go').onclick=function(){
  fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,course:pick})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
   self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';return}
   var b=x.b,url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
-  document.getElementById('cn').textContent=b.name;document.getElementById('cc').textContent=b.course;
+  document.getElementById('cn').textContent=b.name;try{var q0=qrcode(0,'M');q0.addData(url);q0.make();document.getElementById('qr').innerHTML=q0.createImgTag(4,0)}catch(e){}document.getElementById('cc').textContent=b.course;
   document.getElementById('cd').textContent='Issued '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   document.getElementById('ci').textContent='Certificate ID '+b.id;document.getElementById('cu').textContent=url;
   document.getElementById('cert').style.display='block';document.getElementById('share').style.display='block';
