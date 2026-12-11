@@ -16,3 +16,15 @@ https://www.usdvisionai.com/* https://usdvisionai.com/:splat 301!
 # Without these, /academy and /academy/resources 404 instead of serving index.html.
 /academy /academy/ 301
 /academy/resources /academy/resources/ 301
+/academy/ai-essentials/what-is-ai /academy/ai-essentials/what-is-ai/ 301
+/academy/ai-essentials/how-ai-learns /academy/ai-essentials/how-ai-learns/ 301
+/academy/ai-essentials/how-chatbots-write-text /academy/ai-essentials/how-chatbots-write-text/ 301
+/academy/ai-essentials/big-vs-small-models /academy/ai-essentials/big-vs-small-models/ 301
+/academy/ai-essentials/prompts-context-tokens /academy/ai-essentials/prompts-context-tokens/ 301
+/academy/ai-essentials/apis-mcp-agents /academy/ai-essentials/apis-mcp-agents/ 301
+/academy/ai-essentials/ai-landscape /academy/ai-essentials/ai-landscape/ 301
+/academy/ai-essentials/using-ai-safely-at-work /academy/ai-essentials/using-ai-safely-at-work/ 301
+/academy/ai-essentials /academy/ai-essentials/ 301
+/academy/history-of-ai /academy/history-of-ai/ 301
+/academy/glossary /academy/glossary/ 301
+/academy/learn /academy/learn/ 301

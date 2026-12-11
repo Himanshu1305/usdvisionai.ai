@@ -27,3 +27,16 @@ Contact: contact@usdvisionai.com
 - [Industries — Retail](https://usdvisionai.com/industries/retail): Customer personalisation, inventory, and marketing automation for retail.
 - [Careers](https://usdvisionai.com/careers): Open roles at USD Vision AI LLP.
 - [Security](https://usdvisionai.com/security): Data handling, encryption, compliance practices, and privacy commitments.
+
+## AI Essentials (free beginner course)
+- [What AI actually is (and is not)](https://usdvisionai.com/academy/ai-essentials/what-is-ai/): What is AI in simple words?
+- [How AI learns](https://usdvisionai.com/academy/ai-essentials/how-ai-learns/): How does AI learn?
+- [How a chatbot writes text](https://usdvisionai.com/academy/ai-essentials/how-chatbots-write-text/): How does a chatbot write text?
+- [Big models vs small models (LLM vs SLM)](https://usdvisionai.com/academy/ai-essentials/big-vs-small-models/): What is the difference between an LLM and an SLM?
+- [Prompts, context and tokens](https://usdvisionai.com/academy/ai-essentials/prompts-context-tokens/): What is a prompt in AI?
+- [APIs, MCP and agents in plain words](https://usdvisionai.com/academy/ai-essentials/apis-mcp-agents/): What is MCP in AI, explained simply?
+- [The AI landscape without hype](https://usdvisionai.com/academy/ai-essentials/ai-landscape/): What are the main types of AI tools?
+- [Using AI safely at work: what to check before you trust it](https://usdvisionai.com/academy/ai-essentials/using-ai-safely-at-work/): How can I use AI safely at work?
+- [A short history of AI](https://usdvisionai.com/academy/history-of-ai/)
+- [AI glossary](https://usdvisionai.com/academy/glossary/)
+- [Learn hub](https://usdvisionai.com/academy/learn/)
