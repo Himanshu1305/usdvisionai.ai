@@ -261,7 +261,7 @@ def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=No
 {body}
 </main>
 <footer class="foot"><div class="wrap"><p><strong>{ORG}</strong> &middot; Free, plain-language AI education by the {AUTHOR}.</p>
-<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a></p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a></p>
 <p class="small">Educational content for general learning. It is not legal, financial or professional advice. Last reviewed {TODAY_HUMAN}.</p></div></footer>
 </body></html>"""
 
@@ -561,6 +561,8 @@ def main():
     w(f"{ACA}/learn/index.html", hub_page(docs)); urls.append("/academy/learn/")
     fb = open(f"{ROOT}/scripts/feedback_body.html").read()
     w(f"{ACA}/feedback/index.html", page_shell("Share Your Feedback | USD Vision AI Academy", "Tell us how the USD Vision AI Academy worked for you. We publish only feedback you agree to share, after a person has reviewed it.", BASE + "/academy/feedback/", fb, [], active=None, og_type="website")); urls.append("/academy/feedback/")
+    cb = open(f"{ROOT}/scripts/contact_body.html").read()
+    w(f"{ACA}/contact/index.html", page_shell("Contact the Academy | USD Vision AI Academy", "Email the USD Vision AI Academy about courses, certificates, feedback or expert review. One address, read by a person.", BASE + "/academy/contact/", cb, [], active=None, og_type="website")); urls.append("/academy/contact/")
     eb = open(f"{ROOT}/scripts/expert_body.html").read()
     w(f"{ACA}/expert-review/index.html", page_shell("Expert Review Programme: Professionals Check Our AI Scenarios | USD Vision AI Academy", "We are inviting lawyers, finance, HR and operations professionals to review the Academy's AI decision scenarios for accuracy. Apply to be a reviewer.", BASE + "/academy/expert-review/", eb, [], active=None, og_type="website")); urls.append("/academy/expert-review/")
     # css
