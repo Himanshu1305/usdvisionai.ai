@@ -1,0 +1,71 @@
+AI glossary: 25 artificial intelligence terms explained in plain words
+
+Artificial intelligence comes with many unfamiliar words, but understanding them does not require a technical background. This AI glossary explains common terms using everyday language so you can follow AI conversations, understand different tools and make more informed decisions.
+
+In one minute
+
+Learn common AI terms without complicated technical explanations.
+Understand the difference between models, prompts, tokens and agents.
+Recognise important concepts such as hallucinations, bias and human oversight.
+Return to this glossary whenever you encounter an unfamiliar AI term.
+
+What are the most important AI terms for beginners?
+
+Beginners should understand terms that explain what AI is, how it learns, how people interact with it and why its results need checking. Concepts such as machine learning, language models, prompts, context, hallucinations and human oversight provide a useful starting point for understanding everyday AI applications.
+
+TERMS
+AI agent | A software system that uses AI to choose and carry out steps towards a goal.
+AI model | A mathematical system that uses learned patterns or other methods to produce results.
+AI winter | A period when interest and funding in AI decline after disappointing results or unmet expectations.
+API | A set of rules that allows software applications to communicate and request information or actions.
+Artificial intelligence (AI) | Technology that allows computers to perform tasks such as recognising patterns, generating content and making predictions.
+Bias | A tendency in an AI system that can lead to unfair or systematically distorted results.
+Chatbot | A software application that allows people to interact with a computer system through conversation.
+Context | The background information available to an AI model when it produces a response.
+Context window | The amount of information an AI model can handle at once.
+Deep learning | A type of machine learning that uses many layers of mathematical processing to learn complex patterns.
+Fine-tuning | Further training of an existing AI model to adjust its behaviour or improve its performance on particular tasks.
+Generative AI | AI that creates content such as text, images, audio or video using learned patterns.
+Hallucination | An AI-generated statement that sounds believable but is incorrect or unsupported by reliable information.
+Human oversight | Keeping people involved in reviewing, approving and taking responsibility for AI-supported decisions.
+Inference | Using an existing AI model to produce a result, such as answering a question or making a prediction.
+Large language model (LLM) | A large AI model trained to process and generate language.
+Machine learning (ML) | A way of building AI systems that learn patterns from data instead of relying entirely on written rules.
+Model Context Protocol (MCP) | A shared standard that helps compatible AI applications connect to external information and tools.
+Multimodal AI | AI that can process more than one type of information, such as text, images or audio.
+Parameter | A numerical value inside an AI model that helps shape how it produces results.
+Predictive AI | AI that uses patterns in available information to estimate possible outcomes.
+Prompt | A question, instruction or request given to an AI tool to guide its response.
+Small language model (SLM) | A smaller language model that generally needs fewer computing resources than a larger one.
+Token | A small piece of text, such as a word, part of a word or punctuation mark, that a language model processes.
+Training data | The examples and information used to help an AI model learn patterns during training.
+ENDTERMS
+
+How do these AI terms fit together?
+
+Understanding individual words is useful. Understanding how they connect makes artificial intelligence easier to follow.
+
+From training to using AI: An AI model can learn patterns from training data through machine learning. Once trained, the model can be used to produce results, a process called inference.
+
+From a prompt to an answer: You give a chatbot a prompt, along with any relevant context. A language model processes the available text as tokens and generates a response within the limits of its context window.
+
+From an answer to an action: An AI agent may use connected tools to retrieve information or carry out tasks. APIs and MCP can help provide those connections, depending on how the application is designed.
+
+From a response to a responsible decision: AI-generated information may contain hallucinations, unfair patterns or missing details. Human oversight helps people identify problems and decide whether a result is suitable for use.
+
+What should you check before trusting AI?
+
+Knowing the terminology does not mean you can automatically trust an AI tool. Before using its results, check whether the information is accurate, whether the tool is suitable for the task and whether important decisions require human review.
+
+Key takeaways
+
+AI terminology describes different capabilities, processes and limitations.
+An AI model is not the same thing as a chatbot or an AI agent.
+Training and using a model are different activities.
+Prompts and context influence generated responses.
+Hallucinations, bias and human oversight are important concepts for responsible AI use.
+
+META
+Title tag: AI Glossary: 25 Essential AI Terms for Beginners
+Meta description: Understand 25 essential AI terms in plain English, including prompts, LLMs, tokens, MCP, agents and hallucinations. No technical background needed.
+URL slug: /academy/glossary
