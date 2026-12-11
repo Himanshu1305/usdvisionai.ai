@@ -1,0 +1,31 @@
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/academy/">Academy</a> <span>/</span> <span>Feedback</span></nav>
+<article><header class="hero"><p class="eyebrow">Feedback &middot; Free</p><h1>Tell us how the Academy worked for you</h1><p class="meta">Honest feedback helps us improve and helps other learners decide.</p></header>
+<div class="answer"><p class="qlabel">How is feedback used?</p><p>We read every message. We publish only what you agree to share, with your name and role, after a person has reviewed it. We do not edit meaning, invent reviews or show ratings.</p></div>
+<h2 id="what-learners-say">What learners say</h2>
+<div id="reviews"><p>No learner feedback has been published yet. You could be the first.</p></div>
+<h2 id="share">Share your feedback</h2>
+<form id="fb" class="fbform" novalidate>
+<label>Your name<input name="name" required maxlength="60" autocomplete="name"></label>
+<label>Your role (optional)<input name="role" maxlength="80" placeholder="e.g. Operations manager"></label>
+<label>What are you reviewing?<select name="course" required><option value="">Choose one</option><option>AI Essentials</option><option>AI Foundations</option><option>AI Deep Dive</option><option>AI Builder</option><option>AI Judgment labs</option><option>Other</option></select></label>
+<label>Your feedback (20&ndash;700 characters)<textarea name="message" required rows="5" maxlength="700"></textarea></label>
+<label>Email (optional, never published)<input name="email" type="email" autocomplete="email"></label>
+<label class="chk"><input type="checkbox" name="consent"> You may publish my feedback with my name and role.</label>
+<input name="_honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-999px" aria-hidden="true">
+<button class="btn" type="submit">Send feedback</button> <span id="fbmsg" role="status"></span>
+</form>
+<p class="small">If sending fails, email <a href="mailto:usdvisionai@gmail.com">usdvisionai@gmail.com</a> instead.</p></article>
+<style>.fbform{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.fbform label{display:grid;gap:4px;font-weight:600;font-size:.95rem}.fbform input,.fbform select,.fbform textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}.fbform .chk{display:flex;gap:8px;align-items:center;font-weight:400}.fbform button{border:0;cursor:pointer;justify-self:start}.rv{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:12px 16px;margin:10px 0}.rv p{margin:.2em 0}.rv small{color:var(--ink2)}</style>
+<script>
+(function(){
+fetch('/academy/testimonials.json').then(function(r){return r.json()}).then(function(d){
+ if(!d.items||!d.items.length)return;var h='';d.items.forEach(function(i){var t=document.createElement('div');t.className='rv';var p=document.createElement('p');p.textContent='“'+i.text+'”';var s=document.createElement('small');s.textContent='— '+i.name+(i.role?', '+i.role:'')+(i.about?' · '+i.about:'');t.appendChild(p);t.appendChild(s);document.getElementById('reviews').appendChild(t)});
+ document.querySelector('#reviews p:not(.rv p)') && (document.querySelector('#reviews > p').remove());
+}).catch(function(){});
+var f=document.getElementById('fb'),m=document.getElementById('fbmsg');
+f.addEventListener('submit',function(e){e.preventDefault();m.textContent='Sending…';var o={};new FormData(f).forEach(function(v,k){o[k]=v});o.consent=f.consent.checked;
+ fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){
+  if(x[0]){m.textContent='Thank you. We have received it.';f.reset();}else{m.textContent=(x[1].error||'Could not send.')+(x[1].fallback?' Please email usdvisionai@gmail.com.':'')}
+ }).catch(function(){m.textContent='Could not send. Please email usdvisionai@gmail.com.'})});
+})();
+</script>

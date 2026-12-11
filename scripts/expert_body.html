@@ -1,0 +1,34 @@
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/academy/">Academy</a> <span>/</span> <span>Expert review</span></nav>
+<article><header class="hero"><p class="eyebrow">Expert review programme &middot; Open call</p><h1>Real professionals check our scenarios</h1><p class="meta">Law, finance, HR and operations. We are looking for reviewers.</p></header>
+<div class="answer"><p class="qlabel">What is the expert review programme?</p><p>Our AI decision scenarios are written as educational composites. This programme asks working professionals to check them for accuracy and realism in their own field. A scenario shows a reviewer badge only after a named professional has actually reviewed it and agreed to be credited.</p></div>
+<h2 id="status">Where things stand</h2>
+<div class="tw"><table><thead><tr><th scope="col">Profession</th><th scope="col">Reviewers confirmed</th><th scope="col">Status</th></tr></thead><tbody>
+<tr><td>Law</td><td>None yet</td><td>Seeking reviewers</td></tr>
+<tr><td>Finance and accounting</td><td>None yet</td><td>Seeking reviewers</td></tr>
+<tr><td>Human resources</td><td>None yet</td><td>Seeking reviewers</td></tr>
+<tr><td>Operations</td><td>None yet</td><td>Seeking reviewers</td></tr></tbody></table></div>
+<p>Until a scenario has been reviewed, it is labelled as not yet expert-reviewed. We will update this table as reviews happen.</p>
+<h2 id="what-reviewers-check">What a reviewer checks</h2>
+<ul class="labels"><li><strong>Accuracy:</strong> Are the facts, terms and professional practice in the scenario correct?</li><li><strong>Realism:</strong> Would this situation plausibly arise in your field?</li><li><strong>Jurisdiction:</strong> Does it wrongly imply one country&rsquo;s rules apply everywhere?</li><li><strong>Risk of harm:</strong> Could a learner mistake it for professional advice?</li><li><strong>Plain language:</strong> Can a non-specialist follow it?</li></ul>
+<h2 id="how-it-works">How it works</h2>
+<ol class="steps"><li><strong>You apply</strong><span>Tell us your profession and background using the form below.</span></li><li><strong>We agree terms in writing</strong><span>Before any review starts, we confirm scope, time and how you would like to be credited, if at all.</span></li><li><strong>You review</strong><span>We send the scenarios for your field. You comment on accuracy and realism.</span></li><li><strong>We revise</strong><span>We update the scenarios and show you the changes.</span></li><li><strong>We credit you, only if you agree</strong><span>The scenario shows your name, role and review date. Nothing is claimed that has not happened.</span></li></ol>
+<h2 id="apply">Apply to be a reviewer</h2>
+<form id="fb" class="fbform" novalidate>
+<label>Your name<input name="name" required maxlength="60" autocomplete="name"></label>
+<label>Your role and profession<input name="role" required maxlength="80" placeholder="e.g. Corporate lawyer, India"></label>
+<input type="hidden" name="course" value="Expert reviewer application">
+<label>Your background and which scenarios you could review (20&ndash;700 characters)<textarea name="message" required rows="5" maxlength="700"></textarea></label>
+<label>Email (so we can reach you)<input name="email" type="email" required autocomplete="email"></label>
+<label class="chk"><input type="checkbox" name="consent"> I would be happy to be credited by name and role if I complete a review.</label>
+<input name="_honeypot" tabindex="-1" autocomplete="off" style="position:absolute;left:-999px" aria-hidden="true">
+<button class="btn" type="submit">Send application</button> <span id="fbmsg" role="status"></span>
+</form>
+<p class="small">Prefer email? Write to <a href="mailto:usdvisionai@gmail.com">usdvisionai@gmail.com</a>. See the <a href="/academy/scenarios/">AI decision scenarios</a>.</p></article>
+<style>.fbform{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}.fbform label{display:grid;gap:4px;font-weight:600;font-size:.95rem}.fbform input,.fbform select,.fbform textarea{font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px}.fbform .chk{display:flex;gap:8px;align-items:center;font-weight:400}.fbform button{border:0;cursor:pointer;justify-self:start}</style>
+<script>
+(function(){var f=document.getElementById('fb'),m=document.getElementById('fbmsg');
+f.addEventListener('submit',function(e){e.preventDefault();m.textContent='Sending…';var o={};new FormData(f).forEach(function(v,k){o[k]=v});o.consent=f.consent.checked;
+ fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json().then(function(j){return[r.ok,j]})}).then(function(x){
+  if(x[0]){m.textContent='Thank you. We will be in touch.';f.reset();}else{m.textContent=(x[1].error||'Could not send.')+(x[1].fallback?' Please email usdvisionai@gmail.com.':'')}
+ }).catch(function(){m.textContent='Could not send. Please email usdvisionai@gmail.com.'})});})();
+</script>

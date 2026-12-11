@@ -261,7 +261,7 @@ def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=No
 {body}
 </main>
 <footer class="foot"><div class="wrap"><p><strong>{ORG}</strong> &middot; Free, plain-language AI education by the {AUTHOR}.</p>
-<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a></p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a></p>
 <p class="small">Educational content for general learning. It is not legal, financial or professional advice. Last reviewed {TODAY_HUMAN}.</p></div></footer>
 </body></html>"""
 
@@ -559,6 +559,10 @@ def main():
     w(f"{ACA}/history-of-ai/index.html", hpg); emit_svgs(hist); urls.append("/academy/history-of-ai/")
     gpg, gimg = glossary_page(); w(f"{ACA}/glossary/index.html", gpg); urls.append("/academy/glossary/"); emit_svgs(dict(images=[gimg]))
     w(f"{ACA}/learn/index.html", hub_page(docs)); urls.append("/academy/learn/")
+    fb = open(f"{ROOT}/scripts/feedback_body.html").read()
+    w(f"{ACA}/feedback/index.html", page_shell("Share Your Feedback | USD Vision AI Academy", "Tell us how the USD Vision AI Academy worked for you. We publish only feedback you agree to share, after a person has reviewed it.", BASE + "/academy/feedback/", fb, [], active=None, og_type="website")); urls.append("/academy/feedback/")
+    eb = open(f"{ROOT}/scripts/expert_body.html").read()
+    w(f"{ACA}/expert-review/index.html", page_shell("Expert Review Programme: Professionals Check Our AI Scenarios | USD Vision AI Academy", "We are inviting lawyers, finance, HR and operations professionals to review the Academy's AI decision scenarios for accuracy. Apply to be a reviewer.", BASE + "/academy/expert-review/", eb, [], active=None, og_type="website")); urls.append("/academy/expert-review/")
     # css
     w(f"{ACA}/ai-essentials/essentials.css", open(os.path.join(os.path.dirname(__file__), "essentials.css")).read())
     # sitemap
