@@ -1,0 +1,910 @@
+{
+ "f": [
+  {
+   "slug": "ai-foundations",
+   "title": "AI Foundations: बिना jargon के AI समझें",
+   "level": "शुरुआती",
+   "audience": "Students, professionals, managers और independent learners जो practical AI literacy चाहते हैं।",
+   "duration": "लगभग 4–5 घंटे + local labs",
+   "description": "AI क्या कर सकता है, कहाँ fail हो सकता है और उसे जिम्मेदारी से काम में कैसे लाया जाए—इसका durable mental model।",
+   "outcomes": [
+    "AI, machine learning, generative AI और agent को स्पष्ट भाषा में समझाना।",
+    "Context, source, probability और verification से output की सीमा समझना।",
+    "Privacy, oversight, fairness और ownership के साथ safer AI work design करना।",
+    "Value, consequence, evidence और reversibility से AI opportunity जाँचना।"
+   ],
+   "lessons": [
+    {
+     "title": "AI साक्षरता: उपयोगी प्रणालियाँ, जादू नहीं",
+     "objective": "AI की उपयोगी क्षमता और केवल मार्केटिंग-दावे में अंतर करना।",
+     "reading": "AI पैटर्न पहचान सकता है, अनुमान दे सकता है और भाषा बना सकता है; वह अपने-आप जवाबदेही या सही निर्णय नहीं बनाता। किसी भी उपयोग में इंसान को तय करना होता है कि परिणाम कहाँ तक इस्तेमाल होगा।",
+     "concepts": [
+      "पैटर्न",
+      "पूर्वानुमान",
+      "नियम-आधारित सॉफ्टवेयर",
+      "सीमित AI",
+      "मानवीय जवाबदेही"
+     ],
+     "activity": "एक support workflow में नियम-आधारित routing, learned classification और generative drafting को अलग-अलग पहचानें।",
+     "practice": "टूल जोड़ने से पहले वह निर्णय लिखें जिसकी जिम्मेदारी व्यक्ति के पास रहनी चाहिए।"
+    },
+    {
+     "title": "सीखने वाली प्रणालियाँ कैसे सीखती हैं",
+     "objective": "डेटा, label और feedback से बने pattern की सीमा समझना।",
+     "reading": "Training में उदाहरण और label से model के parameters बनते हैं। Inference में वही सीखी हुई प्रक्रिया नए input पर लागू होती है; यह नया तथ्य खोजने की गारंटी नहीं है।",
+     "concepts": [
+      "training data",
+      "inference",
+      "label",
+      "supervised learning",
+      "generalization"
+     ],
+     "activity": "Synthetic examples बदलकर देखें कि decision boundary कैसे बदलती है।",
+     "practice": "किसी काम के लिए उपयुक्त learning approach और एक गायब case चुनें।",
+     "lab": "/labs/training-inference"
+    },
+    {
+     "title": "डेटा एक design decision है",
+     "objective": "डेटा की गुणवत्ता, प्रतिनिधित्व और success-definition के प्रभाव को पहचानना।",
+     "reading": "Model चुनने से पहले डेटा तय करता है कि system किन लोगों, स्थितियों और errors को देख पाएगा। गलत label, proxy और missing group अच्छी-looking metric को भ्रामक बना सकते हैं।",
+     "concepts": [
+      "data quality",
+      "प्रतिनिधित्व",
+      "proxy variable",
+      "label",
+      "distribution shift"
+     ],
+     "activity": "काल्पनिक support dataset में excluded case और भ्रामक target ढूँढें।",
+     "practice": "डेटा पर भरोसा करने से पहले पूछे जाने वाले तीन प्रश्न लिखें।"
+    },
+    {
+     "title": "Language model: सम्भाव्य, प्रमाणित नहीं",
+     "objective": "Token, next-token prediction और context से fluent output की सीमा समझना।",
+     "reading": "Language model अगले उपयोगी token की संभावना से text बनाता है। साफ और आत्मविश्वासी भाषा स्रोत, तथ्य या उचित निर्णय का प्रमाण नहीं होती।",
+     "concepts": [
+      "LLM",
+      "token",
+      "next-token prediction",
+      "context window",
+      "sampling",
+      "hallucination"
+     ],
+     "activity": "Illustrative tokenization और fixed probability distribution देखें।",
+     "practice": "बताएँ कौन से दावे को source, verification या human decision चाहिए।",
+     "lab": "/labs/tokenizer"
+    },
+    {
+     "title": "निर्देश, context और source quality",
+     "objective": "AI request को उद्देश्य, सीमा, evidence और review rule वाली product interface की तरह लिखना।",
+     "reading": "अच्छा instruction task स्पष्ट करता है; credible source उस task को सत्यापित करने योग्य बनाता है। दोनों को मिलाना नहीं चाहिए।",
+     "concepts": [
+      "task framing",
+      "context",
+      "source hierarchy",
+      "grounding",
+      "verification"
+     ],
+     "activity": "Weak policy-summary request को approved source boundary के साथ मजबूत करें।",
+     "practice": "स्पष्ट निर्देश और विश्वसनीय evidence में फर्क बताइए।"
+    },
+    {
+     "title": "क्षमता, अनिश्चितता और verification",
+     "objective": "Output के परिणाम के अनुसार verification तरीका चुनना।",
+     "reading": "हर output को एक जैसी जाँच नहीं चाहिए। Creative draft को editorial review चाहिए; policy claim को approved source; high-impact decision को accountable human review।",
+     "concepts": [
+      "factual claim",
+      "reasoning check",
+      "creative work",
+      "uncertainty",
+      "evaluation case"
+     ],
+     "activity": "Outputs को सही verification तरीके से मिलाएँ।",
+     "practice": "एक proportionate “इसे अकेले भरोसे पर न लें” नियम लिखें।"
+    },
+    {
+     "title": "Assistant, automation और agent",
+     "objective": "Drafting, fixed workflow और action-taking system में authority का फर्क समझना।",
+     "reading": "Assistant सुझाव देता है, automation तय नियम दोहराती है और agent tools से असर पैदा कर सकता है। Authority बढ़े तो permission, approval और rollback भी बढ़ने चाहिए।",
+     "concepts": [
+      "assistant",
+      "automation",
+      "agent",
+      "tool access",
+      "least privilege",
+      "rollback"
+     ],
+     "activity": "Support workflow में suggestion से external action तक approval point पहचानें।",
+     "practice": "वास्तविक काम के लिए सबसे कम शक्तिशाली उपयोगी design चुनें।"
+    },
+    {
+     "title": "Privacy, security और permission boundaries",
+     "objective": "Data और source boundary पहले तय करना।",
+     "reading": "तकनीकी रूप से accessible जानकारी customer-facing truth नहीं बन जाती। Sensitive data, approved source और tool permission की सीमा product और access-control दोनों में होनी चाहिए।",
+     "concepts": [
+      "data minimization",
+      "sensitive information",
+      "approved source",
+      "access control",
+      "prompt injection"
+     ],
+     "activity": "Internal knowledge assistant के लिए source और access rule चुनें।",
+     "practice": "ऐसी जानकारी पहचानें जो technically accessible हो पर experiment से बाहर रहे।"
+    },
+    {
+     "title": "Human oversight और people impact",
+     "objective": "Review, escalation, fairness और appeal को operational बनाना।",
+     "reading": "जब AI किसी व्यक्ति के अवसर, payment, access या treatment को प्रभावित करता है, सिर्फ “human in the loop” लिखना पर्याप्त नहीं। reviewer का अधिकार, समय और escalation path स्पष्ट होना चाहिए।",
+     "concepts": [
+      "human review",
+      "escalation",
+      "fairness",
+      "appeal",
+      "accountability"
+     ],
+     "activity": "Low-consequence draft और people-impacting recommendation की तुलना करें।",
+     "practice": "कौन रोक सकता है, override कर सकता है और outcome समझा सकता है—बताएँ।"
+    },
+    {
+     "title": "सार्थक AI अवसर ढूँढना",
+     "objective": "Novelty की जगह workflow, user need और reversibility से opportunity पहचानना।",
+     "reading": "AI opportunity का आरम्भ tool से नहीं, उस काम से होता है जिसमें delay, repetition या information burden है। Error का परिणाम और reversal का रास्ता पहले देखें।",
+     "concepts": [
+      "workflow map",
+      "user need",
+      "error consequence",
+      "baseline",
+      "reversibility"
+     ],
+     "activity": "तीन fictional opportunities को value, evidence, consequence और reversibility पर जाँचें।",
+     "practice": "Tool का नाम लेने से पहले problem statement लिखें।"
+    },
+    {
+     "title": "Evidence, economics और operating reality",
+     "objective": "Good demo के पीछे छिपे human work, cost और ownership को देखना।",
+     "reading": "Pilot का headline metric correction work, integration effort, monitoring या unusual cases को छिपा सकता है। Production decision को full operating picture चाहिए।",
+     "concepts": [
+      "pilot vs production",
+      "hidden work",
+      "unit economics",
+      "monitoring",
+      "owner"
+     ],
+     "activity": "Executive update में वह चीज खोजें जो headline metric नहीं बताता।",
+     "practice": "Controlled trial के लिए एक success metric और एक failure signal तय करें।",
+     "lab": "/judge/grounding-evaluation"
+    },
+    {
+     "title": "Capstone: जिम्मेदार पहले 30 दिन",
+     "objective": "छोटा, measurable और reversible AI experiment बनाना।",
+     "reading": "पहला experiment सीमित scope, owner, review cadence और stop rule के बिना शुरू नहीं होना चाहिए। यह completion credential नहीं, अगला जिम्मेदार कदम चुनने का अभ्यास है।",
+     "concepts": [
+      "scope",
+      "success measure",
+      "failure signal",
+      "owner",
+      "review cadence",
+      "iteration"
+     ],
+     "activity": "Fixed choices से browser-only action brief बनाएँ।",
+     "practice": "ऐसा first trial चुनें जो evidence कम होने पर भी सुरक्षित रूप से रोका जा सके।"
+    }
+   ]
+  },
+  {
+   "slug": "ai-deep-dive",
+   "title": "AI Deep Dive: AI system को परखना और निर्णय लेना",
+   "level": "मध्यवर्ती",
+   "audience": "Managers, founders, analysts, operators और product leaders जो AI system को scale करने से पहले परखते हैं।",
+   "duration": "लगभग 7–9 घंटे + Judgment Lab",
+   "description": "Evidence, source, evaluation, human control, economics और rollback के आधार पर AI system को judge करना सीखें।",
+   "outcomes": [
+    "Intended use, consequence, source boundary और owner के आधार पर system describe करना।",
+    "Evaluation coverage, threshold और escalation rule design करना।",
+    "Pilot, controlled expansion और production को full operating evidence से अलग करना।",
+    "एक local AI system review बनाना जिसे cross-functional team पढ़ सके।"
+   ],
+   "lessons": [
+    {
+     "title": "System से पहले decision frame करें",
+     "objective": "Intended use, non-goal और consequence को model से पहले स्पष्ट करना।",
+     "reading": "जिस decision को system support करेगा, उसकी सीमा और error का परिणाम लिखे बिना capability की चर्चा अधूरी है।",
+     "concepts": [
+      "intended use",
+      "scope",
+      "non-goal",
+      "error consequence",
+      "owner"
+     ],
+     "activity": "दो support proposals में failure-cost की तुलना करें।",
+     "practice": "एक bounded decision statement लिखें।"
+    },
+    {
+     "title": "Demo, pilot, controlled expansion, production",
+     "objective": "अलग release states के evidence standard को समझना।",
+     "reading": "Demo दिखाता है कि कुछ संभव है; pilot सीमित conditions में behavior दिखाता है; production representative evidence और operating controls मांगता है।",
+     "concepts": [
+      "demo",
+      "pilot",
+      "production",
+      "representative conditions",
+      "release gate"
+     ],
+     "activity": "Narrow pilot के बाद क्या अभी भी अज्ञात है, पहचानें।",
+     "practice": "Evidence के आधार पर अगला release state चुनें।"
+    },
+    {
+     "title": "Language-model output कैसे बनता है",
+     "objective": "Token, probability, context और sampling को output-limit से जोड़ना।",
+     "reading": "Fluency model की next-token selection है, reliability का certificate नहीं। Context और sampling बदलने से behavior बदल सकता है।",
+     "concepts": [
+      "token",
+      "next-token prediction",
+      "context",
+      "sampling",
+      "uncertainty"
+     ],
+     "activity": "Token और probability illustration देखें।",
+     "practice": "समझाएँ कि fluency evidence क्यों नहीं है।",
+     "lab": "/labs/next-token-sampling"
+    },
+    {
+     "title": "Retrieval, sources और grounded answers",
+     "objective": "Retrieval को source और access design की तरह देखना।",
+     "reading": "Relevant document मिल जाना grounded answer की गारंटी नहीं। Source current, approved, permitted और answer के claim से जुड़ा होना चाहिए।",
+     "concepts": [
+      "retrieval",
+      "embedding",
+      "source hierarchy",
+      "citation",
+      "grounding"
+     ],
+     "activity": "Approved policy source और broad access की तुलना करें।",
+     "practice": "Customer-facing truth के लिए source boundary लिखें।",
+     "lab": "/labs/retrieval-source-trust"
+    },
+    {
+     "title": "Decision बदल सकने वाली evaluation",
+     "objective": "Representative cases, threshold और segment coverage design करना।",
+     "reading": "Average score उन groups और edge cases को छुपा सकता है जिनमें system fail करता है। Evaluation को release decision बदलना चाहिए।",
+     "concepts": [
+      "evaluation set",
+      "edge case",
+      "threshold",
+      "coverage",
+      "segmentation"
+     ],
+     "activity": "Aggregate metric क्या छुपाती है, पहचानें।",
+     "practice": "एक release-relevant evaluation gap लिखें।",
+     "lab": "/labs/evaluation-coverage"
+    },
+    {
+     "title": "Human oversight, escalation और ownership",
+     "objective": "Review को named authority और intervention rule में बदलना।",
+     "reading": "Reviewer को केवल output दिखना पर्याप्त नहीं; उसे समझने योग्य evidence, pause अधिकार और escalation partner चाहिए।",
+     "concepts": [
+      "meaningful review",
+      "escalation",
+      "override",
+      "accountability",
+      "appeal"
+     ],
+     "activity": "Higher-impact exception के लिए path बनाएं।",
+     "practice": "Owner और intervention rule चुनें।"
+    },
+    {
+     "title": "Privacy, security और permission boundary",
+     "objective": "Permitted data, source और tool permission को स्पष्ट करना।",
+     "reading": "Prompt policy access control नहीं है। Sensitive data, untrusted content और tool permissions के लिए independent enforcement चाहिए।",
+     "concepts": [
+      "data minimization",
+      "least privilege",
+      "prompt injection",
+      "approved source",
+      "access boundary"
+     ],
+     "activity": "Internal assistant को “सब कुछ index” किए बिना scope करें।",
+     "practice": "एक boundary बताएं जो prompt के बाहर enforce होनी चाहिए।",
+     "lab": "/labs/prompt-injection-boundary"
+    },
+    {
+     "title": "Tools, agents और action-taking systems",
+     "objective": "Authority बढ़ाने से पहले approval, auditability और rollback design करना।",
+     "reading": "Draft, recommendation और execute तीन अलग authority levels हैं। Side effect होने पर recoverability और evidence की जरूरत बढ़ती है।",
+     "concepts": [
+      "tool calling",
+      "agent",
+      "approval",
+      "audit trail",
+      "rollback"
+     ],
+     "activity": "Draft, recommend और execute designs की तुलना करें।",
+     "practice": "Least-powerful useful design चुनें।",
+     "lab": "/labs/agent-permissions"
+    },
+    {
+     "title": "Operating economics और hidden work",
+     "objective": "Model use के साथ review, integration और monitoring cost देखना।",
+     "reading": "Fast first response total cost घटाए, यह जरूरी नहीं। Correction, rework, integration और incident handling economics बदल सकते हैं।",
+     "concepts": [
+      "unit economics",
+      "review workload",
+      "integration",
+      "monitoring",
+      "cost-to-serve"
+     ],
+     "activity": "Positive metric के पीछे hidden correction work पहचानें।",
+     "practice": "वह financial assumption लिखें जो सही होना आवश्यक है।",
+     "lab": "/labs/ai-economics"
+    },
+    {
+     "title": "Buy, build या wait",
+     "objective": "Customer need, integration, lock-in और exit strategy पर निर्णय लेना।",
+     "reading": "Competitor claim या vendor demo समस्या का प्रमाण नहीं होता। खरीदी या build decision में migration और exit cost भी शामिल हैं।",
+     "concepts": [
+      "vendor claim",
+      "integration fit",
+      "lock-in",
+      "exit strategy",
+      "evidence quality"
+     ],
+     "activity": "Competitor-led proposal को interrogate करें।",
+     "practice": "ऐसा vendor question लिखें जो decision बदल सकता है।"
+    },
+    {
+     "title": "Rollout, monitoring और rollback",
+     "objective": "Launch को controlled learning loop बनाना।",
+     "reading": "Monitoring तभी meaningful है जब signals से named owner का pause, adjust या rollback decision जुड़ा हो।",
+     "concepts": [
+      "controlled expansion",
+      "monitoring",
+      "review cadence",
+      "rollback trigger",
+      "continuous improvement"
+     ],
+     "activity": "Release boundary और stop rule तय करें।",
+     "practice": "एक observable rollback trigger लिखें।",
+     "lab": "/labs/release-gate"
+    },
+    {
+     "title": "Capstone: AI system review",
+     "objective": "Evidence, controls, ownership और reversibility वाला review brief बनाना।",
+     "reading": "AI system review का उद्देश्य approval button दबाना नहीं; एक ऐसा decision record बनाना है जिसे product, operations, security और finance inspect कर सकें।",
+     "concepts": [
+      "decision brief",
+      "evidence",
+      "control",
+      "owner",
+      "reversibility"
+     ],
+     "activity": "Fixed choices से local review brief बनाएँ।",
+     "practice": "एक accountable next step चुनें।",
+     "lab": "/judge/grounding-evaluation"
+    }
+   ]
+  },
+  {
+   "slug": "ai-builder",
+   "title": "AI Builder Masterclass: भरोसेमंद AI product design",
+   "level": "उन्नत",
+   "audience": "Builders और product-minded learners जो trustworthy AI application design करना चाहते हैं।",
+   "duration": "लगभग 8–10 घंटे + browser-only studios",
+   "description": "Prompt, retrieval, validation, evaluation, permission, observability और recovery को product design में जोड़ें।",
+   "outcomes": [
+    "AI opportunity को bounded product job और testable architecture में बदलना।",
+    "Prompt, source, validation और permission को inspectable interface की तरह design करना।",
+    "Release gate, observability, cost, owner और rollback design करना।",
+    "Production deployment का दावा किए बिना local trustworthy-AI blueprint बनाना।"
+   ],
+   "lessons": [
+    {
+     "title": "Product boundary से शुरू करें",
+     "objective": "User, task, non-goal और failure consequence को implementation से पहले define करना।",
+     "reading": "Trustworthy AI feature model selection से नहीं, product boundary से शुरू होता है। पहले तय करें कि system क्या करेगा और क्या नहीं करेगा।",
+     "concepts": [
+      "product job",
+      "non-goal",
+      "failure consequence",
+      "success condition"
+     ],
+     "activity": "Fictional support feature की boundary बनाएं।",
+     "practice": "एक permitted scope और exclusion लिखें।"
+    },
+    {
+     "title": "Prompts product interfaces हैं",
+     "objective": "Instruction, trusted context और output contract design करना।",
+     "reading": "Prompt केवल clever wording नहीं। यह task, evidence, output shape और failure behavior के बीच interface है।",
+     "concepts": [
+      "system instruction",
+      "context",
+      "output contract",
+      "failure state"
+     ],
+     "activity": "Source-grounded draft का response contract देखें।",
+     "practice": "बताएँ downstream interface को क्या validate करना चाहिए।"
+    },
+    {
+     "title": "Structured output और validation",
+     "objective": "Generation को schema और business validation से अलग रखना।",
+     "reading": "Free-form prose downstream action के लिए unsafe interface हो सकता है। Schema valid दिखे तब भी business rule और evidence validation आवश्यक हैं।",
+     "concepts": [
+      "schema",
+      "business validation",
+      "safe failure",
+      "allowed values"
+     ],
+     "activity": "Invalid response को workflow तक पहुँचने से पहले trace करें।",
+     "practice": "एक validation layer चुनें जो unsafe state reject करे।",
+     "lab": "/labs/structured-output-validation"
+    },
+    {
+     "title": "Retrieval knowledge-product design है",
+     "objective": "Approved corpus, citation, freshness और abstention design करना।",
+     "reading": "Document dump reliable knowledge system नहीं है। Corpus boundary, update ownership और answer abstention को product design में शामिल करें।",
+     "concepts": [
+      "corpus boundary",
+      "retrieval quality",
+      "citation",
+      "abstention"
+     ],
+     "activity": "Customer feature के लिए maintained sources चुनें।",
+     "practice": "Approved truth की definition लिखें।",
+     "lab": "/labs/retrieval-source-trust"
+    },
+    {
+     "title": "Launch deck से पहले evaluation",
+     "objective": "Test cases, threshold, error taxonomy और regression loop बनाना।",
+     "reading": "High average से पहले difficult, rare और harmful cases को देखना जरूरी है। Release evidence repeatable और segmented होनी चाहिए।",
+     "concepts": [
+      "evaluation set",
+      "edge case",
+      "threshold",
+      "regression test"
+     ],
+     "activity": "High average क्या छोड़ती है, पहचानें।",
+     "practice": "ऐसा coverage gap बताएं जो scope बदल दे।",
+     "lab": "/labs/evaluation-coverage"
+    },
+    {
+     "title": "Guardrails और human control",
+     "objective": "Source, validation, approval और recovery controls को product में रखना।",
+     "reading": "Guardrail एक sentence नहीं, layered design है: allowed source, validation, review, escalation और recovery।",
+     "concepts": [
+      "control layer",
+      "meaningful review",
+      "escalation",
+      "recovery"
+     ],
+     "activity": "Out-of-scope question के लिए safe response design करें।",
+     "practice": "ऐसा control चुनें जो prompt पर निर्भर न हो।"
+    },
+    {
+     "title": "Tools, agents और permission design",
+     "objective": "Least authority और reviewable side effect design करना।",
+     "reading": "Action-taking workflow में permission task से चौड़ी नहीं होनी चाहिए। हर external change trace, approval और correction path के साथ होना चाहिए।",
+     "concepts": [
+      "least privilege",
+      "approval boundary",
+      "audit trail",
+      "idempotency"
+     ],
+     "activity": "Draft, prepared request और autonomous execution compare करें।",
+     "practice": "Approval और recovery boundary चुनें।",
+     "lab": "/labs/agent-permissions"
+    },
+    {
+     "title": "Architecture और trust boundaries",
+     "objective": "Browser, server, knowledge, model और tools के enforcement roles अलग करना।",
+     "reading": "Sensitive rule browser में भरोसे से लागू नहीं होता। Architecture को दिखाना चाहिए कि data, authority और validation कहाँ enforce होते हैं।",
+     "concepts": [
+      "trust boundary",
+      "server enforcement",
+      "separation of concerns",
+      "data flow"
+     ],
+     "activity": "Controlled architecture में request flow trace करें।",
+     "practice": "ऐसा rule पहचानें जो browser के बाहर लागू हो।"
+    },
+    {
+     "title": "Observability, reliability और cost",
+     "objective": "Quality, freshness, latency, human work और cost signals operate करना।",
+     "reading": "Production health एक metric नहीं। Segment-level quality, source freshness, review workload और cost-to-serve साथ देखें।",
+     "concepts": [
+      "trace",
+      "service signal",
+      "cost-to-serve",
+      "segmentation"
+     ],
+     "activity": "Hidden correction work वाले pilot metric को inspect करें।",
+     "practice": "एक signal लिखें जो action trigger करे।",
+     "lab": "/labs/release-gate"
+    },
+    {
+     "title": "Security, privacy और deployment",
+     "objective": "Minimization, authorization, adversarial testing और staged release लागू करना।",
+     "reading": "Deployment से पहले untrusted content, data exposure और rollback का test होना चाहिए। Security boundary को model के cooperative behavior पर नहीं छोड़ें।",
+     "concepts": [
+      "data minimization",
+      "prompt injection defense",
+      "controlled release",
+      "rollback"
+     ],
+     "activity": "Hostile retrieved instruction को test करें।",
+     "practice": "Deployment boundary और stop rule लिखें।",
+     "lab": "/labs/prompt-injection-boundary"
+    },
+    {
+     "title": "Feature नहीं, learning loop ship करें",
+     "objective": "Change record, test, release gate और incident learning जोड़ना।",
+     "reading": "Prompt या source change production change है जब user-facing behavior बदलता है। Versioning और recovery इसे inspectable बनाते हैं।",
+     "concepts": [
+      "change record",
+      "release gate",
+      "incident learning",
+      "rollback"
+     ],
+     "activity": "Source change को production change की तरह review करें।",
+     "practice": "Release से पहले आवश्यक evidence चुनें।"
+    },
+    {
+     "title": "Capstone: trustworthy AI feature design",
+     "objective": "Bounded architecture, evidence plan, controls और recovery model बनाना।",
+     "reading": "यह local blueprint production deployment का दावा नहीं करता। यह दिखाता है कि design decision को evidence, operations और recovery से कैसे जोड़ा जाता है।",
+     "concepts": [
+      "architecture brief",
+      "evidence plan",
+      "operating model",
+      "recovery"
+     ],
+     "activity": "Fixed choices से feature blueprint बनाएँ।",
+     "practice": "Inspect करने योग्य design artifact के साथ अगला कदम चुनें।"
+    }
+   ]
+  }
+ ],
+ "k": [
+  [
+   "training-inference",
+   "Training और inference",
+   "Labeled examples से rule fit होता है; inference उसी fixed rule को नए input पर लागू करता है।",
+   "Training data बदलें और देखिए rule क्यों बदलता है।"
+  ],
+  [
+   "tokenizer",
+   "Tokenizer explorer",
+   "Model ideas नहीं, token pieces process करता है; word count और token count एक नहीं होते।",
+   "Text और context budget बदलकर omitted content देखें।"
+  ],
+  [
+   "next-token-sampling",
+   "Next-token probability और sampling",
+   "Temperature, top-k और top-p candidate distribution बदलते हैं, truth नहीं।",
+   "Controls बदलें और narrow versus varied choice पर विचार करें।"
+  ],
+  [
+   "evaluation-coverage",
+   "Evaluation coverage planner",
+   "Positive average उन cases को छिपा सकती है जो launch decision बदल दें।",
+   "Routine, complex, language, security और handoff conditions cover करें।"
+  ],
+  [
+   "ai-economics",
+   "AI economics simulator",
+   "Model bill के अलावा human review, integration और monitoring real cost हैं।",
+   "Volume और correction work बदलकर operating assumption stress-test करें।"
+  ],
+  [
+   "retrieval-source-trust",
+   "Retrieval source trust",
+   "Accessible source automatically approved customer-facing truth नहीं है।",
+   "Current, approved और permitted source boundary चुनें।"
+  ],
+  [
+   "agent-permissions",
+   "Agent permissions",
+   "Helpful recommendation autonomous external action की permission नहीं है।",
+   "Least authority, approval, audit और recovery control चुनें।"
+  ],
+  [
+   "structured-output-validation",
+   "Structured output और validation",
+   "Free-form prose downstream automation के लिए reliable contract नहीं है।",
+   "Schema, allowed value, validation और safe failure define करें।"
+  ],
+  [
+   "prompt-injection-boundary",
+   "Prompt-injection boundary",
+   "Retrieved text data है, system authority नहीं।",
+   "Untrusted instruction को isolate करें और permission prompt के बाहर enforce करें।"
+  ],
+  [
+   "release-gate",
+   "Release gate और incident response",
+   "Monitoring तभी काम करता है जब named owner के पास pause और rollback अधिकार हो।",
+   "Signal, cadence, owner और stop rule जोड़ें।"
+  ]
+ ],
+ "w": [
+  "अनुमत scope",
+  "Excluded use cases",
+  "अभी आवश्यक evaluation evidence",
+  "Human review / escalation rule",
+  "Approved source और data boundary",
+  "Success metric",
+  "Failure metric",
+  "Responsible owner",
+  "Review cadence",
+  "Pause या rollback trigger"
+ ],
+ "I": {
+  "how-it-works": {
+   "title": "AI learning कैसे काम करती है",
+   "description": "हिंदी में practical AI learning method: concept, experiment, verification और application।",
+   "heading": "पढ़ना काफी नहीं; concept को decision तक ले जाएँ।",
+   "intro": "हर lesson का एक learning objective, concise explanation, practical activity, feedback और relevant next step है।",
+   "cards": [
+    [
+     "समझें",
+     "AI capability, data, context और limitation की language सीखें।"
+    ],
+    [
+     "देखें",
+     "Fixed visual या browser-only experiment में behavior inspect करें।"
+    ],
+    [
+     "जाँचें",
+     "Knowledge check में confident claim और justified answer में फर्क करें।"
+    ],
+    [
+     "लागू करें",
+     "Scenario, lab या decision brief में concept को real work boundary से जोड़ें।"
+    ]
+   ]
+  },
+  "faq": {
+   "title": "AI Academy सवाल-जवाब",
+   "description": "हिंदी AI Academy के courses, labs, privacy, optional learner account और educational scope के जवाब।",
+   "heading": "सीधे सवालों के स्पष्ट जवाब।",
+   "intro": "Academy tool tutorial या credential factory नहीं; यह practical AI judgment और trustworthy product thinking की learning space है।",
+   "cards": [
+    [
+     "क्या account चाहिए?",
+     "नहीं। Public learning paths, labs और simulations account, payment या email capture नहीं मांगते। Optional learner account केवल saved progress के लिए है।"
+    ],
+    [
+     "क्या यह real AI चलाती है?",
+     "नहीं। Activities fixed, deterministic browser-only logic इस्तेमाल करती हैं; external AI service call नहीं होती।"
+    ],
+    [
+     "क्या completion certificate है?",
+     "अभी नहीं। Saved completion learning feedback है, professional certification या job outcome नहीं।"
+    ],
+    [
+     "क्या मैं अपना workplace idea submit कर सकता/सकती हूँ?",
+     "नहीं। केवल locally authored educational composites हैं।"
+    ]
+   ]
+  },
+  "scenarios": {
+   "title": "AI decision situations",
+   "description": "हिंदी में curated AI situations: source trust, agent permission, people impact, economics और rollout decisions।",
+   "heading": "AI use case को tool से नहीं, decision से देखें।",
+   "intro": "हर situation का core decision और responsible team को पूछने वाले questions दिए गए हैं। केवल fully implemented mission को interactive कहा गया है।",
+   "cards": [
+    [
+     "Support copilot expansion · Interactive",
+     "क्या positive limited pilot के बाद broad expansion सही है, controlled expansion या pause? Evidence, source, economics और rollback देखें।"
+    ],
+    [
+     "Internal knowledge assistant",
+     "कौन से sources approved हैं? Sensitive data, access boundary और stale document risk कैसे manage होंगे?"
+    ],
+    [
+     "Action-taking agent",
+     "कौन-सी permission आवश्यक है? Approval, audit trail, cancellation और recovery कहाँ होंगे?"
+    ],
+    [
+     "Build, buy या wait",
+     "Customer need, integration, lock-in, economics और exit strategy के बिना competitor claim पर निर्णय न लें।"
+    ],
+    [
+     "People-impacting workflow",
+     "Human judgment, fairness, appeal और careful scope को कैसे design करेंगे?"
+    ],
+    [
+     "Finance/supplier workflow",
+     "Risk tiering, exception handling, approvals और audit evidence किसे own करना चाहिए?"
+    ]
+   ]
+  },
+  "glossary": {
+   "title": "AI glossary",
+   "description": "हिंदी में practical AI terms: grounding, evaluation, retrieval, human escalation, rollback और agent permissions।",
+   "heading": "AI terms जिन्हें काम पर ठीक से इस्तेमाल करना चाहिए।",
+   "intro": "Short definitions; technical English term वहीं रखा गया है जहाँ industry practice में वही इस्तेमाल होता है।",
+   "cards": [
+    [
+     "Grounding",
+     "उत्तर को relevant, approved evidence से जोड़ना ताकि reviewer claim जाँच सके।"
+    ],
+    [
+     "Evaluation set",
+     "Behavior test करने के लिए deliberately चुने गए cases, जिनमें edge cases और known failure modes शामिल हों।"
+    ],
+    [
+     "Human escalation",
+     "Uncertain, out-of-scope या higher-impact case को responsible person तक ले जाने का defined route।"
+    ],
+    [
+     "Retrieval",
+     "Controlled knowledge source से information खोजना; इससे answer स्वतः सही नहीं बनता।"
+    ],
+    [
+     "Rollback trigger",
+     "ऐसी measurable condition जो release को pause या reverse करे।"
+    ],
+    [
+     "Agent permission",
+     "System को दिया गया specific data access या action; यह task से चौड़ा नहीं होना चाहिए।"
+    ]
+   ]
+  },
+  "data-use": {
+   "title": "Academy data use",
+   "description": "हिंदी Academy का data-use notice: browser learning, optional learner account, no scenario collection और no external AI calls।",
+   "heading": "इस Academy में आपकी जानकारी कैसे handle होती है।",
+   "intro": "यह Academy experiences और optional learner account का notice है, कोई general company privacy policy नहीं।",
+   "cards": [
+    [
+     "Public learning के लिए account जरूरी नहीं",
+     "Public course, lab और simulation के लिए login, payment या email capture आवश्यक नहीं। Account केवल saved learning record के लिए optional है।"
+    ],
+    [
+     "Visitor scenario collection नहीं",
+     "Workplace idea या free-text submission collect नहीं होती।"
+    ],
+    [
+     "Browser-only simulations",
+     "Fixed deterministic content browser में चलता है; external AI service या database को scenario answer नहीं भेजता।"
+    ],
+    [
+     "Local और optional account progress",
+     "Local storage browser में रहती है। Optional signed-in account में course enrollment, structured completion और Academy Notes preference save हो सकती है।"
+    ],
+    [
+     "Account choices",
+     "Signed-in learner अपना record download कर सकता/सकती है, optional updates बंद कर सकता/सकती है और deletion request कर सकता/सकती है।"
+    ],
+    [
+     "Educational scope",
+     "Scenario और artifact legal, financial, security, regulatory, hiring या अन्य professional advice नहीं हैं।"
+    ]
+   ]
+  },
+  "why-this-academy": {
+   "title": "यह Academy क्यों",
+   "description": "हिंदी में practical, tool-agnostic AI learning: concept के साथ labs, decisions और trustworthy design practice।",
+   "heading": "Tool बदलते हैं। निर्णय की जिम्मेदारी नहीं।",
+   "intro": "इस Academy का focus prompt trick नहीं, बल्कि AI decision की evidence, boundary, control, economics और recovery है।",
+   "cards": [
+    [
+     "Platform agnostic",
+     "Concept और decision pattern पहले; किसी one vendor tool को permanent answer नहीं माना गया।"
+    ],
+    [
+     "Decision-first",
+     "Good demo से आगे बढ़कर intended use, evidence, source, owner और rollback तक जाएँ।"
+    ],
+    [
+     "Hands-on but honest",
+     "Labs relationship दिखाती हैं; वे real system prediction या personalized assessment नहीं हैं।"
+    ],
+    [
+     "Free without data capture",
+     "Learning path account, payment, email capture या external AI call के बिना उपलब्ध है।"
+    ]
+   ]
+  },
+  "students": {
+   "title": "Students के लिए AI learning",
+   "description": "Engineering और college students के लिए हिंदी AI learning: foundations, judgement, builder concepts और local portfolio briefs।",
+   "heading": "College students के लिए AI: tool demo से आगे।",
+   "intro": "Student को सिर्फ prompts नहीं, AI system की boundary, evidence, evaluation और product design समझना चाहिए।",
+   "cards": [
+    [
+     "पहले Foundations",
+     "AI, data, prompt, source और verification का durable baseline बनाएँ।"
+    ],
+    [
+     "फिर Deep Dive",
+     "Pilot, evaluation, human oversight, privacy और economics से decision लेना सीखें।"
+    ],
+    [
+     "फिर Builder",
+     "Prompt interface, retrieval, validation, permission, observability और recovery के साथ product design करें।"
+    ],
+    [
+     "Portfolio practice",
+     "Fixed local project briefs से architecture, evidence plan और release boundary articulate करें; इसे production deployment न कहें।"
+    ]
+   ]
+  }
+ },
+ "A": [
+  [
+   "",
+   "परिचय"
+  ],
+  [
+   "/courses",
+   "कोर्स"
+  ],
+  [
+   "/judge/grounding-evaluation",
+   "AI निर्णय"
+  ],
+  [
+   "/labs",
+   "लैब"
+  ],
+  [
+   "/students",
+   "छात्र"
+  ],
+  [
+   "/scenarios",
+   "स्थितियाँ"
+  ],
+  [
+   "/how-it-works",
+   "कैसे सीखें"
+  ],
+  [
+   "/faq",
+   "सवाल-जवाब"
+  ]
+ ],
+ "H": {
+  "ai-foundations": [
+   "literacy",
+   "learning",
+   "data",
+   "language",
+   "instructions",
+   "verification",
+   "agency",
+   "boundaries",
+   "oversight",
+   "opportunity",
+   "reality",
+   "capstone"
+  ],
+  "ai-deep-dive": [
+   "frame",
+   "release",
+   "probability",
+   "grounding",
+   "evaluation",
+   "oversight",
+   "boundaries",
+   "actions",
+   "economics",
+   "choice",
+   "operate",
+   "capstone"
+  ],
+  "ai-builder": [
+   "problem",
+   "interface",
+   "validation",
+   "retrieval",
+   "evaluation",
+   "guardrails",
+   "tools",
+   "architecture",
+   "observability",
+   "security",
+   "delivery",
+   "capstone"
+  ]
+ }
+}
