@@ -1,7 +1,7 @@
 // POST { name, role?, course, message, email?, consent, _honeypot } -> emails the owner for moderation.
 // Nothing is published automatically: approved entries are added by hand to public/academy/testimonials.json.
-const FROM_ADDRESS = 'onboarding@resend.dev';
-const TO_ADDRESS = 'usdvisionai@gmail.com';
+const FROM_ADDRESS = 'USD Vision AI Academy <noreply@usdvisionai.com>';
+const TO_ADDRESS = 'usdvisionaiacademy@gmail.com';
 const COURSES = ['AI Essentials', 'AI Foundations', 'AI Deep Dive', 'AI Builder', 'AI Judgment labs', 'Other', 'Expert reviewer application'];
 
 const hits = new Map<string, { n: number; reset: number }>();
