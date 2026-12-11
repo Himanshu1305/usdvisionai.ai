@@ -6,6 +6,15 @@ import build_essentials as E
 
 ROOT = E.ROOT; PUB = E.PUB; BASE = E.BASE; esc = E.esc
 D = json.load(open(f"{ROOT}/content/hindi/hindi.json", encoding="utf-8"))
+sys.path.insert(0, f"{ROOT}/content/hindi")
+import pure_c1, pure_c2, pure_c3, pure_misc as PM
+for c, P in zip(D["f"], (pure_c1.C1, pure_c2.C2, pure_c3.C3)):
+    for k in ("title", "level", "audience", "duration", "description", "outcomes"): c[k] = P[k]
+    for l, t in zip(c["lessons"], P["lessons"]):
+        l["title"], l["objective"], l["reading"], l["concepts"], l["activity"], l["practice"] = t
+D["k"] = [[slug, *PM.LABS[slug]] for slug, *_ in D["k"]]
+D["I"] = PM.INFO
+D["w"] = PM.BOUNDARIES
 H = "/hi/academy"
 NAV = [("", "परिचय"), ("/courses/", "कोर्स"), ("/judge/grounding-evaluation/", "AI निर्णय"), ("/labs/", "लैब"), ("/students/", "छात्र"),
        ("/scenarios/", "स्थितियाँ"), ("/how-it-works/", "कैसे सीखें"), ("/faq/", "सवाल-जवाब")]
@@ -14,20 +23,6 @@ EN = {  # English counterpart for each Hindi page
     "/scenarios/": "/academy/scenarios/", "/how-it-works/": "/academy/how-it-works/", "/faq/": "/academy/faq/",
     "/judge/grounding-evaluation/": "/academy/judge/grounding-evaluation/", "/data-use/": "/academy/data-use/", "/why-this-academy/": "/academy/why-this-academy/",
 }
-# Honest wording: no sign-in / saved-progress claims (that portal is not live).
-FIX = {
-    "Public learning के लिए account जरूरी नहीं": ("Account की जरूरत नहीं",
-        "Course, lab और simulation के लिए login, payment या email capture आवश्यक नहीं है।"),
-    "Local और optional account progress": ("आपकी progress कहाँ रहती है",
-        "इन pages पर progress कहीं save नहीं होती। कोई learner account या profile नहीं बनता।"),
-    "Account choices": ("आपके विकल्प",
-        "हम learner record नहीं रखते, इसलिए download या deletion के लिए कुछ नहीं है। सवाल हो तो academy@usdvisionai.com पर लिखें।"),
-    "क्या account चाहिए?": ("क्या account चाहिए?", "नहीं। Course, lab और simulation account, payment या email capture नहीं मांगते।"),
-    "क्या completion certificate है?": ("क्या completion certificate है?",
-        "Certificate English Academy के Foundations course के लिए है। इन हिंदी pages पर certificate नहीं मिलता; यह learning feedback है, professional certification या job outcome नहीं।"),
-}
-INFO_DESC_FIX = {"faq": "हिंदी AI Academy के courses, labs, privacy और educational scope के जवाब।",
-                 "data-use": "हिंदी Academy का data-use notice: browser learning, कोई account नहीं, no scenario collection और no external AI calls।"}
 
 def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
     canon = BASE + path
@@ -36,7 +31,7 @@ def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
     alt = f'<link rel="alternate" hreflang="en" href="{BASE}{eng}">' if eng else ""
     return f"""<!doctype html>
 <html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} | USD Vision AI Academy</title>
+<title>{esc(title)} | USD Vision AI अकादमी</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">{alt}
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -47,13 +42,13 @@ def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{E.CSS_HREF}">
 {ld}</head><body>
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
-<header class="top"><div class="wrap nav"><a class="brand" href="{H}/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>Academy · हिंदी</span></a><nav aria-label="Academy नेविगेशन">{nav}</nav></div></header>
+<header class="top"><div class="wrap nav"><a class="brand" href="{H}/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>अकादमी · हिंदी</span></a><nav aria-label="Academy नेविगेशन">{nav}</nav></div></header>
 <main id="main" class="wrap">
 {body}
 </main>
-<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy · हिंदी</strong> &middot; समझें। परखें। भरोसे से बनाएँ।</p>
-<p><a href="{H}/">परिचय</a> &middot; <a href="{H}/why-this-academy/">यह Academy क्यों</a> &middot; <a href="{H}/faq/">सवाल-जवाब</a> &middot; <a href="{H}/data-use/">Data use</a> &middot; <a href="/academy/">English Academy</a> &middot; <a href="/academy/contact/">संपर्क: academy@usdvisionai.com</a></p>
-<p class="small">यह शैक्षिक सामग्री है; कानूनी, वित्तीय या professional सलाह नहीं। हम real learners, ratings या results का दावा नहीं करते।</p></div></footer>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI अकादमी · हिंदी</strong> &middot; समझें। परखें। भरोसे से बनाएँ।</p>
+<p><a href="{H}/">परिचय</a> &middot; <a href="{H}/why-this-academy/">यह अकादमी क्यों</a> &middot; <a href="{H}/faq/">सवाल-जवाब</a> &middot; <a href="{H}/data-use/">डेटा का उपयोग</a> &middot; <a href="/academy/">अंग्रेज़ी अकादमी</a> &middot; <a href="/academy/contact/">संपर्क: academy@usdvisionai.com</a></p>
+<p class="small">यह शैक्षिक सामग्री है; कानूनी, वित्तीय या किसी पेशेवर की सलाह नहीं। हम सीखने वालों की संख्या, रेटिंग या नतीजों का कोई दावा नहीं करते।</p></div></footer>
 </body></html>"""
 
 def crumb(*items):
@@ -68,7 +63,7 @@ def card(h, p, tag="h2", extra=""):
 COURSES = D["f"]; LABS = D["k"]; LAB_BY = {l[0]: l for l in LABS}
 def course_card(c):
     return (f'<article class="card"><span class="pill">{esc(c["level"])}</span><h2>{esc(c["title"])}</h2><p>{esc(c["description"])}</p>'
-            f'<p><strong>किसके लिए:</strong> {esc(c["audience"])}</p><p><strong>समय:</strong> {esc(c["duration"])}</p>'
+            f'<p><strong>किसके लिए:</strong> {esc(c["audience"])}</p><p><strong>अवधि:</strong> {esc(c["duration"])}</p>'
             f'<p><a class="btn" href="{H}/courses/{c["slug"]}/">कोर्स खोलें</a></p></article>')
 
 pages = []  # (url path, html)
@@ -77,84 +72,75 @@ def add(path, title, desc, body, active=None, jsonld=(), eng=None):
 
 def build():
     # landing
-    body = hero("USD Vision AI Academy · हिंदी", "AI को ऐसे सीखें कि आपका निर्णय असली दुनिया में भी काम करे।",
-        "AI क्या कर सकता है, उसके जवाबों को कैसे जाँचें और cost, customer, privacy, control और ownership के साथ बेहतर निर्णय कैसे लें।")
-    body += '<ul class="chips"><li>मुफ़्त शुरुआत</li><li>कोई account नहीं</li><li>किसी भी AI vendor के साथ काम करे</li><li>ऐसा निर्णय जिसे आप समझा सकें</li></ul>'
-    body += f'<p><a class="btn" href="{H}/courses/ai-foundations/">AI Foundations शुरू करें</a><a class="btn alt" href="{H}/judge/grounding-evaluation/">AI निर्णय मिशन देखें</a></p>'
-    body += '<div class="answer"><p class="qlabel">यह Academy किसके लिए है?</p><p>उन सभी के लिए जो AI को काम में इस्तेमाल करने या परखने से पहले साफ समझ चाहते हैं: students, managers, founders और builders। भाषा हिंदी है; curriculum English Academy जैसा ही है।</p></div>'
+    body = hero("USD Vision AI अकादमी · हिंदी", "AI को ऐसे सीखें कि आपका निर्णय असली दुनिया में भी काम करे।",
+        "AI क्या कर सकता है, उसके जवाबों को कैसे जाँचें, और लागत, ग्राहक, निजता, नियंत्रण तथा ज़िम्मेदारी को ध्यान में रखकर बेहतर निर्णय कैसे लें।")
+    body += '<ul class="chips"><li>मुफ़्त शुरुआत</li><li>कोई खाता नहीं</li><li>किसी भी AI कंपनी के साथ काम करे</li><li>ऐसा निर्णय जिसे आप समझा सकें</li></ul>'
+    body += f'<p><a class="btn" href="{H}/courses/ai-foundations/">AI की बुनियाद शुरू करें</a><a class="btn alt" href="{H}/judge/grounding-evaluation/">AI निर्णय मिशन देखें</a></p>'
+    body += '<div class="answer"><p class="qlabel">यह Academy किसके लिए है?</p><p>उन सभी के लिए जो AI को काम में लाने या परखने से पहले साफ़ समझ चाहते हैं: विद्यार्थी, प्रबंधक, संस्थापक और निर्माता। भाषा हिंदी है; पाठ्यक्रम अंग्रेज़ी अकादमी जैसा ही है।</p></div>'
     body += '<h2 id="paths">तीन रास्ते, एक मानक</h2><p>जहाँ आपका सवाल है, वहीं से शुरू करें।</p><div class="cards">' + "".join(course_card(c) for c in COURSES) + '</div>'
-    body += '<h2 id="method">हमारा तरीका</h2><p>पहले concept समझें। फिर उसे चलाकर देखें। फिर उसकी सीमा पहचानें।</p><ul class="labels"><li>तीन pathways में 36 lessons</li><li>दस labs और एक launch-readiness mission</li><li>हर lesson में एक practice question; कोई credential claim नहीं</li></ul>'
-    body += '<p class="small">कुछ और सीखना है? <a href="/academy/ai-essentials/">AI Essentials</a> (English, शुरुआती course) देखें।</p>'
-    add(f"{H}/", "हिंदी में व्यावहारिक AI सीखें", "हिंदी में निःशुल्क AI learning: AI समझें, output परखें और भरोसेमंद AI decisions और products बनाना सीखें।", body, "", eng="/academy/")
+    body += '<h2 id="method">हमारा तरीका</h2><p>पहले concept समझें। फिर उसे चलाकर देखें। फिर उसकी सीमा पहचानें।</p><ul class="labels"><li>तीन रास्तों में कुल 36 पाठ</li><li>दस लैब और एक “लॉन्च के लिए तैयारी” मिशन</li><li>हर पाठ में एक अभ्यास-प्रश्न; प्रमाणपत्र का कोई दावा नहीं</li></ul>'
+    body += '<p class="small">और भी सीखना है? <a href="/academy/ai-essentials/">AI Essentials</a> (अंग्रेज़ी में, शुरुआती कोर्स) देखें।</p>'
+    add(f"{H}/", "हिंदी में व्यावहारिक AI सीखें", "हिंदी में निःशुल्क AI शिक्षा: AI को समझें, उसके जवाब परखें और भरोसेमंद AI निर्णय व उत्पाद बनाना सीखें।", body, "", eng="/academy/")
 
     # courses index
-    body = crumb(("Academy", f"{H}/"), ("कोर्स", None)) + hero("कोर्स", "AI को समझने से लेकर उसे परखने और बनाने तक।",
-        "हर कोर्स English Academy के समान lesson count, topic sequence, activity और completion standard रखता है। भाषा हिंदी है; curriculum अलग नहीं है।")
+    body = crumb(("अकादमी", f"{H}/"), ("कोर्स", None)) + hero("कोर्स", "AI को समझने से लेकर उसे परखने और बनाने तक।",
+        "हर कोर्स में अंग्रेज़ी अकादमी जितने ही पाठ, वही विषय-क्रम, वही अभ्यास और पूरा होने का वही मानक है। भाषा हिंदी है; पाठ्यक्रम अलग नहीं है।")
     body += '<div class="cards">' + "".join(course_card(c) for c in COURSES) + '</div>'
-    add(f"{H}/courses/", "हिंदी AI कोर्स", "AI Foundations, AI Deep Dive और AI Builder Masterclass: एक समान व्यावहारिक curriculum हिंदी में पढ़ें।", body, "/courses/", eng="/academy/courses/")
+    add(f"{H}/courses/", "हिंदी AI कोर्स", "AI की बुनियाद, AI की गहरी समझ और AI बिल्डर मास्टरक्लास: एक जैसा व्यावहारिक पाठ्यक्रम हिंदी में पढ़ें।", body, "/courses/", eng="/academy/courses/")
 
     # course details
     for c in COURSES:
-        body = crumb(("Academy", f"{H}/"), ("कोर्स", f"{H}/courses/"), (c["title"], None)) + hero(f'{c["level"]} · {c["duration"]}', c["title"], c["description"])
+        body = crumb(("अकादमी", f"{H}/"), ("कोर्स", f"{H}/courses/"), (c["title"], None)) + hero(f'{c["level"]} · {c["duration"]}', c["title"], c["description"])
         body += '<div class="answer"><p class="qlabel">आप क्या कर पाएँगे?</p><ul class="labels">' + "".join(f"<li>{esc(o)}</li>" for o in c["outcomes"]) + "</ul></div>"
         body += f'<p><strong>किसके लिए:</strong> {esc(c["audience"])}</p>'
-        body += '<h2 id="lessons">पाठ सूची</h2><ol>' + "".join(f'<li><a href="#l{i+1}">{esc(l["title"])}</a></li>' for i, l in enumerate(c["lessons"])) + "</ol>"
+        body += '<h2 id="lessons">पाठों की सूची</h2><ol>' + "".join(f'<li><a href="#l{i+1}">{esc(l["title"])}</a></li>' for i, l in enumerate(c["lessons"])) + "</ol>"
         for i, l in enumerate(c["lessons"]):
             lab = f'<p><a class="btn alt" href="{H}{l["lab"]}/">संबंधित लैब देखें</a></p>' if l.get("lab") else ""
             body += (f'<section class="lesson" id="l{i+1}"><p class="eyebrow">पाठ {i+1} / {len(c["lessons"])}</p><h3>{esc(l["title"])}</h3>'
-                     f'<p><strong>Learning objective:</strong> {esc(l["objective"])}</p><p>{esc(l["reading"])}</p>'
-                     f'<h4>मुख्य concepts</h4><ul class="labels">' + "".join(f"<li>{esc(t)}</li>" for t in l["concepts"]) + '</ul>'
-                     f'<p><strong>Visual / practical experiment:</strong> {esc(l["activity"])}</p>{lab}'
+                     f'<p><strong>सीखने का उद्देश्य:</strong> {esc(l["objective"])}</p><p>{esc(l["reading"])}</p>'
+                     f'<h4>मुख्य अवधारणाएँ</h4><ul class="labels">' + "".join(f"<li>{esc(t)}</li>" for t in l["concepts"]) + '</ul>'
+                     f'<p><strong>प्रयोग / अभ्यास:</strong> {esc(l["activity"])}</p>{lab}'
                      f'<p><strong>अभ्यास:</strong> {esc(l["practice"])}</p></section>')
-        body += '<h2 id="done">Course completion definition</h2><p>इस learning path में हर lesson पढ़ना, उसका practice करना और जुड़े lab या mission को समझना completion है। यह किसी credential, professional certification या production capability का दावा नहीं है।</p>'
+        body += '<h2 id="done">कोर्स पूरा होने का अर्थ</h2><p>इस रास्ते में हर पाठ पढ़ना, उसका अभ्यास करना और उससे जुड़ी लैब या मिशन को समझना ही कोर्स पूरा करना है। यह किसी प्रमाणपत्र, पेशेवर प्रमाणन या असली उपयोग की क्षमता का दावा नहीं है।</p>'
         ld = [{"@context": "https://schema.org", "@type": "Course", "name": c["title"], "description": c["description"], "inLanguage": "hi",
                "educationalLevel": c["level"], "isAccessibleForFree": True,
                "provider": {"@type": "Organization", "name": "USD Vision AI", "url": BASE}}]
         add(f'{H}/courses/{c["slug"]}/', c["title"], c["description"], body, "/courses/", ld, eng=f'/academy/courses/{c["slug"]}/')
 
     # labs
-    body = crumb(("Academy", f"{H}/"), ("लैब", None)) + hero("Interactive labs", "AI behavior को देखकर, बदलकर और समझकर सीखें।",
-        "ये English Academy के lab topics के हिंदी learning guides हैं। हर lab fixed, local और deterministic है। Interactive version के लिए English labs देखें।")
-    body += '<div class="cards">' + "".join(card(l[1], l[2], "h2", f'<h3>क्या करें</h3><p>{esc(l[3])}</p><p><a class="btn" href="{H}/labs/{l[0]}/">लैब गाइड खोलें</a></p>') for l in LABS) + '</div>'
-    add(f"{H}/labs/", "हिंदी AI labs", "हिंदी में AI labs: training, tokens, evaluation, economics, source trust, permissions और release controls को समझें।", body, "/labs/", eng="/academy/labs/")
+    body = crumb(("अकादमी", f"{H}/"), ("लैब", None)) + hero("इंटरैक्टिव लैब", "AI के व्यवहार को देखकर, बदलकर और समझकर सीखें।",
+        "ये अंग्रेज़ी अकादमी की लैब के हिंदी मार्गदर्शक हैं। हर लैब तय, स्थानीय और पहले से निर्धारित तर्क पर चलती है। इंटरैक्टिव रूप के लिए अंग्रेज़ी लैब देखें।")
+    body += '<div class="cards">' + "".join(card(l[1], l[2], "h2", f'<h3>क्या करें</h3><p>{esc(l[3])}</p><p><a class="btn" href="{H}/labs/{l[0]}/">लैब मार्गदर्शिका खोलें</a></p>') for l in LABS) + '</div>'
+    add(f"{H}/labs/", "हिंदी AI लैब", "हिंदी में AI लैब: प्रशिक्षण, टोकन, मूल्यांकन, लागत, स्रोत पर भरोसा, अनुमतियाँ और जारी करने के नियंत्रण समझें।", body, "/labs/", eng="/academy/labs/")
     for slug, title, concept, do in LABS:
-        body = crumb(("Academy", f"{H}/"), ("लैब", f"{H}/labs/"), (title, None)) + hero("Lab guide · हिंदी", title, concept)
-        body += '<h2 id="learn">इस लैब में क्या सीखें</h2><ul class="labels"><li>एक technical relationship को fixed local example से देखें।</li><li>Control या boundary बदलने पर उसका practical implication समझें।</li><li>इसे real system decision में evidence, control और ownership के साथ जोड़ें।</li></ul>'
-        body += f'<h2 id="try">Control बदलें, दावा नहीं।</h2><p>{esc(do)}</p>'
-        body += '<h2 id="boundary">सीमा कैसे पढ़ें</h2><ul class="labels"><li><strong>बहुत संकरी सीमा:</strong> useful case छूट सकते हैं; reason दर्ज करें।</li><li><strong>बहुत चौड़ी सीमा:</strong> untested case और authority बढ़ती है; evidence और rollback देखें।</li><li><strong>Controlled middle ground:</strong> boundary को evidence, human review और measurable signal से जोड़ें।</li></ul>'
-        body += '<div class="answer"><p class="qlabel">Knowledge check: इस topic के लिए जिम्मेदार अगला कदम क्या है?</p><p>Evidence, boundary, owner और recovery rule को साथ में जाँचें। केवल confident answer या appealing demo देखकर scope न बढ़ाएँ।</p></div>'
-        body += f'<p><a class="btn" href="/academy/labs/{slug}/">Interactive lab (English) खोलें</a></p>'
-        body += '<p class="small">यह guide external AI call नहीं करती, वास्तविक system को test नहीं करती और professional advice या certification नहीं है।</p>'
-        add(f"{H}/labs/{slug}/", f"{title} लैब", f"{title} को हिंदी में fixed learning guide के माध्यम से समझें: {concept}", body, "/labs/", eng=f"/academy/labs/{slug}/")
+        body = crumb(("अकादमी", f"{H}/"), ("लैब", f"{H}/labs/"), (title, None)) + hero("लैब मार्गदर्शिका · हिंदी", title, concept)
+        body += '<h2 id="learn">इस लैब में क्या सीखें</h2><ul class="labels"><li>एक तकनीकी संबंध को तय स्थानीय उदाहरण से देखें।</li><li>नियंत्रण या सीमा बदलने पर उसका व्यावहारिक असर समझें।</li><li>इसे असली प्रणाली के निर्णय में प्रमाण, नियंत्रण और ज़िम्मेदारी के साथ जोड़ें।</li></ul>'
+        body += f'<h2 id="try">नियंत्रण बदलें, दावा नहीं।</h2><p>{esc(do)}</p>'
+        body += '<h2 id="boundary">सीमा कैसे पढ़ें</h2><ul class="labels"><li><strong>बहुत संकरी सीमा:</strong> काम के मामले छूट सकते हैं; कारण दर्ज करें।</li><li><strong>बहुत चौड़ी सीमा:</strong> बिना जाँचे मामले और अधिकार बढ़ जाते हैं; प्रमाण और वापसी की व्यवस्था देखें।</li><li><strong>नियंत्रित बीच का रास्ता:</strong> सीमा को प्रमाण, मानवीय समीक्षा और मापने योग्य संकेत से जोड़ें।</li></ul>'
+        body += '<div class="answer"><p class="qlabel">ज्ञान-जाँच: इस विषय के लिए ज़िम्मेदारी भरा अगला कदम क्या है?</p><p>प्रमाण, सीमा, ज़िम्मेदार व्यक्ति और वापसी के नियम को साथ में जाँचें। केवल आत्मविश्वास भरा जवाब या आकर्षक प्रदर्शन देखकर दायरा न बढ़ाएँ।</p></div>'
+        body += f'<p><a class="btn" href="/academy/labs/{slug}/">इंटरैक्टिव लैब (अंग्रेज़ी में) खोलें</a></p>'
+        body += '<p class="small">यह मार्गदर्शिका किसी बाहरी AI सेवा को नहीं बुलाती, असली प्रणाली की जाँच नहीं करती, और पेशेवर सलाह या प्रमाणन नहीं है।</p>'
+        add(f"{H}/labs/{slug}/", f"{title} लैब", f"{title} को हिंदी मार्गदर्शिका से समझें: {concept}", body, "/labs/", eng=f"/academy/labs/{slug}/")
 
     # mission
     M = "/judge/grounding-evaluation/"
-    ev = [("Leadership update","Faster first response और customer-experience improvement report किया गया है; metric agent correction work नहीं गिनती।"),
-          ("Pilot scope","Pilot केवल low-risk, well-understood questions तक था; higher-impact cases बाहर थे।"),
-          ("Quality gap","Billing, account security, contract exception और policy exception में persuasive लेकिन गलत answers मिले।"),
-          ("Evaluation gap","Important language groups, complex cases और production-like conditions की adequate testing नहीं हुई।"),
-          ("Operations note","Agents answer correct करते हैं; hidden review work headline performance में नहीं है।"),
-          ("Economics note","Model usage, review time, integration और monitoring total cost बदलते हैं।"),
-          ("Control note","Accessible internal text automatically approved customer-facing truth नहीं है।"),
-          ("Stakeholder view","Product, operations, finance, quality और security/privacy अलग evidence और control मांगते हैं।")]
-    body = crumb(("Academy", f"{H}/"), ("AI निर्णय मिशन", None)) + hero("AI Judgment Lab · fictional composite simulation", "ऐसा AI launch approve करें जो वास्तविक परिस्थितियों में टिक सके।",
-        "एक company ने limited pilot से customer-support copilot बढ़ाने का प्रस्ताव रखा है। Executive update अच्छी दिखती है। आपका काम है तय करना: broad expansion, controlled expansion या evidence gaps बंद होने तक pause?")
-    body += '<div class="answer"><p class="qlabel">इस मिशन में क्या सीखेंगे?</p><p>Positive pilot, broad approval नहीं है। Fast resolution hidden correction work छिपा सकती है। Responsible decision value, evidence, control, measurement, owner और reversibility साफ करता है।</p></div>'
-    body += '<h2 id="evidence">Simulated evidence board</h2><p>ये सारे cards educational composite हैं; ये किसी real company, customer, metric या incident का दावा नहीं करते।</p><div class="cards">' + "".join(card(a, b, "h3") for a, b in ev) + '</div>'
-    body += '<h2 id="stance">पहले stance चुनें</h2><ul class="labels"><li>Broad expansion</li><li>Controlled expansion</li><li>Pause और evidence gaps बंद करें</li></ul><p>कोई option स्वतः सही नहीं है।</p>'
-    body += '<h2 id="boundaries">फिर operating boundary तय करें</h2><ol>' + "".join(f"<li>{esc(x)}</li>" for x in D["w"]) + '</ol><p>हर boundary के लिए तीन में से एक रास्ता चुनें: संकरी और testable boundary; Evidence और human review के साथ controlled choice; या स्पष्ट owner, cadence और measurable stop rule।</p>'
-    body += '<h2 id="check">Readiness check</h2><p>अपने decision को छह नज़रों से जाँचें: Value, Evidence, Control, Measurement, Ownership और Reversibility। असली launch में इन्हें representative evidence और operating practice से सिद्ध करना होगा।</p>'
-    body += '<p><a class="btn" href="/academy/judge/grounding-evaluation/">Interactive mission (English) खोलें और brief बनाएँ</a></p><p class="small">यह fictional composite simulation है; real approval या professional advice नहीं।</p>'
-    add(f"{H}{M}", "AI Launch Readiness Mission", "हिंदी में fictional AI launch-readiness simulation: evidence, control, economics, ownership और rollback के आधार पर support copilot expansion को परखें।", body, M, eng="/academy/judge/grounding-evaluation/")
+    ev = PM.EVIDENCE
+    body = crumb(("अकादमी", f"{H}/"), ("AI निर्णय मिशन", None)) + hero("AI निर्णय-अभ्यास · काल्पनिक उदाहरण", "ऐसे AI लॉन्च को मंज़ूरी दें जो असली परिस्थितियों में टिक सके।",
+        "एक कंपनी ने सीमित पायलट के बाद ग्राहक-सहायता सहायक को बड़े स्तर पर फैलाने का प्रस्ताव रखा है। कार्यकारी रिपोर्ट अच्छी दिखती है। आपका काम तय करना है: बड़ा विस्तार, नियंत्रित विस्तार, या प्रमाण की कमियाँ भरने तक रुकना?")
+    body += '<div class="answer"><p class="qlabel">इस मिशन में क्या सीखेंगे?</p><p>सफल पायलट का मतलब बड़े विस्तार की मंज़ूरी नहीं है। जल्दी निपटारा छिपे हुए सुधार के काम को ढक सकता है। ज़िम्मेदार निर्णय लाभ, प्रमाण, नियंत्रण, माप, ज़िम्मेदार व्यक्ति और वापसी की संभावना को साफ़ करता है।</p></div>'
+    body += '<h2 id="evidence">प्रमाणों का काल्पनिक बोर्ड</h2><p>ये सभी कार्ड शैक्षिक उदाहरण हैं; ये किसी असली कंपनी, ग्राहक, आँकड़े या घटना का दावा नहीं करते।</p><div class="cards">' + "".join(card(a, b, "h3") for a, b in ev) + '</div>'
+    body += '<h2 id="stance">पहले अपना रुख़ चुनें</h2><ul class="labels"><li>बड़ा विस्तार</li><li>नियंत्रित विस्तार</li><li>रुकें और प्रमाण की कमियाँ भरें</li></ul><p>कोई भी विकल्प अपने-आप सही नहीं है।</p>'
+    body += '<h2 id="boundaries">फिर संचालन की सीमाएँ तय करें</h2><ol>' + "".join(f"<li>{esc(x)}</li>" for x in D["w"]) + '</ol><p>हर सीमा के लिए तीन में से एक रास्ता चुनें: संकरी और जाँचने योग्य सीमा; प्रमाण और मानवीय समीक्षा के साथ नियंत्रित चुनाव; या स्पष्ट ज़िम्मेदार व्यक्ति, समीक्षा की अवधि और मापने योग्य रुकने का नियम।</p>'
+    body += '<h2 id="check">तैयारी की जाँच</h2><p>अपने निर्णय को छह नज़रों से जाँचें: लाभ, प्रमाण, नियंत्रण, माप, ज़िम्मेदारी और वापसी की संभावना। असली लॉन्च में इन्हें प्रतिनिधि प्रमाण और संचालन के अभ्यास से सिद्ध करना होगा।</p>'
+    body += '<p><a class="btn" href="/academy/judge/grounding-evaluation/">इंटरैक्टिव मिशन (अंग्रेज़ी में) खोलें और अपनी रिपोर्ट बनाएँ</a></p><p class="small">यह काल्पनिक उदाहरण पर आधारित अभ्यास है; असली मंज़ूरी या पेशेवर सलाह नहीं।</p>'
+    add(f"{H}{M}", "AI लॉन्च की तैयारी: निर्णय-अभ्यास", "हिंदी में काल्पनिक AI लॉन्च का अभ्यास: प्रमाण, नियंत्रण, लागत, ज़िम्मेदारी और वापसी के आधार पर सहायक के विस्तार को परखें।", body, M, eng="/academy/judge/grounding-evaluation/")
 
     # info pages
     for slug, p in D["I"].items():
-        desc = INFO_DESC_FIX.get(slug, p["description"])
+        desc = p["description"]
         cards = []
-        for h, t in p["cards"]:
-            if h in FIX: h, t = FIX[h]
-            cards.append((h, t))
-        body = crumb(("Academy", f"{H}/"), (p["title"], None)) + hero("USD Vision AI Academy · हिंदी", p["heading"], p["intro"])
+        for h, t in p["cards"]: cards.append((h, t))
+        body = crumb(("अकादमी", f"{H}/"), (p["title"], None)) + hero("USD Vision AI अकादमी · हिंदी", p["heading"], p["intro"])
         body += '<div class="cards">' + "".join(card(h, t) for h, t in cards) + '</div>'
         ld = []
         if slug == "faq":
