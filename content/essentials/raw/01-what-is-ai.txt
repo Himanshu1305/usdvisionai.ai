@@ -1,0 +1,292 @@
+What AI actually is (and is not)
+
+Artificial intelligence (AI) is technology that helps computers perform tasks such as finding patterns, answering questions, making predictions and creating content. It can be useful at work, but it does not think, understand or make judgments in the same way a person does.
+
+In one minute
+
+AI helps computers perform tasks that often require human skills.
+
+Many AI systems learn patterns from examples and use those patterns to produce results.
+
+AI can give useful answers, but it can also make mistakes that sound convincing.
+
+You should decide when to use AI, what to check and whether to trust its output.
+
+What is AI in simple words?
+
+Artificial intelligence is technology that allows computers to perform tasks such as recognising patterns, making predictions and producing content. Instead of relying only on fixed instructions, many AI systems learn from examples. They can then use what they have learned to handle new tasks, although their results are not always correct.
+
+How does it work?
+
+Imagine teaching a colleague to sort customer emails into three groups: complaints, questions and requests.
+
+You show them examples of each group. Over time, they notice common words and patterns that help them sort new emails.
+
+Many AI systems work in a similar way. They learn patterns from large collections of information and use those patterns when given a new task.
+
+There is an important difference, though. Your colleague can draw on personal experience, common sense and knowledge of the situation. An AI system relies on its design, learned patterns and the information available to it.
+
+The process of teaching an AI system using examples is called training.
+
+Is every computer program AI?
+
+No. A calculator that adds two numbers follows fixed mathematical rules. A spreadsheet that calculates your monthly expenses using a formula also follows instructions.
+
+An AI-powered tool that identifies unusual spending patterns may use learned patterns to recognise something unexpected.
+
+Not every automated task needs AI. Sometimes, a simple rule or formula is more reliable and easier to check.
+
+Does AI think like a human?
+
+AI can produce answers that sound thoughtful, helpful and even caring. However, human-like language does not prove human-like understanding.
+
+An AI tool may explain a difficult topic clearly and then make a basic mistake in its next answer.
+
+Experts disagree about whether some advanced systems have forms of understanding. What matters for everyday use is that a convincing answer is not proof of correct reasoning.
+
+What does AI look like at work?
+
+Imagine you manage a customer service team in Bengaluru, London or Singapore. You receive a collection of customer complaints and need to prepare a summary for your weekly meeting.
+
+An AI tool can help you:
+
+Group complaints by topic.
+
+Identify problems mentioned repeatedly.
+
+Draft a summary for your team.
+
+Suggest possible improvements.
+
+However, it might miss an important complaint, misunderstand a customer's message or suggest a problem that the original messages do not support.
+
+Before sharing the summary, you should compare it with the original complaints and check whether the conclusions are supported.
+
+Is AI a source of truth?
+
+Not by itself.
+
+Some tools can search trusted sources or work with documents you provide. Others may generate answers without checking reliable sources.
+
+Even when an answer includes references, those references need to be checked.
+
+Think of AI as a useful assistant whose work needs an appropriate level of review. The more important the decision, the more carefully you should check its output.
+
+What it does well
+
+Handling information: Summarising documents, organising notes and grouping similar customer questions.
+
+Creating first drafts: Helping you start an email, presentation, report or business proposal.
+
+Finding patterns: Identifying repeated themes or unusual entries in suitable data.
+
+Where it goes wrong
+
+Inventing information: It may include a company policy, reference or fact that does not exist.
+
+Missing important details: It may summarise a customer complaint but leave out an urgent safety concern.
+
+Making unfair suggestions: It may produce hiring recommendations that reflect unfair patterns in the information used to train it.
+
+What to check before you trust it
+
+Check the facts. Compare important names, figures and claims with the original document or a trusted source.
+
+Check what is missing. Ask whether the answer ignores important details, exceptions or other possible explanations.
+
+Check the consequences. If a mistake could affect someone's health, money, employment or safety, seek qualified human review before acting.
+
+Try it in 2 minutes
+
+You can use any AI chat tool for this exercise. The customer message below is fictional, so you do not need to share private information.
+
+Copy and paste this prompt:
+
+Plain text
+Read this customer message:
+
+"My order arrived late. The box was damaged,
+but the product works. I contacted support
+yesterday and have not received a reply."
+
+Please provide:
+1. A one-sentence summary.
+2. The problems reported by the customer.
+3. Information that is missing.
+
+Use only the information in the message.
+Do not invent any details.
+What a good result looks like
+
+A good answer should identify the late delivery, damaged packaging and lack of a support response. It should also recognise that the product works.
+
+It should identify missing information, such as the order number, expected delivery date and the customer's preferred solution.
+
+It should not claim that the product is damaged or that the customer has requested a refund.
+
+Your task: Compare the answer with the original message. Did the tool add anything that was not there? Did it leave anything important out?
+
+You have just practised one of the most useful skills for working with AI: checking its output against the original information.
+
+Check your understanding
+Question 1
+
+An AI tool prepares a monthly sales report. It includes a figure that you do not remember seeing in your spreadsheet. What should you do?
+
+A. Accept it because the report looks professional.
+
+B. Delete the figure without checking.
+
+C. Compare the figure with the original spreadsheet before using it.
+
+D. Ask the same tool whether the figure is correct and accept its reply.
+
+Correct answer: C
+
+The original spreadsheet is a better starting point for checking the figure. Asking the tool to confirm its own answer is not independent verification.
+
+Question 2
+
+You need to calculate the total value of a column containing sales figures. What is the most suitable first choice?
+
+A. Ask an AI tool to guess the total.
+
+B. Use a spreadsheet formula and check that it covers the correct cells.
+
+C. Ask several AI tools and choose the most common answer.
+
+D. Use whichever tool produces the longest explanation.
+
+Correct answer: B
+
+A spreadsheet formula is a straightforward and checkable solution for this task. You do not need AI when a simple, reliable method already exists.
+
+Question 3
+
+An AI tool recommends rejecting a job applicant. Its explanation sounds reasonable, but you are unsure how it reached that conclusion. What should you do?
+
+A. Reject the applicant immediately.
+
+B. Accept the recommendation because computers cannot be unfair.
+
+C. Ask the tool to write a rejection email.
+
+D. Review the applicant against fair, job-related criteria and have a responsible person assess the recommendation.
+
+Correct answer: D
+
+AI recommendations can contain errors or reflect unfair patterns. Employment decisions require careful human judgment and appropriate checks.
+
+Key takeaways
+
+AI is a technology, not a human mind.
+
+Many AI systems use learned patterns to produce results.
+
+A confident answer is not necessarily a correct answer.
+
+Simple rules and formulas are sometimes better choices.
+
+The level of checking should match the consequences of getting something wrong.
+
+Remember: AI can help you do the work, but you must decide whether its work can be trusted.
+
+META
+
+Title tag
+
+What Is AI in Simple Words? A Beginner's Guide
+
+Meta description
+
+Learn what AI is, how it works, where it makes mistakes and when to trust it. Includes a practical exercise and quiz for complete beginners.
+
+URL slug
+
+/academy/ai-essentials/what-is-ai
+
+Primary question
+
+What is AI in simple words?
+
+Suggested Open Graph title
+
+What AI Actually Is (and Is Not) — AI Essentials
+
+IMAGES
+Image 1 — How AI learns from examples
+
+purpose: Explain the basic process of learning patterns from examples and applying them to new information.
+
+visual_description: A simple horizontal diagram with three stages: labelled customer emails, a computer learning patterns, a new email placed into a suggested category.
+
+file_name: how-ai-learns-from-examples
+
+alt_text: Labelled customer emails help an AI system learn patterns and suggest a category for a new email.
+
+caption: Many AI systems learn patterns from examples and apply them to new information.
+
+Image 2 — Fixed instructions versus learned patterns
+
+purpose: Help beginners distinguish ordinary rule-based software from systems that use learned patterns.
+
+visual_description: Two panels: a spreadsheet adding expenses with a formula; a computer spotting an unusual expense using learned patterns.
+
+file_name: fixed-rules-vs-learned-patterns
+
+alt_text: A spreadsheet calculates expenses using a formula while an AI system identifies an unusual spending pattern.
+
+caption: Not every computer task requires artificial intelligence.
+
+Image 3 — Checking an AI-generated summary
+
+purpose: Demonstrate how a person can verify AI-generated work against its original source.
+
+visual_description: A worker compares customer messages with a generated summary; matches are ticked, an unsupported refund claim is flagged.
+
+file_name: checking-ai-generated-summary
+
+alt_text: An office worker compares an AI-generated summary with customer messages and identifies an unsupported claim.
+
+caption: Check generated summaries against the information they came from.
+
+Image 4 — Matching review to risk
+
+purpose: Explain why important decisions require more careful checking.
+
+visual_description: Three ascending steps: Quick review (meeting invite), Detailed review (sales report), Careful human review (employment decision).
+
+file_name: ai-output-review-by-risk
+
+alt_text: Three steps show increasing levels of human review for an email, a sales report and an employment decision.
+
+caption: The greater the consequences of a mistake, the more carefully you should check.
+
+FAQ
+What is artificial intelligence in simple words?
+
+Artificial intelligence is technology that helps computers perform tasks such as recognising patterns, making predictions and creating content. Many AI systems learn from examples and use those patterns to handle new information.
+
+What is the difference between AI and normal software?
+
+Traditional rule-based software follows instructions written by people, such as a spreadsheet formula. Many AI systems use patterns learned from examples, although AI systems can also contain fixed rules and instructions.
+
+Does artificial intelligence think like a human?
+
+Artificial intelligence can produce results that resemble human reasoning and communication. However, human-like answers do not establish that an AI system thinks, experiences or understands things in the same way a person does.
+
+Can AI give wrong answers?
+
+Yes. AI can produce incorrect facts, miss important information and make unsupported claims. Its answers may sound confident even when they are wrong, so important information should be checked against reliable sources.
+
+Do I need technical knowledge to use AI?
+
+You do not need programming skills to use many everyday AI tools for tasks such as drafting emails or summarising documents. You do need to describe your task clearly, protect sensitive information and check the results before relying on them.
+
+When should I not rely on AI alone?
+
+You should not rely on AI alone when a mistake could seriously affect someone's health, finances, employment, legal rights or safety. These situations require reliable evidence and appropriate human or professional review.
+
+EXTERNAL LINKS
+https://oecd.ai/en/ai-principles | OECD AI Principles (includes the OECD definition of an AI system)
+https://www.nist.gov/itl/ai-risk-management-framework | NIST AI Risk Management Framework

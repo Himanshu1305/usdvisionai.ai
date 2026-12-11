@@ -1,0 +1,281 @@
+The AI landscape without hype: Main types of AI tools
+
+The main types of AI tools include chatbots, writing assistants, image and video generators, speech tools, prediction systems and AI agents. Each serves a different purpose, and choosing the right tool starts with understanding your task rather than following the latest trend.
+
+In one minute
+
+AI is much more than chatbots and text generation.
+
+Different tools help with writing, images, audio, predictions and business tasks.
+
+Several types of AI can be combined within the same application.
+
+Choose tools based on usefulness, reliability, cost and privacy rather than popularity.
+
+What are the main types of AI tools?
+
+AI tools can be grouped by the tasks they help people perform, such as generating content, finding information, processing speech, recognising images, making predictions and carrying out actions. These groups often overlap because a single application can offer several capabilities. The best choice depends on the task and its requirements.
+
+What can different AI tools do?
+
+Generative AI is a type of artificial intelligence that creates content, such as text, images, audio or video, using learned patterns.
+
+Predictive AI uses patterns in available information to estimate possible future outcomes.
+
+Other systems focus on recognising information, finding relevant documents or carrying out tasks.
+
+The following table provides a practical overview.
+
+TABLE
+Type of tool | What it helps you do | Everyday example
+Chatbots and writing assistants | Generate and organise text | Draft a customer email
+Image and video generators | Create visual content | Prepare a product illustration
+Speech and audio tools | Process or generate speech | Turn meeting recordings into notes
+Image recognition tools | Identify information in images | Detect visible product damage
+AI search tools | Find and organise information | Locate relevant company policies
+Prediction tools | Estimate possible outcomes | Forecast product demand
+AI agents | Carry out connected tasks | Collect records and prepare reports
+ENDTABLE
+
+These are useful categories, not strict technical divisions.
+
+Can one AI tool do everything?
+
+Imagine opening a toolbox at home. It contains a hammer, screwdriver, measuring tape and other equipment.
+
+Each tool has a purpose. Owning a powerful hammer does not make it suitable for measuring a table.
+
+AI tools are similar. A tool that creates excellent images may not be suitable for checking financial records.
+
+Some applications combine several capabilities. A multimodal AI model is a model that can process more than one type of information, such as text and images.
+
+Having more features, however, does not guarantee better results for every task.
+
+How do AI tools fit into everyday work?
+
+Imagine you manage a small retail business in Ahmedabad.
+
+You need to prepare a product campaign, review customer feedback and estimate next month's stock requirements.
+
+A writing assistant could draft promotional messages. An image generator could create illustrations, while a prediction tool could help estimate stock demand.
+
+An AI agent with suitable connections could collect information from your business applications and prepare a combined report.
+
+Each tool serves a different purpose. You may not need all of them.
+
+How do you choose the right AI tool?
+
+Start with the problem you want to solve, not the technology you want to use.
+
+If you need to calculate invoice totals, an ordinary spreadsheet formula may be enough. If you need to identify common themes across customer reviews, an AI tool may be useful.
+
+Before paying for a subscription or introducing a new tool at work, test it on representative examples.
+
+Check whether it produces reliable results, fits your budget and handles information appropriately.
+
+Popularity, impressive demonstrations and long feature lists are not substitutes for testing.
+
+What it does well
+
+Supporting different kinds of work: Helping with writing, visual content, speech processing, information searches and predictions.
+
+Reducing repeated effort: Assisting with routine activities such as preparing meeting summaries, sorting customer messages and extracting document information.
+
+Combining capabilities: Using several types of information or connected tools to support a larger business task.
+
+Where it goes wrong
+
+Using the wrong tool: A general chatbot may invent financial figures when asked to forecast sales without access to suitable sales records.
+
+Producing convincing but inaccurate content: An image generator may create an attractive product illustration that shows features the actual product does not have.
+
+Creating unnecessary complexity: A business may introduce several AI subscriptions for a task that an existing spreadsheet or software application already handles well.
+
+What to check before you trust it
+
+Check whether the tool fits the task. Identify the result you need and test the tool using examples from your actual work.
+
+Check the quality of its output. Compare generated text, images, predictions or extracted information with reliable sources and known facts.
+
+Check the practical costs and risks. Review subscription charges, usage limits, data handling and the amount of human checking required before adopting the tool.
+
+Try it in 2 minutes
+
+This exercise does not require an AI tool.
+
+Imagine you run a small business and need to complete the following activities. Choose the most suitable starting solution for each task. Your options are: writing assistant, speech processing tool, image generator, prediction tool, AI agent, or ordinary spreadsheet or software.
+
+TABLE
+Business task | Your choice
+Calculate the total value of sales recorded in a spreadsheet. | Which solution would you use?
+Turn a recorded team meeting into written notes. | Which solution would you use?
+Draft a polite reply to a customer complaint. | Which solution would you use?
+Create an illustration for a promotional campaign. | Which solution would you use?
+Estimate next month's product demand using past sales records. | Which solution would you use?
+Collect information from connected business applications and prepare a daily report. | Which solution would you use?
+ENDTABLE
+
+What a good result looks like
+
+TABLE
+Business task | Suitable starting solution | Why?
+Calculate sales totals | Ordinary spreadsheet | A formula can perform the calculation.
+Convert a meeting recording into notes | Speech processing tool | It can convert speech into text and may help summarise it.
+Draft a customer reply | Writing assistant | It can help create suitable written content.
+Create a campaign illustration | Image generator | It is designed to produce visual content.
+Estimate product demand | Prediction tool | It can use historical patterns to estimate future demand.
+Prepare a report across applications | AI agent or ordinary automation software | Connected tools can retrieve information and carry out several steps.
+ENDTABLE
+
+These are reasonable starting choices, not fixed rules. Some applications combine several of these capabilities, and ordinary software may be sufficient for certain tasks.
+
+Your task: Identify a time-consuming activity in your own work. Decide whether you need AI, which type of tool might help and how you would check its results.
+
+Check your understanding
+Question 1
+
+Your colleague recommends buying a popular AI subscription to calculate monthly employee expense totals. Your existing spreadsheet already performs this task correctly. What should you do?
+
+A. Buy the subscription because AI is more modern.
+
+B. Replace the spreadsheet immediately.
+
+C. Continue using the spreadsheet unless the AI tool offers a clear additional benefit.
+
+D. Ask several AI tools to calculate the totals and choose the most common answer.
+
+Correct answer: C
+
+A reliable spreadsheet formula may already be the simplest solution. Introducing AI without a clear benefit can add unnecessary cost and complexity.
+
+Question 2
+
+An AI image generator creates an attractive advertisement for your company's product. However, the illustration shows a feature that the actual product does not have. What should you do?
+
+A. Publish the advertisement because it looks professional.
+
+B. Correct the illustration and check that it accurately represents the product before publishing.
+
+C. Assume the AI tool has discovered a new product feature.
+
+D. Publish the advertisement and explain the difference only if customers complain.
+
+Correct answer: B
+
+Generated images can contain details that do not match reality. Promotional material should accurately represent the product being offered.
+
+Question 3
+
+A software company demonstrates an AI agent that automatically handles customer complaints. The demonstration looks impressive, and your manager wants to introduce it immediately. What should you recommend?
+
+A. Connect it to all customer records and allow it to operate independently.
+
+B. Assume it will work because the demonstration was successful.
+
+C. Reject it because AI agents can never be useful.
+
+D. Test it on representative complaints, review its data handling and require approval for important customer decisions.
+
+Correct answer: D
+
+A successful demonstration does not establish that a tool will work reliably in your organisation. Testing, appropriate permissions and human review help you assess whether it is suitable.
+
+Key takeaways
+
+AI includes many types of tools, not just chatbots.
+
+Different tools are designed to support different tasks.
+
+Some applications combine text, images, audio and other capabilities.
+
+Ordinary software may be a better choice for simple, predictable tasks.
+
+Popularity and impressive demonstrations do not establish reliability.
+
+Choose tools based on actual requirements, test results, cost and privacy.
+
+Remember: Start with the problem, choose the right tool and check the result before trusting it.
+
+META
+
+Title tag
+
+Main Types of AI Tools Explained for Beginners
+
+Meta description
+
+Explore the main types of AI tools, what they do and how to choose the right one for your work. Includes a practical exercise and quiz.
+
+URL slug
+
+/academy/ai-essentials/ai-landscape
+
+Primary question
+
+What are the main types of AI tools?
+
+Suggested Open Graph title
+
+The AI Landscape Without Hype: Choosing the Right Tools — AI Essentials
+
+IMAGES
+Image 1 — A map of the AI landscape
+
+file_name: main-types-of-ai-tools-explained
+
+alt_text: A diagram groups AI tools by writing, visual content, speech, image recognition, search, predictions and agents.
+
+caption: Different AI tools support different kinds of work.
+
+Image 2 — Choosing the right tool for the task
+
+file_name: choosing-the-right-ai-tool-for-the-task
+
+alt_text: A household toolbox is compared with a collection of AI tools designed for different tasks.
+
+caption: Choose a tool that fits the task rather than expecting one tool to do everything.
+
+Image 3 — Different AI tools in a small business
+
+file_name: different-ai-tools-in-everyday-business
+
+alt_text: A retailer uses different AI tools for promotional writing, product illustrations, demand forecasts and reports.
+
+caption: Different business activities may benefit from different AI capabilities.
+
+Image 4 — Evaluating an AI tool before adopting it
+
+file_name: how-to-evaluate-an-ai-tool-before-adoption
+
+alt_text: A decision diagram shows how to assess existing software, test an AI tool and review accuracy, cost and privacy.
+
+caption: Evaluate usefulness and reliability before introducing a new AI tool.
+
+FAQ
+What are the main types of AI tools?
+
+The main types of AI tools include chatbots, writing assistants, image and video generators, speech processing tools, image recognition systems, search tools, prediction systems and AI agents. These categories describe common uses, and a single application may combine several capabilities.
+
+What is the difference between generative AI and predictive AI?
+
+Generative AI creates content such as text, images, audio and video using learned patterns. Predictive AI uses patterns in available information to estimate possible future outcomes, such as product demand or the likelihood of a delayed delivery.
+
+Is every AI tool a chatbot?
+
+No. A chatbot is an application that allows people to interact with a computer system through conversation. Other AI tools can recognise images, process speech, make predictions or carry out business tasks without requiring a chat interface.
+
+What is multimodal AI?
+
+Multimodal AI refers to AI systems that can process more than one type of information, such as text, images, audio or video. The exact types of information a system supports depend on its design and capabilities.
+
+How do I choose the best AI tool for my work?
+
+Start by identifying the task you need to complete and the result you expect. Test suitable tools using examples from your actual work, then compare their accuracy, cost, ease of use and handling of sensitive information.
+
+Do I need AI for every business task?
+
+No. Ordinary software, spreadsheets and fixed rules can be suitable for predictable tasks such as calculating totals or applying established business rules. Consider AI when its capabilities provide a useful benefit, and check that its results are reliable enough for the intended task.
+
+EXTERNAL LINKS
+https://developers.google.com/machine-learning/crash-course | Google Machine Learning Crash Course
+https://www.nist.gov/itl/ai-risk-management-framework | NIST AI Risk Management Framework

@@ -1,0 +1,154 @@
+AI Essentials: A free AI course for beginners
+
+AI Essentials is a free AI course for beginners who want to use artificial intelligence with confidence, without needing a technical background. Whether you are a working professional, manager, business owner, student or simply curious about AI, this course helps you understand what AI does, how it works and where it can go wrong. You will learn how chatbots generate answers, how to write useful prompts, how to choose suitable AI tools and how to protect confidential information. You will also explore AI models, connected applications and agents through everyday examples. Most importantly, you will learn how to check AI-generated information before using it. No coding experience is required.
+
+In one minute
+
+Free, beginner-friendly AI education without a coding requirement.
+
+Short lessons explained through familiar workplace situations.
+
+Practical exercises and questions that test your judgment.
+
+A learning path from AI fundamentals to more advanced applications.
+
+What will you learn in this free AI course for beginners?
+
+AI Essentials teaches you how artificial intelligence works, what different AI tools can do and how to use them responsibly. You will develop practical skills in giving instructions, choosing suitable tools, checking generated information and recognising situations where AI results need closer human review.
+
+LESSONS
+what-is-ai | Lesson 1: What AI actually is (and is not) | Understand what artificial intelligence does, how it differs from ordinary software and why it should not be treated as human intelligence.
+how-ai-learns | Lesson 2: How AI learns | Discover how AI learns patterns from data and why the information used during training affects its results.
+how-chatbots-write-text | Lesson 3: How a chatbot writes text | Learn how language models generate responses and why convincing answers can still contain mistakes.
+big-vs-small-models | Lesson 4: Big models vs small models (LLM vs SLM) | Understand the differences between large and small language models and how to choose a model that fits your task.
+prompts-context-tokens | Lesson 5: Prompts, context and tokens | Learn how to give clear instructions, provide useful background information and recognise the limits of an AI conversation.
+apis-mcp-agents | Lesson 6: APIs, MCP and agents in plain words | Discover how AI connects to other applications, accesses information and carries out tasks using connected tools.
+ai-landscape | Lesson 7: The AI landscape without hype | Explore different types of AI tools and learn how to choose them based on usefulness rather than popularity.
+using-ai-safely-at-work | Lesson 8: Using AI safely at work | Learn how to protect confidential information, verify generated answers and decide when human approval is necessary.
+HISTORY | Additional reading: A short history of AI | Explore the major milestones, setbacks and breakthroughs that shaped artificial intelligence, and what its history teaches us about trusting technology today.
+ENDLESSONS
+
+How it works
+
+1 | Understand the concept | Read a plain-language explanation supported by everyday examples.
+2 | Explore its strengths and limitations | Discover what AI does well and where it can make mistakes.
+3 | Learn what to check | Build practical habits for verifying information and managing risks.
+4 | Try it yourself | Complete a short exercise using an AI tool or your own judgment.
+5 | Check your understanding | Answer workplace-based questions that test your decisions, not just your memory.
+
+You can work through the lessons in order or revisit individual topics whenever you need them. You do not need to purchase an AI subscription to understand the course material.
+
+Who is AI Essentials for?
+
+TABLE
+This course is for you if... | This course may not be for you if...
+You are completely new to AI. | You already have advanced AI engineering knowledge.
+You want to use AI in your everyday work. | You want to build and train complex AI models immediately.
+You manage people, projects or business processes. | You are looking for advanced mathematical explanations.
+You want to understand AI without learning to code. | You want a programming-focused course.
+You want to recognise AI mistakes and limitations. | You are looking for guaranteed productivity or career outcomes.
+ENDTABLE
+
+AI Essentials is designed for understanding and practical judgment. It is not a professional engineering qualification.
+
+What will you be able to do after AI Essentials?
+
+Explain artificial intelligence using everyday language.
+Understand how AI models learn and generate responses.
+Write clearer instructions for AI tools.
+Choose suitable AI tools for different workplace tasks.
+Recognise unsupported information and common AI mistakes.
+Make more informed decisions about confidential information.
+Understand the basic purpose of APIs, MCP and AI agents.
+Decide when an AI-generated result needs further checking or human approval.
+
+What comes after AI Essentials?
+
+AI Essentials is the starting point in the USD Vision AI Academy learning path. Alongside these courses, AI Judgment labs provide opportunities to practise evaluating AI-generated information and making responsible decisions.
+
+Key takeaways
+
+AI Essentials is about building a strong understanding of artificial intelligence before moving towards more advanced applications.
+You do not need to become an AI engineer to make better decisions about AI.
+Learn when to trust AI, not just how to use it.
+Start with Lesson 1: What AI actually is (and is not).
+
+META
+
+Title tag
+
+Free AI Course for Beginners — AI Essentials
+
+Meta description
+
+Learn AI for free with beginner-friendly lessons, practical exercises and quizzes. Understand AI tools, write better prompts and check results.
+
+URL slug
+
+/academy/ai-essentials
+
+Open Graph title
+
+AI Essentials: Understand AI, Use It Responsibly and Build Your Judgment
+
+IMAGES
+Image 1 — AI Essentials learning overview
+
+file_name: ai-essentials-free-beginner-course
+
+alt_text: A working professional explores AI concepts, writes instructions and checks generated information against a source.
+
+caption: Learn how AI works, where it helps and when its results need checking.
+
+Image 2 — The AI Essentials lesson map
+
+file_name: ai-essentials-course-lesson-map
+
+alt_text: Eight AI Essentials lessons form a learning path with a separate short history of AI reading page.
+
+caption: Build your understanding of AI one concept at a time.
+
+Image 3 — The academy learning pathway
+
+file_name: usd-vision-ai-academy-learning-pathway
+
+alt_text: The academy learning pathway progresses from AI Essentials to Foundations, Deep Dive and Builder.
+
+caption: Begin with understanding and gradually move towards practical AI development.
+
+Image 4 — Learning through practical judgment
+
+file_name: learning-ai-through-practical-judgment
+
+alt_text: A learner checks an AI-generated report against original business records before approving it.
+
+caption: Understanding AI includes knowing when to question its results.
+
+FAQ
+Is AI Essentials a free AI course?
+
+Yes. AI Essentials is designed as a free introductory course from USD Vision AI Academy. Its lessons include plain-language explanations, practical exercises and questions that test your understanding.
+
+Can I learn AI without knowing how to code?
+
+Yes. AI Essentials explains artificial intelligence without requiring programming knowledge or advanced mathematics. It focuses on understanding AI concepts, choosing suitable tools and using them responsibly.
+
+Is AI Essentials suitable for working professionals?
+
+Yes. The course uses everyday workplace examples involving emails, reports, customer service, business decisions and confidential information. It is designed for professionals, managers, business owners, students and other beginners.
+
+Do I need a paid AI subscription to complete the course?
+
+No paid AI subscription is required to understand the course material. Some exercises involve using an AI tool, while others can be completed without one.
+
+What topics are covered in AI Essentials?
+
+The course covers AI fundamentals, learning from data, language models, model sizes, prompts, context, tokens, APIs, MCP, AI agents, different AI tools and responsible AI use. It also includes a standalone reading page about the history of artificial intelligence.
+
+What should I learn after completing AI Essentials?
+
+AI Foundations is the next suggested stage for developing a deeper understanding of artificial intelligence. The broader learning pathway then progresses towards AI Deep Dive and AI Builder.
+
+EXTERNAL LINKS
+https://developers.google.com/machine-learning/crash-course | Google Machine Learning Crash Course
+https://www.nist.gov/itl/ai-risk-management-framework | NIST AI Risk Management Framework

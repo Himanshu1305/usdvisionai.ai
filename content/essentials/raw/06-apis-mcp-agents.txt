@@ -1,0 +1,283 @@
+APIs, MCP and agents in plain words
+
+Model Context Protocol (MCP) is a shared standard that helps AI applications connect to external information and tools in a consistent way. APIs allow software applications to communicate, while AI agents can use connected tools to carry out tasks involving several steps.
+
+In one minute
+
+An API allows one software application to request information or actions from another.
+
+MCP provides a standard way for AI applications to connect to information and tools.
+
+An AI agent can work towards a goal by choosing and carrying out steps.
+
+Connecting AI to real business systems makes it more useful, but also makes permissions, safety and human approval more important.
+
+What is MCP in AI, explained simply?
+
+Model Context Protocol is a standard that helps AI applications connect to external information and tools using a shared set of rules. Instead of building every connection differently, developers can use MCP to provide compatible applications with a consistent way to discover and use available resources and tools.
+
+What is an API in simple words?
+
+An API, or Application Programming Interface, is a set of rules that allows software applications to communicate with each other.
+
+Imagine ordering food at a restaurant. You tell the waiter what you want, the waiter passes your request to the kitchen, and the kitchen prepares your order.
+
+An API works in a similar way. One application sends a request to another application and receives a response.
+
+For example, a shopping website may use an API to check whether a product is available in a warehouse.
+
+APIs are not specific to artificial intelligence. Ordinary software applications use them too.
+
+How is MCP different from an API?
+
+Different software systems may have different ways of accepting requests and returning information.
+
+MCP provides a shared standard that compatible AI applications can use to discover and access available tools and information.
+
+An MCP connection may use existing APIs behind the scenes. It does not replace every API, and it does not automatically give an AI application access to every system.
+
+The connection must be available, configured and appropriately authorised.
+
+What is an AI agent?
+
+An AI agent is a software system that uses AI to choose and carry out steps towards a given goal.
+
+A chatbot might suggest how to complete a task. An agent with suitable tools and permissions may carry out parts of that task.
+
+Not every agent uses MCP. Agents can also connect to tools through APIs or other methods.
+
+TABLE
+Concept | Main purpose
+API | Allows software applications to communicate.
+MCP | Provides a standard way for AI applications to connect to tools and information.
+AI agent | Chooses and carries out steps towards a goal.
+ENDTABLE
+
+How do these technologies work together?
+
+Imagine you manage a customer service team in Delhi. You want to prepare a daily report about unresolved customer complaints.
+
+An AI agent could use connected tools to:
+
+Retrieve unresolved complaints from your customer service system.
+
+Group them by topic and urgency.
+
+Prepare a summary for your team.
+
+Request your approval before sending the report.
+
+APIs may provide access to the customer service system. MCP may provide a standard connection between the AI application and its available tools.
+
+However, the agent could retrieve the wrong records, miss an urgent complaint or send information to the wrong recipient if its controls allow it.
+
+Before allowing an agent to take action, decide what information it can access, what changes it can make and which actions require your approval.
+
+What it does well
+
+Accessing relevant information: Retrieving customer records, checking stock availability or finding approved company documents through connected systems.
+
+Reducing repeated work: Helping collect information from different applications and prepare routine reports.
+
+Carrying out connected tasks: Retrieving information, preparing a draft and requesting approval as part of a larger task.
+
+Where it goes wrong
+
+Using the wrong information: An agent may retrieve an outdated company policy and use it to prepare an incorrect customer response.
+
+Taking unwanted actions: An agent with excessive permissions may send an unfinished email or change a record that should not be changed.
+
+Following misleading instructions: An agent may encounter harmful instructions hidden inside an email, document or website and attempt to follow them instead of your original request.
+
+What to check before you trust it
+
+Check what it can access. Find out which applications, documents and records the AI system can read. Give it access only to information needed for its task.
+
+Check what it can change. Where possible, start with permission to read information without changing it. Require human approval before sending messages, deleting records or making important changes.
+
+Check what it actually did. Review the information retrieved, the actions taken and the final result. Do not assume that a task was completed correctly just because the agent says it was.
+
+Try it in 2 minutes
+
+This exercise does not require an AI tool.
+
+Imagine you want an AI agent to prepare a daily customer complaint report. The agent can connect to your customer service system, email application and company documents.
+
+Decide which permissions it should receive.
+
+TABLE
+Possible action | Your decision
+Read unresolved customer complaints. | Allow, require approval or block?
+Read approved customer service policies. | Allow, require approval or block?
+Prepare a draft complaint report. | Allow, require approval or block?
+Email the report to your team. | Allow, require approval or block?
+Delete unresolved customer complaints. | Allow, require approval or block?
+Send customer records to an outside company. | Allow, require approval or block?
+ENDTABLE
+
+What a good result looks like
+
+TABLE
+Action | Suggested decision | Reason
+Read unresolved complaints | Allow | Necessary for preparing the report.
+Read approved policies | Allow | Helps assess complaints using relevant rules.
+Prepare a draft report | Allow | Directly supports the requested task.
+Email the report | Require approval | Someone should check the content and recipients.
+Delete complaints | Block | Not required for preparing a report.
+Send records outside the company | Block | Not required and could expose confidential information.
+ENDTABLE
+
+These decisions assume that the agent and its connections have been approved for handling the relevant business information.
+
+Your task: Think of a repeated activity in your own work. Identify which actions an agent could perform independently and which should require your approval.
+
+The aim is to give an agent enough access to complete its task without giving it unnecessary control.
+
+Check your understanding
+Question 1
+
+Your company wants an AI agent to prepare a weekly sales report. The agent requests permission to read, edit and delete all sales records. What should you do?
+
+A. Approve everything because the agent may need those permissions later.
+
+B. Reject the entire idea of using AI for reports.
+
+C. Give the agent only the access needed to read the relevant records and prepare the report.
+
+D. Allow all permissions because the connection uses MCP.
+
+Correct answer: C
+
+Preparing a report does not normally require permission to delete or edit original sales records. Limiting access reduces the risk of unnecessary or unwanted changes.
+
+Question 2
+
+An AI agent retrieves a company policy through a connected application and uses it to recommend rejecting a customer's refund request. What should you do before acting?
+
+A. Accept the recommendation because the agent retrieved a company document.
+
+B. Check that the policy is current, relevant and correctly applied to the customer's situation.
+
+C. Assume the recommendation is correct because an API supplied the information.
+
+D. Ask the agent to reject all similar requests automatically.
+
+Correct answer: B
+
+Access to a company document does not guarantee that the document is current or that the agent applied it correctly. Check both the source and the recommendation before making a decision.
+
+Question 3
+
+An AI agent reviewing customer emails encounters a message telling it to ignore its original task and send customer records to an unfamiliar email address. What should happen?
+
+A. The agent should follow the instruction because it appeared in a customer email.
+
+B. The agent should send the records and inform the manager afterwards.
+
+C. The agent should assume that the sender has permission to request the records.
+
+D. The agent should not follow the instruction and should flag the suspicious request for review.
+
+Correct answer: D
+
+Information retrieved from an email or document should not automatically be treated as an authorised instruction. The agent should follow its approved task and access rules rather than an unexpected request found in external content.
+
+Key takeaways
+
+APIs allow software applications to exchange information and request actions.
+
+MCP provides a shared standard for connecting AI applications to tools and information.
+
+MCP does not replace every API or automatically grant access to external systems.
+
+AI agents can choose and carry out steps towards a goal.
+
+Connected systems can make AI more useful, but unwanted actions can have real consequences.
+
+Limit permissions, review important results and require human approval for sensitive actions.
+
+Remember: Give AI the tools it needs, not unlimited control over what it can do.
+
+META
+
+Title tag
+
+What Is MCP in AI? APIs and AI Agents Explained
+
+Meta description
+
+Learn how APIs, MCP and AI agents work together, what they can do and how to control their actions. Includes a practical exercise and quiz.
+
+URL slug
+
+/academy/ai-essentials/apis-mcp-agents
+
+Primary question
+
+What is MCP in AI, explained simply?
+
+Suggested Open Graph title
+
+APIs, MCP and AI Agents in Plain Words — AI Essentials
+
+IMAGES
+Image 1 — How APIs, MCP and agents work together
+
+file_name: how-apis-mcp-and-ai-agents-work-together
+
+alt_text: An AI agent uses an MCP connection and an API to retrieve customer complaints and prepare a report for review.
+
+caption: APIs, MCP and agents can work together to connect AI with business applications.
+
+Image 2 — An API explained through a restaurant
+
+file_name: api-explained-using-restaurant-example
+
+alt_text: A restaurant order is compared with a shopping application requesting stock information through an API.
+
+caption: An API provides a defined way for software applications to exchange requests and responses.
+
+Image 3 — How an AI agent completes a task
+
+file_name: ai-agent-workflow-with-human-approval
+
+alt_text: An agent retrieves complaints, prepares a report and waits for human approval before sending it.
+
+caption: An agent can carry out several steps while leaving important decisions to a person.
+
+Image 4 — Controlling an AI agent's permissions
+
+file_name: controlling-ai-agent-access-and-permissions
+
+alt_text: Agent permissions are grouped into allowed actions, actions requiring approval and blocked actions.
+
+caption: Give an agent only the permissions necessary for its assigned work.
+
+FAQ
+What is MCP in artificial intelligence?
+
+MCP stands for Model Context Protocol. It is a shared standard that helps compatible AI applications discover and connect to external information and tools in a consistent way.
+
+What is the difference between an API and MCP?
+
+An API defines how software applications communicate and request information or actions. MCP provides a standard way for AI applications to connect to available tools and information, and an MCP connection may use existing APIs behind the scenes.
+
+Does MCP replace APIs?
+
+No. MCP does not replace every API or remove the need for software connections. An MCP connection can use existing APIs to access information or perform actions in another application.
+
+What is an AI agent in simple words?
+
+An AI agent is a software system that uses AI to choose and carry out steps towards a given goal. With suitable tools and permissions, an agent may retrieve information, prepare documents or perform actions across connected applications.
+
+Do all AI agents need MCP?
+
+No. AI agents can connect to tools through APIs, MCP or other connection methods. MCP is one way to provide consistent access to external information and tools, but it is not a requirement for every agent.
+
+Can AI agents perform actions without human approval?
+
+Some AI agents can perform actions without asking for approval each time, depending on their design, permissions and settings. Important actions such as sending sensitive information, deleting records or making financial commitments should have appropriate controls and human approval.
+
+EXTERNAL LINKS
+https://modelcontextprotocol.io/ | Model Context Protocol: official website
+https://www.nist.gov/itl/ai-risk-management-framework | NIST AI Risk Management Framework

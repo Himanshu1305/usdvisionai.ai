@@ -1,0 +1,297 @@
+Prompts, context and tokens (what you give it decides what you get)
+
+A prompt is the question or instruction you give an AI tool to tell it what you want. The clarity of your prompt, the information you provide and the amount of information the tool can handle all influence the response you receive.
+
+In one minute
+
+A prompt tells an AI tool what you want it to do.
+
+Context provides the background information needed to produce a relevant response.
+
+Tokens are small pieces of text that a language model processes.
+
+Clear instructions and relevant information can improve responses, but they do not guarantee correct answers.
+
+What is a prompt in AI?
+
+A prompt is a question, instruction or request that you give an AI tool to guide its response. It can include the task, background information, requirements and preferred answer format. A clear prompt helps the tool produce a more relevant result, although the answer may still contain mistakes.
+
+What makes a good prompt?
+
+Imagine asking a colleague to prepare a report.
+
+If you simply say, "Prepare a report," they may not know what information to include, who will read it or when you need it.
+
+Now imagine explaining the purpose, providing the necessary information and describing the expected result.
+
+The task becomes clearer.
+
+Giving instructions to an AI tool works in a similar way. A useful prompt often includes:
+
+Task: What do you want the tool to do?
+
+Background: What information does it need?
+
+Requirements: What should it include or avoid?
+
+Format: How should it present the answer?
+
+You do not need complicated instructions for every task. A simple request may be enough for a simple job.
+
+What is context in AI?
+
+Context is the information available to an AI model that helps guide its response.
+
+It can include your current instructions, earlier messages, uploaded documents and information supplied by connected tools.
+
+Imagine you are a sales manager in Hyderabad preparing a weekly update for your regional head.
+
+Instead of asking, "Write a sales update," you provide the actual sales figures, the reporting period, the main challenges and the intended audience.
+
+This gives the model relevant context.
+
+Without that information, the response may be too general or contain unsupported assumptions.
+
+What are tokens in AI?
+
+A token is a small piece of text that a language model processes.
+
+Tokens can be complete words, parts of words, punctuation marks or other pieces of text.
+
+A language model has limits on how much information it can handle at once. This capacity is commonly called its context window.
+
+Long documents, detailed instructions and earlier conversation messages can take up space within that limit.
+
+Different models have different limits. A chatbot may also shorten, select or leave out some information before passing it to the model.
+
+Uploading a document does not necessarily mean that every part of it is available to the model at the same time.
+
+Does a longer prompt produce a better answer?
+
+Not necessarily.
+
+A long prompt containing unnecessary details or conflicting instructions may be less useful than a short, focused request.
+
+Provide the information that matters. State what is unknown, and ask the tool not to invent missing details.
+
+Clear instructions can improve relevance, but the response still needs checking.
+
+The goal is not to write the longest prompt. It is to provide enough useful information for the task.
+
+What it does well
+
+Following clear instructions: Producing a short email, a structured report or a checklist in your preferred format.
+
+Adapting to context: Adjusting language, tone and content based on the intended audience and supplied information.
+
+Working with provided material: Summarising documents, extracting important details and organising information when the relevant material is available.
+
+Where it goes wrong
+
+Filling information gaps: If you request a sales report without supplying figures, the tool may invent numbers or make unsupported assumptions.
+
+Misreading conflicting instructions: Asking for a very short but fully detailed report may produce an answer that does not meet your expectations.
+
+Missing earlier information: During a long conversation or document review, the tool may overlook an important instruction or detail.
+
+What to check before you trust it
+
+Check the information you supplied. Make sure your instructions are clear, your facts are correct and you have not shared confidential information with an unapproved tool.
+
+Check the response against your requirements. Confirm that it follows the requested format, uses the correct information and does not add unsupported details.
+
+Check important details again. When working with long documents or conversations, compare the answer with the relevant original sections instead of assuming the tool considered everything.
+
+Try it in 2 minutes
+
+Use any AI chat tool for this exercise. The business information below is fictional.
+
+First, enter this prompt:
+
+Plain text
+Write a weekly project update for my manager.
+
+Now enter this more focused prompt:
+
+Plain text
+Write a weekly project update for my manager.
+
+Use only these facts:
+- The website design is complete.
+- Payment testing is still in progress.
+- The launch date is not confirmed.
+- The team needs approval for the final design.
+
+Use a professional tone.
+
+Organise the update under these headings:
+Completed, In Progress, and Action Needed.
+
+Keep it under 100 words.
+
+Do not invent dates, costs, progress
+percentages or additional project details.
+What a good result looks like
+
+The second response should resemble this:
+
+Completed: Website design is complete.
+
+In Progress: Payment testing is ongoing. The launch date is not yet confirmed.
+
+Action Needed: Approval is required for the final website design.
+
+The response should not invent a launch date, claim that payment testing is complete or add a progress percentage.
+
+Your task: Compare the two responses. Identify which details in the second prompt helped guide the answer, and check whether the tool followed every instruction.
+
+Notice that the improved prompt is useful because it contains relevant information, not simply because it is longer.
+
+Check your understanding
+Question 1
+
+You ask an AI tool to prepare a monthly sales report, but you forget to provide the actual sales figures. The tool produces a detailed report containing numbers. What should you do?
+
+A. Accept the figures because the report looks professional.
+
+B. Assume the tool has accessed your company's sales records.
+
+C. Provide the correct sales figures, request a revised report and verify the results.
+
+D. Ask the tool to make the figures look more realistic.
+
+Correct answer: C
+
+The tool may generate unsupported figures when important information is missing. Providing verified information and checking the revised report helps reduce this risk.
+
+Question 2
+
+You are using an AI tool to review a long company policy document. Its answer appears to ignore an important exception mentioned near the beginning. What should you do?
+
+A. Assume the exception is no longer relevant.
+
+B. Provide the relevant section again and compare the new answer with the original policy.
+
+C. Accept the answer because you uploaded the entire document.
+
+D. Ask the tool to produce a longer answer without providing any additional information.
+
+Correct answer: B
+
+Uploading a document does not guarantee that every detail will be considered in every response. Providing the relevant section again and checking the original policy helps you assess the answer.
+
+Question 3
+
+You need an AI tool to draft an email about an employee performance issue. The original records contain confidential personal information. What should you do?
+
+A. Upload everything because more context always produces better results.
+
+B. Include all personal details and ask the tool to delete them afterwards.
+
+C. Assume that any AI tool will keep employee information private.
+
+D. Follow your organisation's data policies, use an approved tool and provide only the information necessary for the task.
+
+Correct answer: D
+
+Useful context does not mean sharing every available detail. Protecting confidential information is more important than providing unnecessary background.
+
+Key takeaways
+
+A prompt tells an AI tool what you want it to do.
+
+Context supplies the information needed to guide its response.
+
+Tokens are small pieces of text that a language model processes.
+
+Models have limits on how much information they can handle at once.
+
+Relevant information matters more than prompt length.
+
+Clear instructions improve guidance but do not remove the need for verification.
+
+Remember: Give AI clear instructions and relevant information, then check whether the answer deserves your trust.
+
+META
+
+Title tag
+
+What Is a Prompt in AI? Context and Tokens Explained
+
+Meta description
+
+Learn what prompts, context and tokens mean, how to write clearer AI instructions and check the results. Includes a practical exercise and quiz.
+
+URL slug
+
+/academy/ai-essentials/prompts-context-tokens
+
+Primary question
+
+What is a prompt in AI?
+
+Suggested Open Graph title
+
+Prompts, Context and Tokens: How to Get Better AI Responses — AI Essentials
+
+IMAGES
+Image 1 — How instructions and context guide a response
+
+file_name: how-prompts-and-context-guide-ai-responses
+
+alt_text: A task instruction and project facts guide an AI response, which a person checks against the original information.
+
+caption: Clear instructions and relevant context help guide a response.
+
+Image 2 — The parts of a useful prompt
+
+file_name: four-parts-of-a-useful-ai-prompt
+
+alt_text: A project update prompt is divided into task, background, requirements and answer format.
+
+caption: A useful prompt tells the tool what to do and provides the information it needs.
+
+Image 3 — Tokens and the context window
+
+file_name: ai-tokens-and-context-window-explained
+
+alt_text: Text is divided into small pieces, and instructions, messages and document extracts occupy a limited context window.
+
+caption: Language models process text in pieces and have limits on how much information they can handle at once.
+
+Image 4 — Checking a generated project update
+
+file_name: checking-ai-project-update-for-unsupported-details
+
+alt_text: A manager compares project notes with a generated update and identifies an unsupported launch date.
+
+caption: Even a clear prompt does not remove the need to check the answer.
+
+FAQ
+What is a prompt in artificial intelligence?
+
+A prompt is a question, instruction or request given to an AI tool to guide its response. It can include the task, relevant background information, requirements and the preferred answer format.
+
+How do I write a good AI prompt?
+
+Start by clearly stating what you want the AI tool to do. Provide relevant information, explain any important requirements and describe the desired answer format when necessary. Check the response before using it, even if your instructions were clear.
+
+What is the difference between a prompt and context in AI?
+
+A prompt tells an AI tool what you want it to do, while context is the surrounding information available to guide its response. Context can include details within the prompt itself, earlier messages, documents and information supplied by connected tools.
+
+What are tokens in artificial intelligence?
+
+Tokens are small pieces of text that a language model processes. They can represent complete words, parts of words, punctuation marks or other pieces of text, depending on how the model divides the information.
+
+What is a context window in AI?
+
+A context window is the amount of information a language model can handle at once, commonly measured in tokens. Different models have different limits, and applications may select or shorten information to fit within those limits.
+
+Does writing a better prompt guarantee a correct AI answer?
+
+No. Clear instructions and relevant context can help an AI tool produce a more suitable response, but they cannot guarantee factual accuracy. Important claims, calculations and recommendations should still be checked against reliable information.
+
+EXTERNAL LINKS
+https://developers.google.com/machine-learning/crash-course/llm | Google Machine Learning Crash Course: Large Language Models
+https://www.nist.gov/itl/ai-risk-management-framework | NIST AI Risk Management Framework

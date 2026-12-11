@@ -1,0 +1,293 @@
+Using AI safely at work: what to check before you trust it
+
+You can use AI safely at work by protecting confidential information, checking generated answers against reliable sources and keeping people responsible for important decisions. Treat AI as a tool that supports your work, not as an authority that is always correct.
+
+In one minute
+
+A confident AI answer is not necessarily a correct answer.
+
+Use approved AI tools and share only the information necessary for your task.
+
+Check important facts, calculations, recommendations and sources before using them.
+
+The greater the consequences of a mistake, the more carefully you should review the result.
+
+How can I use AI safely at work?
+
+Using AI safely at work means choosing suitable tools, protecting sensitive information, checking the accuracy of generated results and maintaining human control over important decisions. The amount of checking should depend on the task and the possible consequences of an error. A routine email and an important financial decision require different levels of review.
+
+Why should you check AI-generated answers?
+
+Imagine using a navigation app while driving.
+
+The app suggests a route, but you still need to watch the road, follow traffic signs and notice unexpected road closures.
+
+Following its directions without checking your surroundings could lead to problems.
+
+AI works in a similar way. It can provide useful suggestions, but those suggestions may not reflect the actual situation.
+
+A response can sound professional while containing incorrect facts, invented references or missing information.
+
+An AI tool's confident language is not proof that its answer is correct.
+
+What information should you avoid sharing with AI?
+
+Confidential information is information that should only be accessed by authorised people or systems.
+
+At work, this may include customer records, employee details, passwords, unpublished financial information and internal business plans.
+
+Before entering information into an AI tool, check whether your organisation permits that tool to handle it.
+
+Where possible, remove unnecessary personal or sensitive details.
+
+Do not assume that a paid subscription automatically makes a tool suitable for confidential information.
+
+How much checking does an AI answer need?
+
+The level of checking should reflect the possible consequences of a mistake.
+
+TABLE
+Workplace task | Suggested level of checking
+Brainstorming meeting topics | Basic review
+Drafting a customer email | Check facts, tone and commitments
+Summarising a company policy | Compare with the current official document
+Preparing a financial report | Verify figures, calculations and sources
+Supporting hiring or legal decisions | Detailed review by an appropriately qualified person
+ENDTABLE
+
+Human oversight means keeping people involved in reviewing, approving and taking responsibility for AI-supported decisions.
+
+The more serious the possible consequences, the more important this oversight becomes.
+
+What does responsible AI use look like?
+
+Imagine you are a human resources manager in Bengaluru preparing an employee leave policy summary.
+
+You provide the approved policy to an authorised AI tool and ask for a simple explanation.
+
+The generated summary looks clear, but it incorrectly states that unused leave can be carried forward without any limit.
+
+Before sharing it, you compare the summary with the original policy and discover the mistake.
+
+You correct the statement and check the remaining information.
+
+This is responsible AI use. The tool helps prepare the content, while you verify its accuracy and remain responsible for what is communicated.
+
+AI can support your work without replacing your judgment.
+
+What it does well
+
+Preparing first drafts: Helping write emails, reports, presentations and internal communications that people can review.
+
+Organising information: Summarising approved documents, identifying common themes and arranging information into useful formats.
+
+Supporting decisions: Helping explore options, identify possible risks and prepare questions for further investigation.
+
+Where it goes wrong
+
+Inventing information: An AI-generated company policy summary may include employee benefits that the organisation does not offer.
+
+Repeating unfair patterns: An AI hiring tool may produce unfair recommendations based on patterns learned from past recruitment decisions.
+
+Creating privacy risks: Uploading confidential customer records to an unapproved AI service may expose information to unauthorised processing, storage or access.
+
+What to check before you trust it
+
+Check the input: Am I using an approved tool? Is the information accurate, necessary and permitted to be shared?
+
+Check the output: Can I verify the important facts, figures, sources and recommendations? Has the tool invented anything or missed an important detail?
+
+Check the consequences: What could happen if this answer is wrong? Does the result need approval from a manager, subject expert or another authorised person?
+
+Use these checks before sharing, publishing or acting on important AI-generated information.
+
+Try it in 2 minutes
+
+This exercise does not require an AI tool.
+
+Imagine you asked an AI tool to summarise your company's leave policy. Both the policy and the generated response below are fictional.
+
+Original company policy
+
+Employees receive 20 days of annual leave.
+
+A maximum of 5 unused leave days can be carried forward.
+
+Leave requests require manager approval.
+
+Unused leave cannot be exchanged for money.
+
+AI-generated summary
+
+Employees receive 20 days of annual leave each year. All unused leave can be carried forward to the following year. Employees may also exchange unused leave for money. Leave requests require manager approval.
+
+Before sending this summary to employees, compare it with the original policy.
+
+Identify what is correct, what is incorrect and what needs to be changed.
+
+What a good result looks like
+
+TABLE
+AI-generated statement | Your finding
+Employees receive 20 days of annual leave. | Correct.
+All unused leave can be carried forward. | Incorrect. Only a maximum of 5 days can be carried forward.
+Employees can exchange unused leave for money. | Incorrect. The policy does not permit this.
+Leave requests require manager approval. | Correct.
+ENDTABLE
+
+A corrected summary would be:
+
+Employees receive 20 days of annual leave each year. A maximum of 5 unused leave days can be carried forward. Unused leave cannot be exchanged for money. All leave requests require manager approval.
+
+Your task: Think about what could have happened if the incorrect summary had been shared with employees without checking.
+
+The original AI-generated summary was clear and professional. Its problem was not the writing quality but the accuracy of the information.
+
+Check your understanding
+Question 1
+
+You want to use an AI tool to summarise a spreadsheet containing customer names, phone numbers and account details. You are unsure whether your organisation has approved the tool. What should you do?
+
+A. Upload the spreadsheet because summarising information is a routine task.
+
+B. Upload it and ask the AI tool not to store the information.
+
+C. Check your organisation's policies, use an approved tool and remove unnecessary sensitive information.
+
+D. Use a paid AI subscription because paid tools are always safe.
+
+Correct answer: C
+
+The suitability of an AI tool for confidential information depends on its data handling and your organisation's requirements. Paying for a service or asking it not to store information does not establish that its use is authorised.
+
+Question 2
+
+An AI tool prepares a financial report containing several figures and calculations. The report looks professional, but you cannot identify where some of the figures came from. What should you do?
+
+A. Accept the report because the calculations look reasonable.
+
+B. Compare the figures with the original financial records and independently verify the calculations.
+
+C. Ask the AI tool whether it is confident and accept its answer.
+
+D. Remove the sources so that nobody questions the figures.
+
+Correct answer: B
+
+AI-generated financial information can contain incorrect calculations or unsupported figures. Checking the original records and calculations is necessary before relying on the report.
+
+Question 3
+
+Your company uses an AI tool to review job applications. The tool recommends rejecting a candidate but provides no clear reason linked to the job requirements. What should you do?
+
+A. Reject the candidate because the AI tool has reviewed the application.
+
+B. Assume that the AI tool is more objective than a person.
+
+C. Ask the tool to generate a convincing reason for rejecting the candidate.
+
+D. Review the application using fair, job-related criteria and have an authorised person assess the recommendation.
+
+Correct answer: D
+
+AI recommendations can contain errors or reflect unfair patterns. Important employment decisions require appropriate human review using relevant and fair criteria.
+
+Key takeaways
+
+AI can produce convincing answers that are incorrect.
+
+Confidential information should only be shared through appropriately approved tools.
+
+Clear prompts and reliable sources can help improve results but cannot guarantee accuracy.
+
+Check generated information against original records and reliable evidence.
+
+Match the level of checking to the possible consequences of a mistake.
+
+Keep people responsible for important decisions and actions.
+
+Remember: Before you trust AI, check what goes in, what comes out and what happens if it is wrong.
+
+META
+
+Title tag
+
+How to Use AI Safely at Work: A Beginner's Guide
+
+Meta description
+
+Learn how to use AI safely at work, protect confidential data, spot incorrect answers and verify results. Includes a practical exercise and quiz.
+
+URL slug
+
+/academy/ai-essentials/using-ai-safely-at-work
+
+Primary question
+
+How can I use AI safely at work?
+
+Suggested Open Graph title
+
+Using AI Safely at Work: What to Check Before You Trust It — AI Essentials
+
+IMAGES
+Image 1 — The three checks before trusting AI
+
+file_name: three-checks-before-trusting-ai-at-work
+
+alt_text: A three-stage diagram shows how to check AI inputs, verify outputs and assess the consequences of mistakes.
+
+caption: Before trusting AI, check what goes in, what comes out and what happens if it is wrong.
+
+Image 2 — Protecting confidential workplace information
+
+file_name: protecting-confidential-information-when-using-ai
+
+alt_text: An employee checks whether customer records, employee details and financial information can be shared with AI.
+
+caption: Check whether a tool is approved to handle the information you intend to share.
+
+Image 3 — Matching human review to workplace risk
+
+file_name: ai-workplace-risk-and-human-oversight
+
+alt_text: Workplace AI tasks are arranged by potential consequences, with more detailed review for important decisions.
+
+caption: The greater the possible consequences of an error, the more carefully you should review the result.
+
+Image 4 — Finding mistakes in an AI-generated policy summary
+
+file_name: verifying-ai-generated-company-policy-summary
+
+alt_text: An original leave policy is compared with an AI-generated summary containing incorrect employee benefits.
+
+caption: Professional writing does not guarantee that the information matches its original source.
+
+FAQ
+How can I use AI safely at work?
+
+Use appropriately approved AI tools, share only necessary and permitted information, and verify important results against reliable sources. Keep people responsible for important decisions and increase the level of checking when mistakes could have serious consequences.
+
+What information should I never enter into an AI chatbot?
+
+Do not enter passwords, security codes or confidential information into an AI chatbot that is not authorised to handle them. Customer records, employee information and internal business documents should only be processed in accordance with your organisation's policies and applicable data protection requirements.
+
+How can I check whether an AI-generated answer is correct?
+
+Compare important statements with original documents, official sources or other reliable evidence. Independently verify calculations and check whether the response contains invented details, missing information or unsupported assumptions.
+
+Is it safe to use a paid AI tool for confidential business information?
+
+Not automatically. A paid subscription does not establish that a tool meets your organisation's privacy, security or compliance requirements. Check its data handling, storage, access controls and approved-use policies before sharing confidential information.
+
+What is human oversight in artificial intelligence?
+
+Human oversight means keeping people involved in reviewing, approving and taking responsibility for AI-supported decisions and actions. It is particularly important when errors could affect someone's employment, finances, health, safety or legal rights.
+
+Can AI make important workplace decisions without human review?
+
+Some AI systems can make or carry out decisions automatically, depending on their design and permissions. However, important decisions should have appropriate controls and human oversight, particularly when they could significantly affect people or organisations.
+
+EXTERNAL LINKS
+https://www.nist.gov/itl/ai-risk-management-framework | NIST AI Risk Management Framework
+https://oecd.ai/en/ai-principles | OECD AI Principles
