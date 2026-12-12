@@ -1,0 +1,17 @@
+/* Academy: use the full laptop width, tighter vertical rhythm */
+.academy-container{width:min(1760px,calc(100% - 3rem))!important;max-width:none!important}
+.academy-hero{padding:2.4rem 0 1.8rem!important}
+.academy-hero-grid{gap:2rem!important}
+.academy-section{padding:2rem 0!important}
+.academy-section-heading{margin-bottom:.9rem!important}
+.academy-contrast-strip{padding-top:1rem!important;padding-bottom:1rem!important}
+.ac-bold{padding-top:1.6rem!important;padding-bottom:1.6rem!important}
+.foundations-page{padding:1.4rem 0 2rem!important}
+.wrap{max-width:1360px!important;padding:0 24px!important}
+.nav{max-width:1360px!important}
+main section,.wrap>section{margin-top:1.2rem}
+@media(max-width:640px){.academy-container{width:calc(100% - 1.25rem)!important}.wrap{padding:0 16px!important}}
+.academy-page-head{padding:2rem 0 1.4rem!important}
+.academy-page-head h1{max-width:1200px!important}
+.academy-page-head p{max-width:1000px!important}
+.academy-hero h1,.academy-hero p{max-width:none}

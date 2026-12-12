@@ -253,7 +253,7 @@ def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=No
 <meta property="og:title" content="{esc(og_title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{OGIMG}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(og_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{OGIMG}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{CSS_HREF}">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{CSS_HREF}"><link rel="stylesheet" href="/assets/academy-wide.css">
 {ld}</head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>Academy</span></a><nav aria-label="Main">{nav}</nav></div></header>
