@@ -244,7 +244,7 @@ export default function Index() {
               >
                 <AlertCircle className="w-4 h-4 text-[#c9a961]" />
                 <span className="text-sm text-[#c9a961] font-semibold">
-                  Limited project capacity • Request a project call
+                  Now booking new projects • Start this week
                 </span>
               </motion.div>
             </FadeInSection>
@@ -595,7 +595,7 @@ export default function Index() {
             >
               <AlertCircle className="w-4 h-4 text-[#c9a961]" />
               <span className="text-sm text-gray-100">
-                Limited project capacity • <span className="text-[#c9a961] font-semibold">Request a project call</span>
+                Now booking new projects • <span className="text-[#c9a961] font-semibold">Start this week</span>
               </span>
             </motion.div>
           </div>

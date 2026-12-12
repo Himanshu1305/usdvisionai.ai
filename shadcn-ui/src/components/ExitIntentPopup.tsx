@@ -60,7 +60,7 @@ export default function ExitIntentPopup() {
                 <span className="text-[#c9a961] font-semibold">Limited Spots Available</span>
               </div>
               <p className="text-gray-100 text-sm">
-                We take on a <span className="text-[#c9a961] font-bold">limited number of projects</span> at a time. Tell us about yours to see how AI automation can save you up to 20 hours a week.
+                Ready to save up to 20 hours a week? <span className="text-[#c9a961] font-bold">Book a call</span> and we'll show you where AI fits your business.
               </p>
             </div>
 
@@ -81,7 +81,7 @@ export default function ExitIntentPopup() {
 
             <Link to="/contact" onClick={() => setIsOpen(false)}>
               <Button className="w-full btn-premium text-lg py-6 rounded-full mt-4">
-                Request a Project Call
+                Book a Call
               </Button>
             </Link>
 
