@@ -6,6 +6,29 @@
     var f = document.querySelector(".academy-footer .academy-container");
     if (f && f.getAttribute("data-x") !== "1") { f.innerHTML = HTML; f.setAttribute("data-x", "1"); }
   }
-  fix();
-  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  var MAP = {
+    "agent-permissions": ["/services/ai-automation", "workflow automation"],
+    "prompt-injection-boundary": ["/services/ai-consulting", "AI consulting"],
+    "release-gate": ["/services/ai-consulting", "AI consulting"],
+    "evaluation-coverage": ["/services/ai-consulting", "AI consulting"],
+    "ai-economics": ["/services/ai-consulting", "AI consulting"],
+    "retrieval-source-trust": ["/services/ai-software-development", "AI software development"],
+    "structured-output-validation": ["/services/ai-software-development", "AI software development"],
+    "judge": ["/services/ai-consulting", "AI consulting"]
+  };
+  function bridge() {
+    if (document.getElementById("ac-bridge")) return;
+    var m = location.pathname.match(/^\/academy\/(?:labs\/([^\/]+)|(judge))/);
+    var key = m && (m[1] || m[2]);
+    var foot = document.querySelector(".academy-footer");
+    if (!key || !MAP[key] || !foot) return;
+    var d = document.createElement("div");
+    d.id = "ac-bridge";
+    d.style.cssText = "max-width:min(1760px,calc(100% - 3rem));margin:1.2rem auto;padding:.9rem 1.2rem;border:1px solid #cfe0f5;border-radius:12px;background:#f0f5ff;color:#10233f;font-size:.95rem";
+    d.innerHTML = 'Putting AI to work in your own business? USD Vision AI, the team behind this Academy, offers <a href="' + MAP[key][0] + '" style="color:#1d4ed8;font-weight:600;text-decoration:underline">' + MAP[key][1] + '</a>. <a href="/contact" style="color:#1d4ed8;text-decoration:underline">Talk to us</a>.';
+    foot.parentNode.insertBefore(d, foot);
+  }
+  function all() { fix(); bridge(); }
+  all();
+  new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
 })();

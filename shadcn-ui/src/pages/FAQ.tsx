@@ -37,7 +37,7 @@ export default function FAQ() {
       questions: [
         {
           question: 'What is AI automation and how can it help my business?',
-          answer: "AI automation uses artificial intelligence to handle repetitive tasks that normally require human effort. Think of it as having a tireless assistant that can answer customer questions 24/7, sort through emails, schedule appointments, generate content, and process data—all without taking breaks or making mistakes. For most businesses, this means saving 20+ hours per week, cutting costs by 40-60%, and being able to serve customers around the clock. It's not about replacing your team; it's about freeing them up to focus on the work that actually grows your business.",
+          answer: "AI automation uses artificial intelligence to handle repetitive tasks that normally require human effort. Think of it as having a tireless assistant that can answer customer questions 24/7, sort through emails, schedule appointments, generate content, and process data—all without taking breaks. Depending on the processes you automate, this can mean saving up to 20 hours a week, lower routine costs, and serving customers around the clock. It's not about replacing your team; it's about freeing them up to focus on the work that actually grows your business.",
         },
         {
           question: 'How long does it take to implement AI automation?',
@@ -62,7 +62,7 @@ export default function FAQ() {
         },
         {
           question: 'What kind of ROI can I expect?',
-          answer: "ROI varies by project scope and the processes being automated, but most clients reach payback well within their first year. The return typically comes from three places: direct cost savings (less manual labor), revenue growth (faster response times, more leads handled), and freed capacity (your team works on what grows the business). As an illustration of what's typically achievable, automating lead qualification often reclaims 15–20 hours per week per person, and automating routine customer support can cut those support costs by roughly 40–60%. Rather than promise a headline number, we'll walk you through realistic projections for your specific situation during a free consultation.",
+          answer: "ROI varies by project scope and the processes being automated, and we won't promise a figure up front. The return typically comes from three places: direct cost savings (less manual labor), revenue growth (faster response times, more leads handled), and freed capacity (your team works on what grows the business). Automating repetitive tasks such as lead qualification or routine support can free up significant staff time. Rather than promise a headline number, we'll walk you through realistic projections for your specific situation during a free consultation.",
         },
         {
           question: 'Are there any hidden costs I should know about?',
@@ -153,7 +153,7 @@ export default function FAQ() {
     <div className="min-h-screen bg-transparent">
       <SEO
         title="Frequently Asked Questions - AI Automation | USD VISION AI"
-        description="Get answers to common questions about AI automation, implementation, costs, ROI, security, and support. Learn how AI can transform your business operations and save 20+ hours per week."
+        description="Get answers to common questions about AI automation, implementation, costs, ROI, security, and support. Learn how AI can transform your business operations and save up to 20 hours a week."
         keywords="AI automation FAQ, AI implementation questions, AI automation costs, AI ROI, AI security, AI support, business automation questions, AI chatbot FAQ, workflow automation help"
       />
       <StructuredData type="FAQPage" data={faqStructuredData} />

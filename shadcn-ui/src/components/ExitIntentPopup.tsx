@@ -60,8 +60,7 @@ export default function ExitIntentPopup() {
                 <span className="text-[#c9a961] font-semibold">Limited Spots Available</span>
               </div>
               <p className="text-gray-100 text-sm">
-                Only <span className="text-[#c9a961] font-bold">3 consultation slots</span> left this month. 
-                Book now to discover how AI can save you 20+ hours per week.
+                Book a <span className="text-[#c9a961] font-bold">free consultation</span> to see how AI automation can save you up to 20 hours a week.
               </p>
             </div>
 

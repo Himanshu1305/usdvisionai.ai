@@ -41,7 +41,7 @@ export default function Index() {
     {
       icon: TrendingUp,
       title: 'Business Transformation',
-      description: "Use AI to open up new ways to make money, slash your costs (we're talking 40-60% here), and grow without hiring an army.",
+      description: "Use AI to open up new ways to make money, cut your costs, and grow without hiring an army.",
     },
     {
       icon: Brain,
@@ -56,8 +56,8 @@ export default function Index() {
   ];
 
   const benefits = [
-    'Get back 20+ hours every week to work on what matters',
-    'Slash your operating costs by 40-60%',
+    'Save up to 20 hours a week by automating repetitive work',
+    'Cut operating costs by automating routine tasks',
     'Grow your revenue without growing your payroll',
     'Stop worrying about human mistakes in routine work',
     'Answer customer questions around the clock',
@@ -126,8 +126,8 @@ export default function Index() {
     <div className="min-h-screen bg-transparent">
       <NeuralBackground />
       <SEO
-        title="USD VISION AI - AI Automation Agency | Save 20+ Hours Per Week"
-        description="Transform your business with AI automation. We help SMBs cut costs by 60%, save 20+ hours weekly, and scale faster. Expert AI consulting, chatbots, workflow automation, and custom solutions. Free consultation available."
+        title="USD VISION AI - AI Automation Agency | Save Up to 20 Hours a Week"
+        description="Transform your business with AI automation. We help small and mid-sized businesses save up to 20 hours a week, cut routine costs and scale faster. Expert AI consulting, chatbots, workflow automation, and custom solutions. Free consultation available."
         keywords="AI automation agency, business automation, AI consulting, workflow automation, AI chatbots, voice AI, lead generation automation, customer support automation, content marketing AI, small business automation, AI transformation"
       />
       <StructuredData type="Organization" data={organizationData} />
@@ -244,7 +244,7 @@ export default function Index() {
               >
                 <AlertCircle className="w-4 h-4 text-[#c9a961]" />
                 <span className="text-sm text-[#c9a961] font-semibold">
-                  Only 3 consultation slots left this month • Free consultation
+                  Free consultation • No obligation
                 </span>
               </motion.div>
             </FadeInSection>
@@ -546,6 +546,21 @@ export default function Index() {
 
       {/* CTA Section */}
       <FadeInSection>
+        <section className="py-6 md:py-8 px-6">
+          <div className="container mx-auto max-w-6xl rounded-2xl border border-[#c9a961]/30 bg-white/5 p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div>
+              <p className="text-xs tracking-widest uppercase text-[#c9a961] mb-2">USD Vision AI Academy</p>
+              <h2 className="text-2xl md:text-3xl font-bold font-serif text-white mb-2">We build AI systems, and we teach how to judge them.</h2>
+              <p className="text-gray-300">Free, plain-language AI courses, hands-on labs and a decision exercise from the team behind USD Vision AI. No sign-up needed.</p>
+            </div>
+            <a href="/academy/" className="shrink-0 inline-flex items-center gap-2 rounded-full border border-[#c9a961] px-6 py-3 font-semibold text-[#c9a961] hover:bg-[#c9a961] hover:text-black transition-colors">
+              Explore the free Academy <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </section>
+      </FadeInSection>
+
+      <FadeInSection>
         <section className="py-6 md:py-8 px-6 bg-gradient-to-r from-[#c9a961]/10 via-purple-500/10 to-[#c9a961]/10 border-y border-[#c9a961]/20">
           <div className="container mx-auto max-w-4xl text-center">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif gradient-text">
@@ -580,7 +595,7 @@ export default function Index() {
             >
               <AlertCircle className="w-4 h-4 text-[#c9a961]" />
               <span className="text-sm text-gray-100">
-                Limited availability • <span className="text-[#c9a961] font-semibold">Only 3 slots left this month</span>
+                Free consultation • <span className="text-[#c9a961] font-semibold">No obligation</span>
               </span>
             </motion.div>
           </div>
