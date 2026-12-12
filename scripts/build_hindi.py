@@ -47,7 +47,7 @@ def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
 {body}
 </main>
 <footer class="foot"><div class="wrap"><p><strong>USD Vision AI अकादमी · हिंदी</strong> &middot; समझें। परखें। भरोसे से बनाएँ।</p>
-<p><a href="{H}/">परिचय</a> &middot; <a href="{H}/why-this-academy/">यह अकादमी क्यों</a> &middot; <a href="{H}/faq/">सवाल-जवाब</a> &middot; <a href="{H}/data-use/">डेटा का उपयोग</a> &middot; <a href="/academy/">अंग्रेज़ी अकादमी</a> &middot; <a href="/academy/contact/">संपर्क: academy@usdvisionai.com</a></p>
+<p><a href="{H}/">परिचय</a> &middot; <a href="{H}/why-this-academy/">यह अकादमी क्यों</a> &middot; <a href="{H}/faq/">सवाल-जवाब</a> &middot; <a href="{H}/data-use/">डेटा का उपयोग</a> &middot; <a href="/academy/">अंग्रेज़ी अकादमी</a> &middot; <a href="/academy/contact/">संपर्क</a> &middot; <a href="/privacy">प्राइवेसी</a> &middot; <a href="/terms">नियम</a> &middot; <a href="/">बिज़नेस के लिए AI ऑटोमेशन &rarr;</a></p>
 <p class="small">यह शैक्षिक सामग्री है; कानूनी, वित्तीय या किसी पेशेवर की सलाह नहीं। हम सीखने वालों की संख्या, रेटिंग या नतीजों का कोई दावा नहीं करते।</p></div></footer>
 </body></html>"""
 

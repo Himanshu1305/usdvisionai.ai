@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import FadeInSection from '@/components/FadeInSection';
 import { CONTACT_EMAIL } from '@/config/site';
 
-const LAST_UPDATED = 'July 28, 2026';
+const LAST_UPDATED = 'December 12, 2026';
 
 export default function Terms() {
   return (
@@ -121,7 +121,17 @@ export default function Terms() {
           </FadeInSection>
 
           <FadeInSection>
-            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">9. Changes to These Terms</h2>
+            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">9. USD Vision AI Academy</h2>
+            <p>
+              The Academy is free educational content for general learning. Its scenarios, labs and examples are
+              illustrative and are not legal, financial, medical or professional advice. A certificate of
+              completion from the Academy records self-paced completion of a course; it is not an academic
+              qualification, a professional licence or a guarantee of employment.
+            </p>
+          </FadeInSection>
+
+          <FadeInSection>
+            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">10. Changes to These Terms</h2>
             <p>
               We may update these Terms from time to time. When we do, we will revise the “Last updated” date above.
               Your continued use of the Site after changes take effect constitutes acceptance of the updated Terms.
@@ -129,7 +139,7 @@ export default function Terms() {
           </FadeInSection>
 
           <FadeInSection>
-            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">10. Contact Us</h2>
+            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">11. Contact Us</h2>
             <p>
               USD Vision AI LLP · Hyderabad, Telangana, India ·{' '}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#c9a961] hover:underline">{CONTACT_EMAIL}</a>.

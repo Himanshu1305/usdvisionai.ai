@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import FadeInSection from '@/components/FadeInSection';
 import { CONTACT_EMAIL } from '@/config/site';
 
-const LAST_UPDATED = 'July 28, 2026';
+const LAST_UPDATED = 'December 12, 2026';
 
 export default function PrivacyPolicy() {
   return (
@@ -162,7 +162,36 @@ export default function PrivacyPolicy() {
           </FadeInSection>
 
           <FadeInSection>
-            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">8. Changes to This Policy</h2>
+            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">8. USD Vision AI Academy</h2>
+            <p className="mb-3">
+              The free Academy at usdvisionai.com/academy (and its Hindi pages) is run by the same company. It
+              works without accounts or API keys, and its labs run in your browser using fixed, built-in examples.
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li>
+                <strong>Progress and lab inputs.</strong> Anything you type into a lab, and any progress the
+                Academy remembers, stays in your own browser. You can clear it any time by clearing your browser
+                data for this site.
+              </li>
+              <li>
+                <strong>Certificates.</strong> If you generate a certificate, the name you enter is encoded in
+                the certificate and its public verification link, so anyone with the link can see that name and
+                the course. We do not keep a list of certificates.
+              </li>
+              <li>
+                <strong>Feedback, expert-review and contact forms.</strong> What you submit is sent to us by email
+                through our email provider so that we can read and reply. Please do not include sensitive or
+                confidential information.
+              </li>
+              <li>
+                <strong>Tracking.</strong> The Academy uses no advertising or analytics cookies. As on the rest of
+                the site, our hosting provider processes basic technical data to deliver the pages and prevent abuse.
+              </li>
+            </ul>
+          </FadeInSection>
+
+          <FadeInSection>
+            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">9. Changes to This Policy</h2>
             <p>
               We may update this Privacy Policy from time to time to reflect changes in our practices or the law.
               When we do, we will revise the “Last updated” date above. Significant changes will be highlighted on
@@ -171,7 +200,7 @@ export default function PrivacyPolicy() {
           </FadeInSection>
 
           <FadeInSection>
-            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">9. Contact Us</h2>
+            <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">10. Contact Us</h2>
             <p>
               USD Vision AI LLP · Hyderabad, Telangana, India ·{' '}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#c9a961] hover:underline">{CONTACT_EMAIL}</a>.
