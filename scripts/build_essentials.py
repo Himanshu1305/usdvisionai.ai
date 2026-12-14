@@ -238,7 +238,7 @@ CSS_HREF = "/academy/ai-essentials/essentials.css"
 NAV = [("/academy/ai-essentials/", "AI Essentials"), ("/academy/learn/", "Learn"), ("/academy/glossary/", "Glossary"),
        ("/academy/courses/ai-foundations/", "Courses"), ("/academy/labs/", "Labs")]
 
-def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=None, og_type="article"):
+def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=None, og_type="article", robots="index,follow,max-image-preview:large"):
     og_title = og_title or title
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
     nav = "".join(f'<a href="{u}"{" aria-current=\"page\"" if u == active else ""}>{esc(n)}</a>' for u, n in NAV)
@@ -247,14 +247,14 @@ def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=No
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canonical}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="author" content="{AUTHOR}">
 <meta property="og:type" content="{og_type}"><meta property="og:site_name" content="{ORG}"><meta property="og:locale" content="en_IN">
 <meta property="og:title" content="{esc(og_title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{OGIMG}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(og_title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{OGIMG}">
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{CSS_HREF}"><link rel="stylesheet" href="/assets/academy-wide.css">
-{ld}</head><body>
+{ld}<script defer src="/assets/academy-account.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>Academy</span></a><nav aria-label="Main">{nav}</nav></div></header>
 <main id="main" class="wrap">
@@ -568,6 +568,13 @@ def main():
     w(f"{ACA}/faq/index.html", page_shell("Academy FAQ: free AI learning, certificates and privacy | USD Vision AI Academy", "Answers about the free USD Vision AI Academy: what it costs, who it is for, the certificate, languages and how your information is handled.", BASE + "/academy/faq/", fb, [_ld], active=None, og_type="website")); urls.append("/academy/faq/")
     cb = open(f"{ROOT}/scripts/contact_body.html").read()
     w(f"{ACA}/contact/index.html", page_shell("Contact the Academy | USD Vision AI Academy", "Email the USD Vision AI Academy about courses, certificates, feedback or expert review. One address, read by a person.", BASE + "/academy/contact/", cb, [], active=None, og_type="website")); urls.append("/academy/contact/")
+    # account pages (not in sitemap, not indexed)
+    for _slug, _t, _d in (("signup", "Create your free Academy account | USD Vision AI Academy", "Create a free USD Vision AI Academy account to save progress and earn your certificate."),
+                          ("login", "Log in | USD Vision AI Academy", "Log in to your USD Vision AI Academy account."),
+                          ("admin", "Academy admin | USD Vision AI Academy", "Academy administrator dashboard.")):
+        _b = open(f"{ROOT}/scripts/{_slug}_body.html").read()
+        w(f"{ACA}/{_slug}/index.html", page_shell(_t, _d, BASE + f"/academy/{_slug}/", _b, [], active=None, og_type="website", robots="noindex,nofollow"))
+    w(f"{ACA}/sign-in/index.html", '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Redirecting</title><meta http-equiv="refresh" content="0;url=/academy/signup/"><script>location.replace("/academy/signup/")</script></head><body><a href="/academy/signup/">Continue to sign up</a></body></html>')
     eb = open(f"{ROOT}/scripts/expert_body.html").read()
     w(f"{ACA}/expert-review/index.html", page_shell("Expert Review Programme: Professionals Check Our AI Scenarios | USD Vision AI Academy", "We are inviting lawyers, finance, HR and operations professionals to review the Academy's AI decision scenarios for accuracy. Apply to be a reviewer.", BASE + "/academy/expert-review/", eb, [], active=None, og_type="website")); urls.append("/academy/expert-review/")
     # css

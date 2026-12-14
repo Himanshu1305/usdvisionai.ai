@@ -39,7 +39,7 @@ def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
 <meta property="og:type" content="website"><meta property="og:site_name" content="{E.ORG}"><meta property="og:locale" content="hi_IN">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{E.OGIMG}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)}"><meta name="twitter:description" content="{esc(desc)}"><meta name="twitter:image" content="{E.OGIMG}">
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{E.CSS_HREF}"><link rel="stylesheet" href="/assets/academy-wide.css">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="{E.CSS_HREF}"><link rel="stylesheet" href="/assets/academy-wide.css"><script defer src="/assets/academy-account.js"></script>
 {ld}</head><body>
 <a class="skip" href="#main">मुख्य सामग्री पर जाएँ</a>
 <header class="top"><div class="wrap nav"><a class="brand" href="{H}/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>अकादमी · हिंदी</span></a><nav aria-label="Academy नेविगेशन">{nav}</nav></div></header>

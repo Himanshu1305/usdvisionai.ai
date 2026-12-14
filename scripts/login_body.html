@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="/assets/academy-auth.css">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/academy/">Academy</a> <span>/</span> <span>Log in</span></nav>
+<article><header class="hero"><p class="eyebrow">Welcome back</p><h1>Log in to your Academy account</h1><p class="meta">Pick up your lessons where you left off and find your certificates.</p></header>
+<div class="ac-box">
+<form id="ac-login" novalidate>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="ac-btn" type="submit">Log in</button>
+</form>
+<form id="ac-reset" hidden novalidate><h2>Choose a new password</h2>
+<label for="newpw">New password <span class="ac-small">(at least 8 characters)</span></label><input id="newpw" type="password" autocomplete="new-password" minlength="8" required>
+<button class="ac-btn" type="submit">Save new password</button></form>
+<p id="ac-msg" class="ac-msg" hidden role="status"></p>
+<p class="ac-links" id="ac-forgot-box"><a href="#" id="ac-forgot">Forgot password?</a><span>New here? <a href="/academy/signup/">Create a free account</a></span></p>
+</div></article>
+<script src="/assets/supabase-js-2.110.0.js"></script><script src="/assets/academy-auth-page.js"></script>

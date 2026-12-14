@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import FadeInSection from '@/components/FadeInSection';
 import { CONTACT_EMAIL } from '@/config/site';
 
-const LAST_UPDATED = 'December 12, 2026';
+const LAST_UPDATED = 'December 14, 2026';
 
 export default function PrivacyPolicy() {
   return (
@@ -165,13 +165,25 @@ export default function PrivacyPolicy() {
             <h2 className="text-2xl font-bold text-[#c9a961] mb-3 font-serif">8. USD Vision AI Academy</h2>
             <p className="mb-3">
               The free Academy at usdvisionai.com/academy (and its Hindi pages) is run by the same company. It
-              works without accounts or API keys, and its labs run in your browser using fixed, built-in examples.
+              can be used without an account or API keys, and its labs run in your browser using fixed, built-in
+              examples. A free account is optional and is used to save your progress and issue your certificate.
             </p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                <strong>Progress and lab inputs.</strong> Anything you type into a lab, and any progress the
-                Academy remembers, stays in your own browser. You can clear it any time by clearing your browser
-                data for this site.
+                <strong>Free account (optional).</strong> If you create an account, we store your name, email
+                address, country and, if you are in India, your state; your password in hashed form, which we
+                cannot read; your course enrolment and lesson progress; any course results you submit; the time
+                you accepted these terms; and any Academy Notes opt-in you choose. We use this to run your
+                account, save your progress across devices, put your name on your certificate and, if paid
+                courses are introduced, to prepare invoices. Our account and database provider (Supabase) holds
+                this data on our behalf, and sign-in and confirmation emails are sent through our email provider.
+                You can download your learning record or request deletion of your account and data from your
+                account page, or by emailing academy@usdvisionai.com.
+              </li>
+              <li>
+                <strong>Without an account: progress and lab inputs.</strong> Anything you type into a lab, and
+                any progress the Academy remembers, stays in your own browser. You can clear it any time by
+                clearing your browser data for this site.
               </li>
               <li>
                 <strong>Certificates.</strong> If you generate a certificate, the name you enter is encoded in

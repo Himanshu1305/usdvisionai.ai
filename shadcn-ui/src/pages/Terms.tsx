@@ -5,7 +5,7 @@ import SEO from '@/components/SEO';
 import FadeInSection from '@/components/FadeInSection';
 import { CONTACT_EMAIL } from '@/config/site';
 
-const LAST_UPDATED = 'December 12, 2026';
+const LAST_UPDATED = 'December 14, 2026';
 
 export default function Terms() {
   return (
@@ -127,6 +127,12 @@ export default function Terms() {
               illustrative and are not legal, financial, medical or professional advice. A certificate of
               completion from the Academy records self-paced completion of a course; it is not an academic
               qualification, a professional licence or a guarantee of employment.
+            </p>
+            <p className="mt-3">
+              Academy accounts are free and optional. You are responsible for keeping your password private and for
+              giving accurate details, because the name you provide appears on your certificate. Please do not share
+              your account. We may suspend or remove an account that misuses the Academy or its certificates, and
+              we may revoke a certificate that was obtained by cheating or with false information.
             </p>
           </FadeInSection>
 

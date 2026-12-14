@@ -1,0 +1,18 @@
+<link rel="stylesheet" href="/assets/academy-auth.css">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/academy/">Academy</a> <span>/</span> <span>Sign up</span></nav>
+<article><header class="hero"><p class="eyebrow">Free account</p><h1>Create your free Academy account</h1><p class="meta">Save your progress on any device, pick up where you left off, and earn your certificate. Everything stays free.</p></header>
+<div class="ac-box">
+<form id="ac-signup" novalidate>
+<label for="name">Full name <span class="ac-small">(shown on your certificate)</span></label><input id="name" type="text" autocomplete="name" required>
+<label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">Password <span class="ac-small">(at least 8 characters)</span></label><input id="password" type="password" autocomplete="new-password" minlength="8" required>
+<label for="country">Country</label><select id="country" autocomplete="country-name" required></select>
+<div id="state-row" hidden><label for="state">State</label><select id="state"></select></div>
+<label class="ac-check"><input id="terms" type="checkbox"><span>I accept the <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
+<button class="ac-btn" type="submit">Create my free account</button>
+</form>
+<p id="ac-msg" class="ac-msg" hidden role="status"></p>
+<p class="ac-small">We store your name, email, country, state, progress and certificates so your account works. We use no advertising or analytics cookies. You can ask us to delete your data from your account page. See <a href="/academy/data-use/">Academy data use</a>.</p>
+<p class="ac-links"><span>Already have an account? <a href="/academy/login/">Log in</a></span><span><a href="/academy/courses/">Keep learning without an account</a></span></p>
+</div></article>
+<script src="/assets/supabase-js-2.110.0.js"></script><script src="/assets/academy-auth-page.js"></script>
