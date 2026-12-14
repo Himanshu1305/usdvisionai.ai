@@ -63,7 +63,7 @@
     }
   }, true);
 
-  function init() { bar(); fixLinks(); }
+  function init() { bar(); fixLinks(); if (/^\/academy\/ai-essentials\//.test(location.pathname)) { var ps = document.createElement('script'); ps.src = '/assets/academy-progress.js'; document.head.appendChild(ps); } }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   try { new MutationObserver(fixLinks).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();

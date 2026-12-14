@@ -47,6 +47,7 @@ export default function Footer() {
                 { label: 'Case Studies', to: '/case-studies' },
                 { label: 'Process', to: '/process' },
                 { label: 'Blog', to: '/blog' },
+                { label: 'Insights', to: '/insights/' },
                 { label: 'FAQ', to: '/faq' },
                 { label: 'Careers', to: '/careers' },
                 { label: 'Security', to: '/security' },
@@ -55,9 +56,13 @@ export default function Footer() {
                 { label: 'Terms of Service', to: '/terms' },
               ].map(({ label, to }) => (
                 <li key={to}>
+                  {to.startsWith('/insights') ? (
+                    <a href={to} className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">{label}</a>
+                  ) : (
                   <Link to={to} className="text-sm text-gray-100 hover:text-[#c9a961] transition-colors">
                     {label}
                   </Link>
+                  )}
                 </li>
               ))}
             </ul>

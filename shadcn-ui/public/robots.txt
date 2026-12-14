@@ -26,6 +26,7 @@ Allow: /
 
 # Sitemap location
 Sitemap: https://usdvisionai.com/sitemap.xml
+Sitemap: https://usdvisionai.com/sitemap-insights.xml
 
 # Crawl-delay for politeness
 Crawl-delay: 1

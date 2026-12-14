@@ -16,7 +16,8 @@
 <main id="main" class="wrap">
 <link rel="stylesheet" href="/assets/academy-auth.css">
 <article><header class="hero"><p class="eyebrow">Admin</p><h1>Academy dashboard</h1><p class="meta">Learner numbers from the Academy database. Only administrators can open this page.</p></header>
-<div id="ac-admin"><p>Loading…</p></div></article>
+<div id="ac-tabs" hidden style="margin:12px 0"><button class="ac-btn on" data-t="dash">Dashboard</button> <button class="ac-btn" data-t="articles">Articles</button></div>
+<div id="ac-admin"><p>Loading…</p></div><div id="ac-articles" hidden></div></article>
 <script src="/assets/supabase-js-2.110.0.js"></script><script src="/assets/academy-auth-page.js"></script>
 
 </main>

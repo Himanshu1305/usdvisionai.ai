@@ -35,18 +35,20 @@ button[disabled]{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:v
 <h1>Your certificate</h1>
 <p>Finish a course, enter your name, and get a certificate with a public verification link. Your progress is read from this browser, so open this page on the same device and browser you learned on.</p>
 <div class="card" id="courses"></div>
+<p id="guestnote" hidden style="font-size:.9rem;color:#556">Tip: <a href="/academy/signup/">create a free account</a> or <a href="/academy/login/?next=/academy/certificate/">log in</a> and your certificate is saved so you can download it again any time.</p>
 <div class="card" id="form" style="display:none">
 <label for="nm"><strong>Name as it should appear</strong></label><br><input id="nm" type="text" maxlength="80" autocomplete="name" placeholder="Your full name">
 <div class="row"><button id="go">Generate certificate</button></div><p class="err" id="err" role="alert"></p>
-<p style="font-size:.85rem;color:#556">Your name is stored inside the signed verification link you share, and nowhere else. We do not keep a database of certificates.</p></div>
+<p style="font-size:.85rem;color:#556">Your name is stored inside the signed verification link you share. If you are logged in, the certificate is also saved to your account so you can open it again later from My certificates.</p></div>
 <div id="cert"><div class="in"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i><img class="logo" src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" width="150" height="78"><div class="org">USD Vision AI Academy</div><h2>Certificate of Completion</h2><div class="orn">&#9670; &#9670; &#9670;</div>
 <p class="lead">This certifies that</p><div class="nm" id="cn"></div><p class="lead">has completed the self-paced course</p><div class="crs" id="cc"></div>
 <div class="meta" id="cd"></div><div class="meta" id="ci"></div>
 <div class="foot"><div class="sig"><div class="sg">USD Vision AI Team</div><div class="ln">Authorised by USD Vision AI Academy</div></div><svg class="seal2" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b866"/><stop offset="1" stop-color="#a47a28"/></linearGradient></defs><g fill="url(#g)"><path d="M50 3l6 6 8-2 4 7 8 1 1 8 7 4-2 8 6 6-6 6 2 8-7 4-1 8-8 1-4 7-8-2-6 6-6-6-8 2-4-7-8-1-1-8-7-4 2-8-6-6 6-6-2-8 7-4 1-8 8-1 4-7 8 2z"/></g><circle cx="50" cy="50" r="31" fill="#0a4f6b" stroke="#f6efe0" stroke-width="1.5"/><circle cx="50" cy="50" r="27" fill="none" stroke="#d9b866" stroke-width=".8"/><path d="M50 30l16 8v10c0 10-7 17-16 21-9-4-16-11-16-21V38z" fill="none" stroke="#f6efe0" stroke-width="2"/><path d="M42 50l6 6 11-12" fill="none" stroke="#d9b866" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="qr"><div id="qr"></div><small>Scan to verify</small></div></div>
 <p class="fine">Self-paced course completion, recorded on the learner's own device. Not a professional certification or exam.<br>Scan the QR code to verify this certificate. <span id="cu" hidden></span></p></div></div>
-<div class="card" id="share" style="display:none"><strong>Share it</strong><div class="row"><a class="btn" id="li" target="_blank" rel="noopener">Add to LinkedIn profile</a><a class="btn alt" id="lp" target="_blank" rel="noopener">Share as LinkedIn post</a><button class="alt btn" id="pr" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Download / print PDF</button><button class="alt btn" id="cp" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Copy verify link</button></div></div>
+<div class="card" id="share" style="display:none"><strong>Share it</strong> <span id="saved" hidden style="color:#0a7a4a;font-size:.9rem">Saved to your account. <a href="/academy/my-certificates/">My certificates</a></span><div class="row"><a class="btn" id="li" target="_blank" rel="noopener">Add to LinkedIn profile</a><a class="btn alt" id="lp" target="_blank" rel="noopener">Share as LinkedIn post</a><button class="alt btn" id="pr" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Download / print PDF</button><button class="alt btn" id="cp" type="button" style="background:#fff;color:var(--teal);border:1px solid var(--teal)">Copy verify link</button></div></div>
 </div>
 <script src="/assets/qrcode-generator.js"></script>
+<script src="/assets/supabase-js-2.110.0.js"></script>
 <script>
 (function(){
 var C=[{k:'F',t:'AI Foundations',u:'/academy/courses/ai-foundations'},{k:'D',t:'AI Deep Dive',u:'/academy/courses/ai-deep-dive'},{k:'B',t:'AI Builder',u:'/academy/courses/ai-builder'}];
@@ -63,14 +65,9 @@ box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){
 function choose(k){pick=k;document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
 if(any&&pick)choose(pick);
 if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course (and, for AI Foundations, its four completion checks) to unlock its certificate.';box.appendChild(n)}
-var TITLES={F:'AI Foundations — Responsible AI Literacy',D:'AI Deep Dive',B:'AI Builder'};
-document.getElementById('go').onclick=function(){
- var err=document.getElementById('err');err.textContent='';var name=document.getElementById('nm').value;
- if(!pick||!done(pick)){err.textContent='Complete the course first.';return}
- this.disabled=true;var self=this;
- fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,course:pick})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
-  self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';return}
-  var b=x.b,url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
+function show(b){
+ var url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
+
   document.getElementById('cn').textContent=b.name;try{var q0=qrcode(0,'M');q0.addData(url);q0.make();document.getElementById('qr').innerHTML=q0.createImgTag(4,0)}catch(e){}document.getElementById('cc').textContent=b.course;
   document.getElementById('cd').textContent='Issued '+dt.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   document.getElementById('ci').textContent='Certificate ID '+b.id;document.getElementById('cu').textContent=url;
@@ -79,6 +76,21 @@ document.getElementById('go').onclick=function(){
   document.getElementById('li').href=q;document.getElementById('lp').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
   document.getElementById('pr').onclick=function(){window.print()};
   document.getElementById('cp').onclick=function(){var t=this;navigator.clipboard.writeText(url).then(function(){t.textContent='Copied'})};
+ document.getElementById('form').style.display='none';
+}
+var sb=null;try{sb=window.supabase.createClient('https://rpumhsyepuieqdgbppmh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4',{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
+function save(b,k){if(!sb)return;sb.auth.getSession().then(function(r){if(!r.data.session)return;sb.rpc('record_certificate',{p_course:k,p_token:b.token,p_name:b.name,p_id:b.id}).then(function(){var n=document.getElementById('saved');if(n)n.hidden=false})})}
+if(sb){sb.auth.getSession().then(function(r){var s=r.data.session;if(!s){var g=document.getElementById('guestnote');if(g)g.hidden=false;return}var m=s.user.user_metadata||{};var e=document.getElementById('nm');if(e&&!e.value&&m.full_name)e.value=m.full_name})}
+var T=new URLSearchParams(location.search).get('t');
+if(T){fetch('/api/certificate-verify?t='+encodeURIComponent(T)).then(function(r){return r.json()}).then(function(v){if(v&&v.valid){show({token:T,name:v.name,course:v.course,issued:v.issued,id:v.id});document.getElementById('courses').style.display='none'}})}
+var TITLES={F:'AI Foundations — Responsible AI Literacy',D:'AI Deep Dive',B:'AI Builder'};
+document.getElementById('go').onclick=function(){
+ var err=document.getElementById('err');err.textContent='';var name=document.getElementById('nm').value;
+ if(!pick||!done(pick)){err.textContent='Complete the course first.';return}
+ this.disabled=true;var self=this;
+ fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,course:pick})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
+  self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';return}
+  show(x.b);save(x.b,pick);
   document.getElementById('cert').scrollIntoView({behavior:'smooth'});
  }).catch(function(){self.disabled=false;err.textContent='Network error. Please try again.'});
 };

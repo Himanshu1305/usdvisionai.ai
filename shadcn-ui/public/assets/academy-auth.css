@@ -19,3 +19,8 @@
 .ac-table th,.ac-table td{border-bottom:1px solid #e2e8f0;padding:8px 10px;text-align:left;font-size:15px}
 .ac-table th{background:#f1f5f9}
 @media (prefers-color-scheme:dark){.ac-box{background:#10243a;border-color:#27425f}.ac-box input[type=text],.ac-box input[type=email],.ac-box input[type=password],.ac-box select{background:#0b1b2d;color:#e5eef8;border-color:#4a6784}.ac-small{color:#b6c6d8}.ac-card{background:#10243a;border-color:#27425f}.ac-n{color:#fff}.ac-l{color:#b6c6d8}.ac-table th{background:#16304d}.ac-table th,.ac-table td{border-color:#27425f}}
+#ac-tabs .ac-btn,#ac-articles .ac-btn{width:auto;margin:4px 6px 4px 0;padding:8px 16px;font-size:15px}
+#ac-tabs .ac-btn:not(.on){background:#e6eef8;color:#0b2a4a}
+#ac-articles label{display:block;font-weight:600;margin:12px 0 4px}
+#ac-articles input,#ac-articles textarea{width:100%;padding:10px;border:1px solid #c7d8ef;border-radius:8px;font:15px system-ui,sans-serif;font-weight:400}
+#art-pv{max-width:760px}

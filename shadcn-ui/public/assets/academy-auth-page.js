@@ -13,13 +13,35 @@
     return sb;
   }
   function $(id) { return document.getElementById(id); }
+  var HI = document.documentElement.lang === "hi", P = HI ? "/hi" : "";
+  var D = {
+    "Select your country": "अपना देश चुनें", "Select your state": "अपना राज्य चुनें", "Please wait…": "कृपया प्रतीक्षा करें…",
+    "Create my free account": "मेरा मुफ़्त खाता बनाएँ", "Log in": "लॉग इन करें",
+    "Please enter your full name. It appears on your certificate.": "कृपया अपना पूरा नाम लिखें। यही आपके सर्टिफ़िकेट पर दिखेगा।",
+    "Your password needs at least 8 characters.": "पासवर्ड में कम से कम 8 अक्षर होने चाहिए।",
+    "Please select your country.": "कृपया अपना देश चुनें।", "Please select your state.": "कृपया अपना राज्य चुनें।",
+    "Please accept the Privacy Policy and Terms to continue.": "आगे बढ़ने के लिए कृपया प्राइवेसी पॉलिसी और शर्तें स्वीकार करें।",
+    "An account with this email already exists. Please log in instead.": "इस ईमेल से खाता पहले से है। कृपया लॉग इन करें।",
+    "Email confirmed. You can log in now.": "ईमेल की पुष्टि हो गई। अब आप लॉग इन कर सकते हैं।",
+    "That email and password do not match. Check them, or use “Forgot password”.": "ईमेल और पासवर्ड मेल नहीं खाते। जाँचें, या “पासवर्ड भूल गए?” चुनें।",
+    "Please confirm your email first. We sent you a link when you signed up.": "पहले अपने ईमेल की पुष्टि करें। साइन अप करते समय हमने लिंक भेजा था।",
+    "Too many attempts. Please wait a few minutes and try again.": "बहुत ज़्यादा प्रयास हुए। कुछ मिनट बाद फिर कोशिश करें।",
+    "Please choose a stronger password (at least 8 characters).": "कृपया मज़बूत पासवर्ड चुनें (कम से कम 8 अक्षर)।",
+    "Something went wrong. Please try again.": "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
+    "Type your email above first, then press “Forgot password”.": "पहले ऊपर अपना ईमेल लिखें, फिर “पासवर्ड भूल गए?” दबाएँ।",
+    "Password updated. Taking you to your account…": "पासवर्ड बदल गया। आपके खाते पर ले जा रहे हैं…",
+    "This page is for Academy administrators only.": "यह पेज केवल Academy एडमिन के लिए है।"
+  };
+  function t(s) { return HI && D[s] ? D[s] : s; }
+  function tAlmost(email) { return HI ? "लगभग हो गया। हमने " + email + " पर पुष्टि का लिंक भेजा है। उसे खोलकर खाता चालू करें, फिर लॉग इन करें। न दिखे तो स्पैम फ़ोल्डर देखें।" : "Almost done. We sent a confirmation link to " + email + ". Open it to activate your account, then log in. Check your spam folder if you do not see it."; }
+  function tReset(email) { return HI ? "अगर " + email + " से खाता है, तो हमने पासवर्ड रीसेट का लिंक भेजा है।" : "If an account exists for " + email + ", we sent a link to reset the password."; }
   function msg(kind, text) {
     var el = $("ac-msg"); if (!el) return;
-    el.className = "ac-msg " + kind; el.textContent = text; el.hidden = !text;
+    el.className = "ac-msg " + kind; el.textContent = t(text); el.hidden = !text;
   }
-  function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = on ? "Please wait…" : label; }
+  function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = on ? t("Please wait…") : t(label); }
   function opts(sel, list, ph) {
-    sel.innerHTML = '<option value="">' + ph + "</option>" + list.map(function (x) { return '<option value="' + x + '">' + x + "</option>"; }).join("");
+    sel.innerHTML = '<option value="">' + t(ph) + "</option>" + list.map(function (x) { return '<option value="' + x + '">' + x + "</option>"; }).join("");
   }
   function nextUrl() {
     var n = new URLSearchParams(location.search).get("next");
@@ -27,11 +49,11 @@
   }
   function friendly(err) {
     var m = (err && err.message) || "Something went wrong. Please try again.";
-    if (/invalid login/i.test(m)) return "That email and password do not match. Check them, or use “Forgot password”.";
-    if (/email not confirmed/i.test(m)) return "Please confirm your email first. We sent you a link when you signed up.";
-    if (/rate limit|too many/i.test(m)) return "Too many attempts. Please wait a few minutes and try again.";
-    if (/password/i.test(m) && /(short|least|weak)/i.test(m)) return "Please choose a stronger password (at least 8 characters).";
-    return m;
+    if (/invalid login/i.test(m)) return t("That email and password do not match. Check them, or use “Forgot password”.");
+    if (/email not confirmed/i.test(m)) return t("Please confirm your email first. We sent you a link when you signed up.");
+    if (/rate limit|too many/i.test(m)) return t("Too many attempts. Please wait a few minutes and try again.");
+    if (/password/i.test(m) && /(short|least|weak)/i.test(m)) return t("Please choose a stronger password (at least 8 characters).");
+    return t(m);
   }
 
   /* ---------- sign up ---------- */
@@ -53,7 +75,7 @@
       client().auth.signUp({
         email: email, password: pw,
         options: {
-          emailRedirectTo: location.origin + "/academy/login/?confirmed=1",
+          emailRedirectTo: location.origin + P + "/academy/login/?confirmed=1",
           data: { full_name: name, country: country, state: state, terms_accepted_at: new Date().toISOString() }
         }
       }).then(function (r) {
@@ -64,7 +86,7 @@
           return msg("err", "An account with this email already exists. Please log in instead.");
         }
         f.hidden = true;
-        msg("ok", "Almost done. We sent a confirmation link to " + email + ". Open it to activate your account, then log in. Check your spam folder if you do not see it.");
+        msg("ok", tAlmost(email));
       }).catch(function (e2) { busy(b, false, "Create my free account"); msg("err", friendly(e2)); });
     });
   }
@@ -92,9 +114,9 @@
       e.preventDefault();
       var email = $("email").value.trim();
       if (!email) return msg("err", "Type your email above first, then press “Forgot password”.");
-      client().auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/academy/login/?reset=1" }).then(function (r) {
+      client().auth.resetPasswordForEmail(email, { redirectTo: location.origin + P + "/academy/login/?reset=1" }).then(function (r) {
         if (r.error) return msg("err", friendly(r.error));
-        msg("ok", "If an account exists for " + email + ", we sent a link to reset the password.");
+        msg("ok", tReset(email));
       });
     });
     var rf = $("ac-reset");
@@ -120,6 +142,16 @@
       if (!r.data || !r.data.session) { location.href = "/academy/login/?next=/academy/admin/"; return; }
       c.rpc("is_admin").then(function (a) {
         if (a.error || a.data !== true) { root.innerHTML = '<p class="ac-msg err">This page is for Academy administrators only.</p>'; return; }
+        var tabs = document.getElementById("ac-tabs");
+        if (tabs) {
+          tabs.hidden = false;
+          var dash = root, art = document.getElementById("ac-articles"), loaded = false;
+          tabs.querySelectorAll("button").forEach(function (b) { b.onclick = function () {
+            var isA = b.dataset.t === "articles"; dash.hidden = isA; art.hidden = !isA;
+            tabs.querySelectorAll("button").forEach(function (x) { x.classList.toggle("on", x === b); });
+            if (isA && !loaded) { loaded = true; var m = document.createElement("script"); m.src = "/assets/marked-12.0.2.min.js"; document.head.appendChild(m); var a = document.createElement("script"); a.src = "/assets/academy-admin-articles.js"; a.onload = function () { window.acArticles(c); }; document.head.appendChild(a); }
+          }; });
+        }
         c.rpc("admin_stats").then(function (s) {
           if (s.error) { root.innerHTML = '<p class="ac-msg err">Could not load the numbers: ' + esc(s.error.message) + "</p>"; return; }
           var d = s.data, h = '<div class="ac-cards">' +

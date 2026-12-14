@@ -24,7 +24,7 @@ EN = {  # English counterpart for each Hindi page
     "/judge/grounding-evaluation/": "/academy/judge/grounding-evaluation/", "/data-use/": "/academy/data-use/", "/why-this-academy/": "/academy/why-this-academy/",
 }
 
-def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
+def shell(title, desc, path, body, active=None, jsonld=(), eng=None, robots="index,follow,max-image-preview:large"):
     canon = BASE + path
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
     nav = "".join(f'<a href="{H}{u}"{" aria-current=\"page\"" if u == active else ""}>{esc(n)}</a>' for u, n in NAV)
@@ -34,7 +34,7 @@ def shell(title, desc, path, body, active=None, jsonld=(), eng=None):
 <title>{esc(title)} | USD Vision AI अकादमी</title>
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{canon}">{alt}
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{robots}">
 <meta name="author" content="{E.AUTHOR}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{E.ORG}"><meta property="og:locale" content="hi_IN">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{E.OGIMG}">
@@ -149,11 +149,48 @@ def build():
         path = f"{H}/{slug}/"; key = f"/{slug}/"
         add(path, p["title"], desc, body, key, ld, eng=EN.get(key))
 
+
+SIGNUP_HI = f"""<link rel="stylesheet" href="/assets/academy-auth.css">
+<article><header class="hero"><p class="eyebrow">मुफ़्त खाता</p><h1>अपना मुफ़्त Academy खाता बनाएँ</h1><p class="meta">अपनी प्रगति किसी भी डिवाइस पर सहेजें, जहाँ छोड़ा था वहीं से आगे बढ़ें और सर्टिफ़िकेट पाएँ। सब कुछ मुफ़्त रहता है।</p></header>
+<div class="ac-box">
+<form id="ac-signup" novalidate>
+<label for="name">पूरा नाम <span class="ac-small">(सर्टिफ़िकेट पर यही दिखेगा)</span></label><input id="name" type="text" autocomplete="name" required>
+<label for="email">ईमेल</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">पासवर्ड <span class="ac-small">(कम से कम 8 अक्षर)</span></label><input id="password" type="password" autocomplete="new-password" minlength="8" required>
+<label for="country">देश</label><select id="country" autocomplete="country-name" required></select>
+<div id="state-row" hidden><label for="state">राज्य</label><select id="state"></select></div>
+<label class="ac-check"><input id="terms" type="checkbox"><span>मैं <a href="/privacy">प्राइवेसी पॉलिसी</a> और <a href="/terms">शर्तें</a> स्वीकार करता/करती हूँ।</span></label>
+<button class="ac-btn" type="submit">मेरा मुफ़्त खाता बनाएँ</button>
+</form>
+<p id="ac-msg" class="ac-msg" hidden role="status"></p>
+<p class="ac-small">खाता चलाने के लिए हम आपका नाम, ईमेल, देश, राज्य, प्रगति और सर्टिफ़िकेट सहेजते हैं। कोई विज्ञापन या एनालिटिक्स कुकी नहीं। खाता पेज से आप अपना डेटा हटाने का अनुरोध कर सकते हैं। देखें <a href="{H}/data-use/">Academy में डेटा का उपयोग</a>।</p>
+<p class="ac-links"><span>पहले से खाता है? <a href="{H}/login/">लॉग इन करें</a></span><span><a href="{H}/courses/">बिना खाते के सीखते रहें</a></span></p>
+</div></article>
+<script src="/assets/supabase-js-2.110.0.js"></script><script src="/assets/academy-auth-page.js"></script>"""
+
+LOGIN_HI = f"""<link rel="stylesheet" href="/assets/academy-auth.css">
+<article><header class="hero"><p class="eyebrow">वापसी पर स्वागत</p><h1>अपने Academy खाते में लॉग इन करें</h1><p class="meta">जहाँ छोड़ा था वहीं से पाठ जारी रखें और अपने सर्टिफ़िकेट देखें।</p></header>
+<div class="ac-box">
+<form id="ac-login" novalidate>
+<label for="email">ईमेल</label><input id="email" type="email" autocomplete="email" required>
+<label for="password">पासवर्ड</label><input id="password" type="password" autocomplete="current-password" required>
+<button class="ac-btn" type="submit">लॉग इन करें</button>
+</form>
+<form id="ac-reset" hidden novalidate><h2>नया पासवर्ड चुनें</h2>
+<label for="newpw">नया पासवर्ड <span class="ac-small">(कम से कम 8 अक्षर)</span></label><input id="newpw" type="password" autocomplete="new-password" minlength="8" required>
+<button class="ac-btn" type="submit">नया पासवर्ड सहेजें</button></form>
+<p id="ac-msg" class="ac-msg" hidden role="status"></p>
+<p class="ac-links" id="ac-forgot-box"><a href="#" id="ac-forgot">पासवर्ड भूल गए?</a><span>नए हैं? <a href="{H}/signup/">मुफ़्त खाता बनाएँ</a></span></p>
+</div></article>
+<script src="/assets/supabase-js-2.110.0.js"></script><script src="/assets/academy-auth-page.js"></script>"""
+
 def main():
     build()
     urls = []
     for path, content in pages:
         E.w(f"{PUB}{path}index.html", content); urls.append(path)
+    for ap, at, ad, ab, ae in (("/hi/academy/signup/", "मुफ़्त खाता बनाएँ", "अपनी प्रगति सहेजने और सर्टिफ़िकेट पाने के लिए मुफ़्त Academy खाता बनाएँ।", SIGNUP_HI, "/academy/signup/"), ("/hi/academy/login/", "लॉग इन", "अपने Academy खाते में लॉग इन करें।", LOGIN_HI, "/academy/login/")):
+        E.w(f"{PUB}{ap}index.html", shell(at, ad, ap, ab, None, (), ae, "noindex,nofollow"))
     # sitemap + redirects
     sm_path = f"{PUB}/sitemap.xml"; sm = open(sm_path).read()
     for u in urls:
