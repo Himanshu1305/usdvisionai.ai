@@ -189,7 +189,7 @@ export default function Index() {
                   <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                        {morphActive && morphData ? morphData.cta : 'Book Free Consultation'}
+                        {morphActive && morphData ? morphData.cta : 'Book a Call'}
                         <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </motion.div>
@@ -198,7 +198,7 @@ export default function Index() {
                   <Link to="/contact">
                     <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                       <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                        {morphActive && morphData ? morphData.cta : 'Book Free Consultation'}
+                        {morphActive && morphData ? morphData.cta : 'Book a Call'}
                         <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                       </Button>
                     </motion.div>
@@ -428,7 +428,7 @@ export default function Index() {
                   whileTap={{ scale: 0.95 }}
                 >
                   <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                    Claim Your Free Consultation
+                    Book a Call
                     <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                   </Button>
                 </motion.div>

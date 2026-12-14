@@ -199,7 +199,7 @@ export default function Demo() {
                       <p className="text-sm text-gray-200 mb-2">You've reached the demo limit. Ready to go deeper?</p>
                       <Link to="/contact">
                         <Button size="sm" className="btn-premium">
-                          Book a free consultation
+                          Book a call
                           <ArrowRight className="ml-1 w-3 h-3" />
                         </Button>
                       </Link>
@@ -266,11 +266,11 @@ export default function Demo() {
               Ready to see it in your business?
             </h2>
             <p className="text-lg text-gray-100 mb-8">
-              The demo gives you a taste. A free consultation is where we map out exactly what AI can automate for you.
+              The demo gives you a taste. A call is where we map out exactly what AI can automate for you.
             </p>
             <Link to="/contact">
               <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full group">
-                Book Free Consultation
+                Book a Call
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
             </Link>

@@ -224,11 +224,11 @@ export default function FAQ() {
                   Still Have Questions?
                 </h2>
                 <p className="text-xl mb-8 text-gray-100">
-                  We're here to help. Schedule a free consultation and we'll answer all your questions about how AI automation can transform your business.
+                  We're here to help. Book a call and we'll answer all your questions about how AI automation can transform your business.
                 </p>
                 <Link to="/contact">
                   <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-                    Schedule Free Consultation
+                    Book a Call
                     <ArrowRight className="ml-2 w-5 h-5" />
                   </Button>
                 </Link>

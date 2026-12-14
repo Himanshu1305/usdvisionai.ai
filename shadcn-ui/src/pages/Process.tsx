@@ -222,11 +222,11 @@ export default function Process() {
                 Ready to Start Your Transformation?
               </h2>
               <p className="text-xl mb-8 text-gray-100">
-                Book a free consultation and let's map out your path to AI-powered growth.
+                Book a call and let's map out your path to AI-powered growth.
               </p>
               <Link to="/contact">
                 <Button size="lg" className="btn-premium text-lg px-8 py-6 rounded-full">
-                  Schedule Free Consultation
+                  Book a Call
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </Link>
