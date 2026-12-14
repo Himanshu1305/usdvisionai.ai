@@ -20,7 +20,7 @@
     return { info: out, blockers: bad };
   }
   function linkedin(a) {
-    var url = "https://usdvisionai.com/insights/" + a.slug + "/";
+    var url = "https://usdvisionai.com/insights/" + a.slug;
     return (a.title + "\n\n" + (a.excerpt || "") + "\n\nRead the full article with sources: " + url + "\n\n#AI #ArtificialIntelligence #AIAdoption").trim();
   }
   function list() {
@@ -45,7 +45,7 @@
       f("f_title", "Title", a.title) + f("f_slug", "Slug (web address)", a.slug) + f("f_excerpt", "Short summary", a.excerpt, "ta") + f("f_cat", "Category", a.category) + f("f_tags", "Tags (comma separated)", (a.tags || []).join(", ")) +
       f("f_mt", "Meta title (60 max)", a.meta_title || "") + f("f_md", "Meta description (160 max)", a.meta_description || "", "ta") + f("f_body", "Article body (Markdown; end with ## Sources)", a.body_md, "ta") +
       '<div id="art-an" class="ac-msg"></div><p><button class="ac-btn" id="art-save">Save draft</button> <button class="ac-btn" id="art-prev">Preview</button> ' +
-      '<button class="ac-btn" id="art-pub">' + (a.status === "published" ? "Update published" : "Publish") + "</button> " + (a.status === "published" ? '<button class="ac-btn" id="art-unpub">Unpublish</button> <a href="/insights/' + esc(a.slug) + '/" target="_blank">View live</a> ' : "") + (a.id ? '<button class="ac-btn" id="art-del">Delete</button>' : "") + '</p><div id="art-msg"></div><div id="art-pv"></div><div id="art-li"></div>';
+      '<button class="ac-btn" id="art-pub">' + (a.status === "published" ? "Update published" : "Publish") + "</button> " + (a.status === "published" ? '<button class="ac-btn" id="art-unpub">Unpublish</button> <a href="/insights/' + esc(a.slug) + '" target="_blank">View live</a> ' : "") + (a.id ? '<button class="ac-btn" id="art-del">Delete</button>' : "") + '</p><div id="art-msg"></div><div id="art-pv"></div><div id="art-li"></div>';
     $("art-back").onclick = list;
     ["f_title", "f_slug", "f_excerpt", "f_cat", "f_tags", "f_mt", "f_md", "f_body"].forEach(function (i) { $(i).oninput = refresh; });
     $("f_title").addEventListener("input", function () { if (!a.id && !a.slug_touched) { $("f_slug").value = slugify($("f_title").value); refresh(); } });

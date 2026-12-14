@@ -47,7 +47,7 @@ export default function Footer() {
                 { label: 'Case Studies', to: '/case-studies' },
                 { label: 'Process', to: '/process' },
                 { label: 'Blog', to: '/blog' },
-                { label: 'Insights', to: '/insights/' },
+                { label: 'Insights', to: '/insights' },
                 { label: 'FAQ', to: '/faq' },
                 { label: 'Careers', to: '/careers' },
                 { label: 'Security', to: '/security' },
