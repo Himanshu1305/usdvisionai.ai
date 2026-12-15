@@ -235,7 +235,7 @@ def parse_history(path):
 
 # ---------------------------------------------------------------- rendering
 CSS_HREF = "/academy/ai-essentials/essentials.css"
-NAV = [("/academy/ai-essentials/", "AI Essentials"), ("/academy/learn/", "Learn"), ("/academy/glossary/", "Glossary"),
+NAV = [("/academy/decide/", "Decide"), ("/academy/ai-essentials/", "AI Essentials"), ("/academy/learn/", "Learn"), ("/academy/glossary/", "Glossary"),
        ("/academy/courses/ai-foundations/", "Courses"), ("/academy/labs/", "Labs")]
 
 def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=None, og_type="article", robots="index,follow,max-image-preview:large"):

@@ -54,7 +54,7 @@
     var nav = document.querySelector("header nav, nav[aria-label]");
     var courses = nav && nav.querySelector('a[href="/academy/courses"],a[href="/academy/courses/"]');
     if (courses && !nav.querySelector('a[data-ess],a[href*="ai-essentials"]')) {
-      var items = [["/academy/ai-essentials/", "AI Essentials"], ["/academy/learn/", "Learn"]];
+      var items = [["/academy/decide/", "Decide"], ["/academy/ai-essentials/", "AI Essentials"], ["/academy/learn/", "Learn"]];
       for (var i = items.length - 1; i >= 0; i--) {
         var c = courses.cloneNode(true); c.setAttribute("href", items[i][0]); c.setAttribute("data-ess", "1"); c.setAttribute("data-ac", "1"); c.removeAttribute("aria-current"); c.className = courses.className.replace(/\b(active|is-active)\b/g, ""); c.textContent = items[i][1];
         courses.insertAdjacentElement("afterend", c);
@@ -73,6 +73,30 @@
       if (ew) {
         var pressed = document.querySelector('button[aria-pressed="true"]'); var lvl = pressed ? pressed.textContent.trim() : "All";
         ew.style.display = (lvl === "All" || lvl === "Beginner") ? "" : "none";
+      }
+    }
+    /* decision exercises: a separate section right after the home page hero */
+    var onHome = /^\/academy\/?$/.test(location.pathname);
+    var dx = document.getElementById("ac-decide");
+    if (!onHome && dx) dx.remove();
+    if (onHome && !dx) {
+      var hero = document.querySelector("section.academy-hero");
+      if (hero) {
+        var ex = [["ai-written-code-change", "Would you ship this AI-written change?", "All tests pass and a senior engineer approved it. But a safety check for duplicate payments is gone."],
+                  ["staff-stopped-checking", "The pilot worked, then staff stopped checking. What now?", "Replies are faster and managers are happy. But review time per AI draft has fallen to about 8 seconds."],
+                  ["cheaper-ai-model", "Would you switch to a cheaper AI model?", "It costs about a third as much and matches on routine tickets. Hard tickets tell a different story."],
+                  ["incident-agent", "Would you let an AI agent fix production incidents on its own?", "It has been right most of the time in suggest-only mode. Now the team wants it to act at night."],
+                  ["sometimes-wrong-assistant", "Would you release an assistant that is sometimes wrong?", "Most answers are right, every answer shows its sources, and a reviewer wants it held until it is perfect."]];
+        var cards = "";
+        for (var x = 0; x < ex.length; x++) cards += '<a class="academy-card ac-dx-card" data-ac="1" href="/academy/decide/' + ex[x][0] + '/"><span class="ac-dx-n">Exercise ' + (x + 1) + '</span><h3>' + ex[x][1] + '</h3><p>' + ex[x][2] + '</p><span class="ac-dx-go">Make the call &rarr;</span></a>';
+        var sec = document.createElement("section"); sec.id = "ac-decide"; sec.className = "academy-section";
+        sec.innerHTML = '<div class="academy-container"><span class="academy-eyebrow">Try a real decision</span><h2>Would you ship it? Five AI calls you’ll face at work.</h2><p class="ac-dx-sub">AI fails differently from the software you’re used to. It can pass the demo and the tests and still be wrong. Make the call on realistic evidence, then see the reasoning. About 5 minutes each, no sign-up.</p><div class="ac-dx-grid">' + cards + '</div><a class="academy-text-link" data-ac="1" href="/academy/decide/">See how the exercises work &rarr;</a></div>';
+        hero.insertAdjacentElement("afterend", sec);
+        if (!document.getElementById("ac-dx-css")) {
+          var st2 = document.createElement("style"); st2.id = "ac-dx-css";
+          st2.textContent = "#ac-decide{padding-top:56px;padding-bottom:56px}#ac-decide h2{margin:.3em 0 .3em}.ac-dx-sub{max-width:760px;color:#33496b;margin:0 0 22px}.ac-dx-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-bottom:18px}.ac-dx-card{display:flex;flex-direction:column;text-decoration:none;color:inherit;border-top:4px solid #b8923f}.ac-dx-card:hover{border-color:#1d4ed8;border-top-color:#b8923f}.ac-dx-card h3{font-size:1.05rem;line-height:1.35;margin:.3em 0}.ac-dx-card p{font-size:.93rem;opacity:.85;margin:0 0 10px}.ac-dx-n{font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0a6a8b}.ac-dx-go{margin-top:auto;font-weight:700;color:#1d4ed8}";
+          document.head.appendChild(st2);
+        }
       }
     }
     if (/^\/academy\/?$/.test(path)) {

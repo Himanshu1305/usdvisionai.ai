@@ -40,3 +40,11 @@ Contact: contact@usdvisionai.com
 - [A short history of AI](https://usdvisionai.com/academy/history-of-ai/)
 - [AI glossary](https://usdvisionai.com/academy/glossary/)
 - [Learn hub](https://usdvisionai.com/academy/learn/)
+
+## Decision exercises (free, 5 minutes each)
+- [Would you ship it? Five AI calls you'll face at work](https://usdvisionai.com/academy/decide/)
+- [Would you ship this AI-written change?](https://usdvisionai.com/academy/decide/ai-written-code-change/): All tests pass and a senior engineer approved it. But a safety check for duplicate payments is gone.
+- [The pilot worked, then staff stopped checking. What now?](https://usdvisionai.com/academy/decide/staff-stopped-checking/): Replies are faster and managers are happy. But review time per AI draft has fallen to about 8 seconds.
+- [Would you switch to a cheaper AI model?](https://usdvisionai.com/academy/decide/cheaper-ai-model/): It costs about a third as much and matches on routine tickets. Hard tickets tell a different story.
+- [Would you let an AI agent fix production incidents on its own?](https://usdvisionai.com/academy/decide/incident-agent/): It has been right most of the time in suggest-only mode. Now the team wants it to act at night.
+- [Would you release an assistant that is sometimes wrong?](https://usdvisionai.com/academy/decide/sometimes-wrong-assistant/): Most answers are right, every answer shows its sources, and a reviewer wants it held until it is perfect.

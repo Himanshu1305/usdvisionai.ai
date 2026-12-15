@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you release an assistant that is sometimes wrong? | AI decision exercise | USD Vision AI Academy</title>
+<meta name="description" content="Decision exercise: Would you release an assistant that is sometimes wrong? Most answers are right, every answer shows its sources, and a reviewer wants it held until it is perfect. A free 5-minute exercise from the USD Vision AI Academy.">
+<link rel="canonical" href="https://usdvisionai.com/academy/decide/sometimes-wrong-assistant/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Would you release an assistant that is sometimes wrong? | AI decision exercise | USD Vision AI Academy"><meta property="og:description" content="Decision exercise: Would you release an assistant that is sometimes wrong? Most answers are right, every answer shows its sources, and a reviewer wants it held until it is perfect. A free 5-minute exercise from the USD Vision AI Academy.">
+<meta property="og:url" content="https://usdvisionai.com/academy/decide/sometimes-wrong-assistant/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Would you release an assistant that is sometimes wrong? | AI decision exercise | USD Vision AI Academy"><meta name="twitter:description" content="Decision exercise: Would you release an assistant that is sometimes wrong? Most answers are right, every answer shows its sources, and a reviewer wants it held until it is perfect. A free 5-minute exercise from the USD Vision AI Academy."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "Decision exercises", "item": "https://usdvisionai.com/academy/decide/"}, {"@type": "ListItem", "position": 3, "name": "Exercise 5", "item": null}]}</script>
+<script defer src="/assets/academy-account.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/" aria-current="page">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap">
+<style>
+.dx-note{background:var(--warm);border:1px solid #e2d3a8;border-radius:10px;padding:8px 14px;font-size:.9rem;color:var(--ink2);margin:10px 0 4px}
+.dx-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink2);font-size:.92rem;margin:.2em 0 .6em}.dx-meta b{color:var(--ink)}
+.dx-ev{border:1px solid var(--line);border-radius:12px;overflow:hidden}.dx-ev table{margin:0}.dx-ev th,.dx-ev td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}.dx-ev tr:last-child td{border-bottom:0}.dx-ev th{background:#eef4fb;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}.dx-ev td:first-child{font-weight:600;width:34%}
+fieldset.dx-opts{border:0;padding:0;margin:8px 0}.dx-opts legend{font-weight:700;margin-bottom:6px}
+.dx-opt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;cursor:pointer;line-height:1.5}
+.dx-opt:hover{border-color:var(--teal)}.dx-opt input{margin-top:5px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.dx-t{flex:1}.dx-opt.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,106,139,.12)}.dx-l{font-weight:700;color:var(--teal);flex:none}
+.dx-tag{display:none;margin-left:auto;flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.done .dx-tag{display:inline-block}.dx-tag.best{background:#e4f5ec;color:#1d6b45}.dx-tag.ok{background:#fdf3de;color:#83600f}.dx-tag.fail{background:#fbe7e1;color:#9a3a1d}
+.dx-cond label{display:block;font-weight:700;margin:16px 0 6px}.dx-cond textarea{width:100%;min-height:84px;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical}
+.dx-btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}.dx-btn:disabled{opacity:.45;cursor:not-allowed}
+.dx-res{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:20px 0}
+.dx-v p{margin:.5em 0}.dx-v .best strong{color:#1d6b45}.dx-v .fail strong{color:#9a3a1d}.dx-v .ok strong{color:#83600f}
+.dx-sv{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:640px){.dx-sv{grid-template-columns:1fr}}
+.dx-sv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.dx-sv b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}.dx-sv .v b{color:#9a3a1d}.dx-sv .s b{color:#1d6b45}
+.dx-mine{background:#eef4fb;border-radius:12px;padding:10px 14px;margin:10px 0}.dx-mine b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+.dx-pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;font-weight:600}
+.dx-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.dx-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.dx-card:hover{border-color:var(--teal)}.dx-card h3{margin:.2em 0 .3em;font-size:1.08rem;line-height:1.35}.dx-card p{margin:.2em 0;font-size:.95rem;color:var(--ink2)}.dx-card .go{margin-top:auto;padding-top:8px;color:var(--teal);font-weight:700}
+.dx-n{font-size:.78rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:640px){.dx-opt{flex-wrap:wrap}.done .dx-tag{order:3;margin-left:48px}.dx-ev td:first-child{width:auto}.dx-ev th:first-child{white-space:nowrap}}
+</style><nav class="crumbs" aria-label="Breadcrumb"><a href="/academy/">Academy</a> <span>/</span> <a href="/academy/decide/">Decision exercises</a> <span>/</span> <span>Exercise 5</span></nav>
+<article><header class="hero"><p class="eyebrow">Decision exercise 5 of 5</p><h1>Would you release an assistant that is sometimes wrong?</h1>
+<div class="dx-meta"><span><b>Tests:</b> Judging AI against the real alternative, not against perfection</span><span><b>For:</b> IT leaders, architects, engineering managers</span><span>About 5 minutes &middot; No sign-up</span></div>
+<p class="dx-note">Fictional scenario. All organizations, people and numbers are invented for practice.</p></header>
+<h2 id="situation">The situation</h2>
+<p>An engineering department’s documentation is spread across a wiki, an old file share and project READMEs. New joiners struggle to find setup guides and runbooks, so they ask in team chat, and senior engineers spend time answering.</p><p>A team built an assistant that answers these questions and links to the documents it used. A reviewer says: “Hold it until it’s 100% accurate.”</p>
+<h2 id="evidence">The evidence</h2>
+<div class="dx-ev"><table><thead><tr><th>Item</th><th>What it shows</th></tr></thead><tbody><tr><td>Test</td><td>150 real questions from new joiners, checked by senior engineers</td></tr><tr><td>Results</td><td>Most answers were correct and useful. Some summarised an outdated document; a few misread the source</td></tr><tr><td>Sources</td><td>Every answer shows links to the documents it used</td></tr><tr><td>Access</td><td>It only reads documents every engineer can already open</td></tr><tr><td>Actions</td><td>It answers questions only; it can’t change any system</td></tr><tr><td>Today’s alternative</td><td>Answers in team chat, which are sometimes wrong, often slow, and have no source link</td></tr><tr><td>High-risk topics</td><td>Security procedures and production changes have named owners and official runbooks</td></tr></tbody></table></div>
+<h2 id="decide">Your decision</h2>
+<form id="dx-form"><fieldset class="dx-opts"><legend>What would you do?</legend><label class="dx-opt" data-v="fail" data-name="Make it the official source"><input type="radio" name="choice" value="D"><span class="dx-l">A.</span><span class="dx-t">Make it the official source for all procedures.</span><span class="dx-tag fail">Doesn’t hold up</span></label><label class="dx-opt" data-v="ok" data-name="Four-week pilot first"><input type="radio" name="choice" value="C"><span class="dx-l">B.</span><span class="dx-t">Release to new joiners only, for four weeks, with the same safeguards, then decide.</span><span class="dx-tag ok">Defensible</span></label><label class="dx-opt" data-v="best" data-name="Release with a clear scope"><input type="radio" name="choice" value="B"><span class="dx-l">C.</span><span class="dx-t">Release to all engineers as an unofficial helper. Show sources on every answer, add a “this is wrong” button, and have it point security and production-change questions to the official runbook owners instead of answering.</span><span class="dx-tag best">Strongest call</span></label><label class="dx-opt" data-v="fail" data-name="Hold until perfect"><input type="radio" name="choice" value="A"><span class="dx-l">D.</span><span class="dx-t">Hold it until it gives no wrong answers.</span><span class="dx-tag fail">Doesn’t hold up</span></label></fieldset>
+<div class="dx-cond"><label for="dx-cond">What single piece of evidence would change your decision? <span class="small">(optional, not saved or sent anywhere)</span></label><textarea id="dx-cond" maxlength="600"></textarea></div>
+<button class="dx-btn" id="dx-go" type="submit" disabled>Show the debrief</button></form>
+<div class="dx-res" id="dx-res" hidden><p style="margin:0"><b>Your call:</b> <span class="dx-you"></span></p><p style="margin:.3em 0 0" class="dx-msg"></p></div>
+<section id="debrief"><h2>The debrief</h2>
+<div class="dx-v"><p class="best"><strong>Releasing with a clear scope is the strongest call.</strong> It beats today’s alternative: answers come with sources, and chat answers don’t. The risky topics are excluded. It changes nothing, so a wrong answer costs a few minutes, and switching it off undoes everything.</p><p class="ok"><strong>A four-week pilot first is defensible</strong> and a sensible step for a cautious organization. Its cost: four more weeks of senior engineers answering the same chat questions.</p><p class="fail"><strong>Holding until perfect doesn’t hold up.</strong> Nothing meets a 100% bar, including the current chat answers. Holding a low-risk, reversible tool to that bar means keeping a worse process.</p><p class="fail"><strong>Making it the official source doesn’t hold up either.</strong> Known errors and outdated documents make it unfit to be the official source.</p><p class="note"><strong>A side benefit:</strong> “this is wrong” reports show which documents are out of date. That gives documentation owners a list of what to fix.</p></div>
+<h3>Strong vs vague condition</h3>
+<div class="dx-mine" id="dx-mine" hidden><b>Your condition</b><span></span></div>
+<div class="dx-sv"><div class="v"><b>Vague</b>“I’d release it once it’s accurate enough.”</div><div class="s"><b>Strong</b>“I’d pull it back if a wrong answer contributes to a production or security incident, or if ‘this is wrong’ reports keep rising after the first month.”</div></div>
+<h3>What a good decision looks like</h3>
+<div class="dx-ev"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody><tr><td>Decision</td><td>Release to all engineers as an unofficial helper</td></tr><tr><td>Scope</td><td>All documentation questions, except security procedures and production changes, which go to their official owners</td></tr><tr><td>Evidence behind it</td><td>150-question test; sources on every answer; access limited to documents all engineers can open; read-only</td></tr><tr><td>Owner who can stop it</td><td>Developer experience lead</td></tr><tr><td>Stop trigger</td><td>A wrong answer contributes to a production or security incident, or “this is wrong” reports keep rising after month one</td></tr><tr><td>Recovery</td><td>Switch it off; nothing to undo, since it changes no systems</td></tr><tr><td>Review</td><td>Monthly, with the “this is wrong” reports sent to document owners</td></tr></tbody></table></div>
+<div class="answer"><p class="qlabel">The lesson</p><p>Compare an AI tool with what people actually do today, not with perfection. When the risk is low, the result is checkable and it’s easy to switch off, “not yet” has a cost too.</p></div>
+<p><b>Go deeper in a lab:</b> <a href="/academy/labs/retrieval-source-trust/">Retrieval Source Trust Lab</a></p>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('dx-form'),db=document.getElementById('debrief'),btn=document.getElementById('dx-go');
+  if(!f||!db)return; db.hidden=true;
+  var opts=f.querySelectorAll('.dx-opt');
+  f.addEventListener('change',function(){for(var i=0;i<opts.length;i++)opts[i].classList.toggle('sel',opts[i].querySelector('input').checked);btn.disabled=false;});
+  f.addEventListener('submit',function(e){e.preventDefault();var c=f.querySelector('input[name=choice]:checked');if(!c)return;
+    f.classList.add('done');var inputs=f.querySelectorAll('input[name=choice]');for(var i=0;i<inputs.length;i++)inputs[i].disabled=true;
+    var r=document.getElementById('dx-res'),lab=c.closest('.dx-opt');
+    var v=lab.getAttribute('data-v'),msg={best:'You picked the strongest call.',ok:'You picked a defensible call. See below for its cost.',fail:'This call doesn\u2019t hold up. The debrief explains why.'}[v];
+    r.querySelector('.dx-you').textContent=lab.getAttribute('data-name');r.querySelector('.dx-msg').textContent=msg;r.hidden=false;
+    var t=(document.getElementById('dx-cond').value||'').trim(),m=document.getElementById('dx-mine');
+    if(t){m.querySelector('span').textContent=t;m.hidden=false;}
+    btn.hidden=true;db.hidden=false;r.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
+<nav class="dx-pn" aria-label="Exercises"><a href="/academy/decide/incident-agent/">&larr; Exercise 4</a><a href="/academy/decide/">Back to all five exercises &rarr;</a></nav></article>
+</main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/">AI automation for business &rarr;</a></p>
+<p class="small">Educational content for general learning. It is not legal, financial or professional advice. Last reviewed 11 December 2026.</p></div></footer>
+</body></html>

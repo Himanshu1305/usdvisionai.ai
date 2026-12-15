@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Would you ship it? Five AI decision exercises | USD Vision AI Academy</title>
+<meta name="description" content="Five free, 5-minute exercises on real AI decisions at work: AI-written code, human review, cheaper models, autonomous agents and imperfect assistants. No sign-up.">
+<link rel="canonical" href="https://usdvisionai.com/academy/decide/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="website"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Would you ship it? Five AI decision exercises | USD Vision AI Academy"><meta property="og:description" content="Five free, 5-minute exercises on real AI decisions at work: AI-written code, human review, cheaper models, autonomous agents and imperfect assistants. No sign-up.">
+<meta property="og:url" content="https://usdvisionai.com/academy/decide/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Would you ship it? Five AI decision exercises | USD Vision AI Academy"><meta name="twitter:description" content="Five free, 5-minute exercises on real AI decisions at work: AI-written code, human review, cheaper models, autonomous agents and imperfect assistants. No sign-up."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "Decision exercises", "item": null}]}</script>
+<script defer src="/assets/academy-account.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/" aria-current="page">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap">
+<style>
+.dx-note{background:var(--warm);border:1px solid #e2d3a8;border-radius:10px;padding:8px 14px;font-size:.9rem;color:var(--ink2);margin:10px 0 4px}
+.dx-meta{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--ink2);font-size:.92rem;margin:.2em 0 .6em}.dx-meta b{color:var(--ink)}
+.dx-ev{border:1px solid var(--line);border-radius:12px;overflow:hidden}.dx-ev table{margin:0}.dx-ev th,.dx-ev td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}.dx-ev tr:last-child td{border-bottom:0}.dx-ev th{background:#eef4fb;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}.dx-ev td:first-child{font-weight:600;width:34%}
+fieldset.dx-opts{border:0;padding:0;margin:8px 0}.dx-opts legend{font-weight:700;margin-bottom:6px}
+.dx-opt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;cursor:pointer;line-height:1.5}
+.dx-opt:hover{border-color:var(--teal)}.dx-opt input{margin-top:5px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.dx-t{flex:1}.dx-opt.sel{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,106,139,.12)}.dx-l{font-weight:700;color:var(--teal);flex:none}
+.dx-tag{display:none;margin-left:auto;flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.done .dx-tag{display:inline-block}.dx-tag.best{background:#e4f5ec;color:#1d6b45}.dx-tag.ok{background:#fdf3de;color:#83600f}.dx-tag.fail{background:#fbe7e1;color:#9a3a1d}
+.dx-cond label{display:block;font-weight:700;margin:16px 0 6px}.dx-cond textarea{width:100%;min-height:84px;font:inherit;font-size:1rem;padding:10px 12px;border:1px solid var(--line);border-radius:10px;resize:vertical}
+.dx-btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}.dx-btn:disabled{opacity:.45;cursor:not-allowed}
+.dx-res{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;padding:14px 18px;margin:20px 0}
+.dx-v p{margin:.5em 0}.dx-v .best strong{color:#1d6b45}.dx-v .fail strong{color:#9a3a1d}.dx-v .ok strong{color:#83600f}
+.dx-sv{display:grid;gap:10px;grid-template-columns:1fr 1fr}@media(max-width:640px){.dx-sv{grid-template-columns:1fr}}
+.dx-sv div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.dx-sv b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}.dx-sv .v b{color:#9a3a1d}.dx-sv .s b{color:#1d6b45}
+.dx-mine{background:#eef4fb;border-radius:12px;padding:10px 14px;margin:10px 0}.dx-mine b{display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--teal)}
+.dx-pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:28px 0 0;font-weight:600}
+.dx-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:18px 0}
+.dx-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:12px;padding:14px 18px;text-decoration:none;color:var(--ink)}
+.dx-card:hover{border-color:var(--teal)}.dx-card h3{margin:.2em 0 .3em;font-size:1.08rem;line-height:1.35}.dx-card p{margin:.2em 0;font-size:.95rem;color:var(--ink2)}.dx-card .go{margin-top:auto;padding-top:8px;color:var(--teal);font-weight:700}
+.dx-n{font-size:.78rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:640px){.dx-opt{flex-wrap:wrap}.done .dx-tag{order:3;margin-left:48px}.dx-ev td:first-child{width:auto}.dx-ev th:first-child{white-space:nowrap}}
+</style><nav class="crumbs" aria-label="Breadcrumb"><a href="/academy/">Academy</a> <span>/</span> <span>Decision exercises</span></nav>
+<article><header class="hero"><p class="eyebrow">Decision exercises</p><h1>Would you ship it? Five AI calls you’ll face at work</h1>
+<p class="meta">AI fails differently from the software you’re used to. It can pass the demo, pass the tests and still be wrong. Each exercise gives you realistic evidence and asks for your call. About 5 minutes each, no sign-up.</p></header>
+<div class="dx-cards"><a class="dx-card" href="/academy/decide/ai-written-code-change/"><span class="dx-n">Exercise 1</span><h3>Would you ship this AI-written change?</h3><p>All tests pass and a senior engineer approved it. But a safety check for duplicate payments is gone.</p><p><b>For:</b> Developers and tech leads</p><span class="go">Make the call &rarr;</span></a><a class="dx-card" href="/academy/decide/staff-stopped-checking/"><span class="dx-n">Exercise 2</span><h3>The pilot worked, then staff stopped checking. What now?</h3><p>Replies are faster and managers are happy. But review time per AI draft has fallen to about 8 seconds.</p><p><b>For:</b> Engineering and delivery managers, operations leads</p><span class="go">Make the call &rarr;</span></a><a class="dx-card" href="/academy/decide/cheaper-ai-model/"><span class="dx-n">Exercise 3</span><h3>Would you switch to a cheaper AI model?</h3><p>It costs about a third as much and matches on routine tickets. Hard tickets tell a different story.</p><p><b>For:</b> Architects, engineering managers, IT leaders</p><span class="go">Make the call &rarr;</span></a><a class="dx-card" href="/academy/decide/incident-agent/"><span class="dx-n">Exercise 4</span><h3>Would you let an AI agent fix production incidents on its own?</h3><p>It has been right most of the time in suggest-only mode. Now the team wants it to act at night.</p><p><b>For:</b> DevOps engineers, SREs, cloud architects</p><span class="go">Make the call &rarr;</span></a><a class="dx-card" href="/academy/decide/sometimes-wrong-assistant/"><span class="dx-n">Exercise 5</span><h3>Would you release an assistant that is sometimes wrong?</h3><p>Most answers are right, every answer shows its sources, and a reviewer wants it held until it is perfect.</p><p><b>For:</b> IT leaders, architects, engineering managers</p><span class="go">Make the call &rarr;</span></a></div>
+<h2 id="how">How each exercise works</h2>
+<ol class="steps"><li>Read a short situation and the evidence, laid out the way it would reach you at work.</li><li>Make your call, and note the one piece of evidence that would change it.</li><li>See the reasoning behind the strong and weak calls, and an example of a well-written decision you can reuse.</li></ol>
+<p>The best answer is different in each exercise. Sometimes it is to hold, sometimes to go ahead within limits, and sometimes holding back is the mistake.</p>
+<p class="dx-note">Fictional scenario. All organizations, people and numbers are invented for practice.</p>
+<p>Want the foundations first? Start with <a href="/academy/ai-essentials/">AI Essentials</a>, or try the hands-on <a href="/academy/labs/">labs</a>.</p></article>
+</main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/">AI automation for business &rarr;</a></p>
+<p class="small">Educational content for general learning. It is not legal, financial or professional advice. Last reviewed 11 December 2026.</p></div></footer>
+</body></html>
