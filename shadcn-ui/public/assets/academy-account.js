@@ -47,7 +47,31 @@
     document.body.insertBefore(d, document.body.firstChild);
   }
 
+
+  /* make the beginner course, history and glossary reachable from the menu and the courses page */
+  function addPaths() {
+    if (hi) return;
+    var nav = document.querySelector("header nav, nav[aria-label]");
+    var courses = nav && nav.querySelector('a[href="/academy/courses"],a[href="/academy/courses/"]');
+    if (courses && !nav.querySelector('a[data-ess],a[href*="ai-essentials"]')) {
+      var items = [["/academy/ai-essentials/", "AI Essentials"], ["/academy/learn/", "Learn"]];
+      for (var i = items.length - 1; i >= 0; i--) {
+        var c = courses.cloneNode(true); c.setAttribute("href", items[i][0]); c.setAttribute("data-ess", "1"); c.setAttribute("data-ac", "1"); c.removeAttribute("aria-current"); c.className = courses.className.replace(/\b(active|is-active)\b/g, ""); c.textContent = items[i][1];
+        courses.insertAdjacentElement("afterend", c);
+      }
+    }
+    if (/^\/academy\/courses\/?$/.test(path) && !document.getElementById("ac-beginner")) {
+      var h = document.querySelector("main h1, #root h1"); var host = h && (h.closest("section,header") || h.parentElement);
+      if (host) {
+        var d = document.createElement("div"); d.id = "ac-beginner";
+        d.style.cssText = "margin:16px auto;max-width:1200px;padding:18px 22px;border:1px solid #c7d8ef;border-radius:14px;background:#f4f8fd;color:#10233f;font:16px/1.5 system-ui,sans-serif";
+        d.innerHTML = '<strong style="font-size:1.1rem">New to AI? Start with AI Essentials (free)</strong><p style="margin:.3em 0 .6em">Eight short lessons in plain words: what AI is, how it learns, how chatbots write, and how to use it safely at work. Then move on to AI Foundations.</p><a data-ac="1" href="/academy/ai-essentials/" style="font-weight:700">Start AI Essentials</a> &nbsp;&middot;&nbsp; <a data-ac="1" href="/academy/history-of-ai/">History of AI</a> &nbsp;&middot;&nbsp; <a data-ac="1" href="/academy/glossary/">AI glossary</a> &nbsp;&middot;&nbsp; <a data-ac="1" href="/academy/learn/">Learn hub</a>';
+        host.insertAdjacentElement("afterend", d);
+      }
+    }
+  }
   function fixLinks() {
+    addPaths();
     var as = document.querySelectorAll('a[href="/academy/sign-in"],a[href="/academy/sign-in/"]');
     for (var i = 0; i < as.length; i++) {
       var a = as[i];

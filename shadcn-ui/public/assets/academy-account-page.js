@@ -24,8 +24,8 @@
       var h = '<h2>My progress</h2><table class="ac-table"><thead><tr><th>Course</th><th>Completed</th></tr></thead><tbody>' + rows + "</tbody></table>" +
         '<p><a href="/academy/courses/">Continue learning</a> &middot; <a href="/academy/ai-essentials/">AI Essentials</a></p>' +
         '<h2>My certificates</h2><p>' + certs + ' issued. <a href="/academy/my-certificates/">View my certificates</a> &middot; <a href="/academy/certificate/">Get a certificate</a></p>' +
-        '<h2>My details</h2><form id="ac-prof" class="ac-box" novalidate><label for="pn">Full name (shown on certificates)</label><input id="pn" value="' + esc(name) + '">' +
-        '<label for="pc">Country</label><input id="pc" value="' + esc(country) + '"><label for="ps">State</label><input id="ps" value="' + esc(state) + '">' +
+        '<h2>My details</h2><form id="ac-prof" class="ac-prof" novalidate><label for="pn">Full name (shown on certificates)</label><input id="pn" type="text" value="' + esc(name) + '">' +
+        '<label for="pc">Country</label><input id="pc" type="text" value="' + esc(country) + '"><label for="ps">State</label><input id="ps" type="text" value="' + esc(state) + '">' +
         '<p class="ac-small">Email: ' + esc(email) + '</p><button class="ac-btn" type="submit" style="width:auto;padding:10px 22px">Save details</button></form><p id="ac-msg" class="ac-msg" hidden role="status"></p>' +
         (adm ? '<h2>Admin</h2><p><a href="/academy/admin/">Open the admin dashboard</a></p>' : "") +
         '<h2>Your data</h2><p>To get a copy of your data or have your account deleted, email <a href="mailto:academy@usdvisionai.com?subject=Academy%20account%20request">academy@usdvisionai.com</a> from this address (' + esc(email) + '). See <a href="/academy/data-use/">Academy data use</a>.</p>' +
