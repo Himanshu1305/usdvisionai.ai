@@ -571,6 +571,7 @@ def main():
     # account pages (not in sitemap, not indexed)
     for _slug, _t, _d in (("signup", "Create your free Academy account | USD Vision AI Academy", "Create a free USD Vision AI Academy account to save progress and earn your certificate."),
                           ("login", "Log in | USD Vision AI Academy", "Log in to your USD Vision AI Academy account."),
+                          ("account", "My account | USD Vision AI Academy", "Your USD Vision AI Academy account: progress, certificates and details."),
                           ("admin", "Academy admin | USD Vision AI Academy", "Academy administrator dashboard.")):
         _b = open(f"{ROOT}/scripts/{_slug}_body.html").read()
         w(f"{ACA}/{_slug}/index.html", page_shell(_t, _d, BASE + f"/academy/{_slug}/", _b, [], active=None, og_type="website", robots="noindex,nofollow"))
