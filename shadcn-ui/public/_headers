@@ -1,0 +1,4 @@
+/assets/academy-*
+  Cache-Control: public, max-age=300, must-revalidate
+/academy/*
+  Cache-Control: public, max-age=300, must-revalidate
