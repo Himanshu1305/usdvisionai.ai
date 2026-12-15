@@ -30,6 +30,7 @@
     "Something went wrong. Please try again.": "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
     "Type your email above first, then press “Forgot password”.": "पहले ऊपर अपना ईमेल लिखें, फिर “पासवर्ड भूल गए?” दबाएँ।",
     "Sending…": "भेज रहे हैं…",
+    "That password is too common or has appeared in a data breach. Please choose a different one: a long phrase, or a mix of words, numbers and symbols that is unique to you.": "यह पासवर्ड बहुत आम है या डेटा लीक में आ चुका है। कृपया कोई और चुनें: लंबा वाक्य, या शब्द, अंक और चिह्नों का आपका अपना मिश्रण।",
     "That link has expired or was already used. Type your email above and press “Forgot password?” to get a new one.": "वह लिंक खत्म हो चुका है या पहले इस्तेमाल हो चुका है। ऊपर ईमेल लिखें और नया लिंक पाने के लिए “पासवर्ड भूल गए?” दबाएँ।",
     "Password updated. Taking you to your account…": "पासवर्ड बदल गया। आपके खाते पर ले जा रहे हैं…",
     "This page is for Academy administrators only.": "यह पेज केवल Academy एडमिन के लिए है।"
@@ -54,7 +55,8 @@
     if (/invalid login/i.test(m)) return t("That email and password do not match. Check them, or use “Forgot password”.");
     if (/email not confirmed/i.test(m)) return t("Please confirm your email first. We sent you a link when you signed up.");
     if (/rate limit|too many/i.test(m)) return t("Too many attempts. Please wait a few minutes and try again.");
-    if (/password/i.test(m) && /(short|least|weak)/i.test(m)) return t("Please choose a stronger password (at least 8 characters).");
+    if (/(easy to guess|known|leaked|pwned|breach|weak)/i.test(m) && /password/i.test(m)) return t("That password is too common or has appeared in a data breach. Please choose a different one: a long phrase, or a mix of words, numbers and symbols that is unique to you.");
+    if (/password/i.test(m) && /(short|least)/i.test(m)) return t("Please choose a stronger password (at least 8 characters).");
     return t(m);
   }
 
