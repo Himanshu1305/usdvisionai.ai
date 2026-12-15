@@ -92,6 +92,7 @@ def ex_page(i, ex):
 <div class="dx-ev"><table><thead><tr><th>Field</th><th>Entry</th></tr></thead><tbody>{rec}</tbody></table></div>
 <div class="answer"><p class="qlabel">The lesson</p><p>{esc(ex['lesson'])}</p></div>
 <p><b>Go deeper in a lab:</b> {labs}</p>
+<p>We post a new AI decision and its debrief on LinkedIn. <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow USD Vision AI</a> to compare your reasoning with other professionals.</p>
 </section>
 {JS}
 <nav class="dx-pn" aria-label="Exercises">{prev}{nxt}</nav></article>"""

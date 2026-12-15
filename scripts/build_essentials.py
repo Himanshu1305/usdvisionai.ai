@@ -261,7 +261,7 @@ def page_shell(title, desc, canonical, body, jsonld=(), og_title=None, active=No
 {body}
 </main>
 <footer class="foot"><div class="wrap"><p><strong>{ORG}</strong> &middot; Free, plain-language AI education by the {AUTHOR}.</p>
-<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/">AI automation for business &rarr;</a></p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/">AI automation for business &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a></p>
 <p class="small">Educational content for general learning. It is not legal, financial or professional advice. Last reviewed {TODAY_HUMAN}.</p></div></footer>
 </body></html>"""
 
