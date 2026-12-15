@@ -19,7 +19,7 @@ export default function Terms() {
 
       {/* Hero */}
       <section className="pt-32 pb-12 px-6">
-        <div className="container mx-auto max-w-4xl text-center">
+        <div className="container mx-auto max-w-6xl text-center">
           <FadeInSection>
             <h1 className="text-5xl md:text-6xl font-bold mb-4 font-serif">
               Terms of <span className="gradient-text">Service</span>
@@ -31,7 +31,7 @@ export default function Terms() {
 
       {/* Body */}
       <section className="pb-24 px-6">
-        <div className="container mx-auto max-w-3xl space-y-10 text-gray-200 leading-relaxed">
+        <div className="container mx-auto max-w-6xl space-y-10 text-gray-200 leading-relaxed">
           <FadeInSection>
             <p>
               These Terms of Service (“Terms”) govern your access to and use of the website{' '}

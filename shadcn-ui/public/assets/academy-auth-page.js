@@ -29,12 +29,14 @@
     "Please choose a stronger password (at least 8 characters).": "कृपया मज़बूत पासवर्ड चुनें (कम से कम 8 अक्षर)।",
     "Something went wrong. Please try again.": "कुछ गड़बड़ हो गई। कृपया फिर कोशिश करें।",
     "Type your email above first, then press “Forgot password”.": "पहले ऊपर अपना ईमेल लिखें, फिर “पासवर्ड भूल गए?” दबाएँ।",
+    "Sending…": "भेज रहे हैं…",
+    "That link has expired or was already used. Type your email above and press “Forgot password?” to get a new one.": "वह लिंक खत्म हो चुका है या पहले इस्तेमाल हो चुका है। ऊपर ईमेल लिखें और नया लिंक पाने के लिए “पासवर्ड भूल गए?” दबाएँ।",
     "Password updated. Taking you to your account…": "पासवर्ड बदल गया। आपके खाते पर ले जा रहे हैं…",
     "This page is for Academy administrators only.": "यह पेज केवल Academy एडमिन के लिए है।"
   };
   function t(s) { return HI && D[s] ? D[s] : s; }
   function tAlmost(email) { return HI ? "लगभग हो गया। हमने " + email + " पर पुष्टि का लिंक भेजा है। उसे खोलकर खाता चालू करें, फिर लॉग इन करें। न दिखे तो स्पैम फ़ोल्डर देखें।" : "Almost done. We sent a confirmation link to " + email + ". Open it to activate your account, then log in. Check your spam folder if you do not see it."; }
-  function tReset(email) { return HI ? "अगर " + email + " से खाता है, तो हमने पासवर्ड रीसेट का लिंक भेजा है।" : "If an account exists for " + email + ", we sent a link to reset the password."; }
+  function tReset(email) { return HI ? "अगर " + email + " से खाता है, तो हमने पासवर्ड रीसेट का लिंक भेजा है। इनबॉक्स और स्पैम देखें; लिंक एक बार ही चलता है।" : "If an account exists for " + email + ", we sent a password reset link to that address. Check your inbox and spam folder. The link works once, so open it in this same browser."; }
   function msg(kind, text) {
     var el = $("ac-msg"); if (!el) return;
     el.className = "ac-msg " + kind; el.textContent = t(text); el.hidden = !text;
@@ -99,7 +101,13 @@
     client().auth.onAuthStateChange(function (ev) {
       if (ev === "PASSWORD_RECOVERY") { f.hidden = true; $("ac-forgot-box").hidden = true; $("ac-reset").hidden = false; msg("", ""); }
     });
-    client().auth.getSession().then(function (r) { if (r.data && r.data.session && !q.get("reset")) location.href = nextUrl(); });
+    function showReset() { f.hidden = true; $("ac-forgot-box").hidden = true; $("ac-reset").hidden = false; msg("", ""); }
+    if (/error_code=|error=access_denied/.test(location.hash)) msg("err", "That link has expired or was already used. Type your email above and press “Forgot password?” to get a new one.");
+    client().auth.getSession().then(function (r) {
+      var has = r.data && r.data.session;
+      if (has && q.get("reset")) { showReset(); return; }
+      if (has) location.href = nextUrl();
+    });
     f.addEventListener("submit", function (e) {
       e.preventDefault(); msg("", "");
       var b = f.querySelector("button[type=submit]");
@@ -114,10 +122,11 @@
       e.preventDefault();
       var email = $("email").value.trim();
       if (!email) return msg("err", "Type your email above first, then press “Forgot password”.");
+      msg("ok", "Sending…");
       client().auth.resetPasswordForEmail(email, { redirectTo: location.origin + P + "/academy/login/?reset=1" }).then(function (r) {
         if (r.error) return msg("err", friendly(r.error));
         msg("ok", tReset(email));
-      });
+      }).catch(function (e2) { msg("err", friendly(e2)); });
     });
     var rf = $("ac-reset");
     if (rf) rf.addEventListener("submit", function (e) {
