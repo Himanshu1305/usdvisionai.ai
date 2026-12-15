@@ -60,14 +60,24 @@
         courses.insertAdjacentElement("afterend", c);
       }
     }
-    if (/^\/academy\/courses\/?$/.test(path) && !document.getElementById("ac-beginner")) {
-      var h = document.querySelector("main h1, #root h1"); var host = h && (h.closest("section,header") || h.parentElement);
-      if (host) {
-        var d = document.createElement("div"); d.id = "ac-beginner";
-        d.style.cssText = "margin:16px auto;max-width:1200px;padding:18px 22px;border:1px solid #c7d8ef;border-radius:14px;background:#f4f8fd;color:#10233f;font:16px/1.5 system-ui,sans-serif";
-        d.innerHTML = '<strong style="font-size:1.1rem">New to AI? Start with AI Essentials (free)</strong><p style="margin:.3em 0 .6em">Eight short lessons in plain words: what AI is, how it learns, how chatbots write, and how to use it safely at work. Then move on to AI Foundations.</p><a data-ac="1" href="/academy/ai-essentials/" style="font-weight:700">Start AI Essentials</a> &nbsp;&middot;&nbsp; <a data-ac="1" href="/academy/history-of-ai/">History of AI</a> &nbsp;&middot;&nbsp; <a data-ac="1" href="/academy/glossary/">AI glossary</a> &nbsp;&middot;&nbsp; <a data-ac="1" href="/academy/learn/">Learn hub</a>';
-        host.insertAdjacentElement("afterend", d);
+    if (/^\/academy\/courses\/?$/.test(path)) {
+      var grid = document.querySelector(".academy-grid");
+      if (grid && grid.querySelector('a[href*="/courses/ai-foundations"]') && !document.getElementById("ac-ess")) {
+        /* a separate row placed before React's grid, so the level filters cannot clash with it */
+        var wrap = document.createElement("div"); wrap.id = "ac-ess";
+        wrap.innerHTML = '<article class="academy-card course-card" style="margin-bottom:20px"><div class="flex items-center justify-between gap-3"><span class="academy-pill level-beginner">Start here</span><span class="academy-coming">Free &middot; Available now</span></div><h3>AI Essentials</h3><p>New to AI? Start from zero. Eight short lessons in plain words: what AI is, how it learns, how chatbots write, what prompts and tokens are, and how to use AI safely at work. Then move on to AI Foundations.</p><p style="margin:.2em 0 .8em;opacity:.85">8 short lessons at your own pace. Read without an account; sign up to save your progress. Also free: <a data-ac="1" href="/academy/history-of-ai/">History of AI</a> &middot; <a data-ac="1" href="/academy/glossary/">AI glossary</a> &middot; <a data-ac="1" href="/academy/learn/">Learn hub</a></p><a class="academy-text-link" data-ac="1" href="/academy/ai-essentials/">Start AI Essentials &rarr;</a></article>';
+        grid.insertAdjacentElement("beforebegin", wrap);
+        var st = document.createElement("style"); st.id = "ac-ess-css"; st.textContent = ".academy-results{display:none!important}#ac-ess a:not(.academy-text-link){color:#1d4ed8;font-weight:600}"; document.head.appendChild(st);
       }
+      var ew = document.getElementById("ac-ess");
+      if (ew) {
+        var pressed = document.querySelector('button[aria-pressed="true"]'); var lvl = pressed ? pressed.textContent.trim() : "All";
+        ew.style.display = (lvl === "All" || lvl === "Beginner") ? "" : "none";
+      }
+    }
+    if (/^\/academy\/?$/.test(path)) {
+      var as3 = document.querySelectorAll("a");
+      for (var k = 0; k < as3.length; k++) { var n = as3[k].firstChild; if (n && n.nodeType === 3 && n.nodeValue.trim() === "See the three courses") n.nodeValue = "See all courses"; }
     }
   }
   function fixLinks() {
