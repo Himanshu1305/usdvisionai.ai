@@ -249,4 +249,3 @@ Want to practise the call? Try our free 5-minute decision exercise: [Would you l
 - UK AI Security Institute, [Technical primer: the monitorability of frontier AI systems](https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems)
 - UK AI Security Institute, [Cheating behaviour in frontier model evaluations](https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations)
 
-<div class="cta"><p>USD Vision AI designs and builds AI automation and custom AI software for businesses. <a href="https://usdvisionai.com/contact/">Talk to us</a>.</p></div>
