@@ -158,7 +158,7 @@ export default function Blog() {
               <p className="text-gray-300 mb-6">Research-led analysis for engineers, architects and IT leaders.</p>
               <div className="grid md:grid-cols-2 gap-6">
                 {insights.map((a, i) => (
-                  <a key={a.slug} href={`/insights/${a.slug}`} className="block group">
+                  <a key={a.slug} href={`/blog/${a.slug}`} className="block group">
                     <Card className={`h-full bg-black/40 border-[#c9a961]/30 hover:border-[#c9a961] transition-colors ${i === 0 ? 'md:col-span-2' : ''}`}>
                       <CardContent className="p-6">
                         <Badge className="mb-3 bg-[#c9a961]/20 text-[#c9a961] border-[#c9a961]/30">{i === 0 ? 'New' : a.category}</Badge>
