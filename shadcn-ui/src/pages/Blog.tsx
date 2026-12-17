@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
@@ -13,7 +13,22 @@ import { Search, Clock, ArrowRight, TrendingUp, Mail, CheckCircle } from 'lucide
 import { blogArticles, blogCategories } from '@/data/blogArticles';
 import { toast } from 'sonner';
 
+const SB_URL = 'https://rpumhsyepuieqdgbppmh.supabase.co';
+// Public anon key: row-level security only exposes published articles.
+const SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4';
+
+type Insight = { slug: string; title: string; excerpt: string; category: string; published_at: string };
+
 export default function Blog() {
+  const [insights, setInsights] = useState<Insight[]>([]);
+  useEffect(() => {
+    fetch(`${SB_URL}/rest/v1/articles?select=slug,title,excerpt,category,published_at&status=eq.published&order=published_at.desc&limit=6`, {
+      headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` },
+    })
+      .then((r) => (r.ok ? r.json() : []))
+      .then((rows) => setInsights(Array.isArray(rows) ? rows : []))
+      .catch(() => setInsights([]));
+  }, []);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [email, setEmail] = useState('');
@@ -133,6 +148,35 @@ export default function Blog() {
           </FadeInSection>
         </div>
       </section>
+
+      {/* Latest in-depth articles (from /insights) */}
+      {insights.length > 0 && (
+        <section className="pb-12 px-6" id="latest-insights">
+          <div className="container mx-auto max-w-6xl">
+            <FadeInSection>
+              <h2 className="text-3xl font-bold mb-2 font-serif">Latest in-depth articles</h2>
+              <p className="text-gray-300 mb-6">Research-led analysis for engineers, architects and IT leaders.</p>
+              <div className="grid md:grid-cols-2 gap-6">
+                {insights.map((a, i) => (
+                  <a key={a.slug} href={`/insights/${a.slug}`} className="block group">
+                    <Card className={`h-full bg-black/40 border-[#c9a961]/30 hover:border-[#c9a961] transition-colors ${i === 0 ? 'md:col-span-2' : ''}`}>
+                      <CardContent className="p-6">
+                        <Badge className="mb-3 bg-[#c9a961]/20 text-[#c9a961] border-[#c9a961]/30">{i === 0 ? 'New' : a.category}</Badge>
+                        <h3 className="text-2xl font-bold mb-3 text-white group-hover:text-[#c9a961] transition-colors">{a.title}</h3>
+                        <p className="text-gray-300 mb-4">{a.excerpt}</p>
+                        <span className="text-sm text-gray-400">
+                          USD Vision AI Team &middot; {new Date(a.published_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+                        </span>
+                        <span className="ml-3 inline-flex items-center text-[#c9a961] font-semibold">Read article <ArrowRight className="w-4 h-4 ml-1" /></span>
+                      </CardContent>
+                    </Card>
+                  </a>
+                ))}
+              </div>
+            </FadeInSection>
+          </div>
+        </section>
+      )}
 
       {/* Featured Article */}
       <section className="pb-12 px-6">
