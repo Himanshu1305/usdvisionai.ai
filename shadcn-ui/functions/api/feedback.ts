@@ -45,7 +45,12 @@ export const onRequestPost = async (context: any): Promise<Response> => {
       method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ from: FROM_ADDRESS, to: TO_ADDRESS, subject: `Academy feedback from ${name}`, html, reply_to: email || undefined }),
     });
-    if (!r.ok) return json({ error: 'Could not send right now.', fallback: true }, 502);
+    if (!r.ok) {
+      let detail = '';
+      try { detail = String(((await r.json()) as any)?.message || '').slice(0, 200); } catch {}
+      console.error('Resend error', r.status, detail);
+      return json({ error: 'Could not send right now.', fallback: true, code: r.status, detail }, 503);
+    }
     return json({ ok: true });
-  } catch { return json({ error: 'Could not send right now.', fallback: true }, 502); }
+  } catch (e: any) { return json({ error: 'Could not send right now.', fallback: true, detail: String(e?.message || '').slice(0, 200) }, 503); }
 };
