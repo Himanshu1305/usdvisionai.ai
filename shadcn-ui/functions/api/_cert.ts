@@ -25,12 +25,12 @@ async function hmac(secret: string, data: string): Promise<string> {
   return b64u(new Uint8Array(sig)).slice(0, 27);
 }
 
-export async function sign(secret: string, p: { n: string; c: string; d: string }): Promise<string> {
+export async function sign(secret: string, p: { n: string; c: string; d: string; u?: string }): Promise<string> {
   const body = b64u(enc.encode(JSON.stringify(p)));
   return `${body}.${await hmac(secret, body)}`;
 }
 
-export async function verify(secret: string, token: string): Promise<{ n: string; c: string; d: string } | null> {
+export async function verify(secret: string, token: string): Promise<{ n: string; c: string; d: string; u?: string } | null> {
   const [body, sig] = String(token || '').split('.');
   if (!body || !sig || body.length > 600) return null;
   const expected = await hmac(secret, body);
@@ -45,6 +45,15 @@ export async function verify(secret: string, token: string): Promise<{ n: string
     return null;
   }
 }
+
+// From this date, certificates are only issued to signed-in learners and carry
+// an account marker (u). Older guest certificates stay valid.
+export const ACCOUNT_REQUIRED_FROM = '2026-12-21';
+
+export const SUPABASE_URL = 'https://rpumhsyepuieqdgbppmh.supabase.co';
+// Public anon key (same one the browser uses); access is limited by RLS.
+export const SUPABASE_ANON =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4';
 
 export function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {

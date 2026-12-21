@@ -16,9 +16,9 @@ button[disabled]{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:v
 </style></head><body><div class="wrap">
 <p><a href="/academy/">← USD Vision AI Academy</a></p>
 <h1>Your certificate</h1>
-<p>Finish a course, enter your name, and get a certificate with a QR code anyone can scan to verify it. Your progress is read from this browser, so open this page on the same device and browser you learned on.</p>
+<p>Finish a course, log in, enter your name, and get a certificate with a QR code anyone can scan to verify it. Your progress is read from this browser, so open this page on the same device and browser you learned on.</p>
 <div class="card" id="courses"></div>
-<p id="guestnote" hidden style="font-size:.9rem;color:#556">Tip: <a href="/academy/signup/">create a free account</a> or <a href="/academy/login/?next=/academy/certificate/">log in</a> and your certificate is saved so you can download it again any time.</p>
+<div class="card" id="guestnote" hidden><strong>Log in to get your certificate</strong><p style="margin:.4em 0 .8em">Certificates are issued to registered learners, so anyone can trust the QR check. It's free, and your certificate is saved to your account.</p><div class="row"><a class="btn" href="/academy/login/?next=/academy/certificate/">Log in</a><a class="btn alt" href="/academy/signup/?next=/academy/certificate/">Sign up free</a></div><p style="font-size:.85rem;color:#556;margin:.6em 0 0">Use this same browser after logging in, so your course progress is found.</p></div>
 <div class="card" id="form" style="display:none">
 <label for="nm"><strong>Name as it should appear</strong></label><br><input id="nm" type="text" maxlength="80" autocomplete="name" placeholder="Your full name">
 <div class="row"><button id="go">Generate certificate</button></div><p class="err" id="err" role="alert"></p>
@@ -42,7 +42,7 @@ C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement(
  d.innerHTML='<span><strong>'+c.t+'</strong> <span class="tag'+(ok?' ok':'')+'">'+(ok?'All lessons complete':'In progress or not started')+'</span></span>'+(ok?'<button type="button" data-k="'+c.k+'">Get certificate</button>':'<a href="'+c.u+'">Open course</a>');
  box.appendChild(d);if(ok&&(sel===c.k||(!pick&&!sel)))pick=pick||c.k;});
 box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){choose(b.dataset.k)}});
-function choose(k){pick=k;document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
+function choose(k){pick=k;if(sb&&!SESSION&&SESSION_CHECKED){gate();return}document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
 if(any&&pick)choose(pick);
 if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course (and, for AI Foundations, its four completion checks) to unlock its certificate.';box.appendChild(n)}
 function show(b){
@@ -58,8 +58,8 @@ function show(b){
  document.getElementById('form').style.display='none';
 }
 var sb=null;try{sb=window.supabase.createClient('https://rpumhsyepuieqdgbppmh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4',{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
-function save(b,k){if(!sb)return;sb.auth.getSession().then(function(r){if(!r.data.session)return;sb.rpc('record_certificate',{p_course:k,p_token:b.token,p_name:b.name,p_id:b.id}).then(function(){var n=document.getElementById('saved');if(n)n.hidden=false})})}
-if(sb){sb.auth.getSession().then(function(r){var s=r.data.session;if(!s){var g=document.getElementById('guestnote');if(g)g.hidden=false;return}var m=s.user.user_metadata||{};var e=document.getElementById('nm');if(e&&!e.value&&m.full_name)e.value=m.full_name})}
+var SESSION=null,SESSION_CHECKED=false;function gate(){var g=document.getElementById('guestnote');if(g)g.hidden=false;document.getElementById('form').style.display='none'}
+if(sb){sb.auth.getSession().then(function(r){var s=r.data.session;SESSION=s;SESSION_CHECKED=true;if(!s){if(any)gate();return}var m=s.user.user_metadata||{};var e=document.getElementById('nm');if(e&&!e.value&&m.full_name)e.value=m.full_name})}else if(any)gate();
 var T=new URLSearchParams(location.search).get('t');
 if(T){fetch('/api/certificate-verify?t='+encodeURIComponent(T)).then(function(r){return r.json()}).then(function(v){if(v&&v.valid){show({token:T,name:v.name,course:v.course,issued:v.issued,id:v.id});document.getElementById('courses').style.display='none'}})}
 var TITLES={F:'AI Foundations — Responsible AI Literacy',D:'AI Deep Dive',B:'AI Builder'};
@@ -67,11 +67,11 @@ document.getElementById('go').onclick=function(){
  var err=document.getElementById('err');err.textContent='';var name=document.getElementById('nm').value;
  if(!pick||!done(pick)){err.textContent='Complete the course first.';return}
  this.disabled=true;var self=this;
- fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,course:pick})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
-  self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';return}
-  show(x.b);save(x.b,pick);
+ (sb?sb.auth.getSession():Promise.resolve({data:{}})).then(function(r){var s=r.data&&r.data.session;if(!s){var e={ok:false,b:{error:'Please log in to get your certificate.',login:true}};throw e}return fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token},body:JSON.stringify({name:name,course:pick})})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
+  self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';if(x.b.login)gate();return}
+  show(x.b);if(x.b.recorded){var n=document.getElementById('saved');if(n)n.hidden=false}
   document.getElementById('cert').scrollIntoView({behavior:'smooth'});
- }).catch(function(){self.disabled=false;err.textContent='Network error. Please try again.'});
+ }).catch(function(e){self.disabled=false;if(e&&e.b&&e.b.login){err.textContent=e.b.error;gate();return}err.textContent='Network error. Please try again.'});
 };
 })();
 </script></body></html>
