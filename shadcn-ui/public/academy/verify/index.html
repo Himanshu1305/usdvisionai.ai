@@ -2,17 +2,17 @@
 <title>Verify a Certificate | USD Vision AI Academy</title>
 <meta name="description" content="Verify a USD Vision AI Academy certificate of completion.">
 <meta name="robots" content="noindex"><link rel="canonical" href="https://usdvisionai.com/academy/verify/"><link rel="icon" href="/favicon.svg">
-<style>:root{--ink:#10233f;--teal:#0a6a8b;--line:#c7d8ef}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:#f4f8fd}.w{max-width:640px;margin:0 auto;padding:28px 16px}a{color:var(--teal)}
+<style>:root{--ink:#10233f;--teal:#0a6a8b;--line:#c7d8ef}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:#f4f8fd}.w{max-width:1000px;margin:0 auto;padding:28px 16px}a{color:var(--teal)}
 .c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px}.ok{border-color:#2e9e5b}.bad{border-color:#b00020}h1{margin:.2em 0}dt{font-size:.8rem;color:#556;margin-top:10px}dd{margin:0;font-size:1.1rem}</style></head><body><div class="w">
-<p><a href="/academy/">← USD Vision AI Academy</a></p><h1>Certificate verification</h1><div class="c" id="r">Checking…</div>
-<p style="font-size:.85rem;color:#556">Certificates record self-paced course completion on the learner's device. They are not a professional certification or proctored exam.</p></div>
-<script>
+<p><a href="/academy/">← USD Vision AI Academy</a></p><h1>Certificate verification</h1><div class="c" id="r">Checking…</div><div id="cv"></div>
+<p style="font-size:.85rem;color:#556">Certificates confirm completion of a self-paced USD Vision AI Academy course. They are not a professional licence or proctored exam.</p></div>
+<script src="/assets/qrcode-generator.js"></script><script src="/assets/academy-certificate.js"></script><script>
 (function(){var r=document.getElementById('r'),t=new URLSearchParams(location.search).get('t');
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 if(!t){r.textContent='No certificate link provided. Open the verification link printed on the certificate.';return}
 fetch('/api/certificate-verify?t='+encodeURIComponent(t)).then(function(x){return x.json()}).then(function(b){
  if(b.valid){r.className='c ok';var d=new Date(b.issued+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  r.innerHTML='<strong style="color:#0b5a2b">✓ Valid certificate</strong><dl><dt>Awarded to</dt><dd>'+esc(b.name)+'</dd><dt>Course</dt><dd>'+esc(b.course)+'</dd><dt>Issued</dt><dd>'+d+'</dd><dt>Certificate ID</dt><dd>'+esc(b.id)+'</dd></dl>';}
+  r.innerHTML='<strong style="color:#0b5a2b">✓ Valid certificate</strong><dl><dt>Awarded to</dt><dd>'+esc(b.name)+'</dd><dt>Course</dt><dd>'+esc(b.course)+'</dd><dt>Issued</dt><dd>'+d+'</dd><dt>Reference</dt><dd style="font-size:.9rem;color:#556">'+esc(b.id)+'</dd></dl>';try{USDCert.render(document.getElementById('cv'),{name:b.name,course:b.course,issued:b.issued,verifyUrl:location.href})}catch(e){}}
  else{r.className='c bad';r.innerHTML='<strong style="color:#b00020">✗ Not verified</strong><p>'+esc(b.error||'This certificate link is not valid or has been altered.')+'</p>';}
 }).catch(function(){r.textContent='Could not reach the verification service. Please try again.'});})();
 </script></body></html>
