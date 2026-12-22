@@ -1,0 +1,213 @@
+{
+ "questions": {
+  "literacy": {
+   "choices": [
+    [
+     "draft",
+     "Draft routine billing replies from the current approved policy; an agent reviews each one before it is sent."
+    ],
+    [
+     "magic",
+     "Use a leading AI model to answer billing questions, with a weekly quality review of a sample of replies."
+    ],
+    [
+     "replace",
+     "Answer billing questions with AI from the knowledge base; agents step in when a customer complains."
+    ]
+   ],
+   "feedback": "Only the first names the task, the approved source, a check before anything reaches a customer, and a boundary. The others review after the fact, or rely on complaints to catch errors."
+  },
+  "learning": {
+   "choices": [
+    [
+     "supervised",
+     "Supervised learning, then test it on recent and unusual cases and price the cost of each type of error."
+    ],
+    [
+     "unsupervised",
+     "Unsupervised clustering first, so the model finds its own categories without old labels biasing it."
+    ],
+    [
+     "certainty",
+     "Supervised learning; high accuracy on a held-out sample of the historic data is enough to deploy."
+    ]
+   ],
+   "feedback": "Labelled examples point to supervised learning. But a held-out sample from the same history can hide changed conditions, so you still need recent, hard cases and the cost of each error. Clustering throws away labels you already have."
+  },
+  "data": {
+   "choices": [
+    [
+     "label",
+     "What real outcome does this label stand for, and in which cases does it misrepresent that outcome?"
+    ],
+    [
+     "volume",
+     "Do we have enough labelled rows, spread evenly across every category, to train reliably?"
+    ],
+    [
+     "model",
+     "How often do two reviewers give the same label to the same example?"
+    ]
+   ],
+   "feedback": "Volume and reviewer agreement matter, but a label can be plentiful and consistent while measuring the wrong thing. First ask what it truly represents, and where it doesn't."
+  },
+  "language": {
+   "choices": [
+    [
+     "source",
+     "Supply the current approved policy and its exceptions, and review any claim a customer could act on."
+    ],
+    [
+     "confidence",
+     "Use the most capable model available and ask it to explain its reasoning step by step."
+    ],
+    [
+     "length",
+     "Add a few example answers written by your best agents so the tone and detail match."
+    ]
+   ],
+   "feedback": "A stronger model, visible reasoning or good examples improve style, not truth. Only the current source, its exceptions and review of consequential claims make the explanation trustworthy."
+  },
+  "instructions": {
+   "choices": [
+    [
+     "boundary",
+     "Name the approved source, audience, output format, what must not be assumed, and when to escalate."
+    ],
+    [
+     "persona",
+     "Tell the model it is a senior compliance expert and ask it to be precise and cautious."
+    ],
+    [
+     "flattery",
+     "Add a detailed example of an ideal answer and ask the model to follow its structure exactly."
+    ]
+   ],
+   "feedback": "A persona or an example shapes tone and structure. Neither tells the model which source is authoritative, what it must not assume, or when a person should take over."
+  },
+  "verification": {
+   "choices": [
+    [
+     "ledger",
+     "Check it against the invoice and the ledger; escalate anything unresolved before any payment is made."
+    ],
+    [
+     "style",
+     "Ask a second AI model to review the explanation and flag any step that looks wrong."
+    ],
+    [
+     "majority",
+     "Have a finance analyst read it and approve it if the reasoning sounds right."
+    ]
+   ],
+   "feedback": "A second model or a convincing explanation doesn't establish a financial fact. Check against the records that govern the payment, and escalate before acting."
+  },
+  "agency": {
+   "choices": [
+    [
+     "assistant",
+     "A bounded assistant that produces the draft, with an employee reviewing it before it is used."
+    ],
+    [
+     "agent",
+     "An agent that drafts and files the result in the right system, with a log the team can audit."
+    ],
+    [
+     "autonomy",
+     "A drafting assistant that sends drafts automatically when its confidence score is high."
+    ]
+   ],
+   "feedback": "The need is a reviewed draft. Filing into systems or auto-sending on a confidence score adds power and risk the task doesn't require. Start with the least powerful design that solves it."
+  },
+  "boundaries": {
+   "choices": [
+    [
+     "approved",
+     "Maintained, approved sources; access that matches each user's role; citations; and escalation."
+    ],
+    [
+     "everything",
+     "All company documents, so answers are complete, with a reminder to verify anything important."
+    ],
+    [
+     "secret",
+     "Broad document access, plus a strict instruction never to reveal confidential information."
+    ]
+   ],
+   "feedback": "Reminders and instructions can't replace access design: if the assistant can retrieve something, it can leak it. Limit sources and permissions first."
+  },
+  "oversight": {
+   "choices": [
+    [
+     "review",
+     "A trained reviewer sees the evidence, can override, records why, and routes contested cases."
+    ],
+    [
+     "click",
+     "Every automated decision is reviewed by a person within 24 hours, who can reverse it if needed."
+    ],
+    [
+     "delay",
+     "A person approves each decision from a dashboard showing the model's confidence score."
+    ]
+   ],
+   "feedback": "Review after the decision lands, or approval from a confidence score alone, is oversight in name only. The reviewer needs the evidence and the authority before the action takes effect."
+  },
+  "opportunity": {
+   "choices": [
+    [
+     "hypothesis",
+     "For weekly summaries from approved notes, draft-and-review may cut editing time without adding unsupported claims."
+    ],
+    [
+     "trend",
+     "An AI assistant for the whole sales team will lift productivity, measured by team satisfaction after a month."
+    ],
+    [
+     "promise",
+     "Automating meeting summaries with AI will save each manager about two hours every week."
+    ]
+   ],
+   "feedback": "The first names the input, the task, a quality condition and what to compare against. The others are broad or assume the result; satisfaction or an assumed saving is not a test."
+  },
+  "reality": {
+   "choices": [
+    [
+     "none",
+     "None on its own; expansion also needs scope, representative evidence, controls, cost, ownership and rollback."
+    ],
+    [
+     "demo",
+     "A four-week pilot in one team where the average time saved per task beat the target."
+    ],
+    [
+     "cost",
+     "Strong satisfaction scores from pilot users, combined with a low cost per seat."
+    ]
+   ],
+   "feedback": "A good pilot metric, happy users or a low price are encouraging but partial. A broad rollout must also hold up on representative cases, with controls, an owner and a way back."
+  },
+  "capstone": {
+   "choices": [
+    [
+     "bounded",
+     "It is bounded, evidence-led, reviewable, measurable, owned and easy to pause."
+    ],
+    [
+     "big",
+     "It runs across several teams at once, so the results are statistically meaningful."
+    ],
+    [
+     "tool",
+     "It uses the company's approved AI platform, so security and compliance are already covered."
+    ]
+   ],
+   "feedback": "Scale and an approved platform don't make an experiment safe. A first experiment should be small enough to observe, owned, measured and easy to stop."
+  }
+ },
+ "capstone_options": {
+  "No human review is needed": "A manager spot-checks a sample of summaries each week",
+  "Measure task volume without looking at quality": "Count how many summaries are produced and how quickly",
+  "Continue regardless of errors because early pilots always have problems": "Review the pilot at the end of the month and decide then"
+ }
+}

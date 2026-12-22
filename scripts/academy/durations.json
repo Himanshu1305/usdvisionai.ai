@@ -1,0 +1,60 @@
+{
+ "F": {
+  "lessons": [
+   8,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   12
+  ]
+ },
+ "D": {
+  "lessons": [
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7,
+   7
+  ]
+ },
+ "B": {
+  "lessons": [
+   6,
+   6,
+   6,
+   6,
+   6,
+   5,
+   6,
+   6,
+   6,
+   6,
+   6,
+   5
+  ]
+ },
+ "phrases": {
+  "12 lessons · 4–5 hours · 100% browser-based": "12 lessons · about 1.5–2 hours · 100% browser-based",
+  "12 lessons · 7–9 hours · 100% browser-based": "12 lessons · about 1.5–2 hours · 100% browser-based",
+  "12 lessons · 8–10 hours · 100% browser-based": "12 lessons · about 1.5 hours · 100% browser-based",
+  "This is a 4–5 hour guided foundation:": "This is a 1.5–2 hour guided foundation:",
+  "12-lesson, 4–5 hour browser-based pathway": "12-lesson, 1.5–2 hour browser-based pathway",
+  "Core pathway: about 4–5 hours;": "Core pathway: about 1.5–2 hours;",
+  "Core pathway: about 7–9 hours;": "Core pathway: about 1.5–2 hours;",
+  "Core pathway: about 8–10 hours;": "Core pathway: about 1.5 hours;"
+ }
+}

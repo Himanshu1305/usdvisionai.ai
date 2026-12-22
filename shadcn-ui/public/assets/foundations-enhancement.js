@@ -216,31 +216,23 @@
   }
 
   function wireButtons() {
-    // "Mark lesson complete"
-    const markBtn = document.querySelector("#foundations-lesson footer .academy-actions .academy-button:not(.secondary)");
-    if (markBtn && !markBtn.dataset.wired) {
-      markBtn.dataset.wired = "1";
-      markBtn.addEventListener("click", () => {
+    // Lesson footer and capstone buttons. "Mark lesson complete", "Next lesson",
+    // "Review course" and "Mark course complete" all record the current lesson.
+    // Delegated in the capture phase so the active lesson is read before React navigates.
+    if (!document.documentElement.dataset.fdnWired) {
+      document.documentElement.dataset.fdnWired = "1";
+      document.addEventListener("click", (ev) => {
+        const btn = ev.target && ev.target.closest && ev.target.closest("#foundations-lesson footer .academy-actions button, .foundations-action-plan .academy-actions button");
+        if (!btn) return;
+        const label = (btn.textContent || "").trim();
+        if (!/Mark lesson complete|Completed|Next lesson|Review course|Mark course complete/.test(label)) return;
         const prog = loadProgress() || { currentLesson: 0, completed: [] };
         const idx = getCurrentLessonIndex();
         if (!prog.completed.includes(idx)) prog.completed.push(idx);
-        prog.currentLesson = idx;
+        prog.currentLesson = /Next lesson/.test(label) ? Math.min(idx + 1, lessonTitles.length - 1) : idx;
         saveProgress(prog);
-        refreshProgress();
-      });
-    }
-
-    // "Next lesson"
-    const nextBtn = document.querySelector("#foundations-lesson footer .academy-actions .academy-button.secondary");
-    if (nextBtn && !nextBtn.dataset.wired) {
-      nextBtn.dataset.wired = "1";
-      nextBtn.addEventListener("click", () => {
-        const idx = getCurrentLessonIndex();
-        const prog = loadProgress() || { currentLesson: 0, completed: [] };
-        prog.currentLesson = Math.min(idx + 1, lessonTitles.length - 1);
-        saveProgress(prog);
-        // Let React handle navigation — just update progress
-      });
+        setTimeout(refreshProgress, 0);
+      }, true);
     }
 
     // "Reset local progress"
@@ -457,10 +449,10 @@
     let node;
     while ((node = walker.nextNode())) {
       if (node.nodeValue.includes("12 lessons · 4–5 hours · 100% browser-based")) {
-        node.nodeValue = node.nodeValue.replace("12 lessons · 4–5 hours · 100% browser-based", "12 lessons · 8–10 hours · 100% browser-based");
+        node.nodeValue = node.nodeValue.replace("12 lessons · 4–5 hours · 100% browser-based", "12 lessons · about 1.5–2 hours · 100% browser-based");
       }
       if (node.nodeValue.includes("This is a 4–5 hour guided foundation:")) {
-        node.nodeValue = node.nodeValue.replace("This is a 4–5 hour guided foundation:", "This is an 8–10 hour guided foundation:");
+        node.nodeValue = node.nodeValue.replace("This is a 4–5 hour guided foundation:", "This is a 1.5–2 hour guided foundation:");
       }
     }
   }
