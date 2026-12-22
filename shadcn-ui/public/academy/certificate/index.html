@@ -33,18 +33,21 @@ button[disabled]{opacity:.45;cursor:not-allowed}.btn.alt{background:#fff;color:v
 (function(){
 var C=[{k:'F',t:'AI Foundations',u:'/academy/courses/ai-foundations'},{k:'D',t:'AI Deep Dive',u:'/academy/courses/ai-deep-dive'},{k:'B',t:'AI Builder',u:'/academy/courses/ai-builder'}];
 function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-function done(k){
- if(k==='F'){var p=j('usdvision-academy-foundations-lesson-progress-v1'),c=j('usdvision-academy-foundations-completion-v1')||{};
-  return !!(p&&p.completed&&p.completed.length>=12&&['lessons','practice','capstone','reflection'].every(function(x){return c[x]}));}
- var p2=j(k==='D'?'usdvision-academy-deep-dive-v1':'usdvision-academy-builder-v1');return !!(p2&&p2.completed&&p2.completed.length>=12);}
+function cnt(v){return v&&Array.isArray(v.completed)?v.completed.length:0}
+function status(k){
+ if(k==='F'){var a=cnt(j('usdvision-academy-foundations-lesson-progress-v1')),b=cnt(j('usdvision-academy-foundations-v3')),c=j('usdvision-academy-foundations-completion-v1')||{};
+  var n=Math.min(12,Math.max(a,b)),ch=['lessons','practice','capstone','reflection'].filter(function(x){return c[x]}).length;
+  return {ok:n>=12&&ch===4,text:n+' of 12 lessons · '+ch+' of 4 completion checks'}}
+ var n2=Math.min(12,cnt(j(k==='D'?'usdvision-academy-deep-dive-v1':'usdvision-academy-builder-v1')));return {ok:n2>=12,text:n2+' of 12 lessons'}}
+function done(k){return status(k).ok}
 var sel=new URLSearchParams(location.search).get('course'),pick=null,box=document.getElementById('courses'),any=false;
 C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement('div');d.className='course';
- d.innerHTML='<span><strong>'+c.t+'</strong> <span class="tag'+(ok?' ok':'')+'">'+(ok?'All lessons complete':'In progress or not started')+'</span></span>'+(ok?'<button type="button" data-k="'+c.k+'">Get certificate</button>':'<a href="'+c.u+'">Open course</a>');
+ d.innerHTML='<span><strong>'+c.t+'</strong> <span class="tag'+(ok?' ok':'')+'">'+(ok?'All lessons complete':status(c.k).text)+'</span></span>'+(ok?'<button type="button" data-k="'+c.k+'">Get certificate</button>':'<a href="'+c.u+'">Open course</a>');
  box.appendChild(d);if(ok&&(sel===c.k||(!pick&&!sel)))pick=pick||c.k;});
 box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){choose(b.dataset.k)}});
 function choose(k){pick=k;if(sb&&!SESSION&&SESSION_CHECKED){gate();return}document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
 if(any&&pick)choose(pick);
-if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course (and, for AI Foundations, its four completion checks) to unlock its certificate.';box.appendChild(n)}
+if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course to unlock its certificate. For AI Foundations, also tick its four completion checks at the bottom of the course page.';box.appendChild(n)}
 function show(b){
  var url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
  var box=document.getElementById('cert');box.style.display='block';
