@@ -75,7 +75,6 @@ Grow the courses to about **2.5 hours (Foundations), 5 hours (Deep Dive) and 6 h
 - Cover regulation where relevant (for example EU AI Act, India's DPDP Act, NIST AI RMF, ISO/IEC 42001, OWASP Top 10 for LLM Applications), but explain it for a business reader, not a lawyer.
 - Keep Foundations accessible to non-technical people. Builder can be technical, but labs must not require coding or API keys.
 - Be bold and opinionated: tell me what world-class looks like, not a safe average.
-
 - Use web search for every case study and law, and give a link to the primary source (court ruling, regulator page, official report). No link = mark it "verify".
 - Include at least 3 India-specific cases or rules (for example DPDP Act, RBI, SEBI, MeitY/IndiaAI guidance) alongside global ones.
 - Prefer cases from 2024–2026; flag anything older than 2023 as "older example".
