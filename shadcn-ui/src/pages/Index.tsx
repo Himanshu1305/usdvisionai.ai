@@ -117,8 +117,7 @@ export default function Index() {
     },
     sameAs: [
       'https://www.linkedin.com/company/usdvisionai',
-      'https://twitter.com/usdvisionai',
-      'https://www.facebook.com/usdvisionai',
+      'https://www.youtube.com/@usdvisionaiacademy',
     ],
   };
 

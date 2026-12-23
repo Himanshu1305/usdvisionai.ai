@@ -121,6 +121,11 @@ export default function Footer() {
                 Follow USD Vision AI on LinkedIn &rarr;
               </a>
             </div>
+            <div className="flex items-start gap-2 text-sm text-gray-100">
+              <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" target="_blank" rel="noopener noreferrer" className="hover:text-[#c9a961] transition-colors">
+                Free AI lessons on YouTube &rarr;
+              </a>
+            </div>
           </div>
           
           <div className="text-center">
