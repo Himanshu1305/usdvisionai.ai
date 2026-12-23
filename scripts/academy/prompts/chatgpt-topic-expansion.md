@@ -76,5 +76,9 @@ Grow the courses to about **2.5 hours (Foundations), 5 hours (Deep Dive) and 6 h
 - Keep Foundations accessible to non-technical people. Builder can be technical, but labs must not require coding or API keys.
 - Be bold and opinionated: tell me what world-class looks like, not a safe average.
 
+- Use web search for every case study and law, and give a link to the primary source (court ruling, regulator page, official report). No link = mark it "verify".
+- Include at least 3 India-specific cases or rules (for example DPDP Act, RBI, SEBI, MeitY/IndiaAI guidance) alongside global ones.
+- Prefer cases from 2024–2026; flag anything older than 2023 as "older example".
+
 ## Output format
 Use clear headings per course, then a table of new lessons with the fields above, then the case-study upgrades, then the assessment design, then the cut/merge list. Finish with your top 5 recommendations in priority order.
