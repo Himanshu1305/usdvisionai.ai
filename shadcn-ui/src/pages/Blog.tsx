@@ -22,7 +22,7 @@ type Insight = { slug: string; title: string; excerpt: string; category: string;
 export default function Blog() {
   const [insights, setInsights] = useState<Insight[]>([]);
   useEffect(() => {
-    fetch(`${SB_URL}/rest/v1/articles?select=slug,title,excerpt,category,published_at&status=eq.published&order=published_at.desc&limit=6`, {
+    fetch(`${SB_URL}/rest/v1/articles?select=slug,title,excerpt,category,published_at&status=eq.published&published_at=lte.${encodeURIComponent(new Date().toISOString())}&order=published_at.desc&limit=6`, {
       headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` },
     })
       .then((r) => (r.ok ? r.json() : []))

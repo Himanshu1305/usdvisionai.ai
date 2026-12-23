@@ -3,7 +3,8 @@ import { sbGet, shell, esc, md, fmt } from '../insights/_lib';
 export const onRequestGet = async (ctx: any): Promise<Response> => {
   const slug = String(ctx.params.slug || '');
   if (!/^[a-z0-9-]{3,100}$/.test(slug)) return ctx.next();
-  const rows = await sbGet(`articles?select=*&status=eq.published&slug=eq.${encodeURIComponent(slug)}&limit=1`);
+  const nowIso = new Date().toISOString();
+  const rows = await sbGet(`articles?select=*&status=eq.published&published_at=lte.${encodeURIComponent(nowIso)}&slug=eq.${encodeURIComponent(slug)}&limit=1`);
   let a = rows[0];
   // Not in the database yet: use the static copy shipped with the site, if there is one.
   if (!a) {
@@ -14,6 +15,8 @@ export const onRequestGet = async (ctx: any): Promise<Response> => {
   }
   // Neither: fall through to the site app (older built-in blog posts).
   if (!a || !a.title || !a.body_md) return ctx.next();
+  // Scheduled: not visible until its publish time.
+  if (a.published_at && new Date(a.published_at).getTime() > Date.now()) return ctx.next();
   const url = `https://usdvisionai.com/blog/${slug}`;
   const desc = a.meta_description || a.excerpt || '';
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, description: desc, datePublished: a.published_at, dateModified: a.updated_at, author: { '@type': 'Organization', name: a.author || 'USD Vision AI Team' }, publisher: { '@type': 'Organization', name: 'USD Vision AI', url: 'https://usdvisionai.com' }, mainEntityOfPage: url });
