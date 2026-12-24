@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much evidence is enough?: AI Deep Dive lesson D4 | USD Vision AI Academy</title>
+<meta name="description" content="A detector sold as 98% accurate scored 53% on general content. Learn how much testing a claim really needs, with an interactive calculator. Free.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-deep-dive/2027/how-much-evidence/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="How much evidence is enough?: AI Deep Dive lesson D4"><meta property="og:description" content="A detector sold as 98% accurate scored 53% on general content. Learn how much testing a claim really needs, with an interactive calculator. Free.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-deep-dive/2027/how-much-evidence/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="How much evidence is enough?: AI Deep Dive lesson D4"><meta name="twitter:description" content="A detector sold as 98% accurate scored 53% on general content. Learn how much testing a claim really needs, with an interactive calculator. Free."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Deep Dive", "item": "https://usdvisionai.com/academy/courses/ai-deep-dive/"}, {"@type": "ListItem", "position": 3, "name": "D4. How much evidence is enough?", "item": "https://usdvisionai.com/academy/courses/ai-deep-dive/2027/how-much-evidence/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-deep-dive/">AI Deep Dive</a> / D4. How much evidence is enough?</p>
+<p class="fp-eyebrow">AI Deep Dive &middot; 2027 edition &middot; Lesson D4 of 8 &middot; 20 min</p>
+<h1>How much evidence is enough?</h1>
+<p class="fp-goal"><b>After this lesson you can</b> judge whether an AI's test evidence is strong enough for the decision at hand, and size the testing you need before approving it.</p>
+<div class="fp-case"><span class="tag">Real case</span><h3 style="margin:4px 0">Workado's &ldquo;98% accurate&rdquo; AI detector, FTC 2025</h3>
+<p>Workado marketed its AI Content Detector as able to tell AI-written from human-written text with 98% accuracy. The US Federal Trade Commission said the model behind it had been trained or fine-tuned to classify academic content only, and that independent testing showed about 53% accuracy on general-purpose content, close to a coin toss. In August 2025 the FTC approved a final order: Workado may not make accuracy claims unless it has competent and reliable evidence.</p>
+<p class="fp-small"><b>The lesson:</b> a test is only evidence for the kind of data it covered. A 98% score on academic essays said almost nothing about marketing copy.</p></div>
+<h2>The idea</h2>
+<p>Before approving an AI system, three questions decide whether its evidence is enough. <b>Was it tested on cases like ours?</b> <b>Were enough cases tested for the claim being made?</b> <b>How bad is a mistake?</b></p>
+<p>The second question surprises people. If a system makes no serious errors in 100 tests, the true error rate could still be close to 3%. To show a rate below 0.1% with reasonable confidence, you need about 3,000 clean, representative tests. Low error rates need a lot of evidence.</p>
+<p>The third question sets the bar. Drafting internal summaries can go live on modest evidence with spot checks. Blocking payments, screening job applicants or giving medical information needs far more, tested by segment, because averages hide where errors cluster. And because tests cost money, the skill is choosing the evidence that would actually change your decision.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> test on your own kind of data, test enough cases for the error rate you need to claim, and raise the bar as the cost of a mistake rises.</div>
+<section class="fp-box" id="calc"><h2>Calculator: what can zero errors prove?</h2>
+<p>Move the sliders. This uses the standard statistical rule for zero observed failures.</p><div id="zf"></div>
+</section>
+<section class="fp-box" id="plan"><h2>Choose the evaluation plan</h2>
+<p>Meridian Bank wants to use an AI system to <b>flag suspicious international payments</b> for review. You have budget for one evaluation plan.</p><div id="planpick"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: evidence sufficiency checklist</h2>
+<p>A checklist for deciding whether the evidence behind an AI system matches the stakes of the decision.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download evidence sufficiency checklist</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://www.ftc.gov/news-events/news/press-releases/2025/08/ftc-approves-final-order-against-workado-llc-which-misrepresented-accuracy-its-artificial" rel="noopener" target="_blank">FTC: final order against Workado (August 2025)</a></li><li><a href="https://www.ftc.gov/system/files/ftc_gov/pdf/ContentatScaleAI-Complaint.pdf" rel="noopener" target="_blank">FTC complaint against Workado (Content at Scale AI)</a></li><li><a href="https://www.govinfo.gov/content/pkg/FR-2025-05-02/html/2025-07617.htm" rel="noopener" target="_blank">Federal Register: analysis of the proposed consent order (May 2025)</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("deepdive");var LID="d4";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.zeroFail(document.getElementById("zf"));
+F.decide(document.getElementById("planpick"),[
+{t:"Rely on the vendor's benchmark: 97% accuracy on 50,000 payments from other banks",tag:"bad",fb:"Other banks' payments may look nothing like Meridian's. This is the Workado trap: strong numbers on the wrong data."},
+{t:"Test 2,000 of Meridian's own past payments, with known outcomes, broken down by country, amount and customer type, then run 6 weeks in shadow mode",tag:"good",fb:"Representative data, enough volume, results by segment and a live shadow period before any customer impact. This is evidence that can change a decision."},
+{t:"Run a two-week live pilot on all payments and fix problems as customers report them",tag:"bad",fb:"Customers become the test set, and the cost of each mistake lands on them. Too risky for this decision."},
+{t:"Test 200 hand-picked unusual payments chosen by the fraud team",tag:"mid",fb:"Useful for finding weaknesses, but too few and not representative of normal traffic, so it cannot tell you the false-alarm rate."}]);
+F.quiz(document.getElementById("fq"),[{"q": "Why did Workado's 98% claim fail?", "o": ["The detector was tested on too few documents to be reliable", "Its strong results came from academic text, not the general content customers used", "The FTC used a stricter definition of accuracy than the industry", "The model was updated after testing and lost its accuracy"], "a": 1, "why": "Evidence only covers the kind of data it was gathered on. General content performed near chance."}, {"q": "An AI made zero serious errors in 300 representative tests. Roughly how high could the true error rate still be?", "o": ["About 0.01%, since there were no errors in 300 tests", "About 1%, which is the upper bound after 300 clean tests", "About 10%, since 300 tests is a very small sample", "Exactly 0%, since every one of the tests was passed"], "a": 1, "why": "After n clean tests, the 95% upper bound is about 3/n: 3 divided by 300 is 1%."}, {"q": "Which use needs the strongest evidence before launch?", "o": ["Suggesting subject lines for internal newsletters", "Automatically rejecting loan applications without human review", "Summarising meeting notes for the people who attended", "Drafting first versions of routine supplier emails"], "a": 1, "why": "The consequence of a mistake sets the bar. Automatic rejections affect people's finances and are hard to undo."}, {"q": "A system scores 96% overall. On one customer segment it scores 81%. What should the decision-maker do?", "o": ["Approve it, because the overall score is above the 95% target", "Treat the segment separately: fix, add review, or exclude it before approval", "Reject it outright, because any segment gap means it is unfair", "Ask the vendor to retrain until the overall score reaches 99%"], "a": 1, "why": "Averages hide where errors cluster. Decide per segment, with extra review or exclusion where needed."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("evidence-sufficiency-checklist.txt",["EVIDENCE SUFFICIENCY CHECKLIST", "USD Vision AI Academy - AI Deep Dive D4", "", "System:                 Decision it supports:", "", "[ ] Tested on our own kind of data (not only the vendor's)", "[ ] Enough cases for the claim: after n clean tests the error rate could still be ~3/n", "[ ] Results broken down by segment (customer type, language, region, document type)", "[ ] False alarms and misses both measured", "[ ] Shadow or limited live period before customer impact", "[ ] Independent of the seller", "", "Consequence of a mistake: low / medium / high", "Evidence bar met? yes / not yet - what extra evidence would change the decision:"].join("\n"));};
+</script>
+</body></html>
