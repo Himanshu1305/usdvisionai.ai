@@ -14,7 +14,9 @@ export const onRequestPost = async (context: any): Promise<Response> => {
   const picked: typeof BANK = [];
   for (const d of Object.keys(DRAW)) {
     const pool = BANK.filter((q) => q.d === d);
-    const crit = pool.filter((q) => q.crit);
+    // One critical item from each critical group (payment authority, data handling).
+    const groups = Array.from(new Set(pool.filter((q) => q.crit).map((q) => q.crit)));
+    const crit = groups.map((g) => shuffle(pool.filter((q) => q.crit === g))[0]);
     const rest = shuffle(pool.filter((q) => !q.crit)).slice(0, DRAW[d] - crit.length);
     picked.push(...shuffle(crit.concat(rest)));
   }

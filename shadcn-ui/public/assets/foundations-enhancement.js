@@ -486,7 +486,7 @@
       '<p style="margin:0 0 10px">Short, hands-on lessons on the mistakes that cost real organisations money: accuracy claims, agreeable assistants, misread documents, deepfake requests and losing your own skills. About 40 minutes in total. ' + count + ' of 5 complete.</p>' +
       '<ol style="list-style:none;padding:0;margin:0">' + plusLessons.map((l, i) =>
         '<li style="display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:10px 14px;margin:8px 0"><span><b>F' + (i + 1) + '. <a href="/academy/courses/ai-foundations/2027/' + l[0] + '/">' + l[1] + '</a></b><br><span style="font-size:.9rem;color:#4a5a70">' + l[3] + '</span></span><span style="white-space:nowrap;font-weight:700;' + (done["f" + (i + 1)] ? 'color:#1d6b45">✓ Done' : 'color:#4a5a70">' + l[2] + ' min') + '</span></li>').join("") + '</ol>' +
-      '<p style="margin:12px 0 0">When you have finished all 17 lessons: <a href="/academy/courses/ai-foundations/final/"><b>take the capstone and final assessment</b></a> (about 30 minutes, scored on our server) to earn your certificate.</p>' +
+      '<p style="margin:12px 0 0">When you have finished all 17 lessons: <a href="/academy/courses/ai-foundations/final/"><b>take the capstone and final assessment</b></a> (about 30 minutes, scored on our server) to earn your certificate. <a href="/academy/courses/ai-foundations/final/#cv">Why it is worth adding to your CV &rarr;</a></p>' +
       '<p style="margin:8px 0 0;font-size:.9rem">New here? Start with the free lab: <a href="/academy/labs/accuracy-trap/">How a useless AI scores 99% accuracy</a>.</p>';
     anchor.insertAdjacentElement("afterend", sec);
   }

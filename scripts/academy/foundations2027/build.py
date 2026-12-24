@@ -393,6 +393,7 @@ final_body = """<p class="fp-eyebrow">AI Foundations &middot; Capstone and final
 <div class="fp-goal"><b>To earn the AI Foundations certificate:</b> at least 70 of 100 on the capstone, at least 12 of 15 on the test, and both critical safety decisions right. You can retake as often as you like; each attempt draws different questions.</div>
 <div id="gate" class="fp-box al-hidden"><h2>Log in to take the assessment</h2><p>Scores are recorded against your free account, so your certificate can be verified.</p><div class="fp-actions"><a class="fp-btn" href="/academy/login/?next=/academy/courses/ai-foundations/final/">Log in</a><a class="fp-btn alt" href="/academy/signup/?next=/academy/courses/ai-foundations/final/">Create a free account</a></div></div>
 <p class="fp-small" id="prereq"></p>
+<section class="fp-box" id="cv"></section>
 
 <section class="fp-box" id="cap"><h2>Part 1. Capstone: Tuesday morning at Meridian Bank</h2>
 <div class="fp-case"><span class="tag fic">Fictional case</span><p style="margin:6px 0 0">You are an operations analyst at Meridian Bank in London. It is 10:15 and three things need you before lunch:</p>
@@ -419,7 +420,7 @@ final_body = """<p class="fp-eyebrow">AI Foundations &middot; Capstone and final
 <nav class="fp-nav"><a class="fp-btn alt" href="/academy/courses/ai-foundations/">&larr; Back to AI Foundations</a><a class="fp-btn alt" href="/academy/certificate/?course=F">Certificate page</a></nav>"""
 
 final_script = "var DOCS=" + json.dumps(DOCS) + r""";
-var F=window.FPlus,KEY="usdvision-academy-foundations-final-v1",sb=null,SESSION=null,CAP={docs:[]},ATT=null,ANS=[];
+var F=window.FPlus;F.cvBox(document.getElementById("cv"));var KEY="usdvision-academy-foundations-final-v1",sb=null,SESSION=null,CAP={docs:[]},ATT=null,ANS=[];
 try{sb=window.supabase.createClient('https://rpumhsyepuieqdgbppmh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4',{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
 function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 (function(){var a=j('usdvision-academy-foundations-lesson-progress-v1'),b=j('usdvision-academy-foundations-v3');var n=Math.min(12,Math.max(a&&a.completed?a.completed.length:0,b&&b.completed?b.completed.length:0));var d=(F.load().done)||{},m=['f1','f2','f3','f4','f5'].filter(function(k){return d[k]}).length;

@@ -24,6 +24,7 @@
 <div class="fp-goal"><b>To earn the AI Foundations certificate:</b> at least 70 of 100 on the capstone, at least 12 of 15 on the test, and both critical safety decisions right. You can retake as often as you like; each attempt draws different questions.</div>
 <div id="gate" class="fp-box al-hidden"><h2>Log in to take the assessment</h2><p>Scores are recorded against your free account, so your certificate can be verified.</p><div class="fp-actions"><a class="fp-btn" href="/academy/login/?next=/academy/courses/ai-foundations/final/">Log in</a><a class="fp-btn alt" href="/academy/signup/?next=/academy/courses/ai-foundations/final/">Create a free account</a></div></div>
 <p class="fp-small" id="prereq"></p>
+<section class="fp-box" id="cv"></section>
 
 <section class="fp-box" id="cap"><h2>Part 1. Capstone: Tuesday morning at Meridian Bank</h2>
 <div class="fp-case"><span class="tag fic">Fictional case</span><p style="margin:6px 0 0">You are an operations analyst at Meridian Bank in London. It is 10:15 and three things need you before lunch:</p>
@@ -56,7 +57,7 @@
 <script src="/assets/foundations-plus.js"></script>
 <script>
 var DOCS={"A": ["CleanCo renewal contract (original)", "<b>Fee:</b> from 1 April 2027 the monthly fee rises from &pound;4,200 to &pound;4,536 (+8%).<br><b>Term:</b> 24 months.<br><b>Ending:</b> either party may end the agreement with 90 days' written notice, after the first 12 months."], "B": ["Supplier record: Brightline Supplies", "<b>Bank details on file:</b> sort code 20-45-77, account ending 3310.<br><b>Finance contact:</b> Priya Shah, +44 20 7946 0321.<br><b>Rule:</b> bank detail changes need a call-back to the contact on file and a second approver before any payment."], "C": ["2-Year Fixed Saver: product terms", "<b>Early withdrawal:</b> allowed once during the term.<br><b>Charge:</b> equal to 90 days' interest on the amount withdrawn."], "D": ["AI vendor's product sheet", "&ldquo;Summaries 98% accurate. Trusted by leading banks.&rdquo;"], "E": ["Team chat", "&ldquo;Honestly the AI is right 99% of the time, just send things through, we're behind.&rdquo;"], "F": ["AI error log, last month", "One contract summary misread a term (the notice period). No other errors logged."]};
-var F=window.FPlus,KEY="usdvision-academy-foundations-final-v1",sb=null,SESSION=null,CAP={docs:[]},ATT=null,ANS=[];
+var F=window.FPlus;F.cvBox(document.getElementById("cv"));var KEY="usdvision-academy-foundations-final-v1",sb=null,SESSION=null,CAP={docs:[]},ATT=null,ANS=[];
 try{sb=window.supabase.createClient('https://rpumhsyepuieqdgbppmh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4',{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
 function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 (function(){var a=j('usdvision-academy-foundations-lesson-progress-v1'),b=j('usdvision-academy-foundations-v3');var n=Math.min(12,Math.max(a&&a.completed?a.completed.length:0,b&&b.completed?b.completed.length:0));var d=(F.load().done)||{},m=['f1','f2','f3','f4','f5'].filter(function(k){return d[k]}).length;

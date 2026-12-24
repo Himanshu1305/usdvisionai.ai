@@ -220,6 +220,20 @@
       }).join("") + "</ul>";
   }
 
+
+  /* ---------- why it belongs on your CV ---------- */
+  function cvBox(root, course) {
+    course = course || "AI Foundations";
+    root.innerHTML = '<h2 style="margin-top:0">Why this belongs on your CV and LinkedIn</h2>' +
+      '<ul style="margin:0 0 10px 18px;padding:0">' +
+      '<li><b>It is earned, not clicked through.</b> Every lesson ends in a decision, and the capstone and final test are scored on our server, not in your browser.</li>' +
+      '<li><b>Anyone can check it.</b> Each certificate has a unique ID and a public verification link a recruiter or manager can open in one click.</li>' +
+      '<li><b>It shows a skill most CVs do not.</b> Plenty of people say they &ldquo;use AI&rdquo;. Far fewer can show they know when to trust it: reading accuracy claims, checking AI output, protecting data and approving with limits.</li>' +
+      '<li><b>It gives you real stories for interviews.</b> &ldquo;Tell me about a time you handled AI risk&rdquo; becomes easy: walk them through the capstone decisions you made and why.</li>' +
+      '<li><b>It is free and vendor-neutral.</b> No sponsor behind it, so it says something about you, not about a tool.</li></ul>' +
+      '<p class="fp-small" style="margin:0">Honest note: a certificate will not replace experience or a degree, and we never promise jobs. It gives you verifiable evidence and concrete examples, which is what makes a CV line believable.</p>';
+  }
+
   window.FPlus = { LESSONS: LESSONS, BASE: BASE, load: load, save: save, setDone: setDone, isDone: isDone, esc: esc, el: el,
-    accuracyLab: accuracyLab, quiz: quiz, marker: marker, download: download, lessonNav: lessonNav, lessonList: lessonList };
+    accuracyLab: accuracyLab, quiz: quiz, marker: marker, download: download, lessonNav: lessonNav, lessonList: lessonList, cvBox: cvBox };
 })();
