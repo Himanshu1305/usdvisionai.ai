@@ -14,7 +14,7 @@
   var COURSES = {
     foundations: { key: KEY, lessons: LESSONS, base: BASE, prefix: "F", home: "/academy/courses/ai-foundations/", homeName: "AI Foundations",
       final: "/academy/courses/ai-foundations/final/", finalName: "capstone and final assessment" },
-    deepdive: { key: "usdvision-academy-deepdive-plus-v1", prefix: "D", base: "/academy/courses/ai-deep-dive/2027/", home: "/academy/courses/ai-deep-dive/", homeName: "AI Deep Dive", final: null,
+    deepdive: { key: "usdvision-academy-deepdive-plus-v1", prefix: "D", base: "/academy/courses/ai-deep-dive/2027/", home: "/academy/courses/ai-deep-dive/", homeName: "AI Deep Dive", final: "/academy/courses/ai-deep-dive/final/", finalName: "capstone and final assessment",
       lessons: [
         { id: "d1", slug: "competitive-advantage", title: "Where does AI create competitive advantage?", min: 18 },
         { id: "d2", slug: "ai-portfolio", title: "Which AI investments deserve funding?", min: 22 },
@@ -25,7 +25,7 @@
         { id: "d7", slug: "workforce-after-ai", title: "The workforce after AI adoption", min: 18 },
         { id: "d8", slug: "executive-incident-room", title: "The executive incident room", min: 22 }
       ] },
-    builder: { key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/", home: "/academy/courses/ai-builder/", homeName: "AI Builder", final: null,
+    builder: { key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/", home: "/academy/courses/ai-builder/", homeName: "AI Builder", final: "/academy/courses/ai-builder/final/", finalName: "capstone and final assessment",
       lessons: [
         { id: "b1", slug: "choosing-the-architecture", title: "Choosing the right architecture", min: 20 },
         { id: "b2", slug: "explanation-vs-evidence", title: "Can you trust an AI's explanation?", min: 18 },
@@ -446,13 +446,14 @@
   }
 
   /* ---------- why it belongs on your CV ---------- */
-  function cvBox(root, course) {
+  function cvBox(root, course, skills) {
     course = course || "AI Foundations";
+    skills = skills || "reading accuracy claims, checking AI output, protecting data and approving with limits";
     root.innerHTML = '<h2 style="margin-top:0">Why this belongs on your CV and LinkedIn</h2>' +
       '<ul style="margin:0 0 10px 18px;padding:0">' +
       '<li><b>It is earned, not clicked through.</b> Every lesson ends in a decision, and the capstone and final test are scored on our server, not in your browser.</li>' +
       '<li><b>Anyone can check it.</b> Each certificate has a unique ID and a public verification link a recruiter or manager can open in one click.</li>' +
-      '<li><b>It shows a skill most CVs do not.</b> Plenty of people say they &ldquo;use AI&rdquo;. Far fewer can show they know when to trust it: reading accuracy claims, checking AI output, protecting data and approving with limits.</li>' +
+      '<li><b>It shows a skill most CVs do not.</b> Plenty of people say they &ldquo;use AI&rdquo;. Far fewer can show they know when to trust it: ' + skills + '.</li>' +
       '<li><b>It gives you real stories for interviews.</b> &ldquo;Tell me about a time you handled AI risk&rdquo; becomes easy: walk them through the capstone decisions you made and why.</li>' +
       '<li><b>It is free and vendor-neutral.</b> No sponsor behind it, so it says something about you, not about a tool.</li></ul>' +
       '<p class="fp-small" style="margin:0">Honest note: a certificate will not replace experience or a degree, and we never promise jobs. It gives you verifiable evidence and concrete examples, which is what makes a CV line believable.</p>';

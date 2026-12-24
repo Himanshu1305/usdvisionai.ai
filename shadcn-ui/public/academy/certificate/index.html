@@ -39,7 +39,9 @@ function status(k){
   var n=Math.min(12,Math.max(a,b)),ch=['lessons','practice','capstone','reflection'].filter(function(x){return c[x]}).length;
   var pl=(j('usdvision-academy-foundations-plus-v1')||{}).done||{},m=['f1','f2','f3','f4','f5'].filter(function(x){return pl[x]}).length,fin=j('usdvision-academy-foundations-final-v1')||{};
   return {ok:n>=12&&ch===4&&m===5&&!!fin.pass,text:n+' of 12 lessons · '+m+' of 5 new 2027 lessons · '+ch+' of 4 completion checks · final assessment '+(fin.pass?'passed':'<a href="/academy/courses/ai-foundations/final/">not yet passed</a>')}}
- var n2=Math.min(12,cnt(j(k==='D'?'usdvision-academy-deep-dive-v1':'usdvision-academy-builder-v1')));return {ok:n2>=12,text:n2+' of 12 lessons'}}
+ var X=k==='D'?{core:'usdvision-academy-deep-dive-v1',plus:'usdvision-academy-deepdive-plus-v1',p:'d',m:8,fin:'usdvision-academy-deepdive-final-v1',url:'/academy/courses/ai-deep-dive/final/'}:{core:'usdvision-academy-builder-v1',plus:'usdvision-academy-builder-plus-v1',p:'b',m:10,fin:'usdvision-academy-builder-final-v1',url:'/academy/courses/ai-builder/final/'};
+ var n2=Math.min(12,cnt(j(X.core))),pd=(j(X.plus)||{}).done||{},m2=0,f2=j(X.fin)||{};for(var i=1;i<=X.m;i++){if(pd[X.p+i])m2++}
+ return {ok:n2>=12&&m2===X.m&&!!f2.pass,text:n2+' of 12 lessons · '+m2+' of '+X.m+' new 2027 lessons · final assessment '+(f2.pass?'passed':'<a href="'+X.url+'">not yet passed</a>')}}
 function done(k){return status(k).ok}
 var sel=new URLSearchParams(location.search).get('course'),pick=null,box=document.getElementById('courses'),any=false;
 C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement('div');d.className='course';
@@ -48,7 +50,7 @@ C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement(
 box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){choose(b.dataset.k)}});
 function choose(k){pick=k;if(sb&&!SESSION&&SESSION_CHECKED){gate();return}document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
 if(any&&pick)choose(pick);
-if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course to unlock its certificate. For AI Foundations, also complete the five new 2027 lessons, tick the four completion checks and pass the final assessment.';box.appendChild(n)}
+if(!any){var n=document.createElement('p');n.textContent='To unlock a certificate, complete all of a course's lessons (12 core plus the new 2027 lessons) and pass its capstone and final assessment. For AI Foundations, also tick the four completion checks.';box.appendChild(n)}
 function show(b){
  var url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
  var box=document.getElementById('cert');box.style.display='block';
@@ -58,7 +60,7 @@ function show(b){
  document.getElementById('li').href=q;document.getElementById('lp').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(url);
  document.getElementById('pr').onclick=function(){window.print()};
  (function(){var cv=document.getElementById('cvline');if(!cv){cv=document.createElement('div');cv.id='cvline';cv.className='card';document.getElementById('share').insertAdjacentElement('afterend',cv);}
-  var line=USDCert.title(b.course)+' \u2014 USD Vision AI Academy ('+dt.getUTCFullYear()+'). '+(String(b.course).indexOf('Foundations')>=0||b.course==='F'?'Server-assessed capstone and final test on judging AI accuracy claims, verifying AI output, protecting data and approving AI use with limits. ':'Practical course on judging and governing AI use at work. ')+'Credential ID '+(b.id||'')+'. Verify: '+url;
+  var line=USDCert.title(b.course)+' \u2014 USD Vision AI Academy ('+dt.getUTCFullYear()+'). '+(String(b.course).indexOf('Foundations')>=0||b.course==='F'?'Server-assessed capstone and final test on judging AI accuracy claims, verifying AI output, protecting data and approving AI use with limits. ':String(b.course).indexOf('Deep Dive')>=0||b.course==='D'?'Server-assessed capstone and final test on AI investment decisions, evidence, supplier risk and incident response. ':String(b.course).indexOf('Builder')>=0||b.course==='B'?'Server-assessed capstone and final test on AI system design, data access, evaluation and safe AI actions. ':'Practical course on judging and governing AI use at work. ')+'Credential ID '+(b.id||'')+'. Verify: '+url;
   cv.innerHTML='<strong>Add it to your CV</strong><p style="margin:6px 0">Copy this line into the Certifications section of your CV. On LinkedIn, use \u201cAdd to LinkedIn profile\u201d above: it fills in the details for you.</p><textarea id="cvtext" rows="4" style="width:100%;font:inherit;padding:8px;border:1px solid #cfd8e3;border-radius:8px" readonly></textarea><div class="row"><button class="btn" id="cvcopy" type="button">Copy CV line</button></div><p style="font-size:.88rem;color:#4a5a70;margin:6px 0 0">In interviews, talk through one decision from the course: what the evidence showed, what you approved or held, and why.</p>';
   document.getElementById('cvtext').value=line;
   document.getElementById('cvcopy').onclick=function(){var t=this;navigator.clipboard.writeText(line).then(function(){t.textContent='Copied'},function(){document.getElementById('cvtext').select()})};})();
@@ -76,7 +78,7 @@ document.getElementById('go').onclick=function(){
  var err=document.getElementById('err');err.textContent='';var name=document.getElementById('nm').value;
  if(!pick||!done(pick)){err.textContent='Complete the course first.';return}
  this.disabled=true;var self=this;
- (sb?sb.auth.getSession():Promise.resolve({data:{}})).then(function(r){var s=r.data&&r.data.session;if(!s){var e={ok:false,b:{error:'Please log in to get your certificate.',login:true}};throw e}return fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token},body:JSON.stringify({name:name,course:pick,pass:pick==='F'?((j('usdvision-academy-foundations-final-v1')||{}).pass||''):undefined})})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
+ (sb?sb.auth.getSession():Promise.resolve({data:{}})).then(function(r){var s=r.data&&r.data.session;if(!s){var e={ok:false,b:{error:'Please log in to get your certificate.',login:true}};throw e}return fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token},body:JSON.stringify({name:name,course:pick,pass:((j({F:'usdvision-academy-foundations-final-v1',D:'usdvision-academy-deepdive-final-v1',B:'usdvision-academy-builder-final-v1'}[pick])||{}).pass||'')})})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
   self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';if(x.b.login)gate();return}
   show(x.b);if(x.b.recorded){var n=document.getElementById('saved');if(n)n.hidden=false}
   document.getElementById('cert').scrollIntoView({behavior:'smooth'});

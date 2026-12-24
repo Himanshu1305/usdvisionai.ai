@@ -3,7 +3,7 @@
   "use strict";
   var COURSES = {
     "ai-deep-dive": {
-      anchor: "deep-dive-path", key: "usdvision-academy-deepdive-plus-v1", prefix: "D", base: "/academy/courses/ai-deep-dive/2027/",
+      anchor: "deep-dive-path", final: "/academy/courses/ai-deep-dive/final/", finalKey: "usdvision-academy-deepdive-final-v1", finalWhat: "an investment-committee case at a fictional insurer, then 15 questions", key: "usdvision-academy-deepdive-plus-v1", prefix: "D", base: "/academy/courses/ai-deep-dive/2027/",
       title: "Eight lessons on leading AI decisions: D1 to D8", mins: "about 2.5 hours",
       intro: "Hands-on management cases built on real evidence: competitive advantage, an AI portfolio review with a budget cut, measuring real value, evidence thresholds, regulation, vendor due diligence, workforce design and a timed executive incident room.",
       lessons: [
@@ -18,7 +18,7 @@
       ]
     },
     "ai-builder": {
-      anchor: "builder-path", key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/",
+      anchor: "builder-path", final: "/academy/courses/ai-builder/final/", finalKey: "usdvision-academy-builder-final-v1", finalWhat: "design an AI assistant tested against nine real-world scenarios, then 15 questions", key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/",
       title: "Ten lessons on building AI you can defend: B1 to B10", mins: "about 3.5 hours",
       intro: "No-code, browser-based system design: architecture choices, explanations versus evidence, memory and data lifecycle, retrieval diagnosis, abstention, evaluation integrity, safe actions, AI judges, multilingual reality and operating through change, ending in a capstone on the architecture canvas.",
       lessons: [
@@ -57,6 +57,11 @@
         var d = done[C.prefix.toLowerCase() + (i + 1)];
         return '<li style="display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:10px 14px;margin:8px 0"><span><b>' + C.prefix + (i + 1) + '. <a href="' + C.base + l[0] + '/">' + l[1] + '</a></b></span><span style="white-space:nowrap;font-weight:700;' + (d ? 'color:#1d6b45">&#10003; Done' : 'color:#4a5a70">' + l[2] + ' min') + '</span></li>';
       }).join("") + '</ol>' +
+      (function () { var p = null; try { p = JSON.parse(localStorage.getItem(C.finalKey) || "null"); } catch (_) {}
+        return '<div style="margin:12px 0 0;background:#fff;border:2px solid #0a6a8b;border-radius:12px;padding:14px 16px"><b>Capstone and final assessment</b> &middot; about 35 min' +
+          (p && p.pass ? ' <span style="color:#1d6b45;font-weight:700">&#10003; Passed</span>' : '') +
+          '<p style="margin:6px 0 10px">' + C.finalWhat.charAt(0).toUpperCase() + C.finalWhat.slice(1) + '. Scored on our server and required for the certificate, so it means something on your CV.</p>' +
+          '<a href="' + C.final + '" style="display:inline-block;background:#0a6a8b;color:#fff;font-weight:700;padding:8px 14px;border-radius:999px;text-decoration:none">' + (p && p.pass ? 'Review the assessment' : 'Take the assessment') + ' &rarr;</a></div>'; })() +
       '<p style="margin:12px 0 0;font-size:.92rem">Each lesson ends with a downloadable work document you can use in your job. Leading an AI programme at work? See the <a href="/services/ai-readiness-review">AI Readiness Review</a>.</p>';
     anchor.insertAdjacentElement("afterend", sec);
   }

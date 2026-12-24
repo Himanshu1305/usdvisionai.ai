@@ -31,12 +31,15 @@ export const onRequestPost = async (context: any): Promise<Response> => {
   if (name.length < 2 || name.length > 80 || /[<>{}\\]/.test(name)) return json({ error: 'Please enter your full name (2–80 characters).' }, 400);
   if (!COURSES[course]) return json({ error: 'Unknown course.' }, 400);
 
-  // AI Foundations (2027 edition): a passed final assessment, scored on the server, is required.
-  if (course === 'F') {
+  // 2027 editions: a passed final assessment, scored on the server, is required for every course.
+  const FINAL_PAGE: Record<string, string> = {
+    F: '/academy/courses/ai-foundations/final/', D: '/academy/courses/ai-deep-dive/final/', B: '/academy/courses/ai-builder/final/',
+  };
+  if (FINAL_PAGE[course]) {
     const pass = await verifyAny(secret, String(b?.pass || ''));
     const marker = String(user.id).replace(/-/g, '').slice(0, 12);
-    if (!pass || pass.k !== 'P' || pass.c !== 'F' || pass.u !== marker) {
-      return json({ error: 'Pass the AI Foundations final assessment first.', final: '/academy/courses/ai-foundations/final/' }, 403);
+    if (!pass || pass.k !== 'P' || pass.c !== course || pass.u !== marker) {
+      return json({ error: `Pass the ${COURSES[course].split(' —')[0]} final assessment first.`, final: FINAL_PAGE[course] }, 403);
     }
   }
 

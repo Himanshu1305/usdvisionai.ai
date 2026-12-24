@@ -26,7 +26,7 @@ FOOTER = ('<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Acade
           '<a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; '
           '<a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; '
           '<a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>\n'
-          '<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. '
+          '<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, Kestrel Mutual, AsterWorks, JanSetu and Halden Retail are fictional. '
           'This is education, not legal, financial or security advice.</p></div></footer>')
 
 
