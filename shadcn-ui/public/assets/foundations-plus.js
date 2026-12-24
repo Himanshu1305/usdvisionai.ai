@@ -208,7 +208,7 @@
     var i = LESSONS.map(function (l) { return l.id; }).indexOf(id);
     var prev = LESSONS[i - 1], next = LESSONS[i + 1];
     return (prev ? '<a class="fp-btn alt" href="' + BASE + prev.slug + '/">&larr; ' + esc(prev.title) + '</a>' : '<a class="fp-btn alt" href="/academy/courses/ai-foundations/">&larr; Back to AI Foundations</a>') +
-      (next ? '<a class="fp-btn" href="' + BASE + next.slug + '/">Next: ' + esc(next.title) + ' &rarr;</a>' : '<a class="fp-btn" href="/academy/courses/ai-foundations/">Back to AI Foundations &rarr;</a>');
+      (next ? '<a class="fp-btn" href="' + BASE + next.slug + '/">Next: ' + esc(next.title) + ' &rarr;</a>' : '<a class="fp-btn" href="/academy/courses/ai-foundations/final/">Next: capstone and final assessment &rarr;</a>');
   }
   function lessonList(root) {
     var d = load();

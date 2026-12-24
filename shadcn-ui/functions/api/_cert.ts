@@ -61,3 +61,37 @@ export function json(body: unknown, status = 200): Response {
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
   });
 }
+
+// Generic signed payloads (final-assessment attempts and passes). They carry a
+// `k` field and no `n`, so they can never verify as a certificate.
+export async function signAny(secret: string, p: Record<string, unknown>): Promise<string> {
+  const body = b64u(enc.encode(JSON.stringify(p)));
+  return `${body}.${await hmac(secret, 'x:' + body)}`;
+}
+
+export async function verifyAny(secret: string, token: string): Promise<any | null> {
+  const [body, sig] = String(token || '').split('.');
+  if (!body || !sig || body.length > 4000) return null;
+  const expected = await hmac(secret, 'x:' + body);
+  if (expected.length !== sig.length) return null;
+  let diff = 0;
+  for (let i = 0; i < sig.length; i++) diff |= expected.charCodeAt(i) ^ sig.charCodeAt(i);
+  if (diff !== 0) return null;
+  try { return JSON.parse(new TextDecoder().decode(fromB64u(body))); } catch { return null; }
+}
+
+// Signed-in learner with a confirmed email, or an error response.
+export async function learner(context: any): Promise<{ marker: string; id: string; meta: any; auth: string; supa: string } | Response> {
+  const env = context.env || {};
+  const supa = env.SUPABASE_URL_OVERRIDE || SUPABASE_URL;
+  const auth = context.request.headers.get('Authorization') || '';
+  if (!/^Bearer\s+[A-Za-z0-9._-]{20,}$/.test(auth)) return json({ error: 'Please log in to take the final assessment.', login: true }, 401);
+  let user: any = null;
+  try {
+    const r = await fetch(`${supa}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON, Authorization: auth } });
+    if (r.ok) user = await r.json();
+  } catch { /* handled below */ }
+  if (!user?.id) return json({ error: 'Your session has expired. Please log in again.', login: true }, 401);
+  if (user.email && !user.email_confirmed_at && !user.confirmed_at) return json({ error: 'Please confirm your email address first, then try again.' }, 403);
+  return { id: String(user.id), marker: String(user.id).replace(/-/g, '').slice(0, 12), meta: user.user_metadata || {}, auth, supa };
+}

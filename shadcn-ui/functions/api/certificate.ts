@@ -1,4 +1,4 @@
-import { COURSES, SUPABASE_ANON, SUPABASE_URL, json, sign } from './_cert';
+import { COURSES, SUPABASE_ANON, SUPABASE_URL, json, sign, verifyAny } from './_cert';
 
 // POST { name, course } with "Authorization: Bearer <Supabase access token>"
 // -> { token, id, issued, course, name, recorded }
@@ -30,6 +30,15 @@ export const onRequestPost = async (context: any): Promise<Response> => {
   const course = String(b?.course || '');
   if (name.length < 2 || name.length > 80 || /[<>{}\\]/.test(name)) return json({ error: 'Please enter your full name (2–80 characters).' }, 400);
   if (!COURSES[course]) return json({ error: 'Unknown course.' }, 400);
+
+  // AI Foundations (2027 edition): a passed final assessment, scored on the server, is required.
+  if (course === 'F') {
+    const pass = await verifyAny(secret, String(b?.pass || ''));
+    const marker = String(user.id).replace(/-/g, '').slice(0, 12);
+    if (!pass || pass.k !== 'P' || pass.c !== 'F' || pass.u !== marker) {
+      return json({ error: 'Pass the AI Foundations final assessment first.', final: '/academy/courses/ai-foundations/final/' }, 403);
+    }
+  }
 
   const d = new Date().toISOString().slice(0, 10);
   const token = await sign(secret, { n: name, c: course, d, u: String(user.id).replace(/-/g, '').slice(0, 12) });

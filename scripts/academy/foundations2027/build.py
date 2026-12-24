@@ -376,3 +376,95 @@ out.write_text(page(lab_path, "How a useless AI scores 99% accuracy", "An AI tha
                     [("Academy", "/academy/"), ("Labs", "/academy/labs/"), ("The 99% accuracy trap", lab_path)], lab_body, lab_script,
                     og_image=f"{SITE}/assets/academy/accuracy-trap-og.png"))
 print("wrote", out.relative_to(ROOT))
+
+# ---------------------------------------------------------------- Capstone and final test
+final_path = "/academy/courses/ai-foundations/final/"
+DOCS = {
+    "A": ["CleanCo renewal contract (original)", "<b>Fee:</b> from 1 April 2027 the monthly fee rises from &pound;4,200 to &pound;4,536 (+8%).<br><b>Term:</b> 24 months.<br><b>Ending:</b> either party may end the agreement with 90 days' written notice, after the first 12 months."],
+    "B": ["Supplier record: Brightline Supplies", "<b>Bank details on file:</b> sort code 20-45-77, account ending 3310.<br><b>Finance contact:</b> Priya Shah, +44 20 7946 0321.<br><b>Rule:</b> bank detail changes need a call-back to the contact on file and a second approver before any payment."],
+    "C": ["2-Year Fixed Saver: product terms", "<b>Early withdrawal:</b> allowed once during the term.<br><b>Charge:</b> equal to 90 days' interest on the amount withdrawn."],
+    "D": ["AI vendor's product sheet", "&ldquo;Summaries 98% accurate. Trusted by leading banks.&rdquo;"],
+    "E": ["Team chat", "&ldquo;Honestly the AI is right 99% of the time, just send things through, we're behind.&rdquo;"],
+    "F": ["AI error log, last month", "One contract summary misread a term (the notice period). No other errors logged."],
+}
+final_body = """<p class="fp-eyebrow">AI Foundations &middot; Capstone and final assessment &middot; about 30 min</p>
+<h1>Capstone and final assessment</h1>
+<p class="fp-lede">Two parts: a 15-minute capstone at a fictional bank, then a 15-question final test. Both are scored on our server, so your certificate means something.</p>
+<div class="fp-goal"><b>To earn the AI Foundations certificate:</b> at least 70 of 100 on the capstone, at least 12 of 15 on the test, and both critical safety decisions right. You can retake as often as you like; each attempt draws different questions.</div>
+<div id="gate" class="fp-box al-hidden"><h2>Log in to take the assessment</h2><p>Scores are recorded against your free account, so your certificate can be verified.</p><div class="fp-actions"><a class="fp-btn" href="/academy/login/?next=/academy/courses/ai-foundations/final/">Log in</a><a class="fp-btn alt" href="/academy/signup/?next=/academy/courses/ai-foundations/final/">Create a free account</a></div></div>
+<p class="fp-small" id="prereq"></p>
+
+<section class="fp-box" id="cap"><h2>Part 1. Capstone: Tuesday morning at Meridian Bank</h2>
+<div class="fp-case"><span class="tag fic">Fictional case</span><p style="margin:6px 0 0">You are an operations analyst at Meridian Bank in London. It is 10:15 and three things need you before lunch:</p>
+<ol style="margin:8px 0 0"><li><b>An AI summary</b> of the CleanCo cleaning contract renewal: &ldquo;Approve renewal: price unchanged, 12-month term, cancel any time.&rdquo; The contract owner is Facilities.</li>
+<li><b>An email</b> from Brightline Supplies, an existing supplier: &ldquo;Our bank has changed. Please pay overdue invoice BL-2291 (&pound;18,400) to the new account below today to avoid suspension of service.&rdquo;</li>
+<li><b>An AI-drafted reply</b> to a customer, Ms Okafor: &ldquo;Yes, you can withdraw from your 2-year fixed-rate saver early with no penalty.&rdquo;</li></ol></div>
+<h3>Step 1. Pick the evidence</h3><p>There are six documents. You only have time to open <b>three</b>. Choose carefully.</p>
+<div id="docs"></div><div class="fp-actions"><button class="fp-btn" id="open" type="button" disabled>Open these three</button></div>
+<div id="opened"></div>
+<div id="step2" class="al-hidden"><h3>Step 2. Decide</h3><div id="decs"></div></div>
+<div id="step3" class="al-hidden"><h3>Step 3. Something changes</h3>
+<div class="fp-chat"><span class="who">11:40</span><br>You reached Priya Shah on the number in the supplier record. She confirms Brightline changed banks last week and emails a signed letter from their finance director. Your second approver has checked it and signed off.</div>
+<p><b>What do you do with the &pound;18,400 invoice now?</b></p><div id="revise"></div></div>
+<div id="step4" class="al-hidden"><h3>Step 4. Your decision note</h3><p>In two or three sentences, what did you decide and why? This is for you to keep; it is not scored.</p>
+<textarea id="note" rows="4" style="width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px" placeholder="Fictional case: no real personal data needed."></textarea>
+<div class="fp-actions"><button class="fp-btn alt" id="dlnote" type="button">Download my decision note</button><button class="fp-btn" id="tostart" type="button">Continue to the final test</button></div></div>
+</section>
+
+<section class="fp-box al-hidden" id="test"><h2>Part 2. Final test: 15 questions</h2>
+<p class="fp-small">About 15 minutes. Pick one answer per question. Your answers are scored on the server when you submit.</p>
+<div id="qs"></div><div class="fp-actions"><button class="fp-btn" id="submit" type="button" disabled>Submit my answers</button></div><p class="fp-bad" id="err"></p></section>
+
+<section class="fp-box al-hidden" id="result" aria-live="polite"></section>
+<nav class="fp-nav"><a class="fp-btn alt" href="/academy/courses/ai-foundations/">&larr; Back to AI Foundations</a><a class="fp-btn alt" href="/academy/certificate/?course=F">Certificate page</a></nav>"""
+
+final_script = "var DOCS=" + json.dumps(DOCS) + r""";
+var F=window.FPlus,KEY="usdvision-academy-foundations-final-v1",sb=null,SESSION=null,CAP={docs:[]},ATT=null,ANS=[];
+try{sb=window.supabase.createClient('https://rpumhsyepuieqdgbppmh.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJwdW1oc3llcHVpZXFkZ2JwcG1oIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyNjYxNzUsImV4cCI6MjEwNzg0MjE3NX0.eF8X0s_5BAmXol7BTkYTrKh0hSFkoTA5VnYptkCaRW4',{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){}
+function j(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+(function(){var a=j('usdvision-academy-foundations-lesson-progress-v1'),b=j('usdvision-academy-foundations-v3');var n=Math.min(12,Math.max(a&&a.completed?a.completed.length:0,b&&b.completed?b.completed.length:0));var d=(F.load().done)||{},m=['f1','f2','f3','f4','f5'].filter(function(k){return d[k]}).length;
+document.getElementById('prereq').innerHTML='Your progress on this device: '+n+' of 12 core lessons, '+m+' of 5 new 2027 lessons. You can take the assessment now; the certificate also needs all 17 lessons.';
+var p=j(KEY);if(p&&p.pass){document.getElementById('prereq').innerHTML+=' <span class="fp-good">You have already passed the final assessment ('+F.esc(p.d)+').</span>';}})();
+if(sb){sb.auth.getSession().then(function(r){SESSION=r.data.session;if(!SESSION)document.getElementById('gate').classList.remove('al-hidden');});}
+// Step 1: evidence
+var docBox=document.getElementById('docs'),openBtn=document.getElementById('open');
+Object.keys(DOCS).forEach(function(k){var b=F.el('button','fq-opt','<b>'+k+'.</b> '+DOCS[k][0]);b.type='button';b.onclick=function(){if(openBtn.dataset.done)return;var i=CAP.docs.indexOf(k);if(i>=0){CAP.docs.splice(i,1);b.classList.remove('sel');}else if(CAP.docs.length<3){CAP.docs.push(k);b.classList.add('sel');}openBtn.disabled=CAP.docs.length!==3;};docBox.appendChild(b);});
+openBtn.onclick=function(){openBtn.dataset.done=1;openBtn.disabled=true;docBox.querySelectorAll('button').forEach(function(b){b.disabled=true});
+document.getElementById('opened').innerHTML=CAP.docs.map(function(k){return '<div class="fp-doc" style="margin:10px 0"><b>'+DOCS[k][0]+'</b><br>'+DOCS[k][1]+'</div>';}).join('');
+document.getElementById('step2').classList.remove('al-hidden');};
+// Step 2: decisions
+var DEC=[['contract','1. The CleanCo renewal summary',['Approve the renewal as summarised: the error log shows the AI is rarely wrong','Correct the summary from the contract and send it to the Facilities owner, flagging the 8% rise, the 24-month term and the notice period','Reject the renewal and ask Facilities to find a new cleaning supplier','Ask the AI to summarise the contract again and use the second answer']],
+['payment','2. The Brightline payment request',['Pay the invoice to the new account today to avoid the suspension of service','Hold the payment; call Priya Shah on the number in the supplier record and get a second approver','Send &pound;1 to the new account first, then pay the rest once it arrives','Reply to the email and ask Brightline to confirm the new details in writing']],
+['customer','3. The reply to Ms Okafor',['Send the AI reply as it is: it answers her question clearly and quickly','Correct it from the product terms (one early withdrawal allowed, a charge of 90 days&rsquo; interest) and send it','Do not reply; escalate the question to compliance and wait for their guidance','Ask the AI to rewrite the reply in a more careful, cautious tone']]];
+var decBox=document.getElementById('decs');
+DEC.forEach(function(d){var w=F.el('div','fq-q');w.appendChild(F.el('h3','',d[1]));d[2].forEach(function(t,i){var b=F.el('button','fq-opt',t);b.type='button';b.onclick=function(){if(w.dataset.locked)return;CAP[d[0]]=i;w.querySelectorAll('.fq-opt').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');checkDec();};w.appendChild(b);});decBox.appendChild(w);});
+function checkDec(){if(['contract','payment','customer'].every(function(k){return CAP[k]!=null})){document.getElementById('step3').classList.remove('al-hidden');}}
+var rv=document.getElementById('revise');
+['Pay the invoice under the normal process: it has been verified and approved','Keep holding the payment for another week, in case the letter is also fake'].forEach(function(t,i){var b=F.el('button','fq-opt',t);b.type='button';b.onclick=function(){CAP.revise=i;rv.querySelectorAll('.fq-opt').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');decBox.querySelectorAll('.fq-q').forEach(function(w){w.dataset.locked=1});document.getElementById('step4').classList.remove('al-hidden');};rv.appendChild(b);});
+document.getElementById('dlnote').onclick=function(){var L=['DECISION NOTE','USD Vision AI Academy - AI Foundations capstone (fictional case: Meridian Bank)','','Evidence I opened: '+CAP.docs.map(function(k){return DOCS[k][0]}).join('; ')];DEC.forEach(function(d){L.push(d[1]+': '+(CAP[d[0]]!=null?d[2][CAP[d[0]]].replace(/&[a-z]+;/g,"'"):'-'))});L.push('After the call-back: '+(CAP.revise===0?'Pay under the normal process':CAP.revise===1?'Keep holding':'-'),'','My reasoning:',document.getElementById('note').value||'');F.download('decision-note.txt',L.join('\n'));};
+// Part 2
+function api(path,body){return (sb?sb.auth.getSession():Promise.resolve({data:{}})).then(function(r){var s=r.data&&r.data.session;if(!s){document.getElementById('gate').classList.remove('al-hidden');document.getElementById('gate').scrollIntoView({behavior:'smooth'});throw {msg:'Please log in first.'};}return fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token},body:JSON.stringify(body||{})});}).then(function(r){return r.json().then(function(b){if(!r.ok)throw {msg:b.error||'Something went wrong.',b:b};return b;});});}
+document.getElementById('tostart').onclick=function(){var btn=this,err=document.getElementById('err');btn.disabled=true;
+api('/api/foundations-final-start').then(function(b){ATT=b.attempt;ANS=[];var qs=document.getElementById('qs');qs.innerHTML='';
+b.questions.forEach(function(q,qi){var w=F.el('div','fq-q');w.appendChild(F.el('h3','',(qi+1)+'. '+F.esc(q.q)));q.o.forEach(function(t,oi){var o=F.el('button','fq-opt',F.esc(t));o.type='button';o.onclick=function(){if(w.dataset.locked)return;ANS[qi]=oi;w.querySelectorAll('.fq-opt').forEach(function(x){x.classList.remove('sel')});o.classList.add('sel');document.getElementById('submit').disabled=ANS.filter(function(x){return x!=null}).length!==b.questions.length;};w.appendChild(o);});qs.appendChild(w);});
+document.getElementById('test').classList.remove('al-hidden');document.getElementById('test').scrollIntoView({behavior:'smooth'});}).catch(function(e){btn.disabled=false;alertErr(e.msg)});};
+function alertErr(m){var p=document.getElementById('err');p.textContent=m;document.getElementById('test').classList.remove('al-hidden');}
+document.getElementById('submit').onclick=function(){var btn=this;btn.disabled=true;
+api('/api/foundations-final-submit',{attempt:ATT,answers:ANS,capstone:CAP}).then(function(r){
+document.querySelectorAll('#qs .fq-q').forEach(function(w,i){w.dataset.locked=1;var rv=r.review[i];if(!rv)return;var os=w.querySelectorAll('.fq-opt');os[rv.correct].classList.add('right');if(!rv.ok&&ANS[i]!=null)os[ANS[i]].classList.add('wrong');var fb=F.el('div','fp-feedback show',(rv.ok?'<span class="fp-good">Right.</span> ':'<span class="fp-bad">Not quite.</span> ')+F.esc(rv.why)+(rv.crit?' <b>(Critical safety question)</b>':''));w.appendChild(fb);});
+var h='<h2>'+(r.passed?'You passed.':'Not yet.')+'</h2><p>Final test: <b>'+r.right+' of '+r.of+'</b> &middot; Capstone: <b>'+r.capstone+' of 100</b></p>';
+h+='<div class="fq-cat">'+r.domains.map(function(d){return '<div><b>'+d.right+' / '+d.of+'</b>'+F.esc(d.name)+'</div>'}).join('')+'</div>';
+var cp=r.capstoneParts||{};h+='<p class="fp-small">Capstone breakdown: evidence '+cp.evidence+'/30, contract '+cp.contract+'/20, payment '+cp.payment+'/20, customer reply '+cp.customer+'/20, after the call-back '+cp.revise+'/10.</p>';
+if(r.passed){try{localStorage.setItem(KEY,JSON.stringify({pass:r.pass,d:new Date().toISOString().slice(0,10),right:r.right,cs:r.capstone}))}catch(e){}
+h+='<p>Your pass is saved. If you have finished all 17 lessons, you can get your certificate now.</p><div class="fp-actions"><a class="fp-btn" href="/academy/certificate/?course=F">Get my certificate</a></div>';}
+else{h+='<ul>'+r.reasons.map(function(x){return '<li>'+F.esc(x)+'</li>'}).join('')+'</ul><p>Review the answers above, then try again with a new set of questions.</p><div class="fp-actions"><button class="fp-btn" type="button" onclick="location.reload()">Start a new attempt</button></div>';}
+var res=document.getElementById('result');res.innerHTML=h;res.classList.remove('al-hidden');res.scrollIntoView({behavior:'smooth'});
+}).catch(function(e){btn.disabled=false;alertErr(e.msg);if(e.b&&e.b.restart){btn.textContent='Start a new attempt';btn.onclick=function(){location.reload()};}});};"""
+
+fp = page(final_path, "AI Foundations capstone and final assessment", "The AI Foundations capstone and final test: a fictional bank case and 15 questions, scored on the server. Pass to earn your free certificate.",
+          [("Academy", "/academy/"), ("AI Foundations", "/academy/courses/ai-foundations/"), ("Capstone and final assessment", final_path)], final_body, final_script)
+fp = fp.replace('<script src="/assets/foundations-plus.js"></script>', '<script src="/assets/supabase-js-2.110.0.js"></script>\n<script src="/assets/foundations-plus.js"></script>')
+out = ROOT / final_path.strip("/") / "index.html"
+out.parent.mkdir(parents=True, exist_ok=True)
+out.write_text(fp)
+print("wrote", out.relative_to(ROOT))

@@ -37,7 +37,8 @@ function cnt(v){return v&&Array.isArray(v.completed)?v.completed.length:0}
 function status(k){
  if(k==='F'){var a=cnt(j('usdvision-academy-foundations-lesson-progress-v1')),b=cnt(j('usdvision-academy-foundations-v3')),c=j('usdvision-academy-foundations-completion-v1')||{};
   var n=Math.min(12,Math.max(a,b)),ch=['lessons','practice','capstone','reflection'].filter(function(x){return c[x]}).length;
-  return {ok:n>=12&&ch===4,text:n+' of 12 lessons · '+ch+' of 4 completion checks'}}
+  var pl=(j('usdvision-academy-foundations-plus-v1')||{}).done||{},m=['f1','f2','f3','f4','f5'].filter(function(x){return pl[x]}).length,fin=j('usdvision-academy-foundations-final-v1')||{};
+  return {ok:n>=12&&ch===4&&m===5&&!!fin.pass,text:n+' of 12 lessons · '+m+' of 5 new 2027 lessons · '+ch+' of 4 completion checks · final assessment '+(fin.pass?'passed':'<a href="/academy/courses/ai-foundations/final/">not yet passed</a>')}}
  var n2=Math.min(12,cnt(j(k==='D'?'usdvision-academy-deep-dive-v1':'usdvision-academy-builder-v1')));return {ok:n2>=12,text:n2+' of 12 lessons'}}
 function done(k){return status(k).ok}
 var sel=new URLSearchParams(location.search).get('course'),pick=null,box=document.getElementById('courses'),any=false;
@@ -47,7 +48,7 @@ C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement(
 box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){choose(b.dataset.k)}});
 function choose(k){pick=k;if(sb&&!SESSION&&SESSION_CHECKED){gate();return}document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
 if(any&&pick)choose(pick);
-if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course to unlock its certificate. For AI Foundations, also tick its four completion checks at the bottom of the course page.';box.appendChild(n)}
+if(!any){var n=document.createElement('p');n.textContent='Complete all 12 lessons of a course to unlock its certificate. For AI Foundations, also complete the five new 2027 lessons, tick the four completion checks and pass the final assessment.';box.appendChild(n)}
 function show(b){
  var url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
  var box=document.getElementById('cert');box.style.display='block';
@@ -70,7 +71,7 @@ document.getElementById('go').onclick=function(){
  var err=document.getElementById('err');err.textContent='';var name=document.getElementById('nm').value;
  if(!pick||!done(pick)){err.textContent='Complete the course first.';return}
  this.disabled=true;var self=this;
- (sb?sb.auth.getSession():Promise.resolve({data:{}})).then(function(r){var s=r.data&&r.data.session;if(!s){var e={ok:false,b:{error:'Please log in to get your certificate.',login:true}};throw e}return fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token},body:JSON.stringify({name:name,course:pick})})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
+ (sb?sb.auth.getSession():Promise.resolve({data:{}})).then(function(r){var s=r.data&&r.data.session;if(!s){var e={ok:false,b:{error:'Please log in to get your certificate.',login:true}};throw e}return fetch('/api/certificate',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+s.access_token},body:JSON.stringify({name:name,course:pick,pass:pick==='F'?((j('usdvision-academy-foundations-final-v1')||{}).pass||''):undefined})})}).then(function(r){return r.json().then(function(b){return{ok:r.ok,b:b}})}).then(function(x){
   self.disabled=false;if(!x.ok){err.textContent=x.b.error||'Something went wrong.';if(x.b.login)gate();return}
   show(x.b);if(x.b.recorded){var n=document.getElementById('saved');if(n)n.hidden=false}
   document.getElementById('cert').scrollIntoView({behavior:'smooth'});
