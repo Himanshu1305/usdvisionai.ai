@@ -120,4 +120,8 @@
 
 
 
+<script>
+(function(){function add(){if(document.getElementById("lab-accuracy-trap"))return;var h=[].slice.call(document.querySelectorAll("h1")).filter(function(x){return /Break it open/.test(x.textContent)})[0];if(!h)return;var p=h.nextElementSibling&&h.nextElementSibling.tagName==="P"?h.nextElementSibling:h;var a=document.createElement("a");a.id="lab-accuracy-trap";a.href="/academy/labs/accuracy-trap/";a.style.cssText="display:block;margin:18px 0;padding:16px 20px;border-radius:14px;background:#0a1f3d;color:#fff;text-decoration:none;max-width:720px";a.innerHTML='<span style="font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#e5c77f">New lab</span><br><b style="font-size:1.2rem">How a useless AI scores 99% accuracy &rarr;</b><br><span style="color:#cfd8e6">Work it out in 3 minutes, then see what the headline number hides.</span>';p.insertAdjacentElement("afterend",a);}
+add();setInterval(add,800);})();
+</script>
 <script defer src="/assets/academy-footer.js"></script></body></html>

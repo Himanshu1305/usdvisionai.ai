@@ -445,16 +445,49 @@
   function correctDuration() {
     const body = document.body;
     if (!body) return;
+    const swaps = [
+      ["12 lessons · 4–5 hours · 100% browser-based", "17 lessons · about 2–2.5 hours · 100% browser-based"],
+      ["12 lessons · about 1.5–2 hours · 100% browser-based", "17 lessons · about 2–2.5 hours · 100% browser-based"],
+      ["This is a 4–5 hour guided foundation:", "This is a 2–2.5 hour guided foundation, with five new lessons for 2027:"],
+      ["This is a 1.5–2 hour guided foundation:", "This is a 2–2.5 hour guided foundation, with five new lessons for 2027:"],
+      ["In twelve lessons you learn", "In seventeen lessons you learn"]
+    ];
     const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
     let node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue.includes("12 lessons · 4–5 hours · 100% browser-based")) {
-        node.nodeValue = node.nodeValue.replace("12 lessons · 4–5 hours · 100% browser-based", "12 lessons · about 1.5–2 hours · 100% browser-based");
-      }
-      if (node.nodeValue.includes("This is a 4–5 hour guided foundation:")) {
-        node.nodeValue = node.nodeValue.replace("This is a 4–5 hour guided foundation:", "This is a 1.5–2 hour guided foundation:");
+      for (const [a, b] of swaps) {
+        if (node.nodeValue.includes(a)) node.nodeValue = node.nodeValue.replace(a, b);
       }
     }
+  }
+
+  // 2027 edition: five new lessons (F1-F5), built as standalone pages under /academy/courses/ai-foundations/2027/
+  const plusKey = "usdvision-academy-foundations-plus-v1";
+  const plusLessons = [
+    ["accuracy-trap", "The 98% accuracy trap", 9, "Turn an accuracy claim into real counts of right and wrong decisions."],
+    ["when-ai-agrees", "When AI agrees with you", 7, "Spot agreement that is not evidence, and get a real challenge."],
+    ["check-the-document", "The document looks right. Is it?", 9, "Catch quiet errors in AI summaries of invoices and reports."],
+    ["person-on-the-screen", "Can you trust the person on the screen?", 8, "Verify urgent requests for money, data or access."],
+    ["what-you-still-know", "What should you still know yourself?", 7, "Delegate to AI without losing the skills you need to check it."]
+  ];
+  function addPlusLessons() {
+    if (document.getElementById("foundations-2027")) return;
+    const anchor = document.getElementById("foundations-path");
+    if (!anchor) return;
+    let done = {};
+    try { done = (JSON.parse(localStorage.getItem(plusKey) || "{}").done) || {}; } catch (_) {}
+    const count = plusLessons.filter((l, i) => done["f" + (i + 1)]).length;
+    const sec = document.createElement("section");
+    sec.id = "foundations-2027";
+    sec.setAttribute("aria-label", "New lessons for 2027");
+    sec.style.cssText = "margin:28px 0;padding:22px 24px;border:1px solid #c7d8ef;border-radius:16px;background:#f4f8fd";
+    sec.innerHTML = '<span style="font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0a6a8b">New for 2027 · part of the core path</span>' +
+      '<h2 style="margin:6px 0 6px">Five lessons on judgment: F1 to F5</h2>' +
+      '<p style="margin:0 0 10px">Short, hands-on lessons on the mistakes that cost real organisations money: accuracy claims, agreeable assistants, misread documents, deepfake requests and losing your own skills. About 40 minutes in total. ' + count + ' of 5 complete.</p>' +
+      '<ol style="list-style:none;padding:0;margin:0">' + plusLessons.map((l, i) =>
+        '<li style="display:flex;justify-content:space-between;gap:12px;background:#fff;border:1px solid #dbe4f0;border-radius:10px;padding:10px 14px;margin:8px 0"><span><b>F' + (i + 1) + '. <a href="/academy/courses/ai-foundations/2027/' + l[0] + '/">' + l[1] + '</a></b><br><span style="font-size:.9rem;color:#4a5a70">' + l[3] + '</span></span><span style="white-space:nowrap;font-weight:700;' + (done["f" + (i + 1)] ? 'color:#1d6b45">✓ Done' : 'color:#4a5a70">' + l[2] + ' min') + '</span></li>').join("") + '</ol>' +
+      '<p style="margin:12px 0 0;font-size:.9rem">Start with the free lab: <a href="/academy/labs/accuracy-trap/">How a useless AI scores 99% accuracy</a>.</p>';
+    anchor.insertAdjacentElement("afterend", sec);
   }
 
   function install() {
@@ -465,6 +498,7 @@
     }
     if (!coursePath()) return;
     correctDuration();
+    addPlusLessons();
     addStudio();
     addLessonExtension();
     refreshProgress();

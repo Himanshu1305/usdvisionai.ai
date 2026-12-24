@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The 98% accuracy trap: AI Foundations lesson F1 | USD Vision AI Academy</title>
+<meta name="description" content="Why a useless AI can score 99% accuracy, and the four numbers to ask for instead. Interactive lab, real FTC case, quick check. Free.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-foundations/2027/accuracy-trap/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="The 98% accuracy trap: AI Foundations lesson F1"><meta property="og:description" content="Why a useless AI can score 99% accuracy, and the four numbers to ask for instead. Interactive lab, real FTC case, quick check. Free.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-foundations/2027/accuracy-trap/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The 98% accuracy trap: AI Foundations lesson F1"><meta name="twitter:description" content="Why a useless AI can score 99% accuracy, and the four numbers to ask for instead. Interactive lab, real FTC case, quick check. Free."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Foundations", "item": "https://usdvisionai.com/academy/courses/ai-foundations/"}, {"@type": "ListItem", "position": 3, "name": "F1. The 98% accuracy trap", "item": "https://usdvisionai.com/academy/courses/ai-foundations/2027/accuracy-trap/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-foundations/">AI Foundations</a> / F1. The 98% accuracy trap</p>
+<p class="fp-eyebrow">AI Foundations &middot; 2027 edition &middot; Lesson F1 of 5 &middot; 9 min</p>
+<h1>The 98% accuracy trap</h1>
+<p class="fp-goal"><b>After this lesson you can</b> turn any accuracy claim into real counts of right and wrong decisions before you trust it.</p>
+<div class="fp-case"><span class="tag">Real case</span><h3 style="margin:4px 0">IntelliVision, United States, 2024&ndash;25</h3>
+<p>IntelliVision sold facial recognition for home security systems. It claimed one of the highest accuracy rates on the market and zero gender or racial bias, from training on millions of faces. The US Federal Trade Commission said the company could not back these claims and had not trained on millions of faces. Under the final order of January 2025, it may not make accuracy or bias claims unless competent and reliable testing supports them.</p>
+<p class="fp-small"><b>The lesson:</b> a headline accuracy number is a claim, not evidence. Your job is to ask what sits behind it.</p></div>
+<h2>The idea</h2>
+<p>Accuracy is the share of all decisions that were right. That sounds like the number you want. Often it is not.</p>
+<p>When the thing you are looking for is rare, such as fraud, a disease or a security threat, a system can be right almost every time by never finding it. A fraud screen that waves everything through scores 99% when 1 in 100 transactions is fraud. It also catches nothing.</p>
+<p>So before you trust any accuracy figure, turn it into four plain counts: how many real cases there are, how many the system catches, how many honest cases it wrongly flags, and of the cases it flags, how many are real.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> never accept one accuracy number. Ask for the real cases caught, the false alarms, and the share of flags that are real, tested on data like yours.</div>
+<section class="fp-box" id="activity"><h2>Try it</h2>
+<p>A fraud screen checks card payments at Nivara Commerce. Start with the simplest possible &ldquo;AI&rdquo;: one that approves everything.</p>
+<div id="lab"></div>
+<div id="decide" class="al-hidden" style="margin-top:18px">
+<h3>Your decision</h3>
+<p>A vendor offers Nivara a fraud screen with &ldquo;99% accuracy&rdquo;. Fraud is about 1% of payments. What do you do?</p>
+<div id="dec"></div><div class="fp-feedback" id="dec-fb"></div></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: performance-claim review card</h2>
+<p>Six questions to put to any vendor, colleague or report that quotes an accuracy figure. Keep it next to your next AI proposal.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download performance-claim review card</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device. <span id="done-next"></span></div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://search.ftc.gov/news-events/news/press-releases/2025/01/ftc-finalizes-order-prohibiting-intellivision-making-deceptive-claims-about-its-facial-recognition" rel="noopener" target="_blank">FTC: final order against IntelliVision (January 2025)</a></li><li><a href="https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-takes-action-against-intellivision-technologies-deceptive-claims-about-its-facial-recognition" rel="noopener" target="_blank">FTC: action against IntelliVision (December 2024)</a></li><li><a href="/academy/labs/accuracy-trap/" rel="noopener" target="_blank">Public lab: How a useless AI scores 99% accuracy</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/">AI automation for business &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Companies named Meridian Bank, Nivara Commerce and AsterWorks are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus,LID="f1";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+var decided=false;
+F.accuracyLab(document.getElementById("lab"),{onReveal:function(){document.getElementById("decide").classList.remove("al-hidden");}});
+var D=[["Approve it: 99% is excellent","bad","No. The approve-everything screen also scores 99%. The number says nothing about fraud caught."],
+["Ask for fraud caught, false alarms and flags that are real, tested on a sample of Nivara's own payments, then decide","good","Yes. These numbers tell you whether it does the job and how much review work it creates. Then you can approve with a review step if it earns it."],
+["Reject AI fraud screening: accuracy figures cannot be trusted","mid","Too far. A model like the 'decent' preset (90% caught, 2% false alarms) can cut losses a lot when a person reviews the flags. Rejecting it keeps the fraud."]];
+var dec=document.getElementById("dec"),fb=document.getElementById("dec-fb");
+D.forEach(function(d){var b=F.el("button","fq-opt",F.esc(d[0]));b.type="button";b.onclick=function(){dec.querySelectorAll("button").forEach(function(x){x.classList.remove("sel");});b.classList.add("sel");fb.innerHTML='<span class="fp-'+d[1]+'">'+(d[1]=="good"?"Strong call.":d[1]=="mid"?"Partly.":"Risky.")+'</span> '+d[2];fb.classList.add("show");};dec.appendChild(b);});
+F.quiz(document.getElementById("fq"),[{"q": "100,000 payments, 1% are fraud. A model catches 90% of fraud and wrongly flags 2% of honest payments. Roughly what share of flagged payments are really fraud?", "o": ["About 90%", "About 98%", "About 31%", "About 2%"], "a": 2, "why": "It catches 900 frauds but also flags 1,980 honest payments (2% of 99,000). So 900 of 2,880 flags are fraud: about 31%. Still useful with a review step, but not for blocking payments automatically."}, {"q": "A document classifier is 97% accurate. Every error is on handwritten forms, which come mostly from one customer group. What should the operations manager do?", "o": ["Approve it everywhere: 97% is high", "Stop all automation until handwriting is 100% accurate", "Automate typed forms, keep a checked route for handwritten ones and test them separately", "Ask customers to stop sending handwritten forms"], "a": 2, "why": "Averages hide who carries the errors. Approving with limits keeps the value where the system works and protects the group it fails."}, {"q": "You tested a spam filter on 2,000 of your own emails. It catches 95% of spam and wrongly blocks 0.1% of real email, and blocked mail goes to a folder people can check. What is the best call?", "o": ["Approve it and check the blocked folder each week", "Hold it until it catches 100% of spam", "Ask the vendor for its overall accuracy figure", "Reject it because 5% of spam still gets through"], "a": 0, "why": "This is good evidence on your own data, the harm of a mistake is small and recoverable, and there is a safety net. Approving is the right call. Refusing would keep a real cost for no benefit."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("performance-claim-review-card.txt",["PERFORMANCE-CLAIM REVIEW CARD","USD Vision AI Academy - AI Foundations F1","","Before you trust an accuracy figure, ask:","","1. How common is the thing we are looking for in OUR data? (base rate)","2. Of the real cases, how many does it catch? (detection rate)","3. How many honest cases does it wrongly flag, per month, at our volume? (false alarms)","4. Of the cases it flags, how many are real? (precision)","5. Was it tested on data like ours, by someone independent of the seller?","6. Which groups or document types carry most of the errors?","","Decide: approve / approve with limits and a review step / pause for evidence / reject.","Write down who owns the decision and what result would make you stop.","","usdvisionai.com/academy/labs/accuracy-trap/"].join("\n"));};
+</script>
+</body></html>
