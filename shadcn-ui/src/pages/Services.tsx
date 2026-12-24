@@ -25,6 +25,13 @@ export default function Services() {
       link: '/services/ai-automation',
     },
     {
+      icon: Target,
+      title: 'AI Readiness Review',
+      description: 'More AI pilots than evidence? We review every AI initiative against what it has actually shown, what a mistake would cost and how fast you could undo it. Vendor-neutral, fixed fee, with a 90-day plan your board can act on.',
+      features: ['Every AI initiative mapped: Bet, Build, Bound or Avoid', 'Ranked risks, each with a fix and an owner', 'Evidence checklist for projects you fund or renew', 'Two-page board summary and 90-day plan', 'Free 30-minute scoping call'],
+      link: '/services/ai-readiness-review',
+    },
+    {
       icon: Brain,
       title: 'AI Consulting & Strategy',
       description: 'Not sure where to start with AI? We sit down with you, look at your business, and figure out exactly where AI can make the biggest impact. No fluff, no overselling—just honest advice on what will actually move the needle for you.',

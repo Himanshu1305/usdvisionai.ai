@@ -28,6 +28,7 @@ const STATIC_ROUTES = [
   '/services',
   '/services/ai-automation',
   '/services/ai-consulting',
+  '/services/ai-readiness-review',
   '/services/ai-content-studio',
   '/services/ai-software-development',
   '/services/data-analytics',

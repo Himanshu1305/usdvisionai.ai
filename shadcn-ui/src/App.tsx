@@ -10,6 +10,7 @@ import About from './pages/About';
 import Services from './pages/Services';
 import AIAutomation from './pages/AIAutomation';
 import AIConsulting from './pages/AIConsulting';
+import AIReadinessReview from './pages/AIReadinessReview';
 import AIContentStudio from './pages/AIContentStudio';
 import AISoftwareDevelopment from './pages/AISoftwareDevelopment';
 import DataAnalytics from './pages/DataAnalytics';
@@ -46,6 +47,7 @@ const App = () => (
           <Route path="/services" element={<Services />} />
           <Route path="/services/ai-automation" element={<AIAutomation />} />
           <Route path="/services/ai-consulting" element={<AIConsulting />} />
+          <Route path="/services/ai-readiness-review" element={<AIReadinessReview />} />
           <Route path="/services/ai-content-studio" element={<AIContentStudio />} />
           <Route path="/services/ai-software-development" element={<AISoftwareDevelopment />} />
           <Route path="/services/data-analytics" element={<DataAnalytics />} />
