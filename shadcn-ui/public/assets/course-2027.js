@@ -20,8 +20,19 @@
     "ai-builder": {
       anchor: "builder-path", key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/",
       title: "Ten lessons on building AI you can defend: B1 to B10", mins: "about 3.5 hours",
-      intro: "No-code, browser-based system design: architecture choices, explanations versus evidence, memory and data lifecycle, retrieval diagnosis, abstention, evaluation integrity, safe actions, AI judges, multilingual reality and operating through change.",
-      lessons: []
+      intro: "No-code, browser-based system design: architecture choices, explanations versus evidence, memory and data lifecycle, retrieval diagnosis, abstention, evaluation integrity, safe actions, AI judges, multilingual reality and operating through change, ending in a capstone on the architecture canvas.",
+      lessons: [
+        ["choosing-the-architecture", "Choosing the right architecture", 20],
+        ["explanation-vs-evidence", "Can you trust an AI's explanation?", 18],
+        ["memory-and-data-lifecycle", "Memory, identity and data lifecycle", 22],
+        ["why-retrieval-failed", "Why did retrieval fail?", 22],
+        ["knowing-when-to-abstain", "Knowing when to abstain", 18],
+        ["passing-for-the-wrong-reason", "When the AI passes the test for the wrong reason", 22],
+        ["safe-action-taking", "Building safe action-taking systems", 24],
+        ["when-ai-evaluates-ai", "When AI evaluates AI", 20],
+        ["multilingual-multimodal", "Designing for multilingual and multimodal reality", 22],
+        ["operating-through-change", "Operating through change and failure", 22]
+      ]
     }
   };
   var m = location.pathname.match(/\/academy\/courses\/(ai-deep-dive|ai-builder)\/?$/);

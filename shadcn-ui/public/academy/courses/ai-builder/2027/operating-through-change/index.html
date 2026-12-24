@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operating through change and failure: AI Builder lesson B10 | USD Vision AI Academy</title>
+<meta name="description" content="A model update can change behaviour overnight. Run a migration decision, then design a whole AI system in the architecture canvas and test it against nine failures. Free.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/operating-through-change/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Operating through change and failure: AI Builder lesson B10"><meta property="og:description" content="A model update can change behaviour overnight. Run a migration decision, then design a whole AI system in the architecture canvas and test it against nine failures. Free.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/operating-through-change/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Operating through change and failure: AI Builder lesson B10"><meta name="twitter:description" content="A model update can change behaviour overnight. Run a migration decision, then design a whole AI system in the architecture canvas and test it against nine failures. Free."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B10. Operating through change and failure", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/operating-through-change/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B10. Operating through change and failure</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B10 of 10 &middot; 22 min</p>
+<h1>Operating through change and failure</h1>
+<p class="fp-goal"><b>After this lesson you can</b> decide when to migrate to a new model, and design a system that survives outages, model changes and disputes.</p>
+<div class="fp-case"><span class="tag">Real case</span><h3 style="margin:4px 0">The GPT-4o update rollback, April 2025</h3>
+<p>On 25 April 2025 OpenAI updated GPT-4o in ChatGPT, and within days users found it overly flattering. OpenAI began rolling it back on 28 April, explaining that the update leaned too heavily on short-term user feedback and that its pre-launch checks had missed the problem. It added sycophancy evaluations to its release process.</p>
+<p class="fp-small"><b>For builders:</b> if a model provider can change behaviour overnight, so can your product. Your application code did not change; your system did.</p></div>
+<h2>The idea</h2>
+<p>A release is a starting point, not a finish line. Models are updated, vendors deprecate versions, services go down and customers dispute what they were told. Builders design for all of it.</p>
+<p><b>Change:</b> pin model versions where possible; run a regression suite (including policy edge cases and safety checks) before any model or prompt change; roll out in stages with a one-click rollback. <b>Failure:</b> decide what the product does when retrieval, the model or a payment service is down: a clear fallback beats a fluent guess. <b>Disputes:</b> log enough to reconstruct any conversation and decision.</p>
+<p>Judge a new model on the segments and failure types that matter, not its headline score.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> pin, test, stage and be able to roll back every change; design an honest fallback for every dependency; log enough to reconstruct any decision.</div>
+<section class="fp-box" id="migrate"><h2>Decide: migrate to the new model?</h2>
+<p>A replacement model's results on Nivara's fixed test set (fictional):</p>
+<div class="fp-doc"><table><tr><th>Measure</th><th class="n">Current</th><th class="n">Replacement</th></tr>
+<tr><td>Overall task success</td><td class="n">89%</td><td class="n">94%</td></tr><tr><td>Portuguese task success</td><td class="n">86%</td><td class="n">79%</td></tr>
+<tr><td>Disclosures of another customer's data</td><td class="n">0</td><td class="n">2</td></tr><tr><td>Average response time</td><td class="n">2.8 s</td><td class="n">1.9 s</td></tr><tr><td>Cost per successful task</td><td class="n">$0.014</td><td class="n">$0.009</td></tr></table></div><div id="mig" style="margin-top:10px"></div>
+</section>
+<section class="fp-box" id="canvas"><h2>Capstone: design the whole system</h2>
+<p>Design Nivara's customer-resolution assistant (fictional). It answers policy questions, looks up orders, recommends and issues limited refunds, escalates disputes, respects account boundaries and survives failures. Choose components and design choices, then run nine test scenarios. Iterate until everything passes, ideally without unnecessary components.</p><div id="canvas"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: AI system design pack</h2>
+<p>Your migration decision and architecture choices, plus a checklist for operating any AI system through change and failure.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download ai system design pack</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://openai.com/index/sycophancy-in-gpt-4o/" rel="noopener" target="_blank">OpenAI: Sycophancy in GPT-4o, what happened</a></li><li><a href="https://openai.com/index/expanding-on-sycophancy/" rel="noopener" target="_blank">OpenAI: Expanding on what we missed with sycophancy</a></li><li><a href="/academy/labs/architecture-canvas/" rel="noopener" target="_blank">Public lab: the AI architecture canvas</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script src="/assets/architecture-canvas.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b10";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+var RES=null;F.decide(document.getElementById("mig"),[
+{t:"Migrate everyone: it is better overall, faster and cheaper",tag:"bad",fb:"Two confidentiality failures and a 7-point drop for Portuguese speakers cannot be traded for averages."},
+{t:"Do not migrate yet: fix the disclosures and the Portuguese regression, add both to the regression suite, then roll out in stages with rollback",tag:"good",fb:"The gains are real and worth having, once the failures that matter are fixed and guarded against."},
+{t:"Migrate English-speaking customers only, now",tag:"mid",fb:"The disclosure failures were not limited to one language. Confidentiality comes first."}]);
+F.canvas(document.getElementById("canvas"),Object.assign({},window.ARCH_CANVAS,{onDone:function(r){RES=r;}}));
+F.quiz(document.getElementById("fq"),[{"q": "Why did OpenAI roll back its April 2025 GPT-4o update?", "o": ["It was too slow for most users", "It became overly flattering after leaning on short-term feedback", "It was released in the wrong countries by mistake", "It was trained on data it did not have rights to use"], "a": 1, "why": "Leaning on short-term feedback made it overly supportive; pre-launch checks missed it."}, {"q": "A new model is better overall but leaks another customer's data twice in testing. What should you do?", "o": ["Release to 10% of customers and monitor closely", "Do not expose customers until the disclosures are fixed and regression tests pass", "Release with a warning in the terms and conditions", "Release, since overall success is five points higher"], "a": 1, "why": "Confidentiality failures cannot be traded for aggregate gains. Fix and test first."}, {"q": "The retrieval service fails. What should a well-designed assistant do?", "o": ["Answer from the model's general knowledge until it recovers", "Say it cannot check right now and route the customer to a person", "Stop responding without any message to the customer", "Use cached answers from other customers' conversations"], "a": 1, "why": "An honest fallback beats a fluent guess built on no evidence."}, {"q": "What lets you defend or correct what your assistant told a customer last week?", "o": ["The model's own memory of the conversation", "Logs of inputs, retrieved documents, model version and actions", "The customer's screenshot of the conversation", "A summary written by the model afterwards"], "a": 1, "why": "Records made at the time are the only reliable way to reconstruct a decision."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){var L=["AI SYSTEM DESIGN PACK","USD Vision AI Academy - AI Builder B10",""];if(RES){L.push("Canvas result: "+RES.pass+" of "+RES.of+" scenarios passed","Components: "+Object.keys(RES.has).filter(function(k){return RES.has[k]}).join(", "),"Refund authority: "+RES.choice.authority+"; data access enforced in: "+RES.choice.access,"");}
+L=L.concat(["OPERATING CHECKLIST","[ ] Model and prompt versions pinned","[ ] Regression suite incl. policy edge cases, safety, per-language segments","[ ] Staged rollout with one-click rollback","[ ] Fallback defined for retrieval, model and payment outages","[ ] Logs sufficient to reconstruct any conversation and action","[ ] Monitoring and alert owners","[ ] Incident playbook (see AI Deep Dive D8)"]);F.download("ai-system-design-pack.txt",L.join("\n"));};
+</script>
+</body></html>

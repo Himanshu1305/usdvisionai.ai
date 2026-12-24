@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Memory, identity and data lifecycle: AI Builder lesson B3 | USD Vision AI Academy</title>
+<meta name="description" content="Commercial chat assistants dropped about 30% in accuracy on long-term memory tests. Learn to design what AI remembers, updates and forgets. Free, no code.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/memory-and-data-lifecycle/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Memory, identity and data lifecycle: AI Builder lesson B3"><meta property="og:description" content="Commercial chat assistants dropped about 30% in accuracy on long-term memory tests. Learn to design what AI remembers, updates and forgets. Free, no code.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/memory-and-data-lifecycle/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Memory, identity and data lifecycle: AI Builder lesson B3"><meta name="twitter:description" content="Commercial chat assistants dropped about 30% in accuracy on long-term memory tests. Learn to design what AI remembers, updates and forgets. Free, no code."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B3. Memory, identity and data lifecycle", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/memory-and-data-lifecycle/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B3. Memory, identity and data lifecycle</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B3 of 10 &middot; 22 min</p>
+<h1>Memory, identity and data lifecycle</h1>
+<p class="fp-goal"><b>After this lesson you can</b> decide what an AI system should remember, update, isolate or delete, and trace a deletion request through every place data hides.</p>
+<div class="fp-case"><span class="tag">Real research</span><h3 style="margin:4px 0">LongMemEval, ICLR 2025</h3>
+<p>Researchers from UCLA, Tencent AI Lab and UC San Diego built LongMemEval: 500 questions testing five memory abilities of chat assistants, including updating knowledge when facts change and abstaining when the answer is not in the history. Commercial chat assistants and long-context models showed about a 30% accuracy drop when information had to be remembered across sustained interactions.</p></div>
+<h2>The idea</h2>
+<p>Memory makes assistants feel personal. It also creates new ways to fail: using an old address, mixing up two customers, repeating something sensitive, or keeping data long after its purpose ended.</p>
+<p>Design memory like a database, not a diary. For every kind of fact decide: <b>Should it be remembered at all?</b> <b>Who can see it?</b> <b>How is it corrected when it changes?</b> <b>When does it expire?</b> Structured, important facts (credit limits, consent, contact preferences) belong in proper systems with access controls. Free-text memory should hold little, expire often, and be visible and editable by the person it describes.</p>
+<p>Deletion is harder than it looks. A customer's data can live in the main database, chat logs, a search index, embeddings, analytics, caches, backups and a vendor's systems. A deletion request is only complete when you have handled every one of them, or recorded a valid reason to keep something.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> remember little, on purpose, where the person can see it. Update what changes, delete what has no purpose, and know every place data is copied.</div>
+<section class="fp-box" id="memory"><h2>Memory manager: keep, update, isolate or delete?</h2>
+<p>Six things Nivara's assistant (fictional) has remembered about one customer.</p><div id="mem"></div>
+</section>
+<section class="fp-box" id="deletion"><h2>Trace a deletion request</h2>
+<p>The customer asks Nivara to delete their data. Pick the <b>four</b> places your team must check first after the main customer database.</p><div id="del"></div><div id="delout"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: memory and data lifecycle map</h2>
+<p>A template for designing AI memory and tracing data through every system it touches, including deletion.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download memory and data lifecycle map</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://arxiv.org/abs/2410.10813" rel="noopener" target="_blank">Wu et al., LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory (ICLR 2025)</a></li><li><a href="https://iclr.cc/virtual/2025/poster/28290" rel="noopener" target="_blank">ICLR 2025 poster page</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b3";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.marker(document.getElementById("mem"),[{"t": "&ldquo;Prefers email over phone calls.&rdquo; Said by the customer in March.", "a": 0, "why": "A stated preference: keep it, and let the customer see and change it."}, {"t": "&ldquo;Lives at 14 Hill Road.&rdquo; In June the customer said they moved.", "a": 1, "why": "Outdated: update it to the new address and stop using the old one."}, {"t": "&ldquo;Was upset about a late delivery in January.&rdquo;", "a": 3, "why": "Emotional state from months ago has no ongoing purpose. Delete it."}, {"t": "&ldquo;Shared a family member's medical condition while explaining a return.&rdquo;", "a": 3, "why": "Sensitive data about someone else, with no purpose for future service. Delete it."}, {"t": "&ldquo;Is a business customer with a $5,000 credit limit.&rdquo;", "a": 2, "why": "Needed, but it belongs in the account system with access controls, not in free-text chat memory."}, {"t": "&ldquo;Asked us to stop sending marketing.&rdquo;", "a": 0, "why": "Keep, and make sure every system respects it."}],["Keep","Update","Isolate","Delete"],function(r,n){return "Good memory design keeps little, keeps it current and keeps sensitive or structured facts out of free-text memory.";});
+F.pickN(document.getElementById("del"),[
+{id:"a",t:"Chat logs and transcripts",detail:"Full conversations stored for 2 years for quality review.",pts:10},
+{id:"b",t:"Search index and embeddings used by retrieval",detail:"Past conversations were indexed so the assistant can recall them.",pts:10},
+{id:"c",t:"The analytics warehouse",detail:"Nightly copies of conversation metadata and order history.",pts:10},
+{id:"d",t:"The AI vendor's systems",detail:"The vendor keeps prompts for 30 days for abuse monitoring, per the contract.",pts:10},
+{id:"e",t:"The company's public website",detail:"No customer data is published there.",pts:0},
+{id:"f",t:"The office printer queue",detail:"Nothing relevant is stored there.",pts:0}],4,"Check these four",function(sel){var s=sel.reduce(function(a,x){return a+x.pts},0);document.getElementById("delout").innerHTML='<div class="fp-feedback show"><b>'+s+' of 40.</b> Logs, indexes and embeddings, analytics copies and vendor systems are where deleted data usually survives. Backups also hold copies: these are normally handled by expiry, and the record should say so.</div>';});
+F.quiz(document.getElementById("fq"),[{"q": "LongMemEval tested chat assistants' memory. What did it find?", "o": ["Memory was nearly perfect across long conversations", "About a 30% accuracy drop when facts had to be remembered over time", "Memory only failed when conversations were in other languages", "Assistants refused to answer questions about earlier sessions"], "a": 1, "why": "Commercial assistants and long-context models showed about a 30% accuracy drop."}, {"q": "A customer moved house. The assistant still has the old address in memory. What should the design do?", "o": ["Keep both addresses so nothing is ever lost", "Update to the new address and stop using the old one", "Delete all memory about the customer to be safe", "Ask the customer for their address in every conversation"], "a": 1, "why": "Memory needs a correction path. Stale facts cause real errors."}, {"q": "Where should a business customer's credit limit be stored?", "o": ["In the assistant's free-text memory for quick recall", "In the account system, with access controls, not in chat memory", "In the model's training data so it is always known", "Nowhere, since credit limits should never be used by AI"], "a": 1, "why": "Important structured facts belong in systems of record with proper access control."}, {"q": "A deletion request has removed the main database record. What is still often missed?", "o": ["Nothing, because other systems copy from the main database", "Copies in logs, search indexes, embeddings, caches and vendor systems", "Only paper records, which are outside the scope of AI", "The customer's email address, which must always be kept"], "a": 1, "why": "Derived copies are where deletion usually fails."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("memory-lifecycle-map.txt",["MEMORY AND DATA LIFECYCLE MAP", "USD Vision AI Academy - AI Builder B3", "", "For each type of remembered fact:", "- Purpose:", "- Where stored (system of record vs free-text memory):", "- Who can see it:", "- How it is corrected:", "- When it expires:", "- Visible and editable by the person? yes / no", "", "DELETION CHECKLIST", "[ ] Main database", "[ ] Chat logs / transcripts", "[ ] Search indexes and embeddings", "[ ] Analytics copies", "[ ] Caches", "[ ] Vendor systems (per contract)", "[ ] Backups (expiry recorded)", "[ ] Exceptions with legal basis recorded"].join("\n"));};
+</script>
+</body></html>

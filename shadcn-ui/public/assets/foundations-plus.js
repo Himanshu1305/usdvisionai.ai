@@ -25,7 +25,19 @@
         { id: "d7", slug: "workforce-after-ai", title: "The workforce after AI adoption", min: 18 },
         { id: "d8", slug: "executive-incident-room", title: "The executive incident room", min: 22 }
       ] },
-    builder: { key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/", home: "/academy/courses/ai-builder/", homeName: "AI Builder", final: null, lessons: [] }
+    builder: { key: "usdvision-academy-builder-plus-v1", prefix: "B", base: "/academy/courses/ai-builder/2027/", home: "/academy/courses/ai-builder/", homeName: "AI Builder", final: null,
+      lessons: [
+        { id: "b1", slug: "choosing-the-architecture", title: "Choosing the right architecture", min: 20 },
+        { id: "b2", slug: "explanation-vs-evidence", title: "Can you trust an AI's explanation?", min: 18 },
+        { id: "b3", slug: "memory-and-data-lifecycle", title: "Memory, identity and data lifecycle", min: 22 },
+        { id: "b4", slug: "why-retrieval-failed", title: "Why did retrieval fail?", min: 22 },
+        { id: "b5", slug: "knowing-when-to-abstain", title: "Knowing when to abstain", min: 18 },
+        { id: "b6", slug: "passing-for-the-wrong-reason", title: "When the AI passes the test for the wrong reason", min: 22 },
+        { id: "b7", slug: "safe-action-taking", title: "Building safe action-taking systems", min: 24 },
+        { id: "b8", slug: "when-ai-evaluates-ai", title: "When AI evaluates AI", min: 20 },
+        { id: "b9", slug: "multilingual-multimodal", title: "Designing for multilingual and multimodal reality", min: 22 },
+        { id: "b10", slug: "operating-through-change", title: "Operating through change and failure", min: 22 }
+      ] }
   };
   var CFG = COURSES.foundations;
   function use(name) { if (COURSES[name]) { CFG = COURSES[name]; } return CFG; }
@@ -399,6 +411,40 @@
     r.forEach(function (x) { x.addEventListener("input", draw); }); draw();
   }
 
+  /* ---------- architecture canvas: pick components, run deterministic tests ---------- */
+  // cfg: {components:[{id,t,d}], choices:[{id,label,opts:[[value,label]]}], tests:[{t, pass:function(has,choice){return [bool, note]}}], onDone(result)}
+  function canvas(root, cfg) {
+    var has = {}, choice = {};
+    var grid = el("div"), ch = el("div"), act = el("div", "fp-actions"), out = el("div");
+    grid.innerHTML = '<p><b>1. Choose components</b> (each adds cost and something to maintain).</p>';
+    cfg.components.forEach(function (c) {
+      var b = el("button", "fq-opt", '<b>' + c.t + '</b><br><span class="fp-small">' + c.d + '</span>'); b.type = "button";
+      b.onclick = function () { has[c.id] = !has[c.id]; b.classList.toggle("sel", !!has[c.id]); };
+      grid.appendChild(b);
+    });
+    ch.innerHTML = '<p style="margin-top:14px"><b>2. Make the key design choices</b></p>';
+    cfg.choices.forEach(function (c) {
+      var w = el("div", "fq-q"); w.appendChild(el("h3", "", c.label));
+      c.opts.forEach(function (o) {
+        var b = el("button", "fq-opt", o[1]); b.type = "button";
+        b.onclick = function () { choice[c.id] = o[0]; w.querySelectorAll(".fq-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); };
+        w.appendChild(b);
+      });
+      ch.appendChild(w);
+    });
+    var run = el("button", "fp-btn", "Run the test scenarios"); run.type = "button"; act.appendChild(run);
+    root.appendChild(grid); root.appendChild(ch); root.appendChild(act); root.appendChild(out);
+    run.onclick = function () {
+      var missing = cfg.choices.filter(function (c) { return !choice[c.id]; });
+      if (missing.length) { out.innerHTML = '<div class="fp-feedback show">Make every design choice first: ' + missing.map(function (c) { return esc(c.label); }).join("; ") + '.</div>'; return; }
+      var pass = 0, rows = cfg.tests.map(function (t) { var r = t.pass(has, choice); if (r[0]) pass++; return '<tr><td>' + t.t + '</td><td class="' + (r[0] ? 'fp-good' : 'fp-bad') + '" style="white-space:nowrap">' + (r[0] ? '&#10003; Pass' : '&#10007; Fail') + '</td><td>' + r[1] + '</td></tr>'; });
+      var n = Object.keys(has).filter(function (k) { return has[k]; }).length;
+      out.innerHTML = '<div class="fp-doc" style="margin-top:14px;overflow-x:auto"><b>' + pass + ' of ' + cfg.tests.length + ' scenarios pass</b> with ' + n + ' components.<table><tr><th>Scenario</th><th>Result</th><th>Why</th></tr>' + rows.join("") + '</table></div>' +
+        '<p class="fp-small">Change your design and run the tests again. The best designs pass every scenario without adding components that cost money and fail in new ways.</p>';
+      if (cfg.onDone) cfg.onDone({ pass: pass, of: cfg.tests.length, has: has, choice: choice });
+    };
+  }
+
   /* ---------- why it belongs on your CV ---------- */
   function cvBox(root, course) {
     course = course || "AI Foundations";
@@ -414,5 +460,5 @@
 
   window.FPlus = { LESSONS: LESSONS, BASE: BASE, load: load, save: save, setDone: setDone, isDone: isDone, esc: esc, el: el,
     accuracyLab: accuracyLab, quiz: quiz, marker: marker, download: download, lessonNav: lessonNav, lessonList: lessonList, cvBox: cvBox,
-    use: use, COURSES: COURSES, decide: decide, pickN: pickN, scenario: scenario, portfolio: portfolio, zeroFail: zeroFail };
+    use: use, COURSES: COURSES, decide: decide, pickN: pickN, scenario: scenario, portfolio: portfolio, zeroFail: zeroFail, canvas: canvas };
 })();

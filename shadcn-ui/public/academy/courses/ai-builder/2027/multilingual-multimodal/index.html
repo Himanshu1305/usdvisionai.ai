@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Designing for multilingual and multimodal reality: AI Builder lesson B9 | USD Vision AI Academy</title>
+<meta name="description" content="AI performance can fall by up to 24 points in lower-resource languages, and most models struggle with real documents. Set per-language release gates. Free, no code.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/multilingual-multimodal/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Designing for multilingual and multimodal reality: AI Builder lesson B9"><meta property="og:description" content="AI performance can fall by up to 24 points in lower-resource languages, and most models struggle with real documents. Set per-language release gates. Free, no code.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/multilingual-multimodal/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Designing for multilingual and multimodal reality: AI Builder lesson B9"><meta name="twitter:description" content="AI performance can fall by up to 24 points in lower-resource languages, and most models struggle with real documents. Set per-language release gates. Free, no code."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B9. Designing for multilingual and multimodal reality", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/multilingual-multimodal/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B9. Designing for multilingual and multimodal reality</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B9 of 10 &middot; 22 min</p>
+<h1>Designing for multilingual and multimodal reality</h1>
+<p class="fp-goal"><b>After this lesson you can</b> set acceptance criteria per language and document type, and make release decisions that protect the users an average would hide.</p>
+<div class="fp-case"><span class="tag">Real research</span><h3 style="margin:4px 0">MMLU-ProX (2025) and OCRBench v2 (2024&ndash;25)</h3>
+<p>MMLU-ProX translated the same 11,829 questions into 29 languages so models could be compared fairly across languages. Models performed well in high-resource languages, but performance declined markedly in low-resource languages, with gaps of up to 24.3%.</p>
+<p>OCRBench v2 tested 22 large multimodal models on 10,000 human-verified questions about text in images, from receipts to forms. Twenty scored below 50 out of 100, struggling most with locating text, reading handwriting and reasoning about what they read.</p></div>
+<h2>The idea</h2>
+<p>Real users do not write in clean English. They mix languages, type names in different scripts, send photos of crumpled receipts and use local date and number formats. A system tested only on tidy English text is untested for most of the world.</p>
+<p>Design for this from the start. Build <b>test sets per language and per input type</b> (typed, scanned, handwritten, voice transcript), including code-mixed text such as Hinglish or Spanglish. Set <b>release gates per segment</b>, not only an overall score. Decide a <b>fallback</b> for segments that fall short: route to people, ask for a clearer input, or answer in a language you can support well.</p>
+<p>Watch for silent failure: models often stay fluent while becoming less accurate, so a confident answer in a lower-resource language deserves more checking, not less.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> test and gate each language and input type separately. Never let a good average hide a segment you cannot serve well.</div>
+<section class="fp-box" id="gates"><h2>Set the release gate</h2>
+<p>Nivara's support assistant (fictional) serves five language groups. Results on 300 test conversations per group, with the release gate at 90%:</p>
+<div class="fp-doc"><table><tr><th>Segment</th><th class="n">Correct</th><th class="n">Share of customers</th></tr>
+<tr><td>English</td><td class="n">95%</td><td class="n">45%</td></tr><tr><td>Spanish</td><td class="n">93%</td><td class="n">20%</td></tr><tr><td>Hindi and Hinglish</td><td class="n">88%</td><td class="n">15%</td></tr><tr><td>Portuguese</td><td class="n">91%</td><td class="n">12%</td></tr><tr><td>Swahili</td><td class="n">76%</td><td class="n">8%</td></tr>
+<tr><th>Weighted overall</th><th class="n">91.6%</th><th></th></tr></table></div>
+<div id="gate" style="margin-top:10px"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: multilingual acceptance matrix</h2>
+<p>A matrix for setting release gates by language and input type, with fallbacks for segments that fall short.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download multilingual acceptance matrix</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://arxiv.org/abs/2503.10497" rel="noopener" target="_blank">MMLU-ProX: a multilingual benchmark across 29 languages (arXiv 2503.10497)</a></li><li><a href="https://arxiv.org/abs/2501.00321" rel="noopener" target="_blank">Fu et al., OCRBench v2 (arXiv 2501.00321)</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b9";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.decide(document.getElementById("gate"),[
+{t:"Release to everyone: the weighted overall score is 91.6%, above the gate",tag:"bad",fb:"The average hides Swahili at 76% and Hindi and Hinglish at 88%. About 23% of customers would get a service below your own standard."},
+{t:"Release for English, Spanish and Portuguese; route Swahili conversations to people while improving; for Hindi and Hinglish, release with extra review on refund and warranty topics until it passes 90%",tag:"good",fb:"Gating per segment keeps the value where the system meets the bar and protects everyone else."},
+{t:"Delay everything until every language reaches 95%",tag:"mid",fb:"Safe, but it withholds a working service from 77% of customers for no reason."}]);
+F.quiz(document.getElementById("fq"),[{"q": "What did MMLU-ProX find across 29 languages?", "o": ["Performance was the same in every language tested", "Performance declined in low-resource languages, by up to 24.3%", "Models performed better in low-resource languages than English", "Only translation quality affected the results"], "a": 1, "why": "Same questions, very different results: gaps of up to 24.3% in low-resource languages."}, {"q": "Your overall score passes the gate but one language is far below it. What do you do?", "o": ["Release everywhere, since the overall score passed", "Release where gates pass; fix, route or support the weak segment differently", "Delay the release everywhere until every language reaches 99%", "Remove the weak language from the test set"], "a": 1, "why": "Gate per segment. Release where it works and protect the users an average hides."}, {"q": "Why can fluent answers in a lower-resource language be risky?", "o": ["Fluent answers are always correct in every language", "Models often stay fluent while becoming less accurate", "Users in those languages prefer shorter answers", "Fluency means the model translated the answer from English"], "a": 1, "why": "Fluency hides falling accuracy, so these answers need more checking."}, {"q": "Which test set best reflects real customer input?", "o": ["Clean, typed English questions written by the product team", "Per-language sets including code-mixed text, scans and handwriting", "A public benchmark in English only", "Questions generated by the same model being tested"], "a": 1, "why": "Real input is mixed-language and messy. Test for it explicitly."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("multilingual-acceptance-matrix.txt",["MULTILINGUAL ACCEPTANCE MATRIX", "USD Vision AI Academy - AI Builder B9", "", "Segment | Test cases | Correct % | Gate % | Decision | Fallback", "English typed      |  |  |  |  |", "Language 2         |  |  |  |  |", "Code-mixed text    |  |  |  |  |", "Scanned documents  |  |  |  |  |", "Handwriting        |  |  |  |  |", "Voice transcripts  |  |  |  |  |", "", "Rules:", "- Never release on the overall average alone", "- Every segment below its gate has a fallback (human routing, clarification, limited scope)"].join("\n"));};
+</script>
+</body></html>

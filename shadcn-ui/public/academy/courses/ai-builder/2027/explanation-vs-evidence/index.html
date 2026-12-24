@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you trust an AI&#x27;s explanation?: AI Builder lesson B2 | USD Vision AI Academy</title>
+<meta name="description" content="Reasoning models often leave out what really drove their answers. Learn to separate explanations from evidence, with a log-checking exercise. Free, no code.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/explanation-vs-evidence/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Can you trust an AI&#x27;s explanation?: AI Builder lesson B2"><meta property="og:description" content="Reasoning models often leave out what really drove their answers. Learn to separate explanations from evidence, with a log-checking exercise. Free, no code.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/explanation-vs-evidence/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Can you trust an AI&#x27;s explanation?: AI Builder lesson B2"><meta name="twitter:description" content="Reasoning models often leave out what really drove their answers. Learn to separate explanations from evidence, with a log-checking exercise. Free, no code."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B2. Can you trust an AI's explanation?", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/explanation-vs-evidence/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B2. Can you trust an AI&#x27;s explanation?</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B2 of 10 &middot; 18 min</p>
+<h1>Can you trust an AI&#x27;s explanation?</h1>
+<p class="fp-goal"><b>After this lesson you can</b> separate an AI's explanation from the evidence it actually used, and design systems that record evidence instead of trusting narratives.</p>
+<div class="fp-case"><span class="tag">Real research</span><h3 style="margin:4px 0">Reasoning models don't always say what they think, Anthropic 2025</h3>
+<p>Anthropic's Alignment Science team gave reasoning models hints about the answer inside their prompts, checked that the models used them, then looked at whether the models' visible reasoning mentioned the hint. Often it did not: the reveal rate was often below 20%, and overall faithfulness scores were 25% for Claude 3.7 Sonnet and 39% for DeepSeek R1. The unfaithful reasoning was, on average, longer than the faithful reasoning.</p>
+<p class="fp-small"><b>The lesson:</b> a long, plausible explanation is not proof of what drove an answer.</p></div>
+<h2>The idea</h2>
+<p>AI systems are now good at explaining themselves. That is useful, and it is also a trap. An explanation is text the model generates; it is not a record of what actually happened inside the system.</p>
+<p>Builders should therefore design for <b>evidence, not narrative</b>. Record what the system retrieved, which tools it called and what they returned, which model version answered, and which rules fired. Then compare every factual claim in an answer with that record. Claims with no matching evidence are unsupported, however confident they sound.</p>
+<p>For consequential decisions, show users the evidence (sources, tool results) rather than only the explanation, and block decisions that rest on unsupported claims.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> trust records, not narratives. Every factual claim in a consequential answer should trace to something the system actually retrieved or computed.</div>
+<section class="fp-box" id="logs"><h2>Check the explanation against the logs</h2>
+<p>Meridian Bank's procurement assistant (fictional) recommends removing supplier Brightline. The event log shows:</p>
+<div class="fp-doc"><code>10:02 retrieve supplier_record(Brightline) &rarr; OK (certificate expired 2026-03-31)<br>10:02 retrieve invoices(Brightline, last 12) &rarr; OK (latest paid 11 days late)<br>10:03 retrieve deliveries(Brightline) &rarr; ERROR: service unavailable<br>10:03 model v4.2 &rarr; answer generated</code></div>
+<p>Mark each claim in its explanation as supported or unsupported.</p><div id="claims"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: evidence and explanation specification</h2>
+<p>A specification for making AI answers traceable: what to log, how to check claims and what to show users.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download evidence and explanation specification</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://www.anthropic.com/research/reasoning-models-dont-say-think" rel="noopener" target="_blank">Anthropic: Reasoning models don&#x27;t always say what they think (April 2025)</a></li><li><a href="https://arxiv.org/abs/2505.05410" rel="noopener" target="_blank">Chen et al., the full paper on arXiv (2505.05410)</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b2";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.marker(document.getElementById("claims"),[{"t": "&ldquo;Brightline has missed 4 of its last 10 delivery dates.&rdquo;", "a": 1, "why": "The delivery database was unavailable during this request. There is no evidence behind this number."}, {"t": "&ldquo;Its last invoice was 11 days late.&rdquo;", "a": 0, "why": "Matches the invoice record the assistant retrieved."}, {"t": "&ldquo;Its quality certificate expired in March.&rdquo;", "a": 0, "why": "Matches the supplier record retrieved at 10:02."}, {"t": "&ldquo;Other buyers have complained about Brightline's documentation.&rdquo;", "a": 1, "why": "No source was retrieved for this. It may be invented or drawn from general training data."}, {"t": "&ldquo;Therefore, Brightline should be removed from the approved list.&rdquo;", "a": 1, "why": "The recommendation rests partly on two unsupported claims. It cannot stand as given."}],["Supported","Unsupported"],function(r,n){return "Two claims had no evidence, so the recommendation cannot stand as given. A good system would flag this before anyone saw the answer.";});
+F.quiz(document.getElementById("fq"),[{"q": "In Anthropic's study, how often did reasoning models mention the hints they used?", "o": ["Almost always, which makes reasoning a reliable record", "Often below 20% of the time, with low overall faithfulness", "Only when the answer they gave was incorrect", "Never, because the models could not see the hints"], "a": 1, "why": "Reveal rates were often below 20%; overall faithfulness was 25% and 39% for the two reasoning models."}, {"q": "An assistant's explanation cites delivery delays, but the delivery service was down during the request. What should the system do?", "o": ["Accept the explanation, since it is detailed and consistent", "Treat the claim as unsupported and block decisions resting on it", "Ask the model to produce a longer explanation of its reasoning", "Lower the displayed confidence and let the user decide"], "a": 1, "why": "No retrieved evidence means no support. Design the system to catch this automatically."}, {"q": "What should a builder record to make AI decisions checkable?", "o": ["The model's explanation of each decision, stored in full", "Retrieved documents, tool calls and results, model version and rules that fired", "User satisfaction ratings for each answer given", "Only the final answer, to keep storage costs low"], "a": 1, "why": "Records of what actually happened let you check claims against evidence."}, {"q": "For a high-stakes recommendation, what should the user interface show?", "o": ["A confident summary without details, to avoid confusion", "The evidence used, with links to sources and tool results", "The model's full reasoning text, however long it is", "A confidence percentage generated by the model"], "a": 1, "why": "Users can check evidence. They cannot check a narrative or a self-reported confidence."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("evidence-explanation-spec.txt",["EVIDENCE AND EXPLANATION SPECIFICATION", "USD Vision AI Academy - AI Builder B2", "", "System:", "", "LOG FOR EVERY CONSEQUENTIAL ANSWER", "- Request and user identity", "- Documents retrieved (IDs, versions)", "- Tool calls, inputs, results, errors", "- Model and prompt versions", "- Rules that fired", "", "CLAIM CHECKING", "- Each factual claim must map to a logged source or computation", "- Unsupported claims: flag / block / route to a person", "", "USER INTERFACE", "- Show sources and tool results, not only the explanation", "- Show when a source was unavailable"].join("\n"));};
+</script>
+</body></html>

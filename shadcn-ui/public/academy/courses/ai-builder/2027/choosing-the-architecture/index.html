@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing the right architecture: AI Builder lesson B1 | USD Vision AI Academy</title>
+<meta name="description" content="Multi-agent AI systems often add little over a single agent, and fail in 14 distinct ways. Learn to choose the simplest architecture that works. Free, no code.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/choosing-the-architecture/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Choosing the right architecture: AI Builder lesson B1"><meta property="og:description" content="Multi-agent AI systems often add little over a single agent, and fail in 14 distinct ways. Learn to choose the simplest architecture that works. Free, no code.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/choosing-the-architecture/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Choosing the right architecture: AI Builder lesson B1"><meta name="twitter:description" content="Multi-agent AI systems often add little over a single agent, and fail in 14 distinct ways. Learn to choose the simplest architecture that works. Free, no code."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B1. Choosing the right architecture", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/choosing-the-architecture/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B1. Choosing the right architecture</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B1 of 10 &middot; 20 min</p>
+<h1>Choosing the right architecture</h1>
+<p class="fp-goal"><b>After this lesson you can</b> choose between plain software, retrieval, a single agent and multi-agent designs, and justify the simplest one that meets the requirements.</p>
+<div class="fp-case"><span class="tag">Real research</span><h3 style="margin:4px 0">Why do multi-agent LLM systems fail? UC Berkeley, 2025</h3>
+<p>Researchers at UC Berkeley analysed popular multi-agent frameworks across more than 200 tasks with expert annotators. They found that the performance gains of multi-agent systems on popular benchmarks are often minimal, and catalogued 14 distinct failure modes in three groups: <b>specification issues</b> (agents unclear about their role or the task), <b>inter-agent misalignment</b> (agents ignoring, contradicting or failing to share information with each other) and <b>task verification</b> (nobody checking properly whether the work is done and correct). The paper appeared at NeurIPS 2025.</p></div>
+<h2>The idea</h2>
+<p>Every component you add to an AI system is something that can fail, costs money and must be maintained. The job of an AI architect is to choose the simplest design that meets the real requirements.</p>
+<p>A useful ladder: <b>plain software</b> when the rules are known and fixed; <b>a single model call</b> when all the information is in the input; <b>retrieval</b> when the answer depends on documents that change; <b>a single agent with tools</b> when the task needs several steps and actions; <b>multiple agents</b> only when there is a clear, measured reason, such as truly separate expertise or parallel work that a single agent cannot handle.</p>
+<p>Climbing the ladder should be earned with evidence. Multi-agent designs multiply the places where specifications are unclear, messages are lost and nobody checks the final result.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> start at the bottom of the ladder. Add retrieval, agents or more agents only when a requirement proves you need them.</div>
+<section class="fp-box" id="ladder"><h2>Pick the architecture</h2>
+<p>Four products at Nivara Commerce (fictional). Choose the simplest design that works.</p><div id="ladder"></div>
+</section>
+<section class="fp-box" id="agents"><h2>Decide: the four-agent proposal</h2>
+<p>A team proposes replacing a single assistant with four specialised agents. The pilot results:</p>
+<div class="fp-doc"><table><tr><th>Measure</th><th class="n">Single assistant</th><th class="n">Four agents</th></tr>
+<tr><td>Successful completion</td><td class="n">91%</td><td class="n">92%</td></tr><tr><td>Average completion time</td><td class="n">4 seconds</td><td class="n">16 seconds</td></tr>
+<tr><td>Cost per request</td><td class="n">$0.010</td><td class="n">$0.044</td></tr><tr><td>Failures that were hard to diagnose</td><td class="n">3</td><td class="n">19</td></tr></table>
+No customer requirement depends on the extra agents.</div><div id="agentpick" style="margin-top:10px"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: architecture decision record</h2>
+<p>A one-page template for recording an AI architecture decision: options, evidence, the simplest design that works and when to revisit it.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download architecture decision record</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://arxiv.org/abs/2503.13657" rel="noopener" target="_blank">Cemri et al., Why Do Multi-Agent LLM Systems Fail? (arXiv 2503.13657)</a></li><li><a href="https://neurips.cc/virtual/2025/loc/san-diego/poster/121528" rel="noopener" target="_blank">NeurIPS 2025 poster page</a></li><li><a href="/academy/labs/architecture-canvas/" rel="noopener" target="_blank">Try the architecture canvas lab</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b1";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.marker(document.getElementById("ladder"),[{"t": "<b>Product 1.</b> Route incoming invoices to the right cost centre. The rules are fixed and written down.", "a": 0, "why": "Fixed, written rules: ordinary software is cheaper, faster and fully predictable."}, {"t": "<b>Product 2.</b> Answer staff questions about 400 HR policies that change every quarter.", "a": 1, "why": "Knowledge that changes: retrieval over the current policies, not retraining a model."}, {"t": "<b>Product 3.</b> Help a customer change a booking: look up the order, check the rules, make the change.", "a": 2, "why": "A few tools in sequence, with rules: a single agent with strict permissions."}, {"t": "<b>Product 4.</b> Write a one-paragraph summary of each sales call from its transcript.", "a": 1, "why": "Everything needed is in the transcript: one model call over the given text. No agents needed. (Retrieval of the transcript counts here.)"}],["Plain software","Model + given text or retrieval","Single agent with tools","Multiple agents"],function(r,n){return "None of these four needs multiple agents. Most real products sit low on the ladder.";});
+F.decide(document.getElementById("agentpick"),[
+{t:"Adopt the four agents: they have the highest completion rate",tag:"bad",fb:"One extra point of success costs four times the time, more than four times the money and six times the hard-to-diagnose failures."},
+{t:"Keep the single assistant, and investigate whether the extra 1% are valuable cases worth handling another way",tag:"good",fb:"Complexity needs a measured business reason. If those cases matter, a targeted rule or escalation is usually cheaper than four agents."},
+{t:"Run both systems on every request and use whichever finishes first",tag:"bad",fb:"You pay for both, add coordination problems and still cannot explain which answer the customer got."}]);
+F.quiz(document.getElementById("fq"),[{"q": "What did the Berkeley study find about multi-agent LLM systems?", "o": ["They reliably outperform single agents on most benchmarks", "Their gains are often minimal, and they fail in 14 distinct ways", "They fail only when the underlying model is too small", "They remove the need for human verification of results"], "a": 1, "why": "Gains over single agents were often minimal, and failures clustered in specification, inter-agent misalignment and verification."}, {"q": "Invoices must be routed by fixed, documented rules. What is the best architecture?", "o": ["A multi-agent system with a routing agent and a checking agent", "Ordinary software that applies the documented rules", "A language model prompted with the rules for each invoice", "Retrieval over past invoices to find similar examples"], "a": 1, "why": "When rules are fixed and known, plain software is cheaper, faster and predictable."}, {"q": "Staff ask questions about policies that change every quarter. Which design fits best?", "o": ["Fine-tune a model on the policies every quarter", "Retrieval over the current approved policies", "A multi-agent system with one agent per policy area", "Hard-code the answers to the most common questions"], "a": 1, "why": "Retrieval lets answers follow the current documents without retraining."}, {"q": "When is adding more agents justified?", "o": ["When the team wants to use the newest agent framework", "When a measured requirement cannot be met by a single agent", "Whenever a task has more than three steps", "When it makes the system look more advanced to customers"], "a": 1, "why": "Complexity must be earned by a requirement and evidence, not by fashion."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("architecture-decision-record.txt",["ARCHITECTURE DECISION RECORD", "USD Vision AI Academy - AI Builder B1", "", "Product:", "Requirements (must / should):", "", "Options considered (cheapest first):", "1. Plain software", "2. Single model call over given text", "3. Retrieval", "4. Single agent with tools", "5. Multiple agents", "", "Chosen option and why it is the simplest that meets the requirements:", "Evidence (tests, pilot results, cost per request):", "What would make us move up the ladder:", "Review date:"].join("\n"));};
+</script>
+</body></html>

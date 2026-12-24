@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why did retrieval fail?: AI Builder lesson B4 | USD Vision AI Academy</title>
+<meta name="description" content="Diagnose eight real-world failure patterns in a company AI assistant: retrieval, generation, data and system faults. Based on RAGChecker research. Free, no code.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/why-retrieval-failed/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Why did retrieval fail?: AI Builder lesson B4"><meta property="og:description" content="Diagnose eight real-world failure patterns in a company AI assistant: retrieval, generation, data and system faults. Based on RAGChecker research. Free, no code.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/why-retrieval-failed/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Why did retrieval fail?: AI Builder lesson B4"><meta name="twitter:description" content="Diagnose eight real-world failure patterns in a company AI assistant: retrieval, generation, data and system faults. Based on RAGChecker research. Free, no code."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B4. Why did retrieval fail?", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/why-retrieval-failed/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B4. Why did retrieval fail?</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B4 of 10 &middot; 22 min</p>
+<h1>Why did retrieval fail?</h1>
+<p class="fp-goal"><b>After this lesson you can</b> diagnose which part of an AI system caused a wrong answer, so the team fixes the right component first.</p>
+<div class="fp-case"><span class="tag">Real research</span><h3 style="margin:4px 0">RAGChecker, NeurIPS 2024</h3>
+<p>Researchers proposed RAGChecker, a fine-grained framework for diagnosing retrieval-augmented generation systems. Instead of one overall score, it checks individual claims in answers against the ground truth and the retrieved text, with separate diagnostic metrics for the <b>retriever</b> and the <b>generator</b>. Evaluating 8 RAG systems, the authors showed that separating these signals points to different fixes, and their metrics correlated better with human judgments than other evaluation metrics.</p></div>
+<h2>The idea</h2>
+<p>When an AI assistant gives a wrong answer, teams often reach for the most visible fix: a bigger model or a new prompt. Often the fault is elsewhere.</p>
+<p>Diagnose in layers. <b>Data:</b> is the right, current document in the index, and is the user allowed to see it? <b>Retrieval:</b> did the system find it? <b>Generation:</b> given the right evidence, did the model use it correctly, or add claims of its own? <b>System:</b> did validation, state and business rules catch what the model got wrong?</p>
+<p>Each layer has different owners and fixes: content owners, search engineers, prompt and model work, application developers. Logging retrieved documents with every answer makes this diagnosis possible.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> before changing the model, check the data, then retrieval, then generation, then the system around it. Fix the layer that failed.</div>
+<section class="fp-box" id="diag"><h2>Diagnose the broken assistant</h2>
+<p>Eight wrong answers from Meridian Bank's internal assistant (fictional). Which layer failed?</p><div id="diag"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: retrieval diagnostic report</h2>
+<p>A template for diagnosing wrong AI answers layer by layer and assigning each fix to the right owner.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download retrieval diagnostic report</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://arxiv.org/abs/2408.08067" rel="noopener" target="_blank">Ru et al., RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation (arXiv 2408.08067)</a></li><li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/hash/27245589131d17368cccdfa990cbf16e-Abstract.html" rel="noopener" target="_blank">NeurIPS 2024 proceedings page</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b4";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.marker(document.getElementById("diag"),[{"t": "Quotes last year's leave policy, which was replaced in April.", "a": 2, "why": "Source freshness: the old version is still in the index. A data and governance fix, not a model fix."}, {"t": "Says no exception exists, but an approved exception document is in the shared drive.", "a": 0, "why": "Retrieval coverage: the document was never indexed or not found."}, {"t": "Retrieves the right policy but misses the condition &lsquo;only after 12 months' service&rsquo;.", "a": 1, "why": "Generation: the evidence was there, the model misread or ignored it."}, {"t": "Reveals salary bands from another department's documents.", "a": 2, "why": "Access control: retrieval must filter by the user's permissions before the model sees anything."}, {"t": "Returns valid JSON with the wrong refund amount.", "a": 3, "why": "System validation: the format was checked but not the business meaning (amount against order total)."}, {"t": "Answers a Hindi question with an English policy that says something different from the local version.", "a": 0, "why": "Retrieval: the local-language document was not retrieved for that user."}, {"t": "Invents a policy section number that does not exist.", "a": 1, "why": "Generation: an unsupported claim, not grounded in any retrieved text."}, {"t": "Processes a refund that was already completed yesterday.", "a": 3, "why": "System state: the transaction layer did not check status before acting."}],["Retrieval","Generation","Data and access","System and state"],function(r,n){return "Only two of the eight failures were about how the model generated text. The rest needed fixes to data, retrieval or the system around the model.";});
+F.quiz(document.getElementById("fq"),[{"q": "What does RAGChecker add over a single overall accuracy score?", "o": ["A faster way to run the same overall accuracy test", "Separate diagnostics for the retriever and the generator", "A guarantee that answers contain no invented claims", "A way to train the model on its own mistakes"], "a": 1, "why": "Separate retrieval and generation diagnostics tell you which component to fix."}, {"q": "An assistant quotes an outdated policy that is still in the index. Which fix comes first?", "o": ["Switch to a larger, more capable model", "Remove or retire the outdated document and add version control", "Rewrite the prompt to ask for the latest policy", "Add more examples to the prompt"], "a": 1, "why": "It is a data freshness problem. The model cannot know a document is outdated if the index says it is current."}, {"q": "The right policy was retrieved, but the answer ignored a key condition. Which layer failed?", "o": ["Data: the document was missing from the index", "Generation: the model misused correct evidence", "Retrieval: the search returned the wrong document", "Access: the user lacked permission to see it"], "a": 1, "why": "The evidence was there, so the fault is in how the model used it."}, {"q": "Valid JSON with a wrong refund amount reached the payment step. What was missing?", "o": ["A stricter JSON schema with more required fields", "Business-rule validation of the amount against the order", "A more detailed prompt asking for accurate amounts", "A second model to rewrite the JSON output"], "a": 1, "why": "Format checks are not meaning checks. Validate business rules before acting."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("retrieval-diagnostic-report.txt",["RETRIEVAL DIAGNOSTIC REPORT", "USD Vision AI Academy - AI Builder B4", "", "Failed answer:", "Logged evidence (documents retrieved, versions):", "", "1. DATA: was the right, current document in the index? Was the user allowed to see it?", "2. RETRIEVAL: was it found and ranked high enough?", "3. GENERATION: did the answer use the evidence correctly? Any claims with no source?", "4. SYSTEM: did validation, state checks and business rules catch the error?", "", "Failed layer:", "Fix:", "Owner:", "Regression test added:"].join("\n"));};
+</script>
+</body></html>

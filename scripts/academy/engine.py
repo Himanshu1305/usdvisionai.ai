@@ -30,7 +30,7 @@ FOOTER = ('<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Acade
           'This is education, not legal, financial or security advice.</p></div></footer>')
 
 
-def page(path, title, desc, crumbs, body, script, og_image=f"{SITE}/images/og-default.jpg"):
+def page(path, title, desc, crumbs, body, script, og_image=f"{SITE}/images/og-default.jpg", extra_js=""):
     url = f"{SITE}{path}"
     t, d = html.escape(title), html.escape(desc)
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -60,7 +60,7 @@ def page(path, title, desc, crumbs, body, script, og_image=f"{SITE}/images/og-de
 </article></main>
 {FOOTER}
 <script src="/assets/foundations-plus.js"></script>
-<script>
+{extra_js}<script>
 {script}
 </script>
 </body></html>
@@ -71,7 +71,7 @@ def src(items):
     return "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{html.escape(t)}</a>{(" " + html.escape(n)) if n else ""}</li>' for t, u, n in items)
 
 
-def lesson(course, n, slug, title, minutes, desc, goal, case, idea, rule, sections, quiz, artefact_title, artefact_note, sources, act_script, artefact_js):
+def lesson(course, n, slug, title, minutes, desc, goal, case, idea, rule, sections, quiz, artefact_title, artefact_note, sources, act_script, artefact_js, extra_js=""):
     c = COURSES[course]
     path = f"{c['base']}{slug}/"
     lid = f"{c['prefix'].lower()}{n}"
@@ -105,7 +105,7 @@ document.getElementById("dl").onclick=function(){{{artefact_js}}};"""
     crumbs = [("Academy", "/academy/"), (c["name"], c["home"]), (f"{c['prefix']}{n}. {title}", path)]
     out = ROOT / path.strip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(page(path, f"{title}: {c['name']} lesson {c['prefix']}{n}", desc, crumbs, body, script))
+    out.write_text(page(path, f"{title}: {c['name']} lesson {c['prefix']}{n}", desc, crumbs, body, script, extra_js=extra_js))
     print("wrote", out.relative_to(ROOT))
 
 

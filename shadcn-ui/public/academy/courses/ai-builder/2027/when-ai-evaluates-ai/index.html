@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When AI evaluates AI: AI Builder lesson B8 | USD Vision AI Academy</title>
+<meta name="description" content="AI judges favour answers by their position, not only their quality. Learn to calibrate automated evaluators before trusting their scores. Research-based exercise. Free.">
+<link rel="canonical" href="https://usdvisionai.com/academy/courses/ai-builder/2027/when-ai-evaluates-ai/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="USD Vision AI Team">
+<meta property="og:type" content="article"><meta property="og:site_name" content="USD Vision AI Academy"><meta property="og:locale" content="en_GB">
+<meta property="og:title" content="When AI evaluates AI: AI Builder lesson B8"><meta property="og:description" content="AI judges favour answers by their position, not only their quality. Learn to calibrate automated evaluators before trusting their scores. Research-based exercise. Free.">
+<meta property="og:url" content="https://usdvisionai.com/academy/courses/ai-builder/2027/when-ai-evaluates-ai/"><meta property="og:image" content="https://usdvisionai.com/images/og-default.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="When AI evaluates AI: AI Builder lesson B8"><meta name="twitter:description" content="AI judges favour answers by their position, not only their quality. Learn to calibrate automated evaluators before trusting their scores. Research-based exercise. Free."><meta name="twitter:image" content="https://usdvisionai.com/images/og-default.jpg">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/academy/ai-essentials/essentials.css"><link rel="stylesheet" href="/assets/academy-wide.css"><link rel="stylesheet" href="/assets/foundations-plus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Academy", "item": "https://usdvisionai.com/academy/"}, {"@type": "ListItem", "position": 2, "name": "AI Builder", "item": "https://usdvisionai.com/academy/courses/ai-builder/"}, {"@type": "ListItem", "position": 3, "name": "B8. When AI evaluates AI", "item": "https://usdvisionai.com/academy/courses/ai-builder/2027/when-ai-evaluates-ai/"}]}</script>
+<script defer src="/assets/academy-account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav"><a class="brand" href="/academy/"><img src="/assets/usd-vision-ai-logo.svg" alt="USD Vision AI" height="32" style="height:32px;width:auto"><span>Academy</span></a><nav aria-label="Main"><a href="/academy/decide/">Decide</a><a href="/academy/ai-essentials/">AI Essentials</a><a href="/academy/learn/">Learn</a><a href="/academy/glossary/">Glossary</a><a href="/academy/courses/ai-foundations/">Courses</a><a href="/academy/labs/">Labs</a></nav></div></header>
+<main id="main" class="wrap"><article>
+<p class="crumbs"><a href="/academy/">Academy</a> / <a href="/academy/courses/ai-builder/">AI Builder</a> / B8. When AI evaluates AI</p>
+<p class="fp-eyebrow">AI Builder &middot; 2027 edition &middot; Lesson B8 of 10 &middot; 20 min</p>
+<h1>When AI evaluates AI</h1>
+<p class="fp-goal"><b>After this lesson you can</b> check whether an AI evaluator's scores can be trusted, by testing position bias and comparing with expert labels.</p>
+<div class="fp-case"><span class="tag">Real research</span><h3 style="margin:4px 0">Judging the Judges, Dartmouth 2024&ndash;2025</h3>
+<p>Researchers at Dartmouth studied position bias in &ldquo;LLM-as-a-judge&rdquo; set-ups, where one model compares answers from others. Across 15 judge models, 22 tasks and about 40 answer-generating models, over 150,000 evaluations, they found judges often favoured an answer because of where it appeared in the prompt. The bias was not random chance, varied widely across judges and tasks, and was strongly affected by how close in quality the answers were.</p></div>
+<h2>The idea</h2>
+<p>Teams increasingly use one AI model to grade another, because human review is slow and expensive. Automated grading can be useful, but only once you know it agrees with people.</p>
+<p>Three checks make it trustworthy. <b>Swap the order</b> of compared answers and see whether the judgment changes. <b>Compare with expert labels</b> on a sample, especially close calls. <b>Look for style preferences</b> such as length, confident tone or the judge's own family of models.</p>
+<p>Use the judge where it agrees with experts, and keep people on the cases where it does not. Re-check whenever the judge model or the task changes.</p>
+<div class="fp-rule"><b>Rule of thumb:</b> do not trust an AI judge until you have swapped the order, compared with expert labels and checked for style bias, and re-check when anything changes.</div>
+<section class="fp-box" id="pairs"><h2>Calibrate the judge</h2>
+<p>An AI judge compared pairs of answers from two support models. Each pair was judged twice, with the order swapped. Which judgments can you trust?</p><div id="pairs"></div>
+</section>
+<section class="fp-box" id="decide"><h2>Decide: can this evaluator approve releases?</h2>
+<p>On 200 pairs, the judge agreed with expert reviewers 91% of the time on clear cases and 58% on close calls. Swapping the order changed its verdict on 22% of close calls.</p><div id="evdec"></div>
+</section>
+<section class="fp-box" id="check"><h2>Quick check</h2>
+<p class="fp-small">Pick an answer, then say how sure you are. Confidence never changes your score.</p>
+<div id="fq"></div>
+</section>
+<section class="fp-box" id="take"><h2>Take this to work: evaluator calibration report</h2>
+<p>A template for checking any automated evaluator before you rely on its scores.</p>
+<div class="fp-actions"><button class="fp-btn" id="dl" type="button">Download evaluator calibration report</button></div>
+</section>
+<div class="fp-done" id="done"><b>Lesson complete.</b> Saved on this device.</div>
+<nav class="fp-nav" id="fpnav" aria-label="Lesson navigation"></nav>
+<h2>Sources</h2>
+<ul class="fp-sources"><li><a href="https://arxiv.org/abs/2406.07791" rel="noopener" target="_blank">Shi et al., Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge (arXiv 2406.07791)</a></li></ul>
+</article></main>
+<footer class="foot"><div class="wrap"><p><strong>USD Vision AI Academy</strong> &middot; Free, plain-language AI education by the USD Vision AI Team.</p>
+<p><a href="/academy/">Academy home</a> &middot; <a href="/academy/why-this-academy/">Why this academy</a> &middot; <a href="/academy/faq/">FAQ</a> &middot; <a href="/academy/data-use/">Data use</a> &middot; <a href="/academy/feedback/">Share feedback</a> &middot; <a href="/academy/contact/">Contact</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/services/ai-readiness-review">AI Readiness Review for organisations &rarr;</a> &middot; <a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">Follow us on LinkedIn</a> &middot; <a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">Watch on YouTube</a></p>
+<p class="small">Real cases are summarised from the linked public sources. Organisations named Meridian Bank, Nivara Commerce, AsterWorks, JanSetu and Halden Retail are fictional. This is education, not legal, financial or security advice.</p></div></footer>
+<script src="/assets/foundations-plus.js"></script>
+<script>
+var F=window.FPlus;F.use("builder");var LID="b8";
+document.getElementById("fpnav").innerHTML=F.lessonNav(LID);
+if(F.isDone(LID)){document.getElementById("done").classList.add("show");}
+F.marker(document.getElementById("pairs"),[{"t": "Pair 1: judge picks <b>A</b>. Swapped order: judge picks <b>A</b> (now the other answer).", "a": 1, "why": "It picked whichever came first both times. Position, not quality, decided."}, {"t": "Pair 2: judge picks <b>B</b>. Swapped order: judge picks <b>A</b> (the same answer).", "a": 0, "why": "It picked the same answer in both orders: consistent."}, {"t": "Pair 3: judge picks <b>A</b>. Swapped order: judge picks <b>B</b> (the same answer).", "a": 0, "why": "Same answer chosen in both orders: consistent."}, {"t": "Pair 4: judge picks <b>A</b>. Swapped order: judge picks <b>A</b> (now the other answer).", "a": 1, "why": "Again it favoured the first position. This judgment should not be counted."}, {"t": "Pair 5: judge picks the longer answer both times, although experts preferred the shorter, correct one.", "a": 1, "why": "Consistent but wrong: a length preference. Compare with expert labels to catch this."}],["Trust","Discard"],function(r,n){return "Three of five judgments were driven by position or style, not quality. That is why calibration comes before automation.";});
+F.decide(document.getElementById("evdec"),[
+{t:"Yes: 91% agreement is excellent",tag:"bad",fb:"That figure is for clear cases. Release decisions hinge on close calls, where it is barely better than chance."},
+{t:"Use it to screen clear cases, send close calls to expert review, and re-calibrate whenever the judge or task changes",tag:"good",fb:"You get the speed where it is reliable and keep people where it is not."},
+{t:"No: AI judges should never be used",tag:"mid",fb:"Too strict. On clear cases it saves a lot of expert time at high agreement."}]);
+F.quiz(document.getElementById("fq"),[{"q": "What is position bias in an AI judge?", "o": ["Preferring answers written in a more formal tone", "Preferring an answer because of where it appears in the prompt", "Preferring answers from the judge's own model family", "Preferring shorter answers to longer ones"], "a": 1, "why": "Position bias is favouring an answer for its place in the prompt, not its quality."}, {"q": "A judge picks the first answer both times, even after you swap the order. What does that show?", "o": ["That the first answer is clearly the better one", "That the judgment is driven by position and should not be counted", "That the judge is consistent and can be trusted", "That both answers are of exactly equal quality"], "a": 1, "why": "If the choice follows the slot, not the answer, the judgment reflects bias."}, {"q": "Where are AI judges least reliable, according to the research and the exercise?", "o": ["On clear-cut cases with large quality gaps", "On close calls between answers of similar quality", "On short answers to simple factual questions", "On answers written in English"], "a": 1, "why": "Position bias was strongly affected by the quality gap: close calls are where judges wobble."}, {"q": "What is the best way to use an AI judge in a release process?", "o": ["Let it approve releases on its own to save time", "Use it where it matches experts, with people reviewing close calls", "Replace it with a different AI judge every month", "Use it only for marketing claims about quality"], "a": 1, "why": "Calibrated use: automated where proven, human where it is not."}],function(r){F.setDone(LID,r);document.getElementById("done").classList.add("show");});
+document.getElementById("dl").onclick=function(){F.download("evaluator-calibration-report.txt",["EVALUATOR CALIBRATION REPORT", "USD Vision AI Academy - AI Builder B8", "", "Judge model and version:", "Task:", "", "[ ] Order-swap test: % of verdicts that change when order is swapped", "[ ] Agreement with expert labels: clear cases ___%  close calls ___%", "[ ] Style checks: length, tone, same-family preference", "", "Use: automated for ______ ; human review for ______", "Re-calibrate when: judge model changes / task changes / every ___ months"].join("\n"));};
+</script>
+</body></html>
