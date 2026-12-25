@@ -1,10 +1,24 @@
 [
  {
+  "slug": "ai-rulebook-2027",
+  "title": "The 2027 AI Rulebook: Every Deadline That Matters, Worldwide",
+  "excerpt": "EU, US, UK and India: every AI and data deadline in 2027, what it means, and the five things to do first.",
+  "category": "AI Strategy",
+  "published_at": "2027-01-04T03:30:00Z"
+ },
+ {
   "slug": "ai-accuracy-trap",
   "title": "The 98% Accuracy Trap: How to Read Any AI Claim",
   "excerpt": "An AI can be 99% accurate and catch nothing. Two real cases and the four questions that expose any accuracy claim.",
   "category": "AI Strategy",
   "published_at": "2026-12-26T03:30:00Z"
+ },
+ {
+  "slug": "ai-failures-2026-review",
+  "title": "2026 in Review: The AI Failures That Matter for 2027",
+  "excerpt": "Five AI failures from 2026, all sourced, and what each should change in your 2027 plan.",
+  "category": "AI Strategy",
+  "published_at": "2026-12-30T03:30:00Z"
  },
  {
   "slug": "ai-predictions-2027",
