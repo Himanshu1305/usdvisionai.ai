@@ -2,6 +2,8 @@
 (function () {
   "use strict";
   var HTML = '<span>USD Vision AI Academy</span><span>Free AI judgment training by the team behind USD Vision AI</span><a href="/academy/contact/">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">AI automation for business &rarr;</a><a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">YouTube</a>';
+  // From 31 Dec 2026, 09:00 IST, the footer links to the 2027 predictions page.
+  if (Date.now() >= Date.parse("2026-12-31T03:30:00Z")) HTML = HTML.replace('<a href="/academy/contact/">', '<a href="/academy/predictions-2027/">Your 2027 AI predictions</a><a href="/academy/contact/">');
   function fix() {
     var f = document.querySelector(".academy-footer .academy-container");
     if (f && f.getAttribute("data-x") !== "1") { f.innerHTML = HTML; f.setAttribute("data-x", "1"); }

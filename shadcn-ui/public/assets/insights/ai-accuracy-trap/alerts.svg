@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Of 2,880 alerts, 900 are real fraud and 1,980 are honest customers"><title>Of 2,880 alerts, 900 are real fraud and 1,980 are honest customers</title>
+<rect width="1200" height="420" fill="#ffffff"/>
+<text x="80" y="60" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#10233f">A model that catches 90% of fraud raises 2,880 alerts</text>
+<text x="80" y="98" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#4a5b72">100,000 card payments, 1% fraud, 2% of honest payments wrongly flagged</text>
+<rect x="80" y="140" width="325" height="110" fill="#c9a961"/><rect x="405" y="140" width="715" height="110" fill="#0a1f3d"/>
+<text x="96" y="205" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#10233f">900</text>
+<text x="425" y="205" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" fill="#ffffff">1,980 honest customers flagged</text>
+<text x="80" y="290" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#8a6d2a">Real fraud: 31% of alerts</text>
+<text x="425" y="290" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#10233f">False alarms: 69% of alerts</text>
+<text x="80" y="360" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="22" fill="#4a5b72">Also missed: 100 fraudulent payments (10% of fraud) were never flagged.</text>
+<text x="80" y="395" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#7a8aa0">USD Vision AI Academy · worked example</text></svg>

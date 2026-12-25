@@ -26,8 +26,23 @@ export default function Blog() {
       headers: { apikey: SB_ANON, Authorization: `Bearer ${SB_ANON}` },
     })
       .then((r) => (r.ok ? r.json() : []))
-      .then((rows) => setInsights(Array.isArray(rows) ? rows : []))
-      .catch(() => setInsights([]));
+      .catch(() => [])
+      .then(async (rows) => {
+        // Articles shipped with the site appear on their scheduled publish date.
+        let staticRows: Insight[] = [];
+        try {
+          const r = await fetch('/assets/insights/scheduled.json');
+          const all = r.ok ? await r.json() : [];
+          const now = Date.now();
+          staticRows = (Array.isArray(all) ? all : []).filter((a: any) => a.slug && a.title && new Date(a.published_at).getTime() <= now);
+        } catch { /* ignore */ }
+        const seen = new Set<string>();
+        const merged = [...(Array.isArray(rows) ? rows : []), ...staticRows]
+          .filter((a) => (seen.has(a.slug) ? false : (seen.add(a.slug), true)))
+          .sort((a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime())
+          .slice(0, 6);
+        setInsights(merged);
+      });
   }, []);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
