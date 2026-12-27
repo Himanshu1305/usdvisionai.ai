@@ -1,7 +1,7 @@
 /* Academy footer: contact, privacy, terms and the company link, kept after the app renders. */
 (function () {
   "use strict";
-  var HTML = '<span>USD Vision AI Academy</span><span>Free AI judgment training by the team behind USD Vision AI</span><a href="/academy/contact/">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">AI automation for business &rarr;</a><a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">YouTube</a>';
+  var HTML = '<span>USD Vision AI Academy</span><span>Free AI judgment training by the team behind USD Vision AI</span><a href="/academy/ai-books/">Best AI books 2027</a><a href="/academy/contact/">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/">AI automation for business &rarr;</a><a href="https://www.linkedin.com/company/usdvisionai/" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@usdvisionaiacademy?sub_confirmation=1" rel="noopener">YouTube</a>';
   // From 31 Dec 2026, 09:00 IST, the footer links to the 2027 predictions page.
   if (Date.now() >= Date.parse("2026-12-31T03:30:00Z")) HTML = HTML.replace('<a href="/academy/contact/">', '<a href="/academy/predictions-2027/">Your 2027 AI predictions</a><a href="/academy/contact/">');
   function fix() {
@@ -35,3 +35,4 @@
   new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
 })();
 ;(function(){try{if(!document.querySelector('script[src*="academy-account.js"]')){var s=document.createElement("script");s.src="/assets/academy-account.js";s.defer=true;document.head.appendChild(s);}}catch(e){}})();
+;(function(){try{if(!document.querySelector('script[src*="academy-books.js"]')){var s=document.createElement("script");s.src="/assets/academy-books.js?v=1";s.defer=true;document.head.appendChild(s);}}catch(e){}})();

@@ -50,7 +50,7 @@ C.forEach(function(c){var ok=done(c.k);any=any||ok;var d=document.createElement(
 box.querySelectorAll('button[data-k]').forEach(function(b){b.onclick=function(){choose(b.dataset.k)}});
 function choose(k){pick=k;if(sb&&!SESSION&&SESSION_CHECKED){gate();return}document.getElementById('form').style.display='block';document.getElementById('nm').focus()}
 if(any&&pick)choose(pick);
-if(!any){var n=document.createElement('p');n.textContent='To unlock a certificate, complete all of a course's lessons (12 core plus the new 2027 lessons) and pass its capstone and final assessment. For AI Foundations, also tick the four completion checks.';box.appendChild(n)}
+if(!any){var n=document.createElement('p');n.textContent='To unlock a certificate, complete all of a course’s lessons (12 core plus the new 2027 lessons) and pass its capstone and final assessment. For AI Foundations, also tick the four completion checks.';box.appendChild(n)}
 function show(b){
  var url=location.origin+'/academy/verify/?t='+encodeURIComponent(b.token),dt=new Date(b.issued+'T00:00:00Z');
  var box=document.getElementById('cert');box.style.display='block';
@@ -85,4 +85,4 @@ document.getElementById('go').onclick=function(){
  }).catch(function(e){self.disabled=false;if(e&&e.b&&e.b.login){err.textContent=e.b.error;gate();return}err.textContent='Network error. Please try again.'});
 };
 })();
-</script></body></html>
+</script><script defer src="/assets/academy-books.js?v=1"></script></body></html>
