@@ -34,5 +34,5 @@
   all();
   new MutationObserver(all).observe(document.documentElement, { childList: true, subtree: true });
 })();
-;(function(){try{if(!document.querySelector('script[src*="academy-account.js"]')){var s=document.createElement("script");s.src="/assets/academy-account.js";s.defer=true;document.head.appendChild(s);}}catch(e){}})();
-;(function(){try{if(!document.querySelector('script[src*="academy-books.js"]')){var s=document.createElement("script");s.src="/assets/academy-books.js?v=2";s.defer=true;document.head.appendChild(s);}}catch(e){}})();
+;(function(){try{if(!document.querySelector('script[src*="academy-account.js"]')){var s=document.createElement("script");s.src="/assets/academy-account.js?v=2";s.defer=true;document.head.appendChild(s);}}catch(e){}})();
+;(function(){try{if(!document.querySelector('script[src*="academy-books.js"]')){var s=document.createElement("script");s.src="/assets/academy-books.js?v=3";s.defer=true;document.head.appendChild(s);}}catch(e){}})();
