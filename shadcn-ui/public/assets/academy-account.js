@@ -125,3 +125,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   try { new MutationObserver(fixLinks).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
+
+;(function(){try{if(!document.querySelector('script[src*="academy-books.js"]')){var s=document.createElement("script");s.src="/assets/academy-books.js?v=2";s.defer=true;document.head.appendChild(s);}}catch(e){}})();
